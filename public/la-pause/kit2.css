@@ -128,3 +128,43 @@ body.lp-in-act .lp-word .lp-word-txt b{font-size:17px}body.lp-in-act .lp-word .l
 @media(max-width:700px){.lp-sh-depts{grid-template-columns:repeat(3,1fr)!important}}
 .lp-sh-item{padding:6px 6px 30px!important}
 .lp-sh-nm{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;bottom:4px!important}
+
+.lp-mt-svg{display:block}.lp-mt-svg svg{width:100%;height:100%;display:block}
+.lp-mt-item .lp-mt-svg{width:78%;height:66%}
+.lp-mt-li.lp-mt-svg{width:clamp(22px,3.6vh,32px)!important;height:clamp(22px,3.6vh,32px)}
+.lp-mt-fly.lp-mt-svg{width:60px;height:60px}.lp-mt-bi.lp-mt-svg{width:60px;height:60px}
+
+/* salon */
+.lp-sl-room{display:flex;align-items:center;justify-content:center;gap:5vw;height:calc(100vh - 78px);box-sizing:border-box;padding:2vh 4vw;background:linear-gradient(#f8eaf1,#eed3e1);overflow:hidden}
+.lp-sl-client{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.6vh}
+.lp-sl-head{width:min(34vh,300px);height:min(34vh,300px);display:grid;place-items:center;transition:transform .4s}.lp-sl-head svg,.lp-sl-head img{width:100%;height:100%;object-fit:contain}
+.lp-sl-head.done{animation:lp-shpop .5s}.lp-sl-head.styled{animation:lp-slwig .8s}
+@keyframes lp-slwig{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.lp-sl-bub{border:0;background:#fff;border-radius:22px;padding:8px 22px;box-shadow:0 4px 12px rgba(0,0,0,.16);text-align:center}.lp-sl-bub[hidden]{display:none}
+.lp-sl-bub small{display:block;font:600 clamp(11px,1.8vh,14px) 'Poppins',sans-serif;color:#9a6a80}.lp-sl-bub b{font:800 clamp(16px,3vh,26px) 'Baloo 2',sans-serif;color:#7d2347}
+.lp-sl-side{display:grid;place-items:center;min-width:min(44vw,420px)}
+.lp-sl-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,1.6vh,16px)}
+.lp-sl-opt{width:min(21vh,190px);height:min(21vh,190px);padding:8px;border:0;border-radius:20px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:transform .2s}
+.lp-sl-opt:hover{transform:translateY(-4px)}.lp-sl-opt img,.lp-sl-opt .lp-sl-art,.lp-sl-opt svg{width:100%;height:100%;object-fit:contain;display:block}
+.lp-sl-opt.no,.lp-ch-m.no,.lp-ch-t.no{animation:lp-slno .4s}@keyframes lp-slno{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.lp-sl-opt.use{animation:lp-slwig .8s;box-shadow:0 0 0 4px #d9a940}
+.lp-sl-next{width:72px;height:72px;border:0;border-radius:50%;background:#fff;color:#1f8458;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:lp-mt-nudge 1.6s ease-in-out infinite;display:grid;place-items:center}.lp-sl-next svg{width:36px;height:36px}
+.lp-sl-sp{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;background:#ffd35a;box-shadow:0 0 8px #ffb300;animation:lp-slsp .9s ease-out forwards}
+@keyframes lp-slsp{0%{transform:rotate(var(--a)) translateX(0);opacity:1}100%{transform:rotate(var(--a)) translateX(var(--d)) scale(.4);opacity:0}}
+.lp-sl-head,.lp-ch-m{position:relative}
+/* chores */
+.lp-ch-room{display:flex;flex-direction:column;height:calc(100vh - 78px);box-sizing:border-box;padding:2vh 4vw;gap:2vh;background:linear-gradient(#f1f4e8,#dfe8cf);overflow:hidden}
+.lp-ch-mess{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:clamp(8px,1.6vh,16px);max-width:760px;width:100%;margin:0 auto}
+.lp-ch-m{position:relative;border:0;border-radius:22px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.14);padding:6px 6px 26px;display:grid;place-items:center;transition:transform .3s,opacity .5s}
+.lp-ch-m svg{width:100%;height:100%;max-height:100%}.lp-ch-cap{position:absolute;left:0;right:0;bottom:5px;font:700 clamp(11px,1.9vh,15px) 'Poppins',sans-serif;color:#0d2f3a}
+.lp-ch-pile{display:flex;align-items:flex-end;justify-content:center;height:100%;width:100%}.lp-ch-pile img{height:78%;width:auto;max-width:34%;object-fit:contain;margin:0 -4%}
+.lp-ch-pile.wr img{filter:contrast(.85) brightness(.95);transform:skewX(-6deg) rotate(-3deg)}
+.lp-ch-m.clean{animation:lp-slwig .9s;box-shadow:0 0 0 4px #5fd08a}.lp-ch-m.gone{opacity:.25;transform:scale(.9)}
+.lp-ch-tray{display:flex;gap:clamp(6px,1.2vh,12px);justify-content:center;flex-wrap:wrap}
+.lp-ch-t{position:relative;width:clamp(72px,13vh,110px);height:clamp(72px,13vh,110px);padding:6px 6px 22px;border:0;border-radius:18px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.lp-ch-t.sel{box-shadow:0 0 0 4px #d9a940;transform:translateY(-4px)}.lp-ch-t.use{animation:lp-slwig .9s}
+.lp-ch-t .lp-sl-art,.lp-ch-t svg{width:100%;height:100%;display:block}.lp-ch-tn{position:absolute;left:2px;right:2px;bottom:3px;font:700 clamp(9px,1.5vh,12px) 'Poppins',sans-serif;color:#0d2f3a;line-height:1.1}
+.lp-ch-done{margin:auto;display:flex;flex-direction:column;align-items:center;gap:14px;font:800 clamp(24px,5vh,42px) 'Baloo 2',sans-serif;color:#1f8458}.lp-ch-done i{font:italic 600 18px Georgia,serif;color:#8a6a1c}
+.lp-mt-shelf{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:min(640px,86vw)!important}
+.lp-mt-item{height:clamp(96px,16vh,138px)!important}
+.lp-ch-room{height:calc(100vh - 92px)!important;padding-bottom:3vh!important}.lp-sl-room{height:calc(100vh - 92px)!important}

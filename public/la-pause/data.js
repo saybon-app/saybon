@@ -7,10 +7,10 @@ window.LP_DATA = {
       id: "shopping", folder: "shopping", fr: "Le Centre commercial", en: "The Shopping Mall",
       tone: { a: "#c0476b", b: "#7d2347" }, emblem: "bag",
       activities: [
-        { id: "fashion", engine: "dress",     fr: "La Boutique de vêtements", en: "Fashion Boutique", emblem: "hanger" },
+        { id: "fashion", engine: "mart",     fr: "La Boutique de vêtements", en: "Fashion Boutique", emblem: "hanger" },
         { id: "supermarket", engine: "mart", fr: "Le Supermarché",           en: "Supermarket",      emblem: "cart" },
-        { id: "salon", engine: "explore",       fr: "Le Salon de coiffure",     en: "Hair Salon",       emblem: "scissors" },
-        { id: "beauty", engine: "explore",      fr: "Le Magasin de beauté",     en: "Beauty Store",     emblem: "lipstick" }
+        { id: "salon", engine: "salon",       fr: "Le Salon de coiffure",     en: "Hair Salon",       emblem: "scissors" },
+        { id: "beauty", engine: "mart",      fr: "Le Magasin de beauté",     en: "Beauty Store",     emblem: "lipstick" }
       ]
     },
     {
@@ -30,7 +30,7 @@ window.LP_DATA = {
       activities: [
         { id: "interior", engine: "build", fr: "La Décoration intérieure",  en: "Interior Design",  emblem: "sofa" },
         { id: "garden", engine: "build",   fr: "Le Jardinage",              en: "Gardening",        emblem: "flower" },
-        { id: "house", engine: "explore",    fr: "L'Entretien de la maison",  en: "Housekeeping",     emblem: "broom" },
+        { id: "house", engine: "chores",    fr: "L'Entretien de la maison",  en: "Housekeeping",     emblem: "broom" },
         { id: "outdoor", engine: "build",  fr: "L'Aménagement extérieur",   en: "Outdoor Design",   emblem: "bench" }
       ]
     },

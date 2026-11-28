@@ -8,11 +8,15 @@
     "le pain": "bread", "le lait": "milk", "le fromage": "cheese", "les œufs": "eggbox", "l'eau": "water", "le beurre": "butter", "le poulet": "chicken" };
   var PRICE = { apple: 1, banana: 2, orange: 1, lemon: 1, grapes: 3, strawberry: 3, carrot: 1, tomato: 2, lettuce: 2, cucumber: 2, potato: 2, onion: 1, "pepper-red": 2, bread: 2, milk: 1, cheese: 4, eggbox: 3, water: 1, butter: 2, chicken: 5 };
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function im(n, cls) { var i = el("img", cls || ""); i.src = A + n + ".webp"; i.alt = ""; i.draggable = false; return i; }
+  function im(n, cls) {
+    if (n.indexOf("svg:") === 0) { var sp = el("span", (cls || "") + " lp-mt-svg"), nm = n.slice(4); sp.innerHTML = LP.art(nm, LP.artDefault[nm]); return sp; }
+    var i = el("img", cls || ""); i.src = n.charAt(0) === "/" ? n : A + n + ".webp"; i.alt = ""; i.draggable = false; return i; }
+  function hp(str) { var h = 7, i; for (i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 997; return h; }
+  function price(key) { return PRICE[key] || (2 + hp(key) % 8); }
   function beep() { try { var c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain(); o.type = "square"; o.frequency.value = 1180; g.gain.value = .04; o.connect(g); g.connect(c.destination); o.start(); setTimeout(function () { o.stop(); c.close(); }, 110); } catch (e) {} }
 
   ENG.mart = function (h, a, def, api) {
-    var sh = K.shell(h, a, "market", api), body = sh.body, cartKind = null, cart = [], pos = 0, aisles = [];
+    var sh = K.shell(h, a, def.scene || "market", api), body = sh.body, cartKind = null, cart = [], pos = 0, aisles = [];
     function W(fr, en) { return word(h, a, { fr: fr, en: en || "" }); }
     var P = def.pay || {};
     function say(k) { var o = P[k]; if (o) api.say(word(h, a, o)); }
@@ -47,8 +51,8 @@
         tag.firstChild.textContent = row.label.fr; tag.lastChild.textContent = row.label.en; tag.onclick = function () { sayW(row.label); };
         var shelf = el("div", "lp-mt-shelf");
         row.items.forEach(function (it) {
-          var key = ART[it.fr] || "apple", b = el("button", "lp-mt-item"); b.type = "button"; b.appendChild(im(key));
-          var pr = el("span", "lp-mt-price", "€ " + (PRICE[key] || 1)); b.appendChild(pr);
+          var key = def.mode === "clothes" ? "/assets/la-pause/shop/" + it.art + ".webp" : def.mode === "art" ? "svg:" + it.art : (ART[it.fr] || "apple"), b = el("button", "lp-mt-item"); b.type = "button"; b.appendChild(im(key));
+          var pr = el("span", "lp-mt-price", "€ " + price(key)); b.appendChild(pr);
           var nm = el("span", "lp-mt-nm"); nm.textContent = it.fr; b.appendChild(nm);
           b.onclick = function () { take(b, it, key); };
           shelf.appendChild(b);
@@ -91,7 +95,7 @@
       (function run(n) {
         if (n >= cart.length) return done();
         var x = cart[n]; x.el.classList.add("scan"); beep();
-        sum += PRICE[x.key] || 1; var row = el("div", "lp-mt-row"); row.innerHTML = "<span></span><b></b>"; row.firstChild.textContent = x.it.fr; row.lastChild.textContent = "\u20ac " + (PRICE[x.key] || 1);
+        sum += price(x.key); var row = el("div", "lp-mt-row"); row.innerHTML = "<span></span><b></b>"; row.firstChild.textContent = x.it.fr; row.lastChild.textContent = "\u20ac " + price(x.key);
         lst.appendChild(row); lst.scrollTop = 9999; tot.textContent = "\u20ac " + sum;
         sayP(x.it).then(function () { x.el.classList.add("bagged"); bag.appendChild(x.el); x.el.classList.remove("scan"); run(n + 1); });
       })(0);
