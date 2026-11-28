@@ -15,7 +15,7 @@ if (w.kind !== "school_admin" && w.kind !== "saybon") { location.replace("/schoo
 async function check(n) {
   try {
     const r = await api("/api/schools/pay/verify?reference=" + encodeURIComponent(ref) + (school ? "&school=" + encodeURIComponent(school) : ""));
-    if (r.paid) return show(r.receipt);
+    if (r.paid) return location.replace("/schools/receipt.html?reference=" + encodeURIComponent(ref) + (school ? "&school=" + encodeURIComponent(school) : ""));
     if (n < 4) return setTimeout(() => check(n + 1), 2500);
     box.innerHTML = '<h1>Payment not confirmed yet</h1><p class="lead">If you were charged, do not pay again. Wait a minute and check again; your access opens as soon as the payment is confirmed.</p><div class="row noprint"><button class="btn" id="re">Check again</button><a class="btn ghost" href="/schools/admin.html">Back to administration</a></div>';
     document.getElementById("re").onclick = () => { box.innerHTML = '<p class="lead">Checking...</p>'; check(0); };
