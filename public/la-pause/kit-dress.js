@@ -234,57 +234,37 @@
   }
 
   /* ---------- the engine: a clothes shop. Pick a department, then a piece; hear its name; it goes in your bag ---------- */
-  var HAIRFR = { short: ["les cheveux courts", "short hair"], long: ["les cheveux longs", "long hair"], curly: ["les cheveux bouclés", "curly hair"], afro: ["les cheveux afro", "afro hair"],
-    braids: ["les tresses", "braids"], pony: ["la queue de cheval", "the ponytail"], bun: ["le chignon", "the bun"], bob: ["le carré", "the bob"] };
-  var DEPT = [
-    { id: "tops", fr: "les hauts", ic: "tee:red", types: ["tee", "shirt", "sweater", "hoodie"] },
-    { id: "bottoms", fr: "les bas", ic: "jeans:denim", types: ["jeans", "pants", "shorts", "skirt"] },
-    { id: "dresses", fr: "les robes", ic: "dress:pink", types: ["dress"] },
-    { id: "coats", fr: "les manteaux", ic: "coat:camel", types: ["jacket", "coat", "raincoat"] },
-    { id: "shoes", fr: "les chaussures", ic: "sneakers:blue", types: ["sneakers", "boots", "sandals", "shoes"] },
-    { id: "head", fr: "la tête", ic: "hat:cream", types: ["hat", "cap", "beanie", "beret", "glasses", "sunglasses"], hair: true },
-    { id: "extras", fr: "les accessoires", ic: "scarf:red", types: ["scarf", "belt", "tie", "bag", "backpack"] }
-  ];
   ENG.dress = function (h, a, def, api) {
-    var sh = K.shell(h, a, "boutique", api), body = sh.body, bag = [], dept = null;
+    var sh = K.shell(h, a, "boutique", api), body = sh.body, bag = [], SHOP = null, IM = "/assets/la-pause/shop/";
     body.className = "lp-as-body lp-sh-room";
     function sayW(o) { return api.say(word(h, a, { fr: o.fr, en: o.en })); }
+    function pic(n) { var i = el("img"); i.src = IM + n + ".webp"; i.alt = ""; i.draggable = false; return i; }
     var main = el("div", "lp-sh-main"), tray = el("div", "lp-sh-bag");
     function drawBag() {
       tray.innerHTML = ""; var ic = el("div", "lp-sh-bagic"); ic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>'; tray.appendChild(ic);
-      bag.forEach(function (w, i) { var c = el("button", "lp-sh-bi"); c.type = "button"; c.appendChild(icon(w.ic)); c.onclick = function () { bag.splice(i, 1); drawBag(); }; tray.appendChild(c); });
+      bag.forEach(function (w, i) { var c = el("button", "lp-sh-bi"); c.type = "button"; c.appendChild(pic(w.img)); c.onclick = function () { bag.splice(i, 1); drawBag(); }; tray.appendChild(c); });
     }
-    function add(w) { if (bag.length < 10) bag.push(w); drawBag(); }
+    function add(w) { if (bag.length < 12) bag.push(w); drawBag(); }
     function home() {
-      dept = null; main.innerHTML = ""; var g = el("div", "lp-sh-depts");
-      DEPT.forEach(function (d) {
-        var b = el("button", "lp-sh-dept"); b.type = "button"; b.appendChild(icon(d.ic)); b.appendChild(el("span", "", d.fr));
+      main.innerHTML = ""; var g = el("div", "lp-sh-depts");
+      SHOP.forEach(function (d) {
+        var b = el("button", "lp-sh-dept"); b.type = "button"; b.appendChild(pic(d.items[0].img)); b.appendChild(el("span", "", d.fr));
         b.onclick = function () { sayW({ fr: d.fr, en: d.id }); show(d); }; g.appendChild(b);
       });
       main.appendChild(g);
     }
     function show(d) {
-      main.innerHTML = ""; var top = el("div", "lp-sh-top"), back = el("button", "lp-sh-back"); back.type = "button"; back.textContent = "‹"; back.setAttribute("aria-label", "Back"); back.onclick = home;
+      main.innerHTML = ""; var top = el("div", "lp-sh-top"), back = el("button", "lp-sh-back"); back.type = "button"; back.textContent = "\u2039"; back.setAttribute("aria-label", "Back"); back.onclick = home;
       top.appendChild(back); top.appendChild(el("h3", "", d.fr)); main.appendChild(top);
       var grid = el("div", "lp-sh-grid");
-      d.types.forEach(function (t) {
-        var T0 = T[t], ci = 0, card = el("div", "lp-sh-card"), tile = el("button", "lp-sh-item"), dots = el("div", "lp-sh-dots");
-        function paint() { tile.innerHTML = ""; tile.appendChild(icon(t + ":" + T0.col[ci])); dots.querySelectorAll("i").forEach(function (x, k) { x.className = k === ci ? "on" : ""; }); }
-        T0.col.forEach(function (c, k) { var x = el("i"); x.style.background = C[c]; x.onclick = function (e) { e.stopPropagation(); ci = k; paint(); }; dots.appendChild(x); });
-        tile.type = "button";
-        tile.onclick = function () { tile.classList.remove("pop"); void tile.offsetWidth; tile.classList.add("pop"); sayW(T0); add({ ic: t + ":" + T0.col[ci] }); };
-        card.appendChild(tile); card.appendChild(dots); grid.appendChild(card); paint();
-      });
-      if (d.hair) STYLES.forEach(function (st) {
-        var ci = 1, card = el("div", "lp-sh-card"), tile = el("button", "lp-sh-item"), dots = el("div", "lp-sh-dots");
-        function paint() { tile.innerHTML = ""; tile.appendChild(icon("hair:" + st + ":" + HCOL[ci])); dots.querySelectorAll("i").forEach(function (x, k) { x.className = k === ci ? "on" : ""; }); }
-        HCOL.forEach(function (c, k) { var x = el("i"); x.style.background = HAIRC[c]; x.onclick = function (e) { e.stopPropagation(); ci = k; paint(); }; dots.appendChild(x); });
-        tile.type = "button";
-        tile.onclick = function () { tile.classList.remove("pop"); void tile.offsetWidth; tile.classList.add("pop"); sayW({ fr: HAIRFR[st][0], en: HAIRFR[st][1] }); add({ ic: "hair:" + st + ":" + HCOL[ci] }); };
-        card.appendChild(tile); card.appendChild(dots); grid.appendChild(card); paint();
+      d.items.forEach(function (it) {
+        var tile = el("button", "lp-sh-item"); tile.type = "button"; tile.appendChild(pic(it.img)); tile.appendChild(el("span", "lp-sh-nm", it.fr));
+        tile.onclick = function () { tile.classList.remove("pop"); void tile.offsetWidth; tile.classList.add("pop"); sayW(it); add(it); };
+        grid.appendChild(tile);
       });
       main.appendChild(grid);
     }
-    body.innerHTML = ""; body.appendChild(main); body.appendChild(tray); home(); drawBag();
+    body.innerHTML = ""; body.appendChild(main); body.appendChild(tray);
+    fetch("/la-pause/shop.json?v=1128n").then(function (r) { return r.json(); }).then(function (d) { SHOP = d; home(); drawBag(); });
   };
 })();

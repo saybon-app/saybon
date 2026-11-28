@@ -1,478 +1,1450 @@
 {
- "activities": {
-  "fashion": {
-   "engine": "explore",
-   "scene": "boutique",
-   "intro": {
-    "fr": "Que voulez-vous voir ?",
-    "en": "What would you like to see?"
-   },
-   "rows": [
-    {
-     "label": {
-      "fr": "Les vêtements",
-      "en": "Clothes"
-     },
-     "items": [
-      {
-       "fr": "la robe",
-       "en": "the dress",
-       "art": "dress"
+  "activities": {
+    "fashion": {
+      "engine": "explore",
+      "scene": "boutique",
+      "intro": {
+        "fr": "Que voulez-vous voir ?",
+        "en": "What would you like to see?"
       },
-      {
-       "fr": "la chemise",
-       "en": "the shirt",
-       "art": "shirt"
-      },
-      {
-       "fr": "le pantalon",
-       "en": "the trousers",
-       "art": "trousers"
-      },
-      {
-       "fr": "la jupe",
-       "en": "the skirt",
-       "art": "skirt"
+      "rows": [
+        {
+          "label": {
+            "fr": "les hauts",
+            "en": "tops"
+          },
+          "items": [
+            {
+              "fr": "le t-shirt",
+              "en": "the t-shirt",
+              "art": "tops-01"
+            },
+            {
+              "fr": "le polo",
+              "en": "the polo shirt",
+              "art": "tops-02"
+            },
+            {
+              "fr": "la chemise",
+              "en": "the shirt",
+              "art": "tops-03"
+            },
+            {
+              "fr": "le chemisier",
+              "en": "the blouse",
+              "art": "tops-04"
+            },
+            {
+              "fr": "le débardeur",
+              "en": "the tank top",
+              "art": "tops-05"
+            },
+            {
+              "fr": "le crop top",
+              "en": "the crop top",
+              "art": "tops-06"
+            },
+            {
+              "fr": "le pull",
+              "en": "the sweater",
+              "art": "tops-07"
+            },
+            {
+              "fr": "le gilet",
+              "en": "the cardigan",
+              "art": "tops-08"
+            },
+            {
+              "fr": "le sweat à capuche",
+              "en": "the hoodie",
+              "art": "tops-09"
+            },
+            {
+              "fr": "le sweat",
+              "en": "the sweatshirt",
+              "art": "tops-10"
+            },
+            {
+              "fr": "le col roulé",
+              "en": "the turtleneck",
+              "art": "tops-11"
+            },
+            {
+              "fr": "le pull sans manches",
+              "en": "the sweater vest",
+              "art": "tops-12"
+            },
+            {
+              "fr": "la tunique",
+              "en": "the tunic",
+              "art": "tops-13"
+            },
+            {
+              "fr": "le haut de pyjama",
+              "en": "the pyjama top",
+              "art": "tops-14"
+            },
+            {
+              "fr": "le maillot de foot",
+              "en": "the football shirt",
+              "art": "tops-15"
+            },
+            {
+              "fr": "le t-shirt rayé",
+              "en": "the striped long-sleeve top",
+              "art": "tops-16"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "les bas",
+            "en": "bottoms"
+          },
+          "items": [
+            {
+              "fr": "le jean",
+              "en": "the jeans",
+              "art": "bottoms-01"
+            },
+            {
+              "fr": "le pantalon",
+              "en": "the trousers",
+              "art": "bottoms-02"
+            },
+            {
+              "fr": "le short",
+              "en": "the shorts",
+              "art": "bottoms-03"
+            },
+            {
+              "fr": "la jupe",
+              "en": "the skirt",
+              "art": "bottoms-04"
+            },
+            {
+              "fr": "la jupe plissée",
+              "en": "the pleated skirt",
+              "art": "bottoms-05"
+            },
+            {
+              "fr": "le legging",
+              "en": "the leggings",
+              "art": "bottoms-06"
+            },
+            {
+              "fr": "le jogging",
+              "en": "the joggers",
+              "art": "bottoms-07"
+            },
+            {
+              "fr": "le pantalon cargo",
+              "en": "the cargo trousers",
+              "art": "bottoms-08"
+            },
+            {
+              "fr": "la salopette",
+              "en": "the dungarees",
+              "art": "bottoms-09"
+            },
+            {
+              "fr": "la jupe-culotte",
+              "en": "the culottes",
+              "art": "bottoms-10"
+            },
+            {
+              "fr": "le bermuda",
+              "en": "the bermuda shorts",
+              "art": "bottoms-11"
+            },
+            {
+              "fr": "la jupe longue",
+              "en": "the long skirt",
+              "art": "bottoms-12"
+            },
+            {
+              "fr": "le pantalon de survêtement",
+              "en": "the tracksuit bottoms",
+              "art": "bottoms-13"
+            },
+            {
+              "fr": "le chino",
+              "en": "the chinos",
+              "art": "bottoms-14"
+            },
+            {
+              "fr": "le bas de pyjama",
+              "en": "the pyjama bottoms",
+              "art": "bottoms-15"
+            },
+            {
+              "fr": "le short de bain",
+              "en": "the swim shorts",
+              "art": "bottoms-16"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "les robes",
+            "en": "dresses"
+          },
+          "items": [
+            {
+              "fr": "la robe d'été",
+              "en": "the summer dress",
+              "art": "dresses-01"
+            },
+            {
+              "fr": "la robe de fête",
+              "en": "the party dress",
+              "art": "dresses-02"
+            },
+            {
+              "fr": "la robe longue",
+              "en": "the long dress",
+              "art": "dresses-03"
+            },
+            {
+              "fr": "la robe chemise",
+              "en": "the shirt dress",
+              "art": "dresses-04"
+            },
+            {
+              "fr": "la robe chasuble",
+              "en": "the pinafore dress",
+              "art": "dresses-05"
+            },
+            {
+              "fr": "la combinaison pantalon",
+              "en": "the jumpsuit",
+              "art": "dresses-06"
+            },
+            {
+              "fr": "la combishort",
+              "en": "the playsuit",
+              "art": "dresses-07"
+            },
+            {
+              "fr": "la robe à bretelles",
+              "en": "the sundress",
+              "art": "dresses-08"
+            },
+            {
+              "fr": "la robe de soirée",
+              "en": "the evening gown",
+              "art": "dresses-09"
+            },
+            {
+              "fr": "la robe portefeuille",
+              "en": "the wrap dress",
+              "art": "dresses-10"
+            },
+            {
+              "fr": "la robe d'écolière",
+              "en": "the school dress",
+              "art": "dresses-11"
+            },
+            {
+              "fr": "la robe de mariée",
+              "en": "the wedding dress",
+              "art": "dresses-12"
+            },
+            {
+              "fr": "le caftan",
+              "en": "the kaftan",
+              "art": "dresses-13"
+            },
+            {
+              "fr": "le tablier",
+              "en": "the apron",
+              "art": "dresses-14"
+            },
+            {
+              "fr": "la chemise de nuit",
+              "en": "the nightdress",
+              "art": "dresses-15"
+            },
+            {
+              "fr": "le maillot de bain une pièce",
+              "en": "the swimsuit",
+              "art": "dresses-16"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "les manteaux",
+            "en": "coats"
+          },
+          "items": [
+            {
+              "fr": "le blouson",
+              "en": "the jacket",
+              "art": "coats-01"
+            },
+            {
+              "fr": "la veste en jean",
+              "en": "the denim jacket",
+              "art": "coats-02"
+            },
+            {
+              "fr": "la veste en cuir",
+              "en": "the leather jacket",
+              "art": "coats-03"
+            },
+            {
+              "fr": "le manteau d'hiver",
+              "en": "the winter coat",
+              "art": "coats-04"
+            },
+            {
+              "fr": "l'imperméable",
+              "en": "the raincoat",
+              "art": "coats-05"
+            },
+            {
+              "fr": "la parka",
+              "en": "the parka",
+              "art": "coats-06"
+            },
+            {
+              "fr": "le blazer",
+              "en": "the blazer",
+              "art": "coats-07"
+            },
+            {
+              "fr": "le bomber",
+              "en": "the bomber jacket",
+              "art": "coats-08"
+            },
+            {
+              "fr": "le coupe-vent",
+              "en": "the windbreaker",
+              "art": "coats-09"
+            },
+            {
+              "fr": "la doudoune",
+              "en": "the puffer jacket",
+              "art": "coats-10"
+            },
+            {
+              "fr": "la cape",
+              "en": "the cape",
+              "art": "coats-11"
+            },
+            {
+              "fr": "le poncho",
+              "en": "the poncho",
+              "art": "coats-12"
+            },
+            {
+              "fr": "la blouse blanche",
+              "en": "the lab coat",
+              "art": "coats-13"
+            },
+            {
+              "fr": "le gilet de costume",
+              "en": "the waistcoat",
+              "art": "coats-14"
+            },
+            {
+              "fr": "le kimono",
+              "en": "the kimono",
+              "art": "coats-15"
+            },
+            {
+              "fr": "le trench",
+              "en": "the trench coat",
+              "art": "coats-16"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "les chaussures",
+            "en": "shoes"
+          },
+          "items": [
+            {
+              "fr": "les baskets",
+              "en": "the trainers",
+              "art": "shoes-01"
+            },
+            {
+              "fr": "les bottes",
+              "en": "the boots",
+              "art": "shoes-02"
+            },
+            {
+              "fr": "les sandales",
+              "en": "the sandals",
+              "art": "shoes-03"
+            },
+            {
+              "fr": "les tongs",
+              "en": "the flip-flops",
+              "art": "shoes-04"
+            },
+            {
+              "fr": "les talons hauts",
+              "en": "the high heels",
+              "art": "shoes-05"
+            },
+            {
+              "fr": "les ballerines",
+              "en": "the ballet flats",
+              "art": "shoes-06"
+            },
+            {
+              "fr": "les mocassins",
+              "en": "the loafers",
+              "art": "shoes-07"
+            },
+            {
+              "fr": "les bottes de pluie",
+              "en": "the rain boots",
+              "art": "shoes-08"
+            },
+            {
+              "fr": "les pantoufles",
+              "en": "the slippers",
+              "art": "shoes-09"
+            },
+            {
+              "fr": "les chaussures d'école",
+              "en": "the school shoes",
+              "art": "shoes-10"
+            },
+            {
+              "fr": "les crampons",
+              "en": "the football boots",
+              "art": "shoes-11"
+            },
+            {
+              "fr": "les bottines",
+              "en": "the ankle boots",
+              "art": "shoes-12"
+            },
+            {
+              "fr": "les sabots",
+              "en": "the clogs",
+              "art": "shoes-13"
+            },
+            {
+              "fr": "les espadrilles",
+              "en": "the espadrilles",
+              "art": "shoes-14"
+            },
+            {
+              "fr": "les chaussures de course",
+              "en": "the running shoes",
+              "art": "shoes-15"
+            },
+            {
+              "fr": "les claquettes",
+              "en": "the slides",
+              "art": "shoes-16"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "les chapeaux",
+            "en": "hats"
+          },
+          "items": [
+            {
+              "fr": "le chapeau de soleil",
+              "en": "the sun hat",
+              "art": "hats-01"
+            },
+            {
+              "fr": "la casquette",
+              "en": "the cap",
+              "art": "hats-02"
+            },
+            {
+              "fr": "le bonnet",
+              "en": "the beanie",
+              "art": "hats-03"
+            },
+            {
+              "fr": "le béret",
+              "en": "the beret",
+              "art": "hats-04"
+            },
+            {
+              "fr": "le bob",
+              "en": "the bucket hat",
+              "art": "hats-05"
+            },
+            {
+              "fr": "le chapeau de cowboy",
+              "en": "the cowboy hat",
+              "art": "hats-06"
+            },
+            {
+              "fr": "le haut-de-forme",
+              "en": "the top hat",
+              "art": "hats-07"
+            },
+            {
+              "fr": "le bandeau",
+              "en": "the headband",
+              "art": "hats-08"
+            },
+            {
+              "fr": "le foulard",
+              "en": "the headscarf",
+              "art": "hats-09"
+            },
+            {
+              "fr": "le nœud",
+              "en": "the hair bow",
+              "art": "hats-10"
+            },
+            {
+              "fr": "la couronne",
+              "en": "the crown",
+              "art": "hats-11"
+            },
+            {
+              "fr": "la toque",
+              "en": "the chef's hat",
+              "art": "hats-12"
+            },
+            {
+              "fr": "le casque",
+              "en": "the helmet",
+              "art": "hats-13"
+            },
+            {
+              "fr": "la barrette",
+              "en": "the hairclip",
+              "art": "hats-14"
+            },
+            {
+              "fr": "le chouchou",
+              "en": "the scrunchie",
+              "art": "hats-15"
+            },
+            {
+              "fr": "la casquette plate",
+              "en": "the flat cap",
+              "art": "hats-16"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "les coiffures",
+            "en": "hair"
+          },
+          "items": [
+            {
+              "fr": "les cheveux courts",
+              "en": "short hair",
+              "art": "hair-01"
+            },
+            {
+              "fr": "les cheveux longs",
+              "en": "long hair",
+              "art": "hair-02"
+            },
+            {
+              "fr": "les cheveux bouclés",
+              "en": "curly hair",
+              "art": "hair-03"
+            },
+            {
+              "fr": "les cheveux afro",
+              "en": "afro hair",
+              "art": "hair-04"
+            },
+            {
+              "fr": "les tresses collées",
+              "en": "cornrows",
+              "art": "hair-05"
+            },
+            {
+              "fr": "la queue de cheval",
+              "en": "the ponytail",
+              "art": "hair-06"
+            },
+            {
+              "fr": "le chignon",
+              "en": "the bun",
+              "art": "hair-07"
+            },
+            {
+              "fr": "le carré",
+              "en": "the bob cut",
+              "art": "hair-08"
+            },
+            {
+              "fr": "les nattes",
+              "en": "the plaits",
+              "art": "hair-09"
+            },
+            {
+              "fr": "les dreadlocks",
+              "en": "the dreadlocks",
+              "art": "hair-10"
+            },
+            {
+              "fr": "la frange",
+              "en": "the fringe",
+              "art": "hair-11"
+            },
+            {
+              "fr": "les couettes",
+              "en": "the pigtails",
+              "art": "hair-12"
+            },
+            {
+              "fr": "les twists",
+              "en": "the twists",
+              "art": "hair-13"
+            },
+            {
+              "fr": "les cheveux ondulés",
+              "en": "wavy hair",
+              "art": "hair-14"
+            },
+            {
+              "fr": "la coupe rasée",
+              "en": "the buzz cut",
+              "art": "hair-15"
+            },
+            {
+              "fr": "le petit chignon",
+              "en": "the top knot",
+              "art": "hair-16"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "les sacs",
+            "en": "bags"
+          },
+          "items": [
+            {
+              "fr": "le sac à main",
+              "en": "the handbag",
+              "art": "bags-01"
+            },
+            {
+              "fr": "le sac à dos",
+              "en": "the backpack",
+              "art": "bags-02"
+            },
+            {
+              "fr": "le sac bandoulière",
+              "en": "the shoulder bag",
+              "art": "bags-03"
+            },
+            {
+              "fr": "la valise",
+              "en": "the suitcase",
+              "art": "bags-04"
+            },
+            {
+              "fr": "le portefeuille",
+              "en": "the wallet",
+              "art": "bags-05"
+            },
+            {
+              "fr": "le porte-monnaie",
+              "en": "the coin purse",
+              "art": "bags-06"
+            },
+            {
+              "fr": "le sac cabas",
+              "en": "the tote bag",
+              "art": "bags-07"
+            },
+            {
+              "fr": "le cartable",
+              "en": "the school bag",
+              "art": "bags-08"
+            },
+            {
+              "fr": "le sac de sport",
+              "en": "the sports bag",
+              "art": "bags-09"
+            },
+            {
+              "fr": "le parapluie",
+              "en": "the umbrella",
+              "art": "bags-10"
+            },
+            {
+              "fr": "la banane",
+              "en": "the belt bag",
+              "art": "bags-11"
+            },
+            {
+              "fr": "la mallette",
+              "en": "the briefcase",
+              "art": "bags-12"
+            },
+            {
+              "fr": "le panier de pique-nique",
+              "en": "the picnic basket",
+              "art": "bags-13"
+            },
+            {
+              "fr": "le sac d'ordinateur",
+              "en": "the laptop bag",
+              "art": "bags-14"
+            },
+            {
+              "fr": "le sac en papier",
+              "en": "the paper bag",
+              "art": "bags-15"
+            },
+            {
+              "fr": "le sac à cordon",
+              "en": "the drawstring bag",
+              "art": "bags-16"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "les accessoires",
+            "en": "accessories"
+          },
+          "items": [
+            {
+              "fr": "la ceinture",
+              "en": "the belt",
+              "art": "accessories-01"
+            },
+            {
+              "fr": "la cravate",
+              "en": "the tie",
+              "art": "accessories-02"
+            },
+            {
+              "fr": "le nœud papillon",
+              "en": "the bow tie",
+              "art": "accessories-03"
+            },
+            {
+              "fr": "les gants",
+              "en": "the gloves",
+              "art": "accessories-04"
+            },
+            {
+              "fr": "l'écharpe",
+              "en": "the scarf",
+              "art": "accessories-05"
+            },
+            {
+              "fr": "les moufles",
+              "en": "the mittens",
+              "art": "accessories-06"
+            },
+            {
+              "fr": "les chaussettes",
+              "en": "the socks",
+              "art": "accessories-07"
+            },
+            {
+              "fr": "le collant",
+              "en": "the tights",
+              "art": "accessories-08"
+            },
+            {
+              "fr": "les bretelles",
+              "en": "the braces",
+              "art": "accessories-09"
+            },
+            {
+              "fr": "le mouchoir",
+              "en": "the handkerchief",
+              "art": "accessories-10"
+            },
+            {
+              "fr": "le châle",
+              "en": "the shawl",
+              "art": "accessories-11"
+            },
+            {
+              "fr": "le bracelet éponge",
+              "en": "the wristband",
+              "art": "accessories-12"
+            },
+            {
+              "fr": "les boutons de manchette",
+              "en": "the cufflinks",
+              "art": "accessories-13"
+            },
+            {
+              "fr": "les chaussettes hautes",
+              "en": "the knee socks",
+              "art": "accessories-14"
+            },
+            {
+              "fr": "le tour de cou",
+              "en": "the neck warmer",
+              "art": "accessories-15"
+            },
+            {
+              "fr": "le cache-oreilles",
+              "en": "the earmuffs",
+              "art": "accessories-16"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "le linge de nuit",
+            "en": "underwear"
+          },
+          "items": [
+            {
+              "fr": "le slip",
+              "en": "the underpants",
+              "art": "underwear-01"
+            },
+            {
+              "fr": "le maillot de corps",
+              "en": "the undershirt",
+              "art": "underwear-02"
+            },
+            {
+              "fr": "la brassière",
+              "en": "the sports bra",
+              "art": "underwear-03"
+            },
+            {
+              "fr": "le pyjama",
+              "en": "the pyjamas",
+              "art": "underwear-04"
+            },
+            {
+              "fr": "la robe de chambre",
+              "en": "the dressing gown",
+              "art": "underwear-05"
+            },
+            {
+              "fr": "la nuisette",
+              "en": "the nightie",
+              "art": "underwear-06"
+            },
+            {
+              "fr": "le haut thermique",
+              "en": "the thermal top",
+              "art": "underwear-07"
+            },
+            {
+              "fr": "les chaussons chaussettes",
+              "en": "the bed socks",
+              "art": "underwear-08"
+            },
+            {
+              "fr": "le masque de nuit",
+              "en": "the sleep mask",
+              "art": "underwear-09"
+            },
+            {
+              "fr": "le caleçon",
+              "en": "the boxer shorts",
+              "art": "underwear-10"
+            },
+            {
+              "fr": "le bonnet de nuit",
+              "en": "the nightcap",
+              "art": "underwear-11"
+            },
+            {
+              "fr": "le peignoir",
+              "en": "the bathrobe",
+              "art": "underwear-12"
+            },
+            {
+              "fr": "le maillot de bain",
+              "en": "the swimming trunks",
+              "art": "underwear-13"
+            },
+            {
+              "fr": "le bikini",
+              "en": "the bikini",
+              "art": "underwear-14"
+            },
+            {
+              "fr": "la serviette de plage",
+              "en": "the beach towel",
+              "art": "underwear-15"
+            },
+            {
+              "fr": "les tongs de piscine",
+              "en": "the pool flip-flops",
+              "art": "underwear-16"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "les tenues spéciales",
+            "en": "special"
+          },
+          "items": [
+            {
+              "fr": "la tenue de foot",
+              "en": "the football kit",
+              "art": "special-01"
+            },
+            {
+              "fr": "le tutu",
+              "en": "the tutu",
+              "art": "special-02"
+            },
+            {
+              "fr": "la tenue de médecin",
+              "en": "the doctor's outfit",
+              "art": "special-03"
+            },
+            {
+              "fr": "la tenue de chef",
+              "en": "the chef's uniform",
+              "art": "special-04"
+            },
+            {
+              "fr": "l'uniforme scolaire",
+              "en": "the school uniform",
+              "art": "special-05"
+            },
+            {
+              "fr": "la tenue de pompier",
+              "en": "the firefighter suit",
+              "art": "special-06"
+            },
+            {
+              "fr": "l'uniforme de police",
+              "en": "the police uniform",
+              "art": "special-07"
+            },
+            {
+              "fr": "le costume",
+              "en": "the suit",
+              "art": "special-08"
+            },
+            {
+              "fr": "le kimono de karaté",
+              "en": "the karate suit",
+              "art": "special-09"
+            },
+            {
+              "fr": "le costume de super-héros",
+              "en": "the superhero costume",
+              "art": "special-10"
+            },
+            {
+              "fr": "la combinaison de ski",
+              "en": "the ski suit",
+              "art": "special-11"
+            },
+            {
+              "fr": "la tenue en kente",
+              "en": "the kente outfit",
+              "art": "special-12"
+            },
+            {
+              "fr": "le boubou",
+              "en": "the boubou",
+              "art": "special-13"
+            },
+            {
+              "fr": "la tenue de natation",
+              "en": "the swimming outfit",
+              "art": "special-14"
+            },
+            {
+              "fr": "la combinaison d'astronaute",
+              "en": "the astronaut suit",
+              "art": "special-15"
+            },
+            {
+              "fr": "le costume de pirate",
+              "en": "the pirate costume",
+              "art": "special-16"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "les vêtements de bébé",
+            "en": "baby"
+          },
+          "items": [
+            {
+              "fr": "le body",
+              "en": "the bodysuit",
+              "art": "baby-01"
+            },
+            {
+              "fr": "le body à manches longues",
+              "en": "the long-sleeve bodysuit",
+              "art": "baby-02"
+            },
+            {
+              "fr": "la grenouillère",
+              "en": "the sleepsuit",
+              "art": "baby-03"
+            },
+            {
+              "fr": "le bavoir",
+              "en": "the bib",
+              "art": "baby-04"
+            },
+            {
+              "fr": "le bonnet de bébé",
+              "en": "the baby bonnet",
+              "art": "baby-05"
+            },
+            {
+              "fr": "les chaussettes de bébé",
+              "en": "the baby socks",
+              "art": "baby-06"
+            },
+            {
+              "fr": "les chaussons de bébé",
+              "en": "the baby booties",
+              "art": "baby-07"
+            },
+            {
+              "fr": "les moufles de bébé",
+              "en": "the baby mittens",
+              "art": "baby-08"
+            },
+            {
+              "fr": "le gilet de bébé",
+              "en": "the baby cardigan",
+              "art": "baby-09"
+            },
+            {
+              "fr": "la robe de bébé",
+              "en": "the baby dress",
+              "art": "baby-10"
+            },
+            {
+              "fr": "la salopette de bébé",
+              "en": "the baby dungarees",
+              "art": "baby-11"
+            },
+            {
+              "fr": "la barboteuse",
+              "en": "the baby romper",
+              "art": "baby-12"
+            },
+            {
+              "fr": "le legging de bébé",
+              "en": "the baby leggings",
+              "art": "baby-13"
+            },
+            {
+              "fr": "la combinaison d'hiver",
+              "en": "the snowsuit",
+              "art": "baby-14"
+            },
+            {
+              "fr": "le chapeau de soleil de bébé",
+              "en": "the baby sun hat",
+              "art": "baby-15"
+            },
+            {
+              "fr": "le pyjama de bébé",
+              "en": "the baby pyjamas",
+              "art": "baby-16"
+            }
+          ]
+        }
+      ],
+      "wardrobe": {
+        "tshirt": {
+          "fr": "le t-shirt",
+          "en": "the t-shirt"
+        },
+        "short": {
+          "fr": "le short",
+          "en": "the shorts"
+        },
+        "jean": {
+          "fr": "le jean",
+          "en": "the jeans"
+        },
+        "raincoat": {
+          "fr": "l'imperméable",
+          "en": "the raincoat"
+        },
+        "trainers": {
+          "fr": "les baskets",
+          "en": "the trainers"
+        },
+        "boots": {
+          "fr": "les bottes",
+          "en": "the boots"
+        },
+        "sandals": {
+          "fr": "les sandales",
+          "en": "the sandals"
+        },
+        "cap": {
+          "fr": "la casquette",
+          "en": "the cap"
+        },
+        "beret": {
+          "fr": "le béret",
+          "en": "the beret"
+        },
+        "beanie": {
+          "fr": "le bonnet",
+          "en": "the beanie"
+        },
+        "glasses": {
+          "fr": "les lunettes",
+          "en": "the glasses"
+        },
+        "sunglasses": {
+          "fr": "les lunettes de soleil",
+          "en": "the sunglasses"
+        },
+        "tie": {
+          "fr": "la cravate",
+          "en": "the tie"
+        },
+        "backpack": {
+          "fr": "le sac à dos",
+          "en": "the backpack"
+        }
       }
-     ]
     },
-    {
-     "label": {
-      "fr": "Pour l'hiver",
-      "en": "For winter"
-     },
-     "items": [
-      {
-       "fr": "la veste",
-       "en": "the jacket",
-       "art": "jacket"
+    "supermarket": {
+      "engine": "explore",
+      "scene": "market",
+      "intro": {
+        "fr": "Que voulez-vous acheter ?",
+        "en": "What would you like to buy?"
       },
-      {
-       "fr": "le manteau",
-       "en": "the coat",
-       "art": "coat"
-      },
-      {
-       "fr": "le pull",
-       "en": "the sweater",
-       "art": "sweater"
-      },
-      {
-       "fr": "l'écharpe",
-       "en": "the scarf",
-       "art": "scarf"
+      "rows": [
+        {
+          "label": {
+            "fr": "Les fruits",
+            "en": "Fruit"
+          },
+          "items": [
+            {
+              "fr": "la pomme",
+              "en": "the apple",
+              "art": "apple"
+            },
+            {
+              "fr": "la banane",
+              "en": "the banana",
+              "art": "banana"
+            },
+            {
+              "fr": "l'orange",
+              "en": "the orange",
+              "art": "orange"
+            },
+            {
+              "fr": "le citron",
+              "en": "the lemon",
+              "art": "lemon"
+            },
+            {
+              "fr": "le raisin",
+              "en": "the grapes",
+              "art": "grapes"
+            },
+            {
+              "fr": "la fraise",
+              "en": "the strawberry",
+              "art": "apple"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "Les légumes",
+            "en": "Vegetables"
+          },
+          "items": [
+            {
+              "fr": "la carotte",
+              "en": "the carrot",
+              "art": "carrot"
+            },
+            {
+              "fr": "la tomate",
+              "en": "the tomato",
+              "art": "tomato"
+            },
+            {
+              "fr": "la salade",
+              "en": "the lettuce",
+              "art": "carrot"
+            },
+            {
+              "fr": "le concombre",
+              "en": "the cucumber",
+              "art": "carrot"
+            },
+            {
+              "fr": "la pomme de terre",
+              "en": "the potato",
+              "art": "carrot"
+            },
+            {
+              "fr": "l'oignon",
+              "en": "the onion",
+              "art": "carrot"
+            },
+            {
+              "fr": "le poivron",
+              "en": "the pepper",
+              "art": "carrot"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "Les produits du jour",
+            "en": "Daily goods"
+          },
+          "items": [
+            {
+              "fr": "le pain",
+              "en": "the bread",
+              "art": "bread"
+            },
+            {
+              "fr": "le lait",
+              "en": "the milk",
+              "art": "milk"
+            },
+            {
+              "fr": "le fromage",
+              "en": "the cheese",
+              "art": "cheese"
+            },
+            {
+              "fr": "les œufs",
+              "en": "the eggs",
+              "art": "eggs"
+            },
+            {
+              "fr": "l'eau",
+              "en": "the water",
+              "art": "bottle"
+            },
+            {
+              "fr": "le beurre",
+              "en": "the butter",
+              "art": "cheese"
+            },
+            {
+              "fr": "le poulet",
+              "en": "the chicken",
+              "art": "cheese"
+            }
+          ]
+        }
+      ],
+      "pay": {
+        "basket": {
+          "fr": "le panier",
+          "en": "the basket"
+        },
+        "cart": {
+          "fr": "le chariot",
+          "en": "the trolley"
+        },
+        "bigcart": {
+          "fr": "le grand chariot",
+          "en": "the big trolley"
+        },
+        "checkout": {
+          "fr": "la caisse",
+          "en": "the checkout"
+        },
+        "total": {
+          "fr": "le total",
+          "en": "the total"
+        },
+        "card": {
+          "fr": "la carte bancaire",
+          "en": "the bank card"
+        },
+        "money": {
+          "fr": "l'argent",
+          "en": "the money"
+        },
+        "thanks": {
+          "fr": "Merci !",
+          "en": "Thank you!"
+        },
+        "bye": {
+          "fr": "Au revoir !",
+          "en": "Goodbye!"
+        }
       }
-     ]
     },
-    {
-     "label": {
-      "fr": "Les accessoires",
-      "en": "Accessories"
-     },
-     "items": [
-      {
-       "fr": "les chaussures",
-       "en": "the shoes",
-       "art": "shoes"
+    "salon": {
+      "engine": "explore",
+      "scene": "salon",
+      "intro": {
+        "fr": "Bienvenue au salon !",
+        "en": "Welcome to the salon!"
       },
-      {
-       "fr": "le chapeau",
-       "en": "the hat",
-       "art": "hat"
+      "rows": [
+        {
+          "label": {
+            "fr": "Pour les cheveux",
+            "en": "For the hair"
+          },
+          "items": [
+            {
+              "fr": "le peigne",
+              "en": "the comb",
+              "art": "comb"
+            },
+            {
+              "fr": "la brosse",
+              "en": "the brush",
+              "art": "brush"
+            },
+            {
+              "fr": "les ciseaux",
+              "en": "the scissors",
+              "art": "scissors"
+            },
+            {
+              "fr": "la pince à cheveux",
+              "en": "the hair clip",
+              "art": "clip"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "Les appareils",
+            "en": "Appliances"
+          },
+          "items": [
+            {
+              "fr": "le sèche-cheveux",
+              "en": "the hairdryer",
+              "art": "dryer"
+            },
+            {
+              "fr": "le lisseur",
+              "en": "the straightener",
+              "art": "straightener"
+            },
+            {
+              "fr": "le miroir",
+              "en": "the mirror",
+              "art": "mirror"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "Au lavabo",
+            "en": "At the basin"
+          },
+          "items": [
+            {
+              "fr": "le shampooing",
+              "en": "the shampoo",
+              "art": "shampoo"
+            },
+            {
+              "fr": "la serviette",
+              "en": "the towel",
+              "art": "towel"
+            },
+            {
+              "fr": "la chaise",
+              "en": "the chair",
+              "art": "chair"
+            }
+          ]
+        }
+      ]
+    },
+    "beauty": {
+      "engine": "explore",
+      "scene": "beauty",
+      "intro": {
+        "fr": "Regardez comme c'est joli !",
+        "en": "Look how pretty it is!"
       },
-      {
-       "fr": "le sac",
-       "en": "the bag",
-       "art": "bag"
-      },
-      {
-       "fr": "la ceinture",
-       "en": "the belt",
-       "art": "belt"
-      }
-     ]
+      "rows": [
+        {
+          "label": {
+            "fr": "Le maquillage",
+            "en": "Make-up"
+          },
+          "items": [
+            {
+              "fr": "le rouge à lèvres",
+              "en": "the lipstick",
+              "art": "lipstick"
+            },
+            {
+              "fr": "le mascara",
+              "en": "the mascara",
+              "art": "mascara"
+            },
+            {
+              "fr": "la poudre",
+              "en": "the powder",
+              "art": "powder"
+            },
+            {
+              "fr": "le pinceau",
+              "en": "the make-up brush",
+              "art": "makeupbrush"
+            }
+          ]
+        },
+        {
+          "label": {
+            "fr": "Les soins",
+            "en": "Care"
+          },
+          "items": [
+            {
+              "fr": "la crème",
+              "en": "the cream",
+              "art": "cream"
+            },
+            {
+              "fr": "le savon",
+              "en": "the soap",
+              "art": "soap"
+            },
+            {
+              "fr": "le parfum",
+              "en": "the perfume",
+              "art": "perfume"
+            },
+            {
+              "fr": "le vernis à ongles",
+              "en": "the nail polish",
+              "art": "polish"
+            }
+          ]
+        }
+      ]
     }
-   ],
-   "wardrobe": {
-    "tshirt": {
-     "fr": "le t-shirt",
-     "en": "the t-shirt"
-    },
-    "short": {
-     "fr": "le short",
-     "en": "the shorts"
-    },
-    "jean": {
-     "fr": "le jean",
-     "en": "the jeans"
-    },
-    "raincoat": {
-     "fr": "l'imperméable",
-     "en": "the raincoat"
-    },
-    "trainers": {
-     "fr": "les baskets",
-     "en": "the trainers"
-    },
-    "boots": {
-     "fr": "les bottes",
-     "en": "the boots"
-    },
-    "sandals": {
-     "fr": "les sandales",
-     "en": "the sandals"
-    },
-    "cap": {
-     "fr": "la casquette",
-     "en": "the cap"
-    },
-    "beret": {
-     "fr": "le béret",
-     "en": "the beret"
-    },
-    "beanie": {
-     "fr": "le bonnet",
-     "en": "the beanie"
-    },
-    "glasses": {
-     "fr": "les lunettes",
-     "en": "the glasses"
-    },
-    "sunglasses": {
-     "fr": "les lunettes de soleil",
-     "en": "the sunglasses"
-    },
-    "tie": {
-     "fr": "la cravate",
-     "en": "the tie"
-    },
-    "backpack": {
-     "fr": "le sac à dos",
-     "en": "the backpack"
-    }
-   }
-  },
-  "supermarket": {
-   "engine": "explore",
-   "scene": "market",
-   "intro": {
-    "fr": "Que voulez-vous acheter ?",
-    "en": "What would you like to buy?"
-   },
-   "rows": [
-    {
-     "label": {
-      "fr": "Les fruits",
-      "en": "Fruit"
-     },
-     "items": [
-      {
-       "fr": "la pomme",
-       "en": "the apple",
-       "art": "apple"
-      },
-      {
-       "fr": "la banane",
-       "en": "the banana",
-       "art": "banana"
-      },
-      {
-       "fr": "l'orange",
-       "en": "the orange",
-       "art": "orange"
-      },
-      {
-       "fr": "le citron",
-       "en": "the lemon",
-       "art": "lemon"
-      },
-      {
-       "fr": "le raisin",
-       "en": "the grapes",
-       "art": "grapes"
-      },
-      {
-       "fr": "la fraise",
-       "en": "the strawberry",
-       "art": "apple"
-      }
-     ]
-    },
-    {
-     "label": {
-      "fr": "Les légumes",
-      "en": "Vegetables"
-     },
-     "items": [
-      {
-       "fr": "la carotte",
-       "en": "the carrot",
-       "art": "carrot"
-      },
-      {
-       "fr": "la tomate",
-       "en": "the tomato",
-       "art": "tomato"
-      },
-      {
-       "fr": "la salade",
-       "en": "the lettuce",
-       "art": "carrot"
-      },
-      {
-       "fr": "le concombre",
-       "en": "the cucumber",
-       "art": "carrot"
-      },
-      {
-       "fr": "la pomme de terre",
-       "en": "the potato",
-       "art": "carrot"
-      },
-      {
-       "fr": "l'oignon",
-       "en": "the onion",
-       "art": "carrot"
-      },
-      {
-       "fr": "le poivron",
-       "en": "the pepper",
-       "art": "carrot"
-      }
-     ]
-    },
-    {
-     "label": {
-      "fr": "Les produits du jour",
-      "en": "Daily goods"
-     },
-     "items": [
-      {
-       "fr": "le pain",
-       "en": "the bread",
-       "art": "bread"
-      },
-      {
-       "fr": "le lait",
-       "en": "the milk",
-       "art": "milk"
-      },
-      {
-       "fr": "le fromage",
-       "en": "the cheese",
-       "art": "cheese"
-      },
-      {
-       "fr": "les œufs",
-       "en": "the eggs",
-       "art": "eggs"
-      },
-      {
-       "fr": "l'eau",
-       "en": "the water",
-       "art": "bottle"
-      },
-      {
-       "fr": "le beurre",
-       "en": "the butter",
-       "art": "cheese"
-      },
-      {
-       "fr": "le poulet",
-       "en": "the chicken",
-       "art": "cheese"
-      }
-     ]
-    }
-   ],
-   "pay": {
-    "basket": {
-     "fr": "le panier",
-     "en": "the basket"
-    },
-    "cart": {
-     "fr": "le chariot",
-     "en": "the trolley"
-    },
-    "bigcart": {
-     "fr": "le grand chariot",
-     "en": "the big trolley"
-    },
-    "checkout": {
-     "fr": "la caisse",
-     "en": "the checkout"
-    },
-    "total": {
-     "fr": "le total",
-     "en": "the total"
-    },
-    "card": {
-     "fr": "la carte bancaire",
-     "en": "the bank card"
-    },
-    "money": {
-     "fr": "l'argent",
-     "en": "the money"
-    },
-    "thanks": {
-     "fr": "Merci !",
-     "en": "Thank you!"
-    },
-    "bye": {
-     "fr": "Au revoir !",
-     "en": "Goodbye!"
-    }
-   }
-  },
-  "salon": {
-   "engine": "explore",
-   "scene": "salon",
-   "intro": {
-    "fr": "Bienvenue au salon !",
-    "en": "Welcome to the salon!"
-   },
-   "rows": [
-    {
-     "label": {
-      "fr": "Pour les cheveux",
-      "en": "For the hair"
-     },
-     "items": [
-      {
-       "fr": "le peigne",
-       "en": "the comb",
-       "art": "comb"
-      },
-      {
-       "fr": "la brosse",
-       "en": "the brush",
-       "art": "brush"
-      },
-      {
-       "fr": "les ciseaux",
-       "en": "the scissors",
-       "art": "scissors"
-      },
-      {
-       "fr": "la pince à cheveux",
-       "en": "the hair clip",
-       "art": "clip"
-      }
-     ]
-    },
-    {
-     "label": {
-      "fr": "Les appareils",
-      "en": "Appliances"
-     },
-     "items": [
-      {
-       "fr": "le sèche-cheveux",
-       "en": "the hairdryer",
-       "art": "dryer"
-      },
-      {
-       "fr": "le lisseur",
-       "en": "the straightener",
-       "art": "straightener"
-      },
-      {
-       "fr": "le miroir",
-       "en": "the mirror",
-       "art": "mirror"
-      }
-     ]
-    },
-    {
-     "label": {
-      "fr": "Au lavabo",
-      "en": "At the basin"
-     },
-     "items": [
-      {
-       "fr": "le shampooing",
-       "en": "the shampoo",
-       "art": "shampoo"
-      },
-      {
-       "fr": "la serviette",
-       "en": "the towel",
-       "art": "towel"
-      },
-      {
-       "fr": "la chaise",
-       "en": "the chair",
-       "art": "chair"
-      }
-     ]
-    }
-   ]
-  },
-  "beauty": {
-   "engine": "explore",
-   "scene": "beauty",
-   "intro": {
-    "fr": "Regardez comme c'est joli !",
-    "en": "Look how pretty it is!"
-   },
-   "rows": [
-    {
-     "label": {
-      "fr": "Le maquillage",
-      "en": "Make-up"
-     },
-     "items": [
-      {
-       "fr": "le rouge à lèvres",
-       "en": "the lipstick",
-       "art": "lipstick"
-      },
-      {
-       "fr": "le mascara",
-       "en": "the mascara",
-       "art": "mascara"
-      },
-      {
-       "fr": "la poudre",
-       "en": "the powder",
-       "art": "powder"
-      },
-      {
-       "fr": "le pinceau",
-       "en": "the make-up brush",
-       "art": "makeupbrush"
-      }
-     ]
-    },
-    {
-     "label": {
-      "fr": "Les soins",
-      "en": "Care"
-     },
-     "items": [
-      {
-       "fr": "la crème",
-       "en": "the cream",
-       "art": "cream"
-      },
-      {
-       "fr": "le savon",
-       "en": "the soap",
-       "art": "soap"
-      },
-      {
-       "fr": "le parfum",
-       "en": "the perfume",
-       "art": "perfume"
-      },
-      {
-       "fr": "le vernis à ongles",
-       "en": "the nail polish",
-       "art": "polish"
-      }
-     ]
-    }
-   ]
   }
- }
 }
