@@ -177,8 +177,19 @@
       go.type = no.type = "button"; go.innerHTML = 'Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
       no.setAttribute("aria-label", "Not now"); no.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
       c.insertAdjacentHTML("beforeend", '<svg class="lpx-wave" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 40 C90 6 170 24 250 56 S360 70 400 30 V90 H0Z" fill="#0c4a37" opacity=".85"/><path d="M0 62 C100 30 190 80 280 70 S370 44 400 34" fill="none" stroke="#e9c566" stroke-width="2" opacity=".7"/></svg>');
+      /* the picture opens up on each building in turn, quickly, to draw the eye */
+      var im = pic.firstChild, pts = [[.27, .26], [.76, .24], [.76, .74], [.25, .74]], pi = 0, SC = 2.2;
+      function glide() {
+        if (card !== c) return;
+        var p = pts[pi++ % pts.length], lim = (SC - 1) / 2,
+            tx = Math.max(-lim, Math.min(lim, -SC * (p[0] - .5))) * 100 / SC, ty = Math.max(-lim, Math.min(lim, -SC * (p[1] - .5))) * 100 / SC;
+        im.style.transform = "scale(" + SC + ") translate(" + tx + "%," + ty + "%)";
+        setTimeout(glide, 1900);
+      }
+      im.style.transition = "transform 1.1s cubic-bezier(.6,0,.2,1)"; im.style.transformOrigin = "50% 50%";
       c.appendChild(pic); c.appendChild(pill); c.appendChild(go); c.appendChild(no); document.body.appendChild(c); card = c;
       requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add("in"); }); });
+      setTimeout(glide, 500);
       go.onclick = function () { var rc = pic.getBoundingClientRect(); if (card) { card.remove(); card = null; } summon(false, rc); };
       no.onclick = function () { closeCard(); if (!manual) schedule(CFG.retryMinutes); };
       /* if nobody answers, the card tucks itself away and tries again at the next beat */
