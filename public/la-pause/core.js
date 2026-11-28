@@ -191,7 +191,7 @@
   }
   function startActivity(h, a) {
     var def = LP.activities[h.id + "/" + a.id];
-    if (def && def.start) def.start($("stage"), { hub: h, activity: a, say: showWord, close: function () { openHub(h.id, false); } });
+    if (def && def.start) def.start($("stage"), { hub: h, activity: a, say: showWord, close: function () { if (window.LP_WORLD) LP_WORLD.back(); else openHub(h.id, false); } });
   }
   LP.register = function (hubId, actId, def) { LP.activities[hubId + "/" + actId] = def; };
 
@@ -200,7 +200,7 @@
     if (EMBED && window.parent !== window) window.parent.postMessage({ lapause: "exit" }, location.origin);
     else location.href = "/talkletics/map.html";
   }
-  function back() { if (current) { history.length > 1 && history.state && history.state.hub ? history.back() : goHome(true); } else leave(); }
+  function back() { if (window.LP_WORLD && LP_WORLD.inside()) { LP_WORLD.leave(); return; } if (current) { history.length > 1 && history.state && history.state.hub ? history.back() : goHome(true); } else leave(); }
 
   /* ---------- the shared music panel: SayBon Music's own library, no duplicate database ---------- */
   var vol = parseFloat(lsGet("lpVol", "0.7")); if (!(vol >= 0 && vol <= 1)) vol = 0.7;
@@ -295,7 +295,8 @@
   /* ---------- start ---------- */
   function init() {
     home = $("home"); hubScr = $("hubScreen");
-    buildHome(); buildMusic();
+    if (window.LP_WORLD) LP_WORLD.build({ say: showWord, start: startActivity }); else buildHome();
+    buildMusic();
     $("backBtn").onclick = back;
     $("backBtnLbl").textContent = EMBED ? "Back to the game" : "Back to Talkletics";
     window.addEventListener("popstate", function (e) {

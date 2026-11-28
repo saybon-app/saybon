@@ -1,60 +1,33 @@
-/* La Pause invitation for Talkletics.
-   The game calls `await window.laPause.safeMoment()` only between two items
-   (nothing is playing, nothing is being recorded). It resolves when the learner
-   is back and the game can carry on. Nothing in the game is touched or reset. */
+/* La Pause invitation for Talkletics (v4).
+   - A small La Pause icon at the side, ONLY once the game has started (the #pick screen is gone).
+   - Every few minutes (config.minutes, default 3), active or idle, a small card slides in on top of the game.
+   - "Not now" just closes the card. "Let's go" zooms the learner into the world, which opens as an overlay. */
 (function () {
   "use strict";
   if (window.laPause) return;
-
-  var DEF = {
-    minPlayMinutes: 3, minItems: 1, declineCooldownMinutes: 25, afterVisitCooldownMinutes: 30,
-    headline: "YOU'RE DOING SO WELL!", sub: "Fancy a little break?",
-    accept: "VISIT LA PAUSE", decline: "Maybe later",
-    spoken: "You're doing so well! I think you could use a little break. Would you like to visit La Pause?",
-    audio: "/assets/audio/la-pause/invitation/invite_welcome.mp3"
-  };
+  var DEF = { minutes: 3, retryMinutes: 3, headline: "Time for a break?", sub: "La Pause is open",
+    accept: "Let's go", decline: "Not now",
+    audio: "/assets/audio/la-pause/invitation/invite_welcome.mp3" };
   var CFG = DEF;
-  var cfgReady = fetch("/la-pause/config.json?v=2").then(function (r) { return r.json(); })
+  var cfgReady = fetch("/la-pause/config.json?v=4").then(function (r) { return r.json(); })
     .then(function (j) { CFG = Object.assign({}, DEF, j && j.invite); }).catch(function () {});
-
-  var KEY = "lpState", lastCall = Date.now(), busy = false;
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
-  function force() { try { return localStorage.getItem("lpForce") === "1"; } catch (e) { return false; } }
+  var busy = false, started = false, timer = null, card = null;
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function el(tag, cls, html) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (html != null) e.innerHTML = html;
-    return e;
-  }
-
-  /* a first tap anywhere (the Start button) lets this page play sound later, even on phones */
-  var voice = new Audio(), unlocked = false,
-      SIL = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
-  function unlock() {
-    if (unlocked) return;
-    unlocked = true;
-    try {
-      voice.src = SIL;
-      var p = voice.play();
-      if (p && p.catch) p.catch(function () { unlocked = false; });
-    } catch (e) {}
-    document.removeEventListener("pointerdown", unlock, true);
-  }
-  document.addEventListener("pointerdown", unlock, true);
-
-  function fonts() {
-    if (document.getElementById("lpiFonts")) return;
-    var l = el("link");
-    l.id = "lpiFonts"; l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Cormorant+Garamond:ital,wght@1,600&family=Poppins:wght@500;600&display=swap";
-    document.head.appendChild(l);
-    var c = el("link");
-    c.rel = "stylesheet"; c.href = "/la-pause/invite.css?v=3";
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function css() {
+    if (document.querySelector('link[href^="/la-pause/invite.css"]')) return Promise.resolve();
+    var c = el("link"); c.rel = "stylesheet"; c.href = "/la-pause/invite.css?v=4";
     document.head.appendChild(c);
     return new Promise(function (res) { c.onload = c.onerror = res; setTimeout(res, 1500); });
   }
+  var voice = new Audio(), unlocked = false,
+      SIL = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  function unlock() {
+    if (unlocked) return; unlocked = true;
+    try { voice.src = SIL; var p = voice.play(); if (p && p.catch) p.catch(function () { unlocked = false; }); } catch (e) {}
+    document.removeEventListener("pointerdown", unlock, true);
+  }
+  document.addEventListener("pointerdown", unlock, true);
 
   /* ---------- the scene: a lit pavilion at dusk, drawn entirely in vector ---------- */
   function scene() {
@@ -146,112 +119,92 @@
       '</svg>';
   }
 
-  /* ---------- timing ---------- */
-  function due(s, now) {
-    if (force()) return true;
-    if (s.coolUntil && now < s.coolUntil) return false;
-    return (s.items || 0) >= CFG.minItems && (s.playMs || 0) >= CFG.minPlayMinutes * 60000;
+
+  /* ---------- game state ---------- */
+  function gameStarted() {
+    var p = document.getElementById("pick");
+    if (p) return p.hidden || getComputedStyle(p).display === "none";
+    return !!document.getElementById("gateBox") || document.body.classList.contains("playing");
   }
   function gateOpen() { var g = document.getElementById("gateBox"); return g && !g.hidden; }
 
-  function safeMoment() {
-    var now = Date.now(), s = load();
-    var gap = Math.min(now - lastCall, 180000);
-    lastCall = now;
-    if (!document.hidden) s.playMs = (s.playMs || 0) + gap;
-    s.items = (s.items || 0) + 1;
-    save(s);
-    if (busy || document.hidden || gateOpen()) return Promise.resolve(false);
-    return cfgReady.then(function () {
-      if (!due(s, Date.now())) return false;
-      return run();
+  /* media that must stop while the learner is in La Pause, and come back after */
+  var paused = [];
+  function pauseGame() {
+    paused = [];
+    document.querySelectorAll("audio,video").forEach(function (m) {
+      if (!m.paused && !m.ended) { paused.push(m); try { m.pause(); } catch (e) {} }
     });
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
   }
-  /* shows the invitation and records the answer (used by the timer and by the side button) */
-  function run() {
-    busy = true;
-    return offer().then(function (ans) {
-      var t = Date.now(), st = load();
-      if (ans === "accept") { st.coolUntil = t + CFG.afterVisitCooldownMinutes * 60000; st.playMs = 0; st.items = 0; }
-      else { st.coolUntil = t + CFG.declineCooldownMinutes * 60000; }
-      save(st);
-      lastCall = Date.now();
-      busy = false;
-      return ans === "accept";
-    }, function () { busy = false; return false; });
-  }
+  function resumeGame() { paused.forEach(function (m) { try { var p = m.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }); paused = []; }
 
-  /* ---------- small side button: open the invitation any time ---------- */
+  /* ---------- the side icon (appears only inside the game) ---------- */
   function sideButton() {
     if (document.getElementById("lpiSide")) return;
-    var b = document.createElement("button");
-    b.id = "lpiSide"; b.type = "button"; b.className = "lpi-side";
+    var b = el("button", "lpi-side"); b.id = "lpiSide"; b.type = "button"; b.hidden = true;
     b.setAttribute("aria-label", "La Pause"); b.title = "La Pause";
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5M3 9h18M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8M10 20v-5h4v5"/></svg>';
-    if (!document.querySelector('link[href^="/la-pause/invite.css"]')) { var c = document.createElement("link"); c.rel = "stylesheet"; c.href = "/la-pause/invite.css?v=3"; document.head.appendChild(c); }
-    b.onclick = function () {
-      if (busy || gateOpen()) return;
-      cfgReady.then(function () { if (!busy) run(); });
-    };
+    b.onclick = function () { if (!busy) { closeCard(); enter(); } };
     document.body.appendChild(b);
   }
-  if (document.body) sideButton(); else document.addEventListener("DOMContentLoaded", sideButton);
+  function sync() {
+    var b = document.getElementById("lpiSide");
+    var on = gameStarted();
+    if (b) b.hidden = !on || busy;
+    if (on && !started) { started = true; schedule(CFG.minutes); }
+    if (!on && started) { started = false; clearTimeout(timer); closeCard(); }
+  }
 
-  /* ---------- the invitation ---------- */
-  function offer() {
-    return Promise.resolve(fonts()).then(function () {
-      return new Promise(function (resolve) {
-        var root = el("div", "lpi-root"), dim = el("div", "lpi-dim"), stage = el("div", "lpi-stage"), sc = el("div", "lpi-scene");
-        root.setAttribute("role", "dialog");
-        root.setAttribute("aria-label", "A little break at La Pause");
-        sc.innerHTML = scene();
-        var msg = el("div", "lpi-msg", "<b></b><i></i>");
-        msg.firstChild.textContent = CFG.headline;
-        msg.lastChild.textContent = CFG.sub;
-        var hit = el("button", "lpi-hit"); hit.type = "button"; hit.setAttribute("aria-label", CFG.accept);
-        var cta = el("button", "lpi-cta"); cta.type = "button"; cta.textContent = CFG.accept;
-        var tag = el("div", "lpi-tag"), later = el("button"); later.type = "button"; later.textContent = CFG.decline; tag.appendChild(later);
-        var spk = el("button", "lpi-speak", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>');
-        spk.type = "button"; spk.setAttribute("aria-label", "Hear the invitation again");
-        [msg, hit, cta, tag, spk].forEach(function (n) { sc.appendChild(n); });
-        var flash = el("div", "lpi-flash");
-        stage.appendChild(sc); root.appendChild(dim); root.appendChild(stage); root.appendChild(flash);
-        document.body.appendChild(root);
+  /* ---------- timing: every N minutes, active or idle ---------- */
+  function schedule(min) { clearTimeout(timer); timer = setTimeout(tick, Math.max(0.1, min) * 60000); }
+  function tick() {
+    if (!started) return;
+    if (busy || document.hidden || gateOpen()) { schedule(0.25); return; }
+    showCard();
+  }
 
-        var played = false, done = false;
-        function speak(again) {
-          if (played && !again) return;
-          played = true;
-          try { voice.onerror = null; voice.src = CFG.audio; var p = voice.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
-        }
-        function stopVoice() { try { voice.pause(); } catch (e) {} }
-        function end(ans) {
-          if (done) return;
-          done = true;
-          stopVoice();
-          document.removeEventListener("keydown", onKey, true);
-          if (ans === "later") {
-            root.classList.add("out");
-            sleep(1400).then(function () { root.remove(); resolve("later"); });
-          } else {
-            root.classList.add("enter");
-            sleep(1500).then(function () { return openWorld(root); }).then(function () { resolve("accept"); });
-          }
-        }
-        function onKey(e) { if (e.key === "Escape") { e.preventDefault(); end("later"); } }
-        document.addEventListener("keydown", onKey, true);
-        hit.onclick = cta.onclick = function () { end("accept"); };
-        later.onclick = function () { end("later"); };
-        spk.onclick = function () { speak(true); };
-
-        requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add("in"); }); });
-        sleep(1500).then(function () { if (!done) { speak(); try { cta.focus({ preventScroll: true }); } catch (e) {} } });
-      });
+  /* ---------- the small invitation card ---------- */
+  function closeCard() { if (card) { var c = card; card = null; c.classList.remove("in"); setTimeout(function () { c.remove(); }, 500); } }
+  function showCard() {
+    if (card || busy) return;
+    css().then(function () {
+      if (!started || card || busy) return;
+      var c = el("div", "lpc"), pic = el("div", "lpc-pic"), tx = el("div", "lpc-tx", "<b></b><i></i>"),
+          go = el("button", "lpc-go"), no = el("button", "lpc-no"), row = el("div", "lpc-row");
+      c.setAttribute("role", "dialog"); c.setAttribute("aria-label", CFG.headline);
+      pic.innerHTML = scene();
+      tx.firstChild.textContent = CFG.headline; tx.lastChild.textContent = CFG.sub;
+      go.type = no.type = "button"; go.textContent = CFG.accept; no.textContent = CFG.decline;
+      row.appendChild(go); row.appendChild(no); tx.appendChild(row);
+      c.appendChild(pic); c.appendChild(tx); document.body.appendChild(c); card = c;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add("in"); }); });
+      go.onclick = function () { closeCard(); enter(); };
+      no.onclick = function () { closeCard(); schedule(CFG.retryMinutes); };
+      /* if nobody answers, the card tucks itself away and tries again at the next beat */
+      setTimeout(function () { if (card === c) { closeCard(); schedule(CFG.retryMinutes); } }, 45000);
     });
   }
 
-  /* La Pause itself opens on top of the waiting game; the game loop is simply paused until it closes */
-  function openWorld(inviteRoot) {
+  /* ---------- zoom in, open the world, come back ---------- */
+  function enter() {
+    if (busy) return Promise.resolve(false);
+    busy = true; clearTimeout(timer); sync();
+    return css().then(function () {
+      pauseGame();
+      var root = el("div", "lpi-pull"); root.innerHTML = '<div class="lpi-ring"></div><div class="lpi-ring r2"></div><div class="lpi-glow"></div>';
+      document.body.appendChild(root);
+      document.body.classList.add("lpi-zoom");
+      requestAnimationFrame(function () { root.classList.add("on"); });
+      return sleep(1100).then(function () { return openWorld(root); });
+    }).then(function () {
+      document.body.classList.remove("lpi-zoom");
+      busy = false; resumeGame(); sync(); if (started) schedule(CFG.minutes);
+      return true;
+    });
+  }
+
+  function openWorld(pull) {
     return new Promise(function (resolve) {
       var w = el("div", "lpi-world"), f = el("iframe"), back = el("button", "lpi-back");
       back.type = "button"; back.textContent = "Back to the game";
@@ -259,11 +212,11 @@
       w.appendChild(f); w.appendChild(back); document.body.appendChild(w);
       var closed = false, ready = false;
       function close() {
-        if (closed) return;
-        closed = true;
+        if (closed) return; closed = true;
         window.removeEventListener("message", onMsg);
-        w.classList.remove("on");
-        sleep(800).then(function () { w.remove(); if (inviteRoot) inviteRoot.remove(); resolve(); });
+        w.classList.add("leaving"); w.classList.remove("on");
+        document.body.classList.remove("lpi-zoom");
+        sleep(800).then(function () { w.remove(); pull.remove(); resolve(); });
       }
       function onMsg(e) {
         if (e.origin !== location.origin || !e.data) return;
@@ -272,12 +225,20 @@
       }
       window.addEventListener("message", onMsg);
       back.onclick = close;
-      f.onload = function () { w.classList.add("on"); setTimeout(function () { if (inviteRoot) inviteRoot.style.visibility = "hidden"; }, 900); };
-      /* La Pause has its own exit; this button only appears if the world fails to load */
+      f.onload = function () { w.classList.add("on"); setTimeout(function () { pull.style.visibility = "hidden"; }, 900); };
       setTimeout(function () { if (!closed && !ready) w.classList.add("slow"); }, 4000);
       setTimeout(function () { if (!closed) w.classList.add("on"); }, 9000);
     });
   }
 
-  window.laPause = { safeMoment: safeMoment, _offer: function () { return offer(); } };
+  function init() {
+    css(); sideButton(); sync();
+    var p = document.getElementById("pick");
+    if (p) new MutationObserver(sync).observe(p, { attributes: true, attributeFilter: ["hidden", "class", "style"] });
+    setInterval(sync, 2000);
+  }
+  if (document.body) init(); else document.addEventListener("DOMContentLoaded", init);
+
+  /* kept so existing game code can still call it: the timer now does the inviting */
+  window.laPause = { safeMoment: function () { return Promise.resolve(false); }, open: enter, _card: showCard };
 })();

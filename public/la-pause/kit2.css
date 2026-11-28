@@ -1,0 +1,72 @@
+/* La Pause: dressing room and supermarket */
+.lp-dr-gal,.lp-dr-room,.lp-mt-pick,.lp-mt-shop,.lp-mt-out{position:absolute;inset:0;top:0}
+.lp-dr-gal{overflow-y:auto;padding:84px 16px 40px;background:linear-gradient(180deg,#f7d9e3,#e9c4d6)}
+.lp-dr-pick{max-width:1100px;margin:0 auto}
+.lp-dr-grp h3{margin:14px 0 8px;font:italic 700 22px "Cormorant Garamond",Georgia,serif;color:#7d2347}
+.lp-dr-row{display:flex;flex-wrap:wrap;gap:10px}
+.lp-dr-face{width:clamp(64px,9vw,92px);height:clamp(120px,16vw,164px);padding:6px;border:0;border-radius:18px;background:rgba(255,255,255,.7);box-shadow:0 6px 14px rgba(125,35,71,.2);transition:transform .25s,box-shadow .25s,background .25s}
+.lp-dr-face img{width:100%;height:100%;object-fit:contain;display:block}
+.lp-dr-face:hover,.lp-dr-face:focus-visible{transform:translateY(-6px) scale(1.04);background:#fff;box-shadow:0 14px 24px rgba(125,35,71,.3)}
+.lp-dr-room{display:flex;gap:0;background:linear-gradient(180deg,#fbe6ee,#f1c8d8)}
+.lp-dr-stage{position:relative;flex:1 1 55%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6vh;overflow:hidden}
+.lp-dr-mirror{position:absolute;left:50%;top:9vh;width:min(46vh,70%);height:72vh;transform:translateX(-50%);border-radius:200px 200px 24px 24px;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.25) 60%,rgba(255,255,255,.55));box-shadow:0 0 0 10px #d9a940,0 18px 40px rgba(0,0,0,.25),inset 0 0 40px rgba(255,255,255,.7)}
+.lp-dr-floor{position:absolute;left:0;right:0;bottom:0;height:16vh;background:linear-gradient(180deg,#c99a63,#a97a45);box-shadow:inset 0 10px 24px rgba(0,0,0,.2)}
+.lp-av{position:relative;display:inline-block;z-index:2}
+.lp-av-body{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;-webkit-user-drag:none}
+.lp-av-l{position:absolute;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.lp-av-pop{animation:lp-avpop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes lp-avpop{0%{opacity:0;transform:translateY(-14px) scale(.92)}100%{opacity:1;transform:none}}
+.lp-dr-tools{position:absolute;left:14px;bottom:14px;display:flex;gap:10px;z-index:3}
+.lp-dr-tool{width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#7d2347;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.25)}.lp-dr-tool svg{width:22px;height:22px}
+.lp-dr-panel{flex:1 1 45%;max-width:520px;display:flex;flex-direction:column;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);box-shadow:-10px 0 30px rgba(0,0,0,.14);padding:84px 14px 14px;min-height:0}
+.lp-dr-tabs{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px solid rgba(125,35,71,.12)}
+.lp-dr-tab{width:54px;height:54px;padding:6px;border:0;border-radius:16px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15);transition:transform .2s}
+.lp-dr-tab img{width:100%;height:100%;object-fit:contain}.lp-dr-tab.on{background:#ffe9a6;box-shadow:0 0 0 3px #d9a940;transform:translateY(-3px)}
+.lp-dr-grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;padding:12px 2px 4px;align-content:start}
+.lp-dr-item{aspect-ratio:1;padding:8px;border:0;border-radius:16px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.14);transition:transform .2s}
+.lp-dr-item img{width:100%;height:100%;object-fit:contain;display:block}.lp-dr-item:hover{transform:translateY(-4px) scale(1.04)}.lp-dr-item.on{background:#ffe9a6;box-shadow:0 0 0 3px #d9a940}
+@media (max-width:760px){.lp-dr-room{flex-direction:column}.lp-dr-stage{flex:0 0 52%;padding-bottom:2vh}.lp-dr-mirror{top:4vh;height:44vh}.lp-dr-panel{max-width:none;flex:1;padding-top:10px}}
+/* supermarket */
+.lp-mt-pick{display:grid;place-items:center;background:linear-gradient(180deg,#e8f6ee,#c9e8d6)}
+.lp-mt-carts{display:flex;gap:clamp(14px,4vw,48px);align-items:flex-end;padding:20px}
+.lp-mt-cart{display:grid;place-items:end center;padding:18px 22px;border:0;border-radius:26px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.2);transition:transform .25s}.lp-mt-cart:hover{transform:translateY(-8px) scale(1.04)}
+.lp-mt-cart img{display:block;width:auto;max-width:34vw}
+.lp-mt-shop{overflow:hidden;background:linear-gradient(180deg,#fdf6e3 0 58%,#e6d7b6 58%)}
+.lp-mt-view{position:absolute;inset:78px 0 190px;overflow:hidden}
+.lp-mt-strip{height:100%;display:flex;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.lp-mt-aisle{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 90px}
+.lp-mt-aname{border:0;background:#fff;border-radius:16px;padding:8px 24px;margin-bottom:18px;box-shadow:0 4px 10px rgba(0,0,0,.18);color:#0d2f3a}
+.lp-mt-aname b{display:block;font:700 18px "Baloo 2",sans-serif}.lp-mt-aname i{display:block;font:italic 600 14px "Cormorant Garamond",Georgia,serif;color:#8a6a1c}
+.lp-mt-shelf{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:900px;padding:20px 24px 14px;border-radius:18px;background:linear-gradient(180deg,#d9b27a,#b98a56);box-shadow:inset 0 -10px 0 rgba(0,0,0,.18),0 12px 24px rgba(0,0,0,.2)}
+.lp-mt-item{position:relative;width:clamp(78px,11vw,118px);height:clamp(92px,13vw,136px);padding:6px 4px 20px;border:0;border-radius:14px;background:rgba(255,255,255,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .2s}
+.lp-mt-item img{max-width:100%;max-height:70%;object-fit:contain}.lp-mt-item:hover{transform:translateY(-6px) scale(1.06)}
+.lp-mt-nm{position:absolute;left:0;right:0;bottom:3px;font:700 12px "Poppins",sans-serif;color:#0d2f3a}
+.lp-mt-price{position:absolute;right:-4px;top:-8px;background:#e94b6b;color:#fff;font:800 12px "Baloo 2",sans-serif;padding:2px 8px;border-radius:99px;box-shadow:0 3px 6px rgba(0,0,0,.25)}
+.lp-mt-arr{position:absolute;top:44%;width:60px;height:60px;border:0;border-radius:50%;background:#fff;color:#1f8458;display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.28);z-index:3;animation:lp-mt-nudge 1.6s ease-in-out infinite}
+.lp-mt-arr svg{width:30px;height:30px}.lp-mt-arr.l{left:14px}.lp-mt-arr.r{right:14px}.lp-mt-arr[hidden]{display:none}
+@keyframes lp-mt-nudge{50%{transform:scale(1.1)}}
+.lp-mt-cartbox{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:230px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.lp-mt-cartimg{height:106px;width:auto;margin-bottom:2px}.lp-mt-cartbox.hop{animation:lp-mt-hop .4s}@keyframes lp-mt-hop{40%{transform:translateX(-50%) translateY(-12px) scale(1.06)}}
+.lp-mt-cnt{position:absolute;right:14px;top:6px;min-width:30px;height:30px;border-radius:50%;background:#e94b6b;color:#fff;display:grid;place-items:center;font:800 15px "Baloo 2",sans-serif}
+.lp-mt-tot{font:800 18px "Baloo 2",sans-serif;color:#0d2f3a;background:#fff;border-radius:99px;padding:2px 16px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.lp-mt-pay{position:absolute;right:16px;bottom:18px;display:flex;align-items:center;gap:8px;padding:8px 20px 8px 10px;border:0;border-radius:99px;background:linear-gradient(180deg,#3fb67a,#1f8458);color:#fff;font:700 15px "Baloo 2",sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:lp-mt-nudge 1.8s ease-in-out infinite}
+.lp-mt-pay img{height:52px;width:auto;background:#fff;border-radius:12px;padding:3px}.lp-mt-pay[hidden]{display:none}
+.lp-mt-fly{position:fixed;z-index:9999;pointer-events:none;height:auto}
+.lp-mt-out{background:linear-gradient(180deg,#e9f3fa,#cfe2ee);overflow:hidden}
+.lp-mt-stage{position:absolute;inset:84px 0 130px;display:flex;align-items:flex-end;justify-content:center;gap:4vw;padding:0 20px}
+.lp-mt-mach{position:relative;height:min(58vh,440px)}.lp-mt-mach>img{height:100%;width:auto;display:block}
+.lp-mt-scr{position:absolute;left:30%;top:7%;width:44%;height:30%;padding:6px;border-radius:8px;background:#0e2430;color:#bff5d4;font:600 12px "Poppins",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.lp-mt-lst{flex:1;overflow:hidden}.lp-mt-row{display:flex;justify-content:space-between;opacity:0;animation:lp-mt-in .3s forwards}@keyframes lp-mt-in{to{opacity:1}}
+.lp-mt-total{border-top:1px solid rgba(191,245,212,.4);text-align:right;font:800 16px "Baloo 2",sans-serif;transition:transform .4s}.lp-mt-total.big{transform:scale(1.5);transform-origin:100% 100%;color:#ffe08a}
+.lp-mt-belt{display:flex;align-items:flex-end;gap:10px;width:min(34vw,380px);height:110px;padding:8px 12px;border-radius:14px;background:#3a4650;box-shadow:inset 0 -8px 0 #232c33;overflow:hidden}
+.lp-mt-bi{height:70px;width:auto;transition:transform .6s,opacity .6s}.lp-mt-bi.scan{transform:translateX(120px) scale(1.2);filter:drop-shadow(0 0 10px #8fffc0)}
+.lp-mt-bag{position:relative;width:130px;height:150px;border-radius:10px;background:url(/assets/la-pause/mart/bag-paper.webp) center/contain no-repeat;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;padding:34px 22px 10px;gap:2px}
+.lp-mt-bag .lp-mt-bi{height:34px;transform:none}.lp-mt-bag.full{animation:lp-mt-hop2 .6s}@keyframes lp-mt-hop2{40%{transform:translateY(-16px) scale(1.08)}}
+.lp-mt-receipt{position:absolute;right:12%;top:20%;height:140px;animation:lp-mt-print 1.2s cubic-bezier(.2,1,.3,1)}@keyframes lp-mt-print{from{transform:translateY(-80px);opacity:0}}
+.lp-mt-acts{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:24px}
+.lp-mt-choice{display:flex;align-items:center;gap:8px;padding:12px 26px;border:0;border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .2s}.lp-mt-choice:hover{transform:translateY(-6px)}
+.lp-mt-choice img{height:64px;width:auto}
+.lp-mt-again{padding:14px 40px;border:0;border-radius:99px;background:linear-gradient(180deg,#f2a52a,#d0701c);color:#fff;font:800 20px "Baloo 2",sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.lp-mt-cartbox{left:max(130px,16%)!important}
+.lp-mt-pay{right:96px!important;bottom:24px!important}
+@media (max-width:760px){.lp-mt-cartbox{left:92px!important;bottom:84px!important}.lp-mt-pay{right:84px!important;bottom:90px!important}}
