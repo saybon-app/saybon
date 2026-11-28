@@ -8,7 +8,7 @@
   /* ---------- vocabulary: the manifest decides which file each French text uses (identical text = one file) ---------- */
   function loadManifest() {
     if (manifest) return Promise.resolve(manifest);
-    return fetch("/la-pause/manifest.json?v=1128p").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    return fetch("/la-pause/manifest.json?v=1128q").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
       .then(function (m) { manifest = m.clips || {}; return manifest; });
   }
   function clip(h, a, fr) {
@@ -18,7 +18,7 @@
   function word(h, a, o) { return { fr: o.fr, en: o.en || "", audio: clip(h, a, o.fr) }; }
   function loadHub(h) {
     if (cache[h.id]) return cache[h.id];
-    return (cache[h.id] = Promise.all([fetch("/la-pause/vocab/" + h.id + ".json?v=1128p").then(function (r) { if (!r.ok) throw 0; return r.json(); }), loadManifest()])
+    return (cache[h.id] = Promise.all([fetch("/la-pause/vocab/" + h.id + ".json?v=1128q").then(function (r) { if (!r.ok) throw 0; return r.json(); }), loadManifest()])
       .then(function (r) { return r[0]; }).catch(function () { delete cache[h.id]; return null; }));
   }
   LP.kit = { el: el, word: word, loadHub: loadHub, clip: clip, engines: ENG };

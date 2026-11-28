@@ -265,6 +265,6 @@
       main.appendChild(grid);
     }
     body.innerHTML = ""; body.appendChild(main); body.appendChild(tray);
-    fetch("/la-pause/shop.json?v=1128p").then(function (r) { return r.json(); }).then(function (d) { SHOP = d; home(); drawBag(); });
+    fetch("/la-pause/shop.json?v=1128q").then(function (r) { return r.json(); }).then(function (d) { SHOP = d; home(); drawBag(); });
   };
 })();
