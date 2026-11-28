@@ -2,14 +2,15 @@
 #home.world{padding:0;display:block}
 body:has(#home.world) .lp-title{display:none}
 .lw2{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#bfe4f8,#d9f0fb 60%,#f4e7cf)}
-.lw2-scroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;display:flex;align-items:center;-webkit-overflow-scrolling:touch}
-.lw2-layer{position:relative;flex:none;margin:0 auto;transition:transform 1s cubic-bezier(.65,0,.25,1),opacity .8s ease;border-radius:18px}
-.lw2-layer>img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;border-radius:18px;box-shadow:0 14px 40px rgba(40,70,90,.25)}
+.lw2-scroll{position:absolute;inset:0}
+.lw2-layer{position:absolute;inset:0;overflow:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;transition:transform 1s cubic-bezier(.65,0,.25,1),opacity .8s ease}
+.lw2-layer::-webkit-scrollbar{display:none}.lw2-layer.drag{cursor:grabbing;user-select:none}
+.lw2-sheet{position:relative;flex:none}
+.lw2-sheet>img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .lw2-town{transform-origin:var(--ox,50%) var(--oy,50%)}
 .lw2.inside .lw2-town{transform:scale(2.6);opacity:0;pointer-events:none}
-.lw2-hub{position:absolute;left:0;right:0;top:50%;translate:0 -50%;opacity:0;pointer-events:none;transform:scale(.55)}
+.lw2-hub{opacity:0;pointer-events:none;transform:scale(.55)}
 .lw2-hub.on{opacity:1;pointer-events:auto;transform:none;transition-delay:.35s}
-.lw2:not(.inside) .lw2-hub{display:flex}
 .lw2-title{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);padding:5px 18px;border-radius:99px;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);font:800 17px/1 "Baloo 2",system-ui,sans-serif;color:#0d4254;letter-spacing:.5px;pointer-events:none;transition:opacity .5s;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 .lw2.inside .lw2-title{opacity:0}
 .lw2-hot{position:absolute;border:0;background:transparent;padding:0;cursor:pointer;border-radius:22px;transition:background .25s,box-shadow .25s}

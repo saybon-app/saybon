@@ -52,11 +52,19 @@
   var root, scroll, town, hubs = {}, cur = null, busy = false, mounted = false, backLbl = "";
 
   function fit(layer, ar) {
-    var vw = root.clientWidth, vh = root.clientHeight, portrait = vw / vh < .9, w, h;
-    if (portrait) { h = vh * .74; w = h * ar; } else { w = Math.min(vw * .98, (vh * .92) * ar); h = w / ar; }
-    layer.style.width = w + "px"; layer.style.height = h + "px"; layer.style.setProperty("--k", (h / 941).toFixed(4));
+    var vw = root.clientWidth, vh = root.clientHeight, w = Math.max(vw, vh * ar), h = w / ar, sh = layer.firstChild;
+    sh.style.width = w + "px"; sh.style.height = h + "px"; layer.style.setProperty("--k", (h / 941).toFixed(4));
+    layer.scrollLeft = (w - vw) / 2; layer.scrollTop = (h - vh) / 2;
   }
   function fitAll() { if (!mounted) return; fit(town, TOWN.ar); Object.keys(hubs).forEach(function (k) { fit(hubs[k], HUB[k].ar); }); }
+  /* drag to pan with the mouse (touch scrolls natively); a drag never counts as a tap */
+  function pan(layer) {
+    var d = null;
+    layer.addEventListener("pointerdown", function (e) { if (e.pointerType === "touch") return; d = { x: e.clientX, y: e.clientY, l: layer.scrollLeft, t: layer.scrollTop, m: false }; });
+    window.addEventListener("pointermove", function (e) { if (!d || d.layer === false) return; var dx = e.clientX - d.x, dy = e.clientY - d.y; if (!d.m && Math.abs(dx) + Math.abs(dy) > 6) { d.m = true; layer.classList.add("drag"); } if (d.m) { layer.scrollLeft = d.l - dx; layer.scrollTop = d.t - dy; } });
+    window.addEventListener("pointerup", function () { if (d && d.m) { layer._moved = Date.now(); } d = null; layer.classList.remove("drag"); });
+    layer.addEventListener("click", function (e) { if (layer._moved && Date.now() - layer._moved < 250) { e.stopPropagation(); e.preventDefault(); } }, true);
+  }
 
   function spot(r, cls) { var d = el("button", cls); d.type = "button"; d.style.cssText = "left:" + r[0] + "%;top:" + r[1] + "%;width:" + r[2] + "%;height:" + r[3] + "%"; return d; }
   function pill(fr, en, icon) { var t = el("div", "lw2-tag"); t.innerHTML = (icon ? "<i>" + icon + "</i>" : "") + "<span><b></b><em></em></span>"; t.querySelector("b").textContent = fr; t.querySelector("em").textContent = en; return t; }
@@ -77,27 +85,27 @@
     root = el("div", "lw2"); root.innerHTML = '<div class="lw2-scroll"></div><div class="lw2-title">La Pause</div>';
     host.appendChild(root); scroll = root.querySelector(".lw2-scroll");
     /* the town */
-    town = el("div", "lw2-layer lw2-town"); town.innerHTML = '<img src="' + SC + TOWN.img + '.webp" alt="" draggable="false">';
+    town = el("div", "lw2-layer lw2-town"); var tsh = el("div", "lw2-sheet"); tsh.innerHTML = '<img src="' + SC + TOWN.img + '.webp" alt="" draggable="false">'; town.appendChild(tsh); pan(town);
     D.hubs.forEach(function (h) {
       var r = TOWN.hubs[h.id]; if (!r) return;
       var b = spot(r, "lw2-hot"); b.setAttribute("aria-label", h.fr);
       var t = pill(h.fr, h.en, LP.icon ? LP.icon(h.emblem || (h.activities[0] && h.activities[0].emblem)) : ""); t.style.setProperty("--tone", h.tone ? h.tone.a : "#d9a940"); b.appendChild(t);
       b.onclick = function () { enter(h, r); };
-      town.appendChild(b);
+      tsh.appendChild(b);
     });
     scroll.appendChild(town);
     /* the hubs */
     D.hubs.forEach(function (h) {
       var def = HUB[h.id]; if (!def) return;
-      var L = el("div", "lw2-layer lw2-hub"); L.innerHTML = '<img src="' + SC + def.img + '.webp" alt="" draggable="false">';
+      var L = el("div", "lw2-layer lw2-hub"), sh = el("div", "lw2-sheet"); sh.innerHTML = '<img src="' + SC + def.img + '.webp" alt="" draggable="false">'; L.appendChild(sh); pan(L);
       Object.keys(def.zones).forEach(function (zid) {
         var a = h.activities.filter(function (q) { return q.id === zid; })[0]; if (!a) return;
         var b = spot(def.zones[zid], "lw2-hot lw2-room"); b.setAttribute("aria-label", a.fr);
         b.appendChild(pill(a.fr, a.en, LP.icon ? LP.icon(a.emblem) : ""));
         b.onclick = function (e) { e.stopPropagation(); if (busy) return; if (ctx && ctx.say) ctx.say(a); setTimeout(function () { if (ctx && ctx.start) ctx.start(h, a); }, 380); };
-        L.appendChild(b);
+        sh.appendChild(b);
       });
-      folk(L, def.ppl);
+      folk(sh, def.ppl);
       hubs[h.id] = L; scroll.appendChild(L);
     });
     mounted = true; fitAll();
@@ -105,8 +113,9 @@
 
   function enter(h, r) {
     if (busy || cur) return; busy = true; cur = h;
-    town.style.setProperty("--ox", (r[0] + r[2] / 2) + "%"); town.style.setProperty("--oy", (r[1] + r[3] / 2) + "%");
-    root.classList.add("inside"); hubs[h.id].classList.add("on"); scroll.scrollLeft = (scroll.scrollWidth - scroll.clientWidth) / 2;
+    var sh = town.firstChild, ox = sh.offsetLeft + sh.offsetWidth * (r[0] + r[2] / 2) / 100 - town.scrollLeft, oy = sh.offsetTop + sh.offsetHeight * (r[1] + r[3] / 2) / 100 - town.scrollTop;
+    town.style.setProperty("--ox", ox + "px"); town.style.setProperty("--oy", oy + "px");
+    root.classList.add("inside"); hubs[h.id].classList.add("on");
     var lbl = document.getElementById("backBtnLbl"); if (lbl) { backLbl = backLbl || lbl.textContent; lbl.textContent = "La Pause"; }
     if (ctx && ctx.say) ctx.say(h);
     setTimeout(function () { busy = false; }, 1000);
@@ -115,7 +124,7 @@
     if (!cur || busy) return; busy = true;
     var lbl = document.getElementById("backBtnLbl"); if (lbl && backLbl) lbl.textContent = backLbl;
     hubs[cur.id].classList.remove("on"); root.classList.remove("inside");
-    setTimeout(function () { cur = null; busy = false; scroll.scrollLeft = (scroll.scrollWidth - scroll.clientWidth) / 2; }, 800);
+    setTimeout(function () { cur = null; busy = false; }, 800);
   }
 
   window.LP_WORLD = {

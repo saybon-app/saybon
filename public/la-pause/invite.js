@@ -145,7 +145,7 @@
     var b = el("button", "lpi-side"); b.id = "lpiSide"; b.type = "button"; b.hidden = true;
     b.setAttribute("aria-label", "La Pause"); b.title = "La Pause";
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5M3 9h18M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8M10 20v-5h4v5"/></svg>';
-    b.onclick = function () { if (!busy) { closeCard(); enter(); } };
+    b.onclick = function () { if (!busy) { closeCard(); summon(true); } };
     document.body.appendChild(b);
   }
   function sync() {
@@ -186,48 +186,71 @@
     });
   }
 
-  /* ---------- zoom in, open the world, come back ---------- */
-  function enter() {
+  /* ---------- the town page pulls the learner in; La Pause stays alive behind the game ---------- */
+  var worldEl = null, worldFrame = null, worldReady = false;
+  function summon(ask) {
     if (busy) return Promise.resolve(false);
     busy = true; clearTimeout(timer); sync();
     return css().then(function () {
       pauseGame();
-      var root = el("div", "lpi-pull"); root.innerHTML = '<div class="lpi-ring"></div><div class="lpi-ring r2"></div><div class="lpi-glow"></div>';
-      document.body.appendChild(root);
+      var pull = el("div", "lpi-pull"); pull.innerHTML = '<img src="/assets/la-pause/scenes/town.webp" alt="">';
+      document.body.appendChild(pull);
       document.body.classList.add("lpi-zoom");
-      requestAnimationFrame(function () { root.classList.add("on"); });
-      return sleep(1100).then(function () { return openWorld(root); });
+      requestAnimationFrame(function () { pull.classList.add("on"); });
+      if (!worldEl) preload();
+      return sleep(1250).then(function () {
+        if (!ask) return openWorld(pull);
+        return new Promise(function (resolve) {
+          var q = el("div", "lpi-ask"), go = el("button", "lpc-go"), no = el("button", "lpc-no");
+          q.innerHTML = "<b></b><i></i>"; q.firstChild.textContent = CFG.headline; q.lastChild.textContent = "Step inside La Pause?";
+          go.type = no.type = "button"; go.textContent = CFG.accept; no.textContent = "Back to the game";
+          var row = el("div", "lpc-row"); row.appendChild(go); row.appendChild(no); q.appendChild(row); pull.appendChild(q);
+          requestAnimationFrame(function () { q.classList.add("in"); });
+          go.onclick = function () { q.remove(); openWorld(pull).then(resolve); };
+          no.onclick = function () {
+            document.body.classList.remove("lpi-zoom"); pull.classList.remove("on");
+            sleep(600).then(function () { pull.remove(); resolve(); });
+          };
+        });
+      });
     }).then(function () {
       document.body.classList.remove("lpi-zoom");
       busy = false; resumeGame(); sync(); if (started) schedule(CFG.minutes);
       return true;
     });
   }
+  function enter() { return summon(false); }
 
+  function preload() {
+    worldEl = el("div", "lpi-world"); worldFrame = el("iframe"); var back = el("button", "lpi-back");
+    back.type = "button"; back.textContent = "Back to the game";
+    worldFrame.title = "La Pause"; worldFrame.setAttribute("allow", "autoplay"); worldFrame.src = "/la-pause/?embed=1&v=1128";
+    worldEl.appendChild(worldFrame); worldEl.appendChild(back); document.body.appendChild(worldEl);
+    back.onclick = function () { worldEl._close && worldEl._close(); };
+    window.addEventListener("message", function (e) {
+      if (e.origin !== location.origin || !e.data) return;
+      if (e.data.lapause === "ready") worldReady = true;
+      if (e.data.lapause === "exit" && worldEl._close) worldEl._close();
+    });
+  }
+  function tell(m) { try { worldFrame.contentWindow.postMessage({ lapauseCmd: m }, location.origin); } catch (e) {} }
+
+  /* shows the world (first time it loads, after that it simply comes back exactly as it was left) */
   function openWorld(pull) {
     return new Promise(function (resolve) {
-      var w = el("div", "lpi-world"), f = el("iframe"), back = el("button", "lpi-back");
-      back.type = "button"; back.textContent = "Back to the game";
-      f.title = "La Pause"; f.setAttribute("allow", "autoplay"); f.src = "/la-pause/?embed=1&auto=1&v=1128";
-      w.appendChild(f); w.appendChild(back); document.body.appendChild(w);
-      var closed = false, ready = false;
-      function close() {
-        if (closed) return; closed = true;
-        window.removeEventListener("message", onMsg);
+      var w = worldEl, first = !worldReady, closed = false;
+      w.classList.remove("away"); w.classList.remove("slow");
+      var first_auto = !w._played; w._played = true;
+      function show() { w.classList.add("on"); if (first_auto) setTimeout(function () { tell("music"); }, 600); setTimeout(function () { pull.style.visibility = "hidden"; }, 700); }
+      if (worldReady) show(); else { var iv = setInterval(function () { if (worldReady) { clearInterval(iv); show(); } }, 100); setTimeout(function () { clearInterval(iv); if (!closed) show(); }, 9000); }
+      setTimeout(function () { if (!closed && !worldReady) w.classList.add("slow"); }, 4000);
+      w._close = function () {
+        if (closed) return; closed = true; w._close = null;
+        tell("pause");
         w.classList.add("leaving"); w.classList.remove("on");
         document.body.classList.remove("lpi-zoom");
-        sleep(800).then(function () { w.remove(); pull.remove(); resolve(); });
-      }
-      function onMsg(e) {
-        if (e.origin !== location.origin || !e.data) return;
-        if (e.data.lapause === "ready") ready = true;
-        if (e.data.lapause === "exit") close();
-      }
-      window.addEventListener("message", onMsg);
-      back.onclick = close;
-      f.onload = function () { w.classList.add("on"); setTimeout(function () { pull.style.visibility = "hidden"; }, 900); };
-      setTimeout(function () { if (!closed && !ready) w.classList.add("slow"); }, 4000);
-      setTimeout(function () { if (!closed) w.classList.add("on"); }, 9000);
+        sleep(700).then(function () { w.classList.remove("leaving"); w.classList.add("away"); pull.remove(); resolve(); });
+      };
     });
   }
 
@@ -240,5 +263,5 @@
   if (document.body) init(); else document.addEventListener("DOMContentLoaded", init);
 
   /* kept so existing game code can still call it: the timer now does the inviting */
-  window.laPause = { safeMoment: function () { return Promise.resolve(false); }, open: enter, _card: showCard };
+  window.laPause = { safeMoment: function () { return Promise.resolve(false); }, open: enter, show: function () { return summon(true); }, _card: showCard };
 })();
