@@ -308,7 +308,7 @@
     window.addEventListener("message", function (e) {
       if (e.origin !== location.origin || !e.data || !e.data.lapauseCmd) return;
       if (e.data.lapauseCmd === "pause") { try { stopClip(); if (music) music.pause(); } catch (x) {} }
-      if (e.data.lapauseCmd === "music" && !nowV) { load(); var n = 0, t2 = setInterval(function () { if (nowV || ++n > 40) { clearInterval(t2); return; } if (tracks && shown.length) { clearInterval(t2); playTrack(shown[Math.floor(Math.random() * shown.length)]); } else if (tracks) renderList(); }, 300); }
+      if (e.data.lapauseCmd === "music" && !nowV) { load(); var n = 0, t2 = setInterval(function () { if (nowV || ++n > 40) { clearInterval(t2); return; } if (tracks) { var jz = tracks.filter(function (v) { return /jazz/i.test(v.genre || ""); }); if (jz.length) { genre = jz[0].genre; renderChips(); } renderList(); if (shown.length) { clearInterval(t2); playTrack(shown[Math.floor(Math.random() * shown.length)]); } } }, 300); }
     });
     $("backBtn").onclick = back;
     $("backBtnLbl").textContent = EMBED ? "Back to the game" : "Back to Talkletics";

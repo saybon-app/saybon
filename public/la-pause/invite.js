@@ -5,8 +5,8 @@
 (function () {
   "use strict";
   if (window.laPause) return;
-  var DEF = { minutes: 3, retryMinutes: 3, headline: "Time for a break?", sub: "La Pause is open",
-    accept: "Let's go", decline: "Not now",
+  var DEF = { minutes: 3, retryMinutes: 3, headline: "You're doing so well!", sub: "Want to take a break? Something fun, then step inside.", french: "Je te présente La Pause",
+    accept: "Cool, let's check it out", decline: "Nah, maybe later",
     audio: "/assets/audio/la-pause/invitation/invite_welcome.mp3" };
   var CFG = DEF;
   var cfgReady = fetch("/la-pause/config.json?v=4").then(function (r) { return r.json(); })
@@ -145,7 +145,7 @@
     var b = el("button", "lpi-side"); b.id = "lpiSide"; b.type = "button"; b.hidden = true;
     b.setAttribute("aria-label", "La Pause"); b.title = "La Pause";
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5M3 9h18M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8M10 20v-5h4v5"/></svg>';
-    b.onclick = function () { if (!busy) { closeCard(); summon(true); } };
+    b.onclick = function () { if (!busy) { closeCard(); showCard(true); } };
     document.body.appendChild(b);
   }
   function sync() {
@@ -166,37 +166,39 @@
 
   /* ---------- the small invitation card ---------- */
   function closeCard() { if (card) { var c = card; card = null; c.classList.remove("in"); setTimeout(function () { c.remove(); }, 500); } }
-  function showCard() {
+  function showCard(manual) {
     if (card || busy) return;
     css().then(function () {
-      if (!started || card || busy) return;
+      if ((!started && !manual) || card || busy) return;
       var c = el("div", "lpc"), pic = el("div", "lpc-pic"), tx = el("div", "lpc-tx", "<b></b><i></i>"),
           go = el("button", "lpc-go"), no = el("button", "lpc-no"), row = el("div", "lpc-row");
       c.setAttribute("role", "dialog"); c.setAttribute("aria-label", CFG.headline);
-      pic.innerHTML = scene();
-      tx.firstChild.textContent = CFG.headline; tx.lastChild.textContent = CFG.sub;
+      pic.innerHTML = '<img src="/assets/la-pause/scenes/town.webp" alt="">';
+      tx.firstChild.textContent = CFG.headline; tx.lastChild.textContent = CFG.sub; var fr = el("small"); fr.textContent = CFG.french; tx.insertBefore(fr, tx.lastChild.nextSibling);
       go.type = no.type = "button"; go.textContent = CFG.accept; no.textContent = CFG.decline;
       row.appendChild(go); row.appendChild(no); tx.appendChild(row);
       c.appendChild(pic); c.appendChild(tx); document.body.appendChild(c); card = c;
       requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add("in"); }); });
-      go.onclick = function () { closeCard(); enter(); };
-      no.onclick = function () { closeCard(); schedule(CFG.retryMinutes); };
+      go.onclick = function () { var rc = pic.getBoundingClientRect(); if (card) { card.remove(); card = null; } summon(false, rc); };
+      no.onclick = function () { closeCard(); if (!manual) schedule(CFG.retryMinutes); };
       /* if nobody answers, the card tucks itself away and tries again at the next beat */
-      setTimeout(function () { if (card === c) { closeCard(); schedule(CFG.retryMinutes); } }, 45000);
+      setTimeout(function () { if (card === c) { closeCard(); if (!manual) schedule(CFG.retryMinutes); } }, 60000);
     });
   }
 
   /* ---------- the town page pulls the learner in; La Pause stays alive behind the game ---------- */
   var worldEl = null, worldFrame = null, worldReady = false;
-  function summon(ask) {
+  function summon(ask, from) {
     if (busy) return Promise.resolve(false);
     busy = true; clearTimeout(timer); sync();
     return css().then(function () {
       pauseGame();
       var pull = el("div", "lpi-pull"); pull.innerHTML = '<img src="/assets/la-pause/scenes/town.webp" alt="">';
+      var im = pull.firstChild;
+      if (from) { pull.classList.add("fromcard"); im.style.cssText = "left:" + from.left + "px;top:" + from.top + "px;width:" + from.width + "px;height:" + from.height + "px;border-radius:16px"; }
       document.body.appendChild(pull);
       document.body.classList.add("lpi-zoom");
-      requestAnimationFrame(function () { pull.classList.add("on"); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { pull.classList.add("on"); if (from) im.style.cssText = "left:0;top:0;width:100%;height:100%;border-radius:0"; }); });
       if (!worldEl) preload();
       return sleep(1250).then(function () {
         if (!ask) return openWorld(pull);
