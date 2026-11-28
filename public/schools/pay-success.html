@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment - French for Schools</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/schools/schools-ui.css">
+<style>.rc{width:min(560px,100%);background:#fff;border-radius:20px;padding:32px;box-shadow:0 24px 60px rgba(0,0,0,.35)}.rc h1{font-size:28px}.rc .sum{margin:16px 0}.rc .tick{width:54px;height:54px;border-radius:50%;background:var(--mint);display:grid;place-items:center;margin-bottom:10px}.rc .tick svg{width:26px;stroke:var(--g);fill:none;stroke-width:3}
+@media print{body{background:#fff}.noprint{display:none!important}.rc{box-shadow:none;padding:0}}</style></head><body>
+<div class="fs"><div class="rc" id="box"><p class="lead">Confirming your payment...</p></div></div>
+<script type="module">
+import { whoAmI, api } from "/schools/schools-session.js";
+const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const qs = new URLSearchParams(location.search), ref = qs.get("reference") || qs.get("trxref"), school = qs.get("school"), box = document.getElementById("box");
+const w = await whoAmI();
+if (w.kind !== "school_admin" && w.kind !== "saybon") { location.replace("/schools/"); }
+async function check(n) {
+  try {
+    const r = await api("/api/schools/pay/verify?reference=" + encodeURIComponent(ref) + (school ? "&school=" + encodeURIComponent(school) : ""));
+    if (r.paid) return show(r.receipt);
+    if (n < 4) return setTimeout(() => check(n + 1), 2500);
+    box.innerHTML = '<h1>Payment not confirmed yet</h1><p class="lead">If you were charged, do not pay again. Wait a minute and check again; your access opens as soon as the payment is confirmed.</p><div class="row noprint"><button class="btn" id="re">Check again</button><a class="btn ghost" href="/schools/admin.html">Back to administration</a></div>';
+    document.getElementById("re").onclick = () => { box.innerHTML = '<p class="lead">Checking...</p>'; check(0); };
+  } catch (e) { box.innerHTML = '<h1>We could not check this payment</h1><p class="lead">' + E(e.message) + '</p><a class="btn ghost noprint" href="/schools/admin.html">Back to administration</a>'; }
+}
+function show(r) {
+  box.innerHTML = '<div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div class="eyebrow">Payment received</div><h1>Thank you, ' + E(r.school) + '</h1><p class="lead" style="margin-top:6px">Your students\' access is now open until <b>' + E(r.termEnd) + '</b>.</p>' +
+    '<div class="sum"><div><span>Receipt</span><span class="mono">' + E(r.number) + '</span></div><div><span>Date</span><span>' + E(r.paidOn) + '</span></div><div><span>Students</span><span>' + r.students + ' × GH₵' + r.perStudent + '</span></div><div class="t"><span>Total paid</span><span>GH₵' + r.amount.toLocaleString("en-GH") + '</span></div></div>' +
+    '<p class="small" style="text-align:left">' + (r.emailed ? "A copy of this receipt was sent to " + E(r.email) + "." : "Keep this page or print it as your receipt. (An email copy could not be sent.)") + ' Reference: ' + E(r.reference) + '</p>' +
+    '<div class="row noprint" style="margin-top:14px"><button class="btn" onclick="print()">Print receipt</button><a class="btn ghost" href="/schools/admin.html' + (school ? "?school=" + encodeURIComponent(school) : "") + '">Back to administration</a></div>';
+}
+if (!ref) box.innerHTML = '<h1>No payment to check</h1><a class="btn ghost" href="/schools/admin.html">Back to administration</a>'; else check(0);
+</script></body></html>

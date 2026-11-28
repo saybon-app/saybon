@@ -269,6 +269,7 @@ var DELF_LABELS={a1:"DELF A1",a2:"DELF A2",b1:"DELF B1",b2:"DELF B2",c1:"DELF C1
 require("./level-routes")(app,{admin:admin,db:db,express:express});
 require("./usage-routes")(app,{admin:admin,db:db,express:express});
 require("./delf-journey-routes")(app,{admin:admin,db:db,express:express});
+require("./school-routes")(app,{admin:admin,db:db,express:express});
 app.listen(process.env.PORT || 3000,()=>{
 
 console.log("Translator API running")

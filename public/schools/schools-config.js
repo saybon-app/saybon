@@ -1,14 +1,16 @@
-// C'est bon for Schools: who may open it.
-// For now only the SayBon admin. To admit a partner school later, add its login email to SCHOOLS_ALLOWED_EMAILS.
+// French for Schools: who may open it.
+// SayBon staff (the two emails below) always get in. A partner school gets in with its School Master Key,
+// and each of its students with their own student key (see /schools/ and school-routes.js on the server).
 export const SCHOOLS_ADMIN_EMAIL = "saybon.fr@gmail.com";
-export const SCHOOLS_ALLOWED_EMAILS = [SCHOOLS_ADMIN_EMAIL];
+export const SCHOOLS_ALLOWED_EMAILS = [SCHOOLS_ADMIN_EMAIL, "adlaideduah@gmail.com"];
+export const SCHOOLS_API = "https://saybonapp-server.onrender.com";
 
 export const SCHOOLS_LEVELS = [
-  { id: "a0", label: "A0", sub: "Absolute Beginner" },
-  { id: "a1", label: "A1", sub: "Beginner" },
-  { id: "a2", label: "A2", sub: "Elementary" },
-  { id: "b1", label: "B1", sub: "Intermediate" },
-  { id: "b2", label: "B2", sub: "Upper Intermediate" }
+  { id: "a0", label: "A0", sub: "Absolute Beginner", c: "#14513c" },
+  { id: "a1", label: "A1", sub: "Beginner", c: "#1b6b4d" },
+  { id: "a2", label: "A2", sub: "Elementary", c: "#23805c" },
+  { id: "b1", label: "B1", sub: "Intermediate", c: "#2c9670" },
+  { id: "b2", label: "B2", sub: "Upper Intermediate", c: "#36ab82" }
 ];
 export const SCHOOLS_LESSONS = 25;
 

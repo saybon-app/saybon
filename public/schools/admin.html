@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School administration - French for Schools</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/schools/schools-ui.css">
+<style>
+.addtabs{display:flex;gap:8px;margin:0 0 14px}.addtabs button{padding:8px 16px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font:800 13px "Nunito Sans",sans-serif;color:var(--mute);cursor:pointer}.addtabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.rev{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0}
+.rev table td{padding:5px 8px}.rev .cell{padding:7px 9px;font-size:14px}.dup{background:#fdf1d6}
+.how{background:var(--mint2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 18px;font-weight:600;line-height:1.55}.how b{color:var(--g)}
+.hide{display:none}
+.card2{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.card2 h3{margin:0 0 10px;font:600 15px "Fraunces",Georgia,serif;color:var(--g)}@media(max-width:900px){#body [style*="repeat(3"]{grid-template-columns:1fr!important}}</style></head><body>
+<div class="app">
+  <div class="bar"><div class="brand"><small>French for Schools</small><span id="schoolName">School administration</span></div><div class="sp"></div><div class="who" id="who"></div><button class="out" id="out">Sign out</button></div>
+  <div class="main"><div class="panel">
+    <div class="tabs"><button class="tab on" data-t="students">Students and keys</button><button class="tab" data-t="results">Results dashboard</button><button class="tab" data-t="progress">Progress</button><button class="tab" data-t="billing">Billing</button></div>
+    <div class="body" id="body"></div>
+  </div></div>
+</div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<script type="module">
+import { whoAmI, api as rawApi, signOut, auth } from "/schools/schools-session.js";
+import { parseRegister, pdfToText } from "/schools/schools-register-parse.js";
+import { openPaywall } from "/schools/schools-paywall.js";
+const $ = id => document.getElementById(id);
+const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const SCHOOL = new URLSearchParams(location.search).get("school");
+const api = (p, o) => rawApi(p + (SCHOOL ? (p.includes("?") ? "&" : "?") + "school=" + encodeURIComponent(SCHOOL) : ""), o);
+const LEVELS = [["a0", "A0 · Absolute beginner"], ["a1", "A1 · Beginner"], ["a2", "A2 · Elementary"], ["b1", "B1 · Intermediate (soon)"], ["b2", "B2 · Upper intermediate (soon)"]];
+let me = null, data = null, tab = "students", review = [], mode = "upload", lastCreated = null, showKeys = false;
+
+function toast(m) { const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
+function sheet(html) { $("sheet").innerHTML = html; $("modal").classList.add("on"); }
+function closeSheet() { $("modal").classList.remove("on"); }
+$("modal").addEventListener("click", e => { if (e.target === $("modal")) closeSheet(); });
+$("out").onclick = async () => { await signOut(auth); location.replace("/schools/"); };
+
+async function boot() {
+  me = await whoAmI();
+  if (me.kind === "student") return location.replace("/schools/home.html");
+  if (me.kind !== "school_admin" && me.kind !== "saybon") return location.replace("/schools/");
+  if (me.kind === "saybon" && !SCHOOL) return location.replace("/schools/console.html");
+  await load(); render();
+}
+async function load() {
+  try { data = await api("/api/schools/students"); }
+  catch (e) { if (e.status === 401 || e.status === 403) return location.replace("/schools/"); throw e; }
+  const s = data.school; $("schoolName").textContent = s.name;
+  $("who").innerHTML = (me.kind === "saybon" ? "SayBon staff view" : "School administrator") + "<small>" + E(s.termName || "Term") + " · " + (s.status === "active" ? "access until " + E(s.termEnd) : s.status === "expired" ? "term ended " + E(s.termEnd) : "starts " + E(s.termStart)) + "</small>";
+}
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => { tab = b.dataset.t; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); });
+
+// ------------------------------------------------------------------ students
+function classes() { return [...new Set(data.students.map(s => s.className).filter(Boolean))].sort(); }
+function lvlSel(id, val, cls) { return '<select class="cell ' + (cls || "") + '" data-lv="' + id + '">' + LEVELS.map(l => '<option value="' + l[0] + '"' + (l[0] === val ? " selected" : "") + ">" + l[1].split(" · ")[0] + "</option>").join("") + "</select>"; }
+function renderStudents() {
+  const n = data.students.filter(s => s.status === "active").length;
+  let h = "";
+  if (n === 0 && !review.length && !lastCreated) h += '<h2 style="font-size:30px">Welcome. Let us register your students.</h2><p class="lead">Add your students and each one receives a personal key. They use it to sign in to their lessons. Upload your class register, or paste a list of names. You check everything before any key is created.</p>';
+  else h += '<div class="how"><b>How students sign in.</b> Each student goes to <b>saybonapp.com/schools</b> and types the personal key printed on their sheet. They see their own lessons and progress, nothing else. Keys can be switched off or replaced at any time.</div>';
+  h += renderAdd();
+  if (lastCreated) h += renderCreated();
+  if (data.students.length) h += renderRoster();
+  $("body").innerHTML = h; wireStudents();
+}
+function renderAdd() {
+  if (lastCreated && !review.length) return '<div class="row" style="margin-bottom:14px"><button class="btn ghost" id="addMore">Add more students</button></div>';
+  const tabs = '<div class="addtabs">' + [["upload", "Upload a register"], ["paste", "Paste names"], ["one", "Add one student"]].map(t => '<button data-m="' + t[0] + '" class="' + (mode === t[0] ? "on" : "") + '">' + t[1] + "</button>").join("") + "</div>";
+  if (review.length) return '<div class="eyebrow">Check before creating keys</div>' + renderReview();
+  let h = '<div class="eyebrow">Add students</div>' + tabs;
+  if (mode === "upload") h += '<div class="drop" id="drop"><b>Drop your class register here</b>PDF, CSV or text file. We read the names; you review them next.<input type="file" id="file" accept=".pdf,.csv,.txt,application/pdf,text/plain,text/csv" class="hide"></div><div class="err" id="addErr"></div><p class="small" style="text-align:left">Scanned photos of a register cannot be read yet. For those, use Paste names.</p>';
+  if (mode === "paste") h += '<label class="field"><span>One student per line. Add the class on its own line, for example: Class: Basic 3</span><textarea id="paste" rows="7" class="cell" placeholder="Class: Basic 3&#10;Sarah Mensah&#10;Kofi Owusu&#10;Class: Basic 4&#10;Ama Boateng"></textarea></label><div class="row"><button class="btn" id="pasteGo">Review the list</button></div><div class="err" id="addErr"></div>';
+  if (mode === "one") h += '<div class="row"><label class="field" style="flex:2;min-width:200px"><span>Full name</span><input id="oneName" placeholder="Sarah Mensah"></label><label class="field" style="flex:1;min-width:120px"><span>Class</span><input id="oneClass" list="cls" placeholder="Basic 3"></label><label class="field" style="width:130px"><span>Level</span>' + lvlSel("one", "a0") + '</label></div><div class="row"><button class="btn" id="oneGo">Review</button></div><div class="err" id="addErr"></div>';
+  return h + '<datalist id="cls">' + classes().map(c => '<option value="' + E(c) + '">').join("") + "</datalist>";
+}
+function dupKey(r) { return r.name.toLowerCase().replace(/\s+/g, " ").trim() + "|" + (r.className || "").toLowerCase(); }
+function renderReview() {
+  const seen = {}, existing = new Set(data.students.filter(s => s.status === "active").map(s => dupKey(s)));
+  const rows = review.map((r, i) => { const k = dupKey(r), d = seen[k] || existing.has(k); seen[k] = 1; return '<tr class="' + (d ? "dup" : "") + '"><td>' + (i + 1) + '</td><td><input class="cell" data-f="name" data-i="' + i + '" value="' + E(r.name) + '"></td><td><input class="cell" data-f="className" data-i="' + i + '" value="' + E(r.className) + '" list="cls" style="min-width:100px"></td><td style="width:110px">' + lvlSel(i, r.level || "a0", "rowlv") + '</td><td style="width:70px">' + (d ? '<span class="chip warn">Duplicate</span>' : "") + '</td><td style="width:40px"><button class="btn sm bad" data-rm="' + i + '" aria-label="Remove">×</button></td></tr>'; }).join("");
+  return '<p class="lead" style="margin:4px 0 8px">' + review.length + ' student' + (review.length === 1 ? "" : "s") + ' found. Correct any name, set each student\'s class and level, and remove anyone who should not be there. Duplicates are skipped automatically.</p>' +
+    '<div class="row" style="margin-bottom:6px"><label class="field" style="margin:0"><span>Set the level for everyone</span><select id="allLv" class="cell" style="width:190px"><option value="">Choose...</option>' + LEVELS.map(l => '<option value="' + l[0] + '">' + l[1] + "</option>").join("") + '</select></label><label class="field" style="margin:0"><span>Class for rows without one</span><input id="allCls" class="cell" list="cls" style="width:170px" placeholder="Basic 3"></label></div>' +
+    '<div class="rev"><table><thead><tr><th>#</th><th>Name</th><th>Class</th><th>Level</th><th></th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div><datalist id="cls">' + classes().map(c => '<option value="' + E(c) + '">').join("") + '</datalist>' +
+    '<div class="row"><button class="btn" id="create">Create ' + review.length + ' key' + (review.length === 1 ? "" : "s") + '</button><button class="btn ghost" id="cancelReview">Cancel</button></div><div class="err" id="addErr"></div>';
+}
+function renderCreated() {
+  const c = lastCreated;
+  return '<div class="sum" style="border-color:var(--g2)"><div class="eyebrow" style="margin-bottom:6px">Done</div><div style="font:600 24px Fraunces,Georgia,serif;color:var(--g);display:block">' + c.created.length + ' key' + (c.created.length === 1 ? "" : "s") + ' created</div>' +
+    (c.skipped.length ? '<p class="lead" style="margin:6px 0">' + c.skipped.length + " skipped: " + E(c.skipped.slice(0, 6).map(s => (s.name || "(empty)") + " (" + s.reason + ")").join(", ")) + (c.skipped.length > 6 ? "..." : "") + ".</p>" : "") +
+    '<p class="lead" style="margin:8px 0 12px">Print the sheets and give each student their own key. Keep the sheets safe: anyone with a key can open that student\'s lessons.</p><div class="row"><button class="btn" id="printNew">Print credential sheets</button><button class="btn ghost" id="csvNew">Download as spreadsheet</button></div></div>';
+}
+function renderRoster() {
+  const list = data.students, cl = classes();
+  return '<div class="row" style="margin:20px 0 10px"><h3 style="font-size:22px">Your students (' + list.filter(s => s.status === "active").length + ')</h3><div class="sp"></div><select id="fCls" class="cell" style="width:160px"><option value="">All classes</option>' + cl.map(c => '<option>' + E(c) + "</option>").join("") + '</select><input id="fQ" class="cell" style="width:190px" placeholder="Search by name"><button class="btn ghost sm" id="toggleKeys">' + (showKeys ? "Hide keys" : "Show keys") + '</button><button class="btn ghost sm" id="printAll">Print all sheets</button></div>' +
+    '<table><thead><tr><th>Name</th><th>Class</th><th>Level</th><th>Key</th><th>Status</th><th>Lessons</th><th></th></tr></thead><tbody id="rosterBody">' + list.map(rosterRow).join("") + "</tbody></table>";
+}
+function rosterRow(s) {
+  const act = s.status === "active";
+  return '<tr class="' + (act ? "" : "off") + '" data-name="' + E(s.name.toLowerCase()) + '" data-cls="' + E(s.className) + '"><td><b>' + E(s.name) + '</b></td><td>' + E(s.className) + '</td><td>' + (act ? lvlSel(s.id, s.level, "").replace('class="cell "', 'class="cell" style="width:80px;padding:5px 7px"') : '<span class="chip">' + s.level.toUpperCase() + "</span>") + '</td><td class="mono">' + (act ? (showKeys ? E(s.key) : "••••-••••") : "") + "</td><td>" + (!act ? '<span class="chip bad">Switched off</span>' : s.activated ? '<span class="chip dark">Signed in</span>' : '<span class="chip">Not used yet</span>') + "</td><td>" + (act ? s.lessons : "") + '</td><td style="text-align:right;white-space:nowrap">' + (act ? '<button class="btn sm ghost" data-replace="' + s.id + '">New key</button> <button class="btn sm bad" data-off="' + s.id + '">Switch off</button>' : '<button class="btn sm ghost" data-replace="' + s.id + '">Issue a new key</button>') + "</td></tr>";
+}
+function wireStudents() {
+  const q = s => document.querySelector(s);
+  document.querySelectorAll(".addtabs button").forEach(b => b.onclick = () => { mode = b.dataset.m; renderStudents(); });
+  if (q("#addMore")) q("#addMore").onclick = () => { lastCreated = null; renderStudents(); };
+  const err = m => { if (q("#addErr")) q("#addErr").textContent = m; };
+  const take = rows => { if (!rows.length) return err("No student names found. Check the file, or use Paste names."); review = rows.map(r => ({ name: r.name, className: r.className || "", level: r.level || "a0" })); lastCreated = null; renderStudents(); };
+  const drop = q("#drop");
+  if (drop) {
+    drop.onclick = () => q("#file").click();
+    ["dragover", "dragenter"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("on"); }));
+    ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("on"); }));
+    const handle = async f => { if (!f) return; err("Reading " + f.name + "..."); try { const t = /pdf$/i.test(f.name) || f.type === "application/pdf" ? await pdfToText(f) : await f.text(); take(parseRegister(t)); } catch (e) { err("This file could not be read. Try pasting the names instead."); } };
+    drop.addEventListener("drop", e => handle(e.dataTransfer.files[0])); q("#file").onchange = e => handle(e.target.files[0]);
+  }
+  if (q("#pasteGo")) q("#pasteGo").onclick = () => take(parseRegister(q("#paste").value));
+  if (q("#oneGo")) q("#oneGo").onclick = () => { const n = q("#oneName").value.trim(); if (n.split(/\s+/).length < 2) return err("Enter the student's first and last name."); review = [{ name: n, className: q("#oneClass").value.trim(), level: document.querySelector('[data-lv="one"]').value }]; renderStudents(); };
+  document.querySelectorAll("[data-f]").forEach(el => el.oninput = () => { review[+el.dataset.i][el.dataset.f] = el.value; });
+  document.querySelectorAll(".rowlv").forEach(el => el.onchange = () => { review[+el.dataset.lv].level = el.value; });
+  document.querySelectorAll("[data-rm]").forEach(el => el.onclick = () => { review.splice(+el.dataset.rm, 1); renderStudents(); });
+  if (q("#allLv")) q("#allLv").onchange = e => { if (e.target.value) { review.forEach(r => r.level = e.target.value); renderStudents(); q("#allLv").value = e.target.value; } };
+  if (q("#allCls")) q("#allCls").onchange = e => { review.forEach(r => { if (!r.className) r.className = e.target.value.trim(); }); renderStudents(); };
+  if (q("#cancelReview")) q("#cancelReview").onclick = () => { review = []; renderStudents(); };
+  if (q("#create")) q("#create").onclick = async () => {
+    const b = q("#create"); b.disabled = true; b.textContent = "Creating keys...";
+    try { const r = await api("/api/schools/students/register", { method: "POST", body: { students: review } }); lastCreated = r; review = []; await load(); renderStudents(); }
+    catch (e) { err(e.message); b.disabled = false; b.textContent = "Create keys"; }
+  };
+  if (q("#printNew")) q("#printNew").onclick = () => printSheets(lastCreated.created);
+  if (q("#csvNew")) q("#csvNew").onclick = () => csv(lastCreated.created);
+  if (q("#toggleKeys")) q("#toggleKeys").onclick = () => { showKeys = !showKeys; renderStudents(); };
+  if (q("#printAll")) q("#printAll").onclick = () => printSheets(data.students.filter(s => s.status === "active"));
+  const filt = () => { const t = q("#fQ").value.toLowerCase(), c = q("#fCls").value; document.querySelectorAll("#rosterBody tr").forEach(tr => { tr.style.display = (!t || tr.dataset.name.includes(t)) && (!c || tr.dataset.cls === c) ? "" : "none"; }); };
+  if (q("#fQ")) { q("#fQ").oninput = filt; q("#fCls").onchange = filt; }
+  document.querySelectorAll("#rosterBody [data-lv]").forEach(el => el.onchange = async () => { try { await api("/api/schools/students/level", { method: "POST", body: { id: el.dataset.lv, level: el.value } }); toast("Level updated"); const s = data.students.find(x => x.id === el.dataset.lv); if (s) s.level = el.value; } catch (e) { toast(e.message); } });
+  document.querySelectorAll("[data-off]").forEach(el => el.onclick = () => { const s = data.students.find(x => x.id === el.dataset.off); sheet('<h2>Switch off ' + E(s.name) + '\'s key?</h2><p class="lead">The key stops working straight away. Their progress is kept, and you can issue a new key later.</p><div class="row"><button class="btn bad" id="yes">Switch off</button><button class="btn ghost" id="no">Cancel</button></div>'); $("no").onclick = closeSheet; $("yes").onclick = async () => { try { await api("/api/schools/students/revoke", { method: "POST", body: { id: s.id } }); closeSheet(); await load(); renderStudents(); toast("Key switched off"); } catch (e) { toast(e.message); } }; });
+  document.querySelectorAll("[data-replace]").forEach(el => el.onclick = async () => { const s = data.students.find(x => x.id === el.dataset.replace); try { const r = await api("/api/schools/students/replace", { method: "POST", body: { id: s.id } }); await load(); renderStudents(); sheet('<h2>New key for ' + E(s.name) + '</h2><p class="lead">The old key no longer works. Give the student this one:</p><div class="key" style="text-align:center;padding:16px;margin-bottom:14px">' + E(r.key) + '</div><div class="row"><button class="btn" id="pr">Print</button><button class="btn ghost" id="cl">Close</button></div>'); $("cl").onclick = closeSheet; $("pr").onclick = () => printSheets([{ name: s.name, className: s.className, level: s.level, key: r.key }]); } catch (e) { toast(e.message); } });
+}
+function csv(rows) { const t = "Name,Class,Level,Key\n" + rows.map(r => [r.name, r.className, (r.level || "").toUpperCase(), r.key].map(x => '"' + String(x || "").replace(/"/g, '""') + '"').join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + t], { type: "text/csv" })); a.download = "student-keys.csv"; a.click(); }
+function printSheets(rows) {
+  const by = {}; rows.forEach(r => (by[r.className || "No class"] = by[r.className || "No class"] || []).push(r));
+  const school = data.school.name, w = window.open("", "_blank"); if (!w) return toast("Allow pop-ups to print the sheets.");
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Student keys - ' + E(school) + '</title><style>body{font-family:Georgia,serif;color:#16342a;margin:0}h1{font-size:20px;margin:0 0 2px}.pg{padding:16mm;page-break-after:always}.sub{font:12px Arial;color:#5b7a6e;margin-bottom:12px}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.c{border:1px solid #14513c;border-radius:6px;padding:9px 12px;break-inside:avoid}.n{font-weight:bold;font-size:14px}.k{font:bold 17px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;margin-top:4px;color:#14513c}.m{font:11px Arial;color:#5b7a6e;margin-top:3px}.f{font:11px Arial;color:#5b7a6e;margin-top:12px;border-top:1px solid #ccc;padding-top:6px}@media print{.pg:last-child{page-break-after:auto}}</style></head><body>' +
+    Object.keys(by).sort().map(c => '<div class="pg"><h1>' + E(school) + '</h1><div class="sub">French for Schools · ' + E(c) + ' · ' + by[c].length + ' students</div><div class="g">' + by[c].map(r => '<div class="c"><div class="n">' + E(r.name) + '</div><div class="k">' + E(r.key) + '</div><div class="m">Level ' + E((r.level || "a0").toUpperCase()) + '</div></div>').join("") + '</div><div class="f">To sign in: go to saybonapp.com/schools and type your key exactly as printed. Keep this key private. If you lose it, ask your school administrator.</div></div>').join("") + '<script>setTimeout(function(){window.print()},300)<\/script></body></html>');
+  w.document.close();
+}
+
+// ------------------------------------------------------------------ results dashboard
+function spark(v, w, h) {
+  if (!v || v.length < 2) return '<span class="chip">too early</span>';
+  const x = i => 2 + i * (w - 4) / (v.length - 1), y = n => h - 3 - n / 100 * (h - 6), up = v[v.length - 1] >= v[0], c = up ? "#1f5c43" : "#a33";
+  return '<svg width="' + w + '" height="' + h + '"><polyline fill="none" stroke="' + c + '" stroke-width="2" points="' + v.map((n, i) => x(i) + "," + y(n)).join(" ") + '"/><circle cx="' + x(v.length - 1) + '" cy="' + y(v[v.length - 1]) + '" r="3" fill="' + c + '"/></svg>';
+}
+function donut(parts) {
+  const tot = parts.reduce((a, p) => a + p.n, 0) || 1; let acc = 0; const R = 54, C = 2 * Math.PI * R;
+  return '<svg width="150" height="150" viewBox="0 0 150 150"><g transform="rotate(-90 75 75)">' + parts.map(p => { const len = p.n / tot * C, o = '<circle cx="75" cy="75" r="' + R + '" fill="none" stroke="' + p.c + '" stroke-width="22" stroke-dasharray="' + len + " " + (C - len) + '" stroke-dashoffset="' + -acc + '"/>'; acc += len; return o; }).join("") + '</g><text x="75" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#14382a">' + tot + '</text><text x="75" y="90" text-anchor="middle" font-size="10" fill="#6b7d73">students</text></svg>';
+}
+async function renderResults() {
+  $("body").innerHTML = '<p class="lead">Loading results...</p>';
+  try {
+    const p = await api("/api/schools/progress"), ST = p.students, t = p.totals, started = ST.filter(s => s.lessons > 0);
+    if (!ST.length) { $("body").innerHTML = '<p class="lead">No students yet. Register them on the first tab.</p>'; return; }
+    const band = s => s.lessons === 0 ? "n" : s.overall == null ? "n" : s.overall >= 75 ? "s" : s.overall >= 50 ? "m" : "w";
+    const cnt = { s: 0, m: 0, w: 0, n: 0 }; ST.forEach(s => cnt[band(s)]++);
+    const free = ST.filter(s => s.detail.filter(d => d.level === s.level && d.lesson <= 10).length >= 10).length;
+    const avgAll = started.filter(s => s.overall != null).length ? Math.round(started.filter(s => s.overall != null).reduce((a, s) => a + s.overall, 0) / started.filter(s => s.overall != null).length) : null;
+    const dropping = ST.filter(s => s.dropping), weak = ST.filter(s => band(s) === "w"), idle = ST.filter(s => band(s) === "n");
+    const parts = [{ n: cnt.s, c: "#1f5c43", l: "Strong (75% and above)" }, { n: cnt.m, c: "#c9a227", l: "Steady (50 to 74%)" }, { n: cnt.w, c: "#a33", l: "Needs support (below 50%)" }, { n: cnt.n, c: "#c8d5cd", l: "Not started" }];
+    const wk = t.weekly || [], mx = Math.max(1, ...wk.map(w => w.attempts));
+    const bars = wk.length ? '<svg width="100%" viewBox="0 0 ' + (wk.length * 46 + 10) + ' 150">' + wk.map((w, i) => '<rect x="' + (10 + i * 46) + '" y="' + (110 - w.attempts / mx * 90) + '" width="30" height="' + (w.attempts / mx * 90) + '" rx="3" fill="#b7d8c6"/><text x="' + (25 + i * 46) + '" y="' + (104 - w.attempts / mx * 90) + '" text-anchor="middle" font-size="10" fill="#14382a">' + w.attempts + '</text><text x="' + (25 + i * 46) + '" y="126" text-anchor="middle" font-size="9" fill="#6b7d73">' + w.week.slice(5) + '</text>').join("") + '<polyline fill="none" stroke="#14382a" stroke-width="2" points="' + wk.map((w, i) => (25 + i * 46) + "," + (110 - w.avg * 0.9)).join(" ") + '"/>' + wk.map((w, i) => '<circle cx="' + (25 + i * 46) + '" cy="' + (110 - w.avg * 0.9) + '" r="3" fill="#14382a"/>').join("") + '</svg><div class="small">Bars: lesson attempts per week. Line: average score that week.</div>' : '<p class="lead">Weekly activity appears once students start.</p>';
+    const sk = SK.map(k => { const v = t.skills[k[0]]; return '<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>' + k[1] + '</span><span>' + (v == null ? "·" : v + "%") + '</span></div><div style="height:10px;background:var(--mint);border-radius:6px;overflow:hidden"><i style="display:block;height:100%;width:' + (v || 0) + '%;background:' + (v >= 75 ? "#1f5c43" : v >= 50 ? "#c9a227" : "#a33") + '"></i></div></div>'; }).join("");
+    const names = a => a.length ? a.map(s => E(s.name)).join(", ") : "None";
+    const verdict = !started.length ? "Your students have not started yet." : free / ST.length >= .5 && (avgAll || 0) >= 60 ? "Most of your students are working through the free lessons and scoring well. They are ready for lessons 11 to 25." : (avgAll || 0) >= 50 ? "Progress is steady. A good share of students are doing well; see the students who need support below." : "Scores are low so far. Look at the weakest skill and the students who need support before deciding.";
+    const row = s => '<tr><td><b>' + E(s.name) + '</b></td><td>' + E(s.className) + '</td><td>' + s.lessons + '</td><td>' + pc(s.overall) + '</td><td>' + spark(s.trend, 110, 30) + '</td><td>' + (s.dropping ? '<span class="chip" style="color:#a33">Dropping</span>' : band(s) === "w" ? '<span class="chip" style="color:#a33">Needs support</span>' : band(s) === "n" ? '<span class="chip">Not started</span>' : '<span class="chip" style="color:var(--g)">On track</span>') + '</td></tr>';
+    const order = [...ST].sort((a, b) => (b.dropping - a.dropping) || ((a.overall == null ? 999 : a.overall) - (b.overall == null ? 999 : b.overall)));
+    $("body").innerHTML = '<div class="how"><b>' + E(verdict) + '</b></div>' +
+      '<div class="stat"><div><b>' + (avgAll == null ? "·" : avgAll + "%") + '</b><span>Average score</span></div><div><b>' + free + ' / ' + ST.length + '</b><span>Finished all 10 free lessons</span></div><div><b>' + dropping.length + '</b><span>Scores dropping</span></div><div><b>' + weak.length + '</b><span>Need support</span></div></div>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 14px"><div class="card2"><h3>How your students are doing</h3><div style="display:flex;gap:12px;align-items:center">' + donut(parts) + '<div style="font-size:12px;font-weight:700;line-height:1.9">' + parts.map(x => '<div><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:' + x.c + ';margin-right:6px"></i>' + x.n + " " + x.l + '</div>').join("") + '</div></div></div><div class="card2"><h3>Average by skill</h3>' + sk + '</div><div class="card2"><h3>Activity and scores by week</h3>' + bars + '</div></div>' +
+      '<div class="card2" style="margin-bottom:14px"><h3>Students to look at first</h3><div style="font-size:13px;font-weight:600;line-height:1.7"><b>Dropping:</b> ' + names(dropping) + '<br><b>Need support:</b> ' + names(weak) + '<br><b>Not started:</b> ' + names(idle) + '</div></div>' +
+      '<table><thead><tr><th>Student</th><th>Class</th><th>Lessons</th><th>Average</th><th>Score trend</th><th>Status</th></tr></thead><tbody>' + order.map(row).join("") + '</tbody></table>';
+  } catch (e) { $("body").innerHTML = '<p class="err">' + E(e.message) + "</p>"; }
+}
+
+// ------------------------------------------------------------------ progress
+const SK = [["speaking", "Speaking"], ["reading", "Reading"], ["building", "Sentences"], ["writing", "Writing"]];
+const pc = v => v == null ? '<span class="chip">·</span>' : '<b style="color:' + (v >= 75 ? "var(--g)" : v >= 50 ? "#8a6d1d" : "#a33") + '">' + v + '%</b>';
+async function renderProgress() {
+  $("body").innerHTML = '<p class="lead">Loading progress...</p>';
+  try {
+    const p = await api("/api/schools/progress"), t = p.totals, ST = p.students;
+    $("body").innerHTML = '<div class="stat"><div><b>' + t.students + '</b><span>Active students</span></div><div><b>' + t.active + '</b><span>Have started</span></div><div><b>' + t.lessons + '</b><span>Lessons completed</span></div>' + SK.map(k => '<div><b>' + (t.skills[k[0]] == null ? "·" : t.skills[k[0]] + "%") + '</b><span>' + k[1] + ' average</span></div>').join("") + '</div>' +
+      (ST.length ? '<div class="row" style="margin:0 0 10px"><input id="pq" placeholder="Search a student" style="max-width:240px"><button class="btn ghost sm" id="pcsv">Download results (CSV)</button></div><table><thead><tr><th>Name</th><th>Class</th><th>Level</th><th>Lessons</th>' + SK.map(k => "<th>" + k[1] + "</th>").join("") + '<th>Overall</th><th>Stars</th><th>Last active</th><th></th></tr></thead><tbody id="pb"></tbody></table>' : '<p class="lead">No students yet. Register them on the first tab.</p>');
+    if (!ST.length) return;
+    const draw = () => {
+      const q = ($("pq").value || "").toLowerCase();
+      $("pb").innerHTML = ST.filter(s => !q || s.name.toLowerCase().includes(q) || s.className.toLowerCase().includes(q)).map(s => '<tr><td><b>' + E(s.name) + '</b>' + (s.lessons && s.overall != null && s.overall < 50 ? ' <span class="chip" style="color:#a33">Needs support</span>' : "") + '</td><td>' + E(s.className) + '</td><td>' + s.level.toUpperCase() + '</td><td>' + s.lessons + '</td>' + SK.map(k => "<td>" + pc(s.skills[k[0]]) + "</td>").join("") + '<td>' + pc(s.overall) + '</td><td>' + s.stars + '</td><td>' + (s.last ? E(s.last) : '<span class="chip">Not started</span>') + '</td><td>' + (s.lessons ? '<button class="btn ghost sm" data-d="' + s.id + '">Details</button>' : "") + '</td></tr>').join("");
+      document.querySelectorAll("[data-d]").forEach(el => el.onclick = () => { const s = ST.find(x => x.id === el.dataset.d); sheet('<h2>' + E(s.name) + '</h2><p class="lead">' + E(s.className) + ' · ' + s.level.toUpperCase() + ' · ' + s.lessons + ' lessons · ' + s.tries + ' attempts</p><div style="max-height:46vh;overflow:auto"><table><thead><tr><th>Lesson</th><th>Stars</th>' + SK.map(k => "<th>" + k[1] + "</th>").join("") + '<th>Attempts</th><th>Date</th></tr></thead><tbody>' + s.detail.map(d => '<tr><td>' + d.level.toUpperCase() + ' · ' + d.lesson + '</td><td>' + "★".repeat(d.stars) + '</td>' + SK.map(k => "<td>" + pc(d.skills[k[0]] || null) + "</td>").join("") + '<td>' + d.tries + '</td><td>' + E(d.last || "") + '</td></tr>').join("") + '</tbody></table></div><div class="row"><button class="btn" id="cl">Close</button></div>'); $("cl").onclick = closeSheet; });
+    };
+    draw(); $("pq").oninput = draw;
+    $("pcsv").onclick = () => {
+      const rows = [["Name", "Class", "Level", "Lessons done", "Speaking %", "Reading %", "Sentences %", "Writing %", "Overall %", "Stars", "Attempts", "Last active"]].concat(ST.map(s => [s.name, s.className, s.level.toUpperCase(), s.lessons, s.skills.speaking, s.skills.reading, s.skills.building, s.skills.writing, s.overall, s.stars, s.tries, s.last || ""]));
+      const csv = "\ufeff" + rows.map(r => r.map(v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"').join(",")).join("\r\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "french-for-schools-results.csv"; a.click();
+    };
+  } catch (e) { $("body").innerHTML = '<p class="err">' + E(e.message) + "</p>"; }
+}
+
+// ------------------------------------------------------------------ billing
+async function renderBilling() {
+  $("body").innerHTML = '<p class="lead">Loading billing...</p>';
+  try {
+    const [q, h] = await Promise.all([api("/api/schools/pay/quote"), api("/api/schools/pay/history")]), s = data.school;
+    $("body").innerHTML = '<div class="stat"><div><b>' + (q.plan === "premium" ? "Premium" : "Free: lessons 1 to 10") + '</b><span>Current plan</span></div><div><b>' + E(s.termEnd) + '</b><span>' + (s.status === "expired" ? "Access ended" : "Access until") + '</span></div><div><b>' + q.students + '</b><span>Registered students</span></div></div>' +
+      '<div class="sum"><div><span>Premium price</span><span>GH₵' + q.price + ' per student, per term</span></div><div class="t"><span>Next term for ' + q.students + ' students</span><span>GH₵' + q.total.toLocaleString("en-GH") + '</span></div></div>' +
+      '<div class="row"><button class="btn gold" id="unlock">' + (s.status === "expired" ? "Renew for a new term" : q.plan === "premium" ? "Extend by one term" : "Unlock lessons 11 to 25") + '</button></div><p class="small" style="text-align:left">Pay by mobile money or card through Paystack. Access opens the moment the payment is confirmed, and your receipt is shown here and sent by email.</p>' +
+      '<h3 style="font-size:22px;margin:22px 0 8px">Receipts</h3>' + (h.receipts.length ? '<table><thead><tr><th>Receipt</th><th>Date</th><th>Students</th><th>Amount</th><th>Access until</th><th></th></tr></thead><tbody>' + h.receipts.map(r => '<tr><td class="mono">' + E(r.number) + '</td><td>' + E(r.paidOn) + '</td><td>' + r.students + '</td><td>GH₵' + r.amount + '</td><td>' + E(r.termEnd) + '</td><td><a class="btn sm ghost" href="/schools/pay-success.html?reference=' + encodeURIComponent(r.reference) + (SCHOOL ? "&school=" + encodeURIComponent(SCHOOL) : "") + '">View</a></td></tr>').join("") + "</tbody></table>" : '<p class="lead">No payments yet.</p>');
+    $("unlock").onclick = () => openPaywall({ role: "school_admin", school: s, schoolId: SCHOOL, reason: s.status === "expired" ? "expired" : "", onRegister: () => document.querySelector('[data-t="students"]').click() });
+  } catch (e) { $("body").innerHTML = '<p class="err">' + E(e.message) + "</p>"; }
+}
+function render() { if (tab === "students") renderStudents(); else if (tab === "results") renderResults(); else if (tab === "progress") renderProgress(); else renderBilling(); }
+boot();
+</script></body></html>
