@@ -16,7 +16,7 @@
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function css() {
     if (document.querySelector('link[href^="/la-pause/invite.css"]')) return Promise.resolve();
-    var c = el("link"); c.rel = "stylesheet"; c.href = "/la-pause/invite.css?v=4";
+    var c = el("link"); c.rel = "stylesheet"; c.href = "/la-pause/invite.css?v=1128";
     document.head.appendChild(c);
     return new Promise(function (res) { c.onload = c.onerror = res; setTimeout(res, 1500); });
   }
@@ -208,7 +208,7 @@
     return new Promise(function (resolve) {
       var w = el("div", "lpi-world"), f = el("iframe"), back = el("button", "lpi-back");
       back.type = "button"; back.textContent = "Back to the game";
-      f.title = "La Pause"; f.setAttribute("allow", "autoplay"); f.src = "/la-pause/?embed=1";
+      f.title = "La Pause"; f.setAttribute("allow", "autoplay"); f.src = "/la-pause/?embed=1&v=1128";
       w.appendChild(f); w.appendChild(back); document.body.appendChild(w);
       var closed = false, ready = false;
       function close() {
