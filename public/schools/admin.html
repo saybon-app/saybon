@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>School administration - French for Schools</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/schools/schools-ui.css">
 <style>
 .addtabs{display:flex;gap:8px;margin:0 0 14px}.addtabs button{padding:8px 16px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font:800 13px "Nunito Sans",sans-serif;color:var(--mute);cursor:pointer}.addtabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
@@ -9,7 +9,7 @@
 .rev table td{padding:5px 8px}.rev .cell{padding:7px 9px;font-size:14px}.dup{background:#fdf1d6}
 .how{background:var(--mint2);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:0 0 18px;font-weight:600;line-height:1.55}.how b{color:var(--g)}
 .hide{display:none}
-.card2{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.card2 h3{margin:0 0 10px;font:600 15px "Fraunces",Georgia,serif;color:var(--g)}@media(max-width:900px){#body [style*="repeat(3"]{grid-template-columns:1fr!important}}</style></head><body>
+.card2{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.card2 h3{margin:0 0 10px;font:600 15px "Playfair Display",Georgia,serif;color:var(--g)}@media(max-width:900px){#body [style*="repeat(3"]{grid-template-columns:1fr!important}}</style></head><body>
 <div class="app">
   <div class="bar"><div class="brand"><small>French for Schools</small><span id="schoolName">School administration</span></div><div class="sp"></div><div class="who" id="who"></div><button class="out" id="out">Sign out</button></div>
   <div class="main"><div class="panel">
@@ -46,7 +46,7 @@ async function load() {
   try { data = await api("/api/schools/students"); }
   catch (e) { if (e.status === 401 || e.status === 403) return location.replace("/schools/"); throw e; }
   const s = data.school; $("schoolName").textContent = s.name;
-  $("who").innerHTML = (me.kind === "saybon" ? "SayBon staff view" : "School administrator") + "<small>" + E(s.termName || "Term") + " · " + (s.status === "active" ? "access until " + E(s.termEnd) : s.status === "expired" ? "term ended " + E(s.termEnd) : "starts " + E(s.termStart)) + "</small>";
+  $("who").innerHTML = (me.kind === "saybon" ? "SayBon staff view" : "School administrator") + "<small>" + E(s.name || "") + "</small>";
 }
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => { tab = b.dataset.t; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b)); render(); });
 
@@ -84,7 +84,7 @@ function renderReview() {
 }
 function renderCreated() {
   const c = lastCreated;
-  return '<div class="sum" style="border-color:var(--g2)"><div class="eyebrow" style="margin-bottom:6px">Done</div><div style="font:600 24px Fraunces,Georgia,serif;color:var(--g);display:block">' + c.created.length + ' key' + (c.created.length === 1 ? "" : "s") + ' created</div>' +
+  return '<div class="sum" style="border-color:var(--g2)"><div class="eyebrow" style="margin-bottom:6px">Done</div><div style="font:600 24px Playfair Display,Georgia,serif;color:var(--g);display:block">' + c.created.length + ' key' + (c.created.length === 1 ? "" : "s") + ' created</div>' +
     (c.skipped.length ? '<p class="lead" style="margin:6px 0">' + c.skipped.length + " skipped: " + E(c.skipped.slice(0, 6).map(s => (s.name || "(empty)") + " (" + s.reason + ")").join(", ")) + (c.skipped.length > 6 ? "..." : "") + ".</p>" : "") +
     '<p class="lead" style="margin:8px 0 12px">Print the sheets and give each student their own key. Keep the sheets safe: anyone with a key can open that student\'s lessons.</p><div class="row"><button class="btn" id="printNew">Print credential sheets</button><button class="btn ghost" id="csvNew">Download as spreadsheet</button></div></div>';
 }
@@ -208,11 +208,12 @@ async function renderBilling() {
   $("body").innerHTML = '<p class="lead">Loading billing...</p>';
   try {
     const [q, h] = await Promise.all([api("/api/schools/pay/quote"), api("/api/schools/pay/history")]), s = data.school;
-    $("body").innerHTML = '<div class="stat"><div><b>' + (q.plan === "premium" ? "Premium" : "Free: lessons 1 to 10") + '</b><span>Current plan</span></div><div><b>' + E(s.termEnd) + '</b><span>' + (s.status === "expired" ? "Access ended" : "Access until") + '</span></div><div><b>' + q.students + '</b><span>Registered students</span></div></div>' +
-      '<div class="sum"><div><span>Premium price</span><span>GH₵' + q.price + ' per student, per term</span></div><div class="t"><span>Next term for ' + q.students + ' students</span><span>GH₵' + q.total.toLocaleString("en-GH") + '</span></div></div>' +
-      '<div class="row"><button class="btn gold" id="unlock">' + (s.status === "expired" ? "Renew for a new term" : q.plan === "premium" ? "Extend by one term" : "Unlock lessons 11 to 25") + '</button></div><p class="small" style="text-align:left">Pay by mobile money or card through Paystack. Access opens the moment the payment is confirmed, and your receipt is shown here and sent by email.</p>' +
-      '<h3 style="font-size:22px;margin:22px 0 8px">Receipts</h3>' + (h.receipts.length ? '<table><thead><tr><th>Receipt</th><th>Date</th><th>Students</th><th>Amount</th><th>Access until</th><th></th></tr></thead><tbody>' + h.receipts.map(r => '<tr><td class="mono">' + E(r.number) + '</td><td>' + E(r.paidOn) + '</td><td>' + r.students + '</td><td>GH₵' + r.amount + '</td><td>' + E(r.termEnd) + '</td><td><a class="btn sm ghost" href="/schools/pay-success.html?reference=' + encodeURIComponent(r.reference) + (SCHOOL ? "&school=" + encodeURIComponent(SCHOOL) : "") + '">View</a></td></tr>').join("") + "</tbody></table>" : '<p class="lead">No payments yet.</p>');
-    $("unlock").onclick = () => openPaywall({ role: "school_admin", school: s, schoolId: SCHOOL, reason: s.status === "expired" ? "expired" : "", onRegister: () => document.querySelector('[data-t="students"]').click() });
+    const st = data.students.filter(x => x.status === "active"), full = st.filter(x => (x.unlocked || []).length).length;
+    $("body").innerHTML = '<div class="stat"><div><b>' + q.students + '</b><span>Registered students</span></div><div><b>' + full + '</b><span>Students with lessons unlocked</span></div><div><b>GH₵' + q.total.toLocaleString("en-GH") + '</b><span>To unlock everything available now</span></div></div>' +
+      '<div class="how"><b>How it works.</b> The first 10 lessons are free for every student. <b>GH₵30 per student</b> unlocks the other 15 lessons of their level. After that, each next level of 25 lessons is <b>GH₵50 per student</b>. Paid once per student, no terms.</div>' +
+      (q.items.length ? '<div class="sum">' + q.items.map(i => '<div><span>' + E(i.label) + ' · ' + i.count + ' student' + (i.count > 1 ? "s" : "") + ' × GH₵' + i.unit + '</span><span>GH₵' + i.subtotal.toLocaleString("en-GH") + '</span></div>').join("") + '<div class="t"><span>Total</span><span>GH₵' + q.total.toLocaleString("en-GH") + '</span></div></div><div class="row"><button class="btn gold" id="unlock">Unlock lessons for ' + q.students + ' students</button></div><p class="small" style="text-align:left">Pay by mobile money or card through Paystack. Lessons open the moment the payment is confirmed, and your receipt is shown here and sent by email.</p>' : '<p class="lead">Everything available is unlocked for your registered students.</p><button id="unlock" style="display:none"></button>') +
+      '<h3 style="font-size:22px;margin:22px 0 8px">Receipts</h3>' + (h.receipts.length ? '<table><thead><tr><th>Receipt</th><th>Date</th><th>Students</th><th>Amount</th><th></th></tr></thead><tbody>' + h.receipts.map(r => '<tr><td class="mono">' + E(r.number) + '</td><td>' + E(r.paidOn) + '</td><td>' + r.students + '</td><td>GH₵' + r.amount + '</td><td><a class="btn sm ghost" href="/schools/pay-success.html?reference=' + encodeURIComponent(r.reference) + (SCHOOL ? "&school=" + encodeURIComponent(SCHOOL) : "") + '">View</a></td></tr>').join("") + "</tbody></table>" : '<p class="lead">No payments yet.</p>');
+    $("unlock").onclick = () => openPaywall({ role: "school_admin", school: s, schoolId: SCHOOL, reason: "", onRegister: () => document.querySelector('[data-t="students"]').click() });
   } catch (e) { $("body").innerHTML = '<p class="err">' + E(e.message) + "</p>"; }
 }
 function render() { if (tab === "students") renderStudents(); else if (tab === "results") renderResults(); else if (tab === "progress") renderProgress(); else renderBilling(); }

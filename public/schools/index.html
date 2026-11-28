@@ -1,20 +1,47 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>French for Schools - SayBon</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/schools/schools-ui.css">
-<style>.offer{margin:18px 0 0;border-top:1px solid var(--line);padding-top:14px;text-align:left}.offer div{padding:7px 0}.offer b{display:block;font:600 15px "Fraunces",Georgia,serif;color:var(--g)}.offer span{font-size:13px;font-weight:600;color:var(--mute);line-height:1.4}</style>
+<style>
+html,body{height:100%;overflow:hidden}
+body{background:#0c2d21 url(/assets/levels/bg/bg-b1.webp) center/cover no-repeat;background-attachment:scroll}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(100deg,rgba(8,36,26,.94) 0%,rgba(10,45,33,.86) 42%,rgba(12,52,38,.55) 100%)}
+.gate{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:48px;padding:0 6vw;max-width:1280px;margin:0 auto}
+.hero .eyebrow{color:#9ad4b6;letter-spacing:3px}
+.hero h1{color:#fff;font-size:clamp(34px,4.6vw,58px);line-height:1.05;margin:8px 0 14px;font-weight:600}
+.hero p{color:#d3e6dc;font-size:17px;line-height:1.55;max-width:470px;margin:0 0 26px;font-weight:400}
+.plans{display:grid;gap:0;max-width:480px;border-top:1px solid rgba(255,255,255,.22)}
+.plans div{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.plans b{font:600 17px "Playfair Display",Georgia,serif;color:#e8d9a0}
+.plans span{font-size:14px;color:#d3e6dc;line-height:1.45}
+.fs{all:unset}
+.card{background:rgba(251,250,245,.97);border-radius:18px;padding:34px 32px;box-shadow:0 30px 70px rgba(0,0,0,.45);text-align:left;width:100%;max-width:420px;justify-self:end}
+.card h2{font-size:24px;margin-bottom:6px}
+.card .key{margin-top:4px}
+@media(max-width:860px){.gate{grid-template-columns:1fr;gap:18px;padding:16px;align-content:center}.hero p,.plans{display:none}.hero h1{font-size:30px;margin-bottom:0}.card{justify-self:center;padding:24px 22px}}
+</style>
 </head><body>
-<div class="fs"><form class="card" id="f" autocomplete="off">
-  <div class="eyebrow">SayBon</div>
-  <h1>French for Schools</h1>
-  <p id="lead">Enter your school's access key, or your own student key, to continue.</p>
-  <input class="key" id="k" placeholder="SCH-XXXX-XXXX-XXXX" maxlength="24" spellcheck="false" autocapitalize="characters" aria-label="Access key">
-  <div class="err" id="e" role="alert"></div>
-  <button class="btn" id="go" type="submit" style="width:100%">Enter</button>
-  <div class="offer"><div><b>Free</b><span>The first 10 lessons of every level, for every student.</span></div><div><b>Premium · GH₵50 per student, per term</b><span>Lessons 11 to 25 and every higher level. Your school pays online and everything opens at once.</span></div></div>
-  <div class="small" id="foot">Keys are issued by SayBon to partner schools. Lost a key? Ask your school administrator. <br><a href="/dashboard/">Back to dashboard</a></div>
-</form></div>
+<div class="gate">
+  <div class="hero">
+    <div class="eyebrow">SAYBON</div>
+    <h1>French for Schools</h1>
+    <p>A complete French programme for your pupils: speaking, reading, sentence building and writing, with every pupil's progress reported to your school.</p>
+    <div class="plans">
+      <div><b>First 10 lessons</b><span>Free for every student.</span></div>
+      <div><b>Full 25 lessons</b><span>GH₵30 per student unlocks the remaining 15.</span></div>
+      <div><b>Each next level</b><span>GH₵50 per student for 25 more lessons. Paid once, yours to keep.</span></div>
+    </div>
+  </div>
+  <form class="card" id="f" autocomplete="off">
+    <h2>Enter your key</h2>
+    <p id="lead">Type your school's access key, or your own student key.</p>
+    <input class="key" id="k" placeholder="SCH-XXXX-XXXX-XXXX" maxlength="24" spellcheck="false" autocapitalize="characters" aria-label="Access key">
+    <div class="err" id="e" role="alert"></div>
+    <button class="btn" id="go" type="submit" style="width:100%">Enter</button>
+    <div class="small" id="foot">Keys are issued to partner schools. Lost a key? Ask your school administrator.<br><a href="/dashboard/">Back to dashboard</a></div>
+  </form>
+</div>
 <script type="module">
 import { whoAmI, redeem } from "/schools/schools-session.js";
 const $ = id => document.getElementById(id);
@@ -22,7 +49,9 @@ const go = r => location.replace(r === "school_admin" ? "/schools/admin.html" : 
 const w = await whoAmI();
 if (w.kind === "school_admin" || w.kind === "student") go(w.kind);
 if (w.kind === "saybon") {
-  $("lead").textContent = "Welcome back. You are signed in as SayBon staff.";
+  $("lead").textContent = "You are signed in as SayBon staff. No key needed.";
+  $("k").style.display = "none"; $("k").required = false; $("go").textContent = "Enter";
+  $("f").addEventListener("submit", ev => { ev.preventDefault(); ev.stopImmediatePropagation(); location.href = "/schools/console.html"; }, true);
   $("foot").innerHTML = '<a href="/schools/console.html">Manage schools</a> &nbsp;·&nbsp; <a href="/schools/home.html">Open the lessons</a> &nbsp;·&nbsp; <a href="/dashboard/">Dashboard</a>';
 }
 $("k").addEventListener("input", e => {

@@ -1,18 +1,18 @@
 /* French for Schools: lesson player. Forest green and mint, quiet and professional. */
 :root{--g:#14513c;--g2:#1b6b4d;--mint:#d9f3e6;--mint2:#eefaf3;--ink:#16342a;--mute:#5b7a6e;--line:#cfe5d8;--gold:#b8892b;--bad:#a63a32}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;font-family:"Nunito Sans","Nunito",system-ui,sans-serif;color:var(--ink);background:linear-gradient(165deg,#0f3d2d,#14513c 60%,#1d7454)}
+html,body{margin:0;height:100%;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:linear-gradient(165deg,#0f3d2d,#14513c 60%,#1d7454)}
 .lp{height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 14px 12px}
 .lp-top{width:min(820px,100%);display:flex;align-items:center;gap:12px;color:#e8f6ee;margin-bottom:10px}
 .lp-back{color:#e8f6ee;text-decoration:none;font-weight:800;font-size:14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px}
-.lp-title{flex:1;font:600 17px/1.2 "Fraunces",Georgia,serif;letter-spacing:.2px}
+.lp-title{flex:1;font:600 17px/1.2 "Playfair Display",Georgia,serif;letter-spacing:.2px}
 .lp-title small{display:block;font:700 11px "Nunito Sans",sans-serif;letter-spacing:1.5px;text-transform:uppercase;opacity:.7}
 .lp-steps{display:flex;gap:6px}
 .lp-steps i{width:34px;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}
 .lp-steps i.on{background:#9be3c0}.lp-steps i.cur{background:#fff}
 .lp-card{width:min(820px,100%);flex:1;min-height:0;background:#fff;border-radius:22px;box-shadow:0 22px 50px rgba(0,0,0,.35);padding:22px 26px;display:flex;flex-direction:column;overflow:auto}
 .lp-eyebrow{font:800 11px "Nunito Sans",sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--g2);margin-bottom:6px}
-.lp-fr{font:600 clamp(26px,5vw,40px)/1.2 "Fraunces",Georgia,serif;color:var(--g);margin:6px 0}
+.lp-fr{font:600 clamp(26px,5vw,40px)/1.2 "Playfair Display",Georgia,serif;color:var(--g);margin:6px 0}
 .lp-en{color:var(--mute);font-weight:600;font-size:16px;margin-bottom:10px}
 .lp-mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;min-height:0}
 .lp-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
@@ -20,9 +20,9 @@ html,body{margin:0;height:100%;font-family:"Nunito Sans","Nunito",system-ui,sans
 .b:disabled{opacity:.45;cursor:default}.b.alt{background:var(--mint);color:var(--g)}.b.ghost{background:#fff;color:var(--g);border:1.5px solid var(--line)}
 .b.rec{background:var(--bad)}
 .lp-score{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--g);min-height:44px}
-.lp-score b{font:700 28px "Fraunces",Georgia,serif}
+.lp-score b{font:700 28px "Playfair Display",Georgia,serif}
 .lp-msg{min-height:22px;font-weight:700;color:var(--mute)}.lp-msg.ok{color:var(--g2)}.lp-msg.no{color:var(--bad)}
-.lp-text{font:500 clamp(18px,3.2vw,24px)/1.6 "Fraunces",Georgia,serif;color:var(--ink);max-width:620px;text-align:left}
+.lp-text{font:500 clamp(18px,3.2vw,24px)/1.6 "Playfair Display",Georgia,serif;color:var(--ink);max-width:620px;text-align:left}
 .lp-q{width:min(560px,100%);text-align:left;margin-top:12px}
 .lp-q h4{margin:0 0 8px;font-size:16px}
 .lp-opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:700 15px "Nunito Sans",sans-serif;cursor:pointer;color:var(--ink)}
@@ -37,7 +37,7 @@ html,body{margin:0;height:100%;font-family:"Nunito Sans","Nunito",system-ui,sans
 .typebox:focus{border-color:var(--g2)}
 .accents{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 .accents button{min-width:38px;padding:7px 9px;border-radius:8px;border:1.5px solid var(--line);background:#fff;font:700 17px "Nunito Sans",sans-serif;cursor:pointer;color:var(--g)}
-.model{font:600 clamp(22px,4vw,30px)/1.2 "Fraunces",Georgia,serif;color:var(--g);margin:4px 0 10px}
+.model{font:600 clamp(22px,4vw,30px)/1.2 "Playfair Display",Georgia,serif;color:var(--g);margin:4px 0 10px}
 .skills{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;width:min(520px,100%);margin:12px 0;text-align:left}
 .skills div{font-weight:800;font-size:13px;color:var(--mute)}
 .bar{height:8px;border-radius:5px;background:var(--mint);margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g2)}
