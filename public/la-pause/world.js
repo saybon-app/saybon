@@ -133,7 +133,6 @@
         b.onclick = function (e) { e.stopPropagation(); if (busy) return; if (ctx && ctx.say) ctx.say(a); setTimeout(function () { if (ctx && ctx.start) ctx.start(h, a); }, 380); };
         sh.appendChild(b);
       });
-      folk(sh, def.ppl);
       hubs[h.id] = L; scroll.appendChild(L);
     });
     mounted = true; fitAll();

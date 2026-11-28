@@ -35,7 +35,7 @@
       body.innerHTML = ""; body.className = "lp-as-body lp-mt-shop";
       var view = el("div", "lp-mt-view"), strip = el("div", "lp-mt-strip"), hud = el("div", "lp-mt-hud");
       var cartBox = el("div", "lp-mt-cartbox"), cnt = el("b", "lp-mt-cnt", "0"), tot = el("span", "lp-mt-tot", "€ 0");
-      var cimg = im(cartKind, "lp-mt-cartimg"); cartBox.appendChild(cimg); cartBox.appendChild(cnt); cartBox.appendChild(tot);
+      var cimg = im(cartKind, "lp-mt-cartimg"), load = el("div", "lp-mt-load"); cartBox.appendChild(cimg); cartBox.appendChild(load); cartBox.setAttribute("data-k", cartKind); cartBox.appendChild(cnt); cartBox.appendChild(tot);
       var left = el("button", "lp-mt-arr l"), right = el("button", "lp-mt-arr r"), pay = el("button", "lp-mt-pay");
       left.type = right.type = pay.type = "button"; left.setAttribute("aria-label", "Back"); right.setAttribute("aria-label", "Next");
       left.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
@@ -68,7 +68,7 @@
         var an = f.animate([{ transform: "translate(0,0) scale(1)", offset: 0 }, { transform: "translate(" + dx * .55 + "px," + (dy * .55 - 80) + "px) scale(.8)", offset: .55 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.35)", offset: 1 }], { duration: 640, easing: "ease-in" });
         an.onfinish = function () {
           f.remove(); cart.push({ it: it, key: key });
-          cnt.textContent = cart.length; tot.textContent = "€ " + cart.reduce(function (s, x) { return s + (PRICE[x.key] || 1); }, 0);
+          cnt.textContent = cart.length; var li = im(key, "lp-mt-li"); li.style.setProperty("--r", (Math.random() * 30 - 15).toFixed(0) + "deg"); load.appendChild(li); if (load.children.length > 14) load.removeChild(load.firstChild); tot.textContent = "€ " + cart.reduce(function (s, x) { return s + (PRICE[x.key] || 1); }, 0);
           cartBox.classList.remove("hop"); void cartBox.offsetWidth; cartBox.classList.add("hop"); pay.hidden = false;
         };
       }
@@ -85,29 +85,34 @@
       var acts = el("div", "lp-mt-acts"); body.appendChild(acts);
       var sum = 0, alive = true; sh.root.addEventListener("remove", function () { alive = false; });
       cart.forEach(function (x) { var i = im(x.key, "lp-mt-bi"); x.el = i; belt.appendChild(i); });
+      function pause(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+      function sayP(o) { return Promise.resolve(o ? api.say(word(h, a, o)) : null).then(function () { return pause(250); }); }
+      function sayK(k) { return sayP(P[k]); }
       (function run(n) {
         if (n >= cart.length) return done();
-        var x = cart[n]; x.el.classList.add("scan"); beep(); sayW(x.it);
-        sum += PRICE[x.key] || 1; var row = el("div", "lp-mt-row"); row.innerHTML = "<span></span><b></b>"; row.firstChild.textContent = x.it.fr; row.lastChild.textContent = "€ " + (PRICE[x.key] || 1);
-        lst.appendChild(row); lst.scrollTop = 9999; tot.textContent = "€ " + sum;
-        setTimeout(function () { x.el.classList.add("bagged"); bag.appendChild(x.el); x.el.classList.remove("scan"); run(n + 1); }, 1450);
+        var x = cart[n]; x.el.classList.add("scan"); beep();
+        sum += PRICE[x.key] || 1; var row = el("div", "lp-mt-row"); row.innerHTML = "<span></span><b></b>"; row.firstChild.textContent = x.it.fr; row.lastChild.textContent = "\u20ac " + (PRICE[x.key] || 1);
+        lst.appendChild(row); lst.scrollTop = 9999; tot.textContent = "\u20ac " + sum;
+        sayP(x.it).then(function () { x.el.classList.add("bagged"); bag.appendChild(x.el); x.el.classList.remove("scan"); run(n + 1); });
       })(0);
       function done() {
-        say("total"); tot.classList.add("big");
-        setTimeout(function () {
-          var card = el("button", "lp-mt-choice"), cash = el("button", "lp-mt-choice"); card.type = cash.type = "button";
-          card.appendChild(im("card")); cash.appendChild(im("note-20")); cash.appendChild(im("coins"));
-          card.onclick = function () { acts.innerHTML = ""; say("card"); beep(); paid(); };
-          cash.onclick = function () { acts.innerHTML = ""; say("money"); paid(); };
+        tot.classList.add("big");
+        sayK("total").then(function () {
+          var card = el("button", "lp-mt-choice"), cash = el("button", "lp-mt-choice"), busy = false;
+          card.type = cash.type = "button";
+          card.innerHTML = '<span class="lp-mt-ci"></span><b></b>'; cash.innerHTML = '<span class="lp-mt-ci"></span><b></b>';
+          card.firstChild.appendChild(im("card")); cash.firstChild.appendChild(im("note-20")); cash.firstChild.appendChild(im("coins"));
+          card.lastChild.textContent = (P.card || {}).fr || "la carte bancaire"; cash.lastChild.textContent = (P.money || {}).fr || "l'argent";
+          function go(k, beepIt) { if (busy) return; busy = true; card.classList.add("dim"); cash.classList.add("dim"); sayK(k).then(function () { if (beepIt) beep(); return pause(500); }).then(function () { acts.innerHTML = ""; paid(); }); }
+          card.onclick = function () { go("card", true); }; cash.onclick = function () { go("money", false); };
           acts.appendChild(card); acts.appendChild(cash);
-        }, 1400);
+        });
       }
       function paid() {
-        setTimeout(function () {
-          var rc = im("receipt", "lp-mt-receipt"); stage.appendChild(rc); say("thanks");
-          bag.classList.add("full");
-          setTimeout(function () { say("bye"); var again = el("button", "lp-mt-again", "Encore !"); again.type = "button"; again.onclick = pickCart; acts.appendChild(again); }, 2100);
-        }, 900);
+        var rc = im("receipt", "lp-mt-receipt"); stage.appendChild(rc); bag.classList.add("full");
+        sayK("thanks").then(function () { return sayK("bye"); }).then(function () {
+          var again = el("button", "lp-mt-again", "Encore !"); again.type = "button"; again.onclick = pickCart; acts.appendChild(again);
+        });
       }
     }
     pickCart();

@@ -70,3 +70,19 @@
 .lp-mt-cartbox{left:max(130px,16%)!important}
 .lp-mt-pay{right:96px!important;bottom:24px!important}
 @media (max-width:760px){.lp-mt-cartbox{left:92px!important;bottom:84px!important}.lp-mt-pay{right:84px!important;bottom:90px!important}}
+
+/* the word card never covers the play area: it sits in the top corner while an activity is open */
+body.lp-in-act .lp-word{top:max(66px,calc(env(safe-area-inset-top) + 58px));bottom:auto;left:auto;right:12px;transform:none;max-width:min(300px,56vw);padding:8px 12px 8px 14px}
+body.lp-in-act .lp-word .lp-word-txt b{font-size:17px}body.lp-in-act .lp-word .lp-word-txt i{font-size:13px}
+.lp-mt-acts{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:16px;z-index:5}
+.lp-mt-choice{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 16px;border:0;border-radius:20px;background:rgba(255,255,255,.96);box-shadow:0 10px 26px rgba(0,0,0,.3);cursor:pointer;font:700 15px "Baloo 2",Poppins,sans-serif;color:#0d2f3a;transition:transform .2s,opacity .3s}
+.lp-mt-choice:hover{transform:translateY(-4px) scale(1.04)}.lp-mt-choice.dim{opacity:.45;pointer-events:none}
+.lp-mt-ci{display:flex;align-items:flex-end;gap:4px;height:64px}.lp-mt-ci img{height:100%;width:auto}
+
+/* what you picked is visible inside the basket or cart */
+.lp-mt-cartbox{height:170px;width:240px}.lp-mt-cartimg{height:130px;position:relative;z-index:1}
+.lp-mt-load{position:absolute;z-index:2;left:50%;bottom:78px;width:68%;height:62px;transform:translateX(-46%);display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-start;gap:0;pointer-events:none;overflow:visible}
+.lp-mt-cartbox[data-k^="basket"] .lp-mt-load{bottom:70px;width:64%;transform:translateX(-50%)}
+.lp-mt-cartbox[data-k="cart-big"] .lp-mt-load{width:78%;height:70px;bottom:84px}
+.lp-mt-li{height:34px;width:auto;margin:0 -3px -9px;transform:rotate(var(--r,0deg));filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));animation:lp-mt-pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes lp-mt-pop{from{transform:translateY(-30px) scale(.3);opacity:0}}

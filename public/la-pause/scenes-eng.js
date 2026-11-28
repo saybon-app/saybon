@@ -9,6 +9,8 @@
   function cloud(x, y, s) { return '<g opacity=".85" transform="translate(' + x + " " + y + ") scale(" + s + ')"><ellipse cx="0" cy="0" rx="26" ry="9" fill="#fff"/><ellipse cx="-12" cy="-7" rx="13" ry="9" fill="#fff"/><ellipse cx="8" cy="-10" rx="15" ry="11" fill="#fff"/></g>'; }
 
   /* ---------------- the car ---------------- */
+  function MIR(svg) { return '<g transform="translate(406 0) scale(-1 1)">' + svg + "</g>"; }
+  var SEAT = '<path d="M186 150 L190 128 Q193 121 201 123 L205 150 Z" fill="#6b5a86"/><path d="M186 151 H224 Q228 151 228 154 H186 Z" fill="#54466d"/><circle cx="196" cy="121" r="6" fill="#f0c9a4"/>';
   LP.scenes.car = function (k) {
     var c = "#d6453d", body = "M50 200 L50 178 Q52 164 78 160 L140 154 L168 122 Q176 114 192 114 L262 114 Q276 114 286 128 L304 154 L340 160 Q356 166 356 186 L356 200 L324 200 A34 34 0 0 0 256 200 L144 200 A34 34 0 0 0 76 200 Z";
     function wheel(x) { return E(x, 200, 30, 30, "#22252e") + E(x, 200, 22, 22, k.r("#3b4050")) + E(x, 200, 13, 13, k.g("#cfd4de")) + E(x, 200, 4, 4, "#6b7080") + S("M" + x + " 188 V212 M" + (x - 12) + " 200 H" + (x + 12) + " M" + (x - 8.5) + " 191.5 L" + (x + 8.5) + " 208.5 M" + (x + 8.5) + " 191.5 L" + (x - 8.5) + " 208.5", "#8a90a0", 1.6); }
@@ -16,13 +18,13 @@
       bg: R(0, 0, 400, 300, 0, k.g("#bfe6f7")) + cloud(80, 50, 1) + cloud(320, 70, .8) + P("M0 190 Q60 140 130 180 Q200 120 280 175 Q350 140 400 170 V300 H0 Z", k.g("#8fc9a0")) + R(0, 228, 400, 72, 0, k.g("#6a6f7c")) + S("M0 262 H400", "#f6e7a4", 3).replace('stroke-linecap="round"', 'stroke-dasharray="26 18"'),
       parts: [
         { id: "wheels", svg: wheel(110) + wheel(290) },
-        { id: "body", svg: P(body, k.g(c)) + P("M168 122 L140 154 L304 154 L286 128 Q276 114 262 114 L192 114 Q176 114 168 122 Z", "none") + P("M60 178 Q60 168 80 166 L350 166 L350 172 L60 172 Z", "", 'fill="#fff" opacity=".18"') + S("M56 186 H74 M146 186 H254 M326 186 H350", dk(c, 0.3), 1.6) },
-        { id: "windows", svg: P("M150 150 L172 124 Q178 118 190 118 L262 118 Q272 118 279 128 L296 150 Z", k.g("#a9dcf0")) + P("M158 146 L176 126 L196 126 L184 146 Z", "", 'fill="#fff" opacity=".45"') + R(222, 116, 7, 36, 2, dk(c, 0.2)) },
+        { id: "body", svg: MIR(P(body, k.g(c)) + P("M168 122 L140 154 L304 154 L286 128 Q276 114 262 114 L192 114 Q176 114 168 122 Z", "none") + P("M60 178 Q60 168 80 166 L350 166 L350 172 L60 172 Z", "", 'fill="#fff" opacity=".18"') + S("M56 186 H74 M146 186 H254 M326 186 H350", dk(c, 0.3), 1.6)) },
+        { id: "windows", svg: SEAT + MIR(P("M150 150 L172 124 Q178 118 190 118 L262 118 Q272 118 279 128 L296 150 Z", k.g("#a9dcf0")) + P("M158 146 L176 126 L196 126 L184 146 Z", "", 'fill="#fff" opacity=".45"') + R(222, 116, 7, 36, 2, dk(c, 0.2))) },
         { id: "door", svg: R(152, 156, 70, 42, 7, k.g(lt(c, 0.06)), 'stroke="' + dk(c, 0.35) + '" stroke-width="2"') + R(198, 164, 16, 5, 2.5, "#e8eaf0") + R(158, 160, 40, 5, 2.5, "#fff", 'opacity=".25"') },
-        { id: "wheel", svg: E(256, 138, 14, 14, "none", 'stroke="#2a2e3a" stroke-width="3.4"') + S("M256 138 L246 146 M256 138 L266 146 M256 138 V124", "#2a2e3a", 3) + S("M268 144 L292 150", "#2a2e3a", 3) },
+        { id: "wheel", svg: S("M238 152 L218 141", "#2a2e3a", 3.2) + '<ellipse cx="214" cy="136" rx="3.6" ry="12.5" transform="rotate(-28 214 136)" fill="#2a2e3a"/><ellipse cx="214" cy="136" rx="1.6" ry="8" transform="rotate(-28 214 136)" fill="#5b6070"/>' },
         { id: "lights", svg: P("M336 164 Q352 164 354 176 Q340 178 332 172 Z", k.g("#ffe58a")) + P("M354 170 L388 156 L388 196 L354 182 Z", "", 'fill="#ffe98a" opacity=".5"') + R(50, 168, 10, 14, 3, k.g("#e02a3a")) },
         { id: "bumper", svg: R(338, 190, 26, 11, 5, k.g("#cfd4de")) + R(40, 190, 24, 11, 5, k.g("#cfd4de")) + R(344, 193, 14, 3, 1.5, "#fff", 'opacity=".6"') },
-        { id: "mirror", svg: P("M294 148 L310 142 Q316 144 314 150 L298 156 Z", k.g(dk(c, 0.1))) + P("M300 148 L310 145 L311 149 L301 152 Z", "#a9dcf0") }
+        { id: "mirror", svg: '<g transform="translate(-50 -2)">' + P("M294 148 L310 142 Q316 144 314 150 L298 156 Z", k.g(dk(c, 0.1))) + P("M300 148 L310 145 L311 149 L301 152 Z", "#a9dcf0") + '</g>' }
       ]
     };
   };

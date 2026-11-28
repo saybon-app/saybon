@@ -66,7 +66,7 @@
     var c = ensureCard();
     cardItem = item; c.fr.textContent = item.fr; c.en.textContent = item.en || "";
     c.root.classList.add("on"); keep();
-    playClip(item.audio);
+    return playClip(item.audio);
   }
   LP.say = showWord;
 

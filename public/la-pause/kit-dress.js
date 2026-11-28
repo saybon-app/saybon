@@ -1,14 +1,18 @@
 /* La Pause kit: the dressing room. Pick a person (36 to choose from), tap clothes, hear the word, see it go on.
-   No scores, no timers, no instructions. Clothes are fitted to every body from the measurements in people/meta.json. */
+   Every garment, hairstyle and accessory is DRAWN IN CODE and cut to the body's own outline, so it fits every body.
+   No scores, no timers, no instructions. */
 (function () {
   "use strict";
   var LP = window.LP, K = LP.kit, el = K.el, word = K.word, ENG = K.engines, A = "/assets/la-pause/";
-  var BM = null, IM = null, loading = null;
+  var BM = null, loading = null;
   function boot() {
-    return loading || (loading = Promise.all([
-      fetch(A + "people/meta.json?v=2").then(function (r) { return r.json(); }),
-      fetch(A + "items-meta.json?v=1").then(function (r) { return r.json(); })
-    ]).then(function (r) { BM = r[0]; IM = r[1]; }));
+    return loading || (loading = fetch(A + "people/meta.json?v=2").then(function (r) { return r.json(); }).then(function (r) { BM = r; ensureFilter(); }));
+  }
+  function ensureFilter() {
+    if (document.getElementById("lpDilate")) return;
+    var d = el("div"); d.id = "lpDilate"; d.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+    d.innerHTML = '<svg width="0" height="0"><filter id="lpDil" x="-5%" y="-5%" width="110%" height="110%"><feMorphology operator="dilate" radius="1.6"/><feGaussianBlur stdDeviation=".5"/></filter></svg>';
+    document.body.appendChild(d);
   }
 
   /* ---------- the people ---------- */
@@ -18,76 +22,216 @@
     { t: "Hommes", ids: ["m-slim-1", "m-slim-2", "m-slim-3", "m-slim-4", "m-avg-1", "m-avg-2", "m-avg-3", "m-avg-4", "m-full-1", "m-full-2", "m-full-3", "m-full-4"] },
     { t: "Seniors", ids: ["old-w-1", "old-w-2", "old-m-1", "old-m-2"] }
   ];
-  function isKid(id) { return /^kid/.test(id); }
-  function isWoman(id) { return /^(w-|kid-girl|old-w)/.test(id); }
 
-  /* ---------- the wardrobe: file, slot, the French word (new words go in vocab/shopping.json "wardrobe") ---------- */
-  var W = [
-    ["tee-yellow", "top", "le t-shirt", "the t-shirt"], ["tee-blue", "top", "le t-shirt", "the t-shirt"], ["tee-red", "top", "le t-shirt", "the t-shirt"], ["tee-green", "top", "le t-shirt", "the t-shirt"],
-    ["shirt-blue", "top", "la chemise", "the shirt"], ["shirt-white", "top", "la chemise", "the shirt"], ["blouse-pink", "top", "la chemise", "the shirt"], ["blouse-white", "top", "la chemise", "the shirt"],
-    ["sweater-cream", "top", "le pull", "the sweater"], ["sweater-navy", "top", "le pull", "the sweater"], ["hoodie-yellow", "top", "le pull", "the sweater"], ["hoodie-blue", "top", "le pull", "the sweater"],
-    ["skirt-pink", "bottom", "la jupe", "the skirt"], ["skirt-navy", "bottom", "la jupe", "the skirt"],
-    ["jeans-light", "bottom", "le jean", "the jeans"], ["jeans-dark", "bottom", "le jean", "the jeans"], ["pants-beige", "bottom", "le pantalon", "the trousers"], ["pants-black", "bottom", "le pantalon", "the trousers"],
-    ["shorts-khaki", "bottom", "le short", "the shorts"], ["shorts-blue", "bottom", "le short", "the shorts"],
-    ["dress-yellow", "dress", "la robe", "the dress"], ["dress-pink", "dress", "la robe", "the dress"], ["dress-purple", "dress", "la robe", "the dress"], ["dress-green", "dress", "la robe", "the dress"],
-    ["jacket-denim", "outer", "la veste", "the jacket"], ["jacket-brown", "outer", "la veste", "the jacket"], ["coat-camel", "outer", "le manteau", "the coat"], ["raincoat-yellow", "outer", "l'imperméable", "the raincoat"],
-    ["shoes-white", "shoes", "les baskets", "the trainers"], ["shoes-blue", "shoes", "les baskets", "the trainers"], ["shoes-red", "shoes", "les baskets", "the trainers"], ["shoes-green", "shoes", "les baskets", "the trainers"],
-    ["boots-brown", "shoes", "les bottes", "the boots"], ["boots-black", "shoes", "les bottes", "the boots"], ["sandals-brown", "shoes", "les sandales", "the sandals"], ["sandals-pink", "shoes", "les sandales", "the sandals"],
-    ["heels-black", "shoes", "les chaussures", "the shoes"], ["heels-red", "shoes", "les chaussures", "the shoes"], ["maryjane-black", "shoes", "les chaussures", "the shoes"], ["oxford-black", "shoes", "les chaussures", "the shoes"],
-    ["hat-straw", "hat", "le chapeau", "the hat"], ["hat-brown", "hat", "le chapeau", "the hat"], ["cap-blue", "hat", "la casquette", "the cap"], ["cap-red", "hat", "la casquette", "the cap"],
-    ["beret-yellow", "hat", "le béret", "the beret"], ["beanie-red", "hat", "le bonnet", "the beanie"], ["beanie-blue", "hat", "le bonnet", "the beanie"],
-    ["scarf-red", "scarf", "l'écharpe", "the scarf"], ["scarf-plaid", "scarf", "l'écharpe", "the scarf"], ["scarf-yellow", "scarf", "l'écharpe", "the scarf"],
-    ["glasses", "glasses", "les lunettes", "the glasses"], ["sunglasses", "glasses", "les lunettes de soleil", "the sunglasses"],
-    ["belt-brown", "belt", "la ceinture", "the belt"], ["belt-black", "belt", "la ceinture", "the belt"], ["tie-blue", "tie", "la cravate", "the tie"], ["tie-red", "tie", "la cravate", "the tie"],
-    ["bag-cream", "bag", "le sac", "the bag"], ["bag-red", "bag", "le sac", "the bag"], ["pack-blue", "bag", "le sac à dos", "the backpack"], ["pack-pink", "bag", "le sac à dos", "the backpack"]
-  ].map(function (r) { return { f: r[0], slot: r[1], fr: r[2], en: r[3] }; });
-  var HAIR = ["short-black", "short-brown", "short-blonde", "short-red", "short-grey", "long-black", "long-brown", "long-blonde", "curly-black", "curly-brown", "curly-red", "afro-black", "afro-brown", "afro-blonde", "afro-red", "braids-black", "braids-brown", "braids-blonde", "braids-red", "pony-black", "pony-brown", "pony-blonde", "pony-red", "bun-black", "bun-brown", "bun-blonde", "bun-red", "bun-grey", "short-grey2"];
-  var Z = { bottom: 2, top: 3, dress: 3, shoes: 4, belt: 5, tie: 5, outer: 6, scarf: 7, bag: 8, glasses: 9, hair: 10, hat: 11 };
+  /* ---------- colours ---------- */
+  var C = { red: "#e0453d", blue: "#3f7fd4", yellow: "#f2c83a", green: "#3fa35a", pink: "#ee7fae", white: "#f6f4ef", navy: "#27386b", black: "#2f3038", purple: "#8e5bc4", orange: "#f08a2a",
+    brown: "#8b5a3a", khaki: "#c4b07a", denim: "#4a78b5", denimdark: "#2f4a78", camel: "#c8955a", cream: "#efe2c4", grey: "#9aa0aa", teal: "#2aa4a0", lilac: "#b99be0" };
+  var HAIRC = { black: "#1d1a1e", brown: "#5a3a26", blonde: "#e2bf6a", red: "#b5472a", grey: "#cfd2d8", white: "#ece9e6", pink: "#e977ad", blue: "#3f6fd0" };
+
+  /* ---------- the wardrobe: type, slot, French word, colours ---------- */
+  var T = {
+    tee:      { slot: "top",    fr: "le t-shirt",   en: "the t-shirt", col: ["yellow", "blue", "red", "green", "pink", "white", "orange", "purple"] },
+    shirt:    { slot: "top",    fr: "la chemise",   en: "the shirt",   col: ["white", "blue", "pink", "yellow", "green", "red"] },
+    sweater:  { slot: "top",    fr: "le pull",      en: "the sweater", col: ["cream", "navy", "red", "green", "grey", "purple"] },
+    hoodie:   { slot: "top",    fr: "le pull",      en: "the sweater", col: ["yellow", "blue", "pink", "grey", "black", "green"] },
+    jeans:    { slot: "bottom", fr: "le jean",      en: "the jeans",   col: ["denim", "denimdark", "black", "white"] },
+    pants:    { slot: "bottom", fr: "le pantalon",  en: "the trousers", col: ["khaki", "black", "navy", "brown", "grey"] },
+    shorts:   { slot: "bottom", fr: "le short",     en: "the shorts",  col: ["khaki", "denim", "red", "green", "navy"] },
+    skirt:    { slot: "bottom", fr: "la jupe",      en: "the skirt",   col: ["pink", "navy", "red", "purple", "yellow", "denim"] },
+    dress:    { slot: "dress",  fr: "la robe",      en: "the dress",   col: ["yellow", "pink", "purple", "green", "red", "blue", "white", "teal"] },
+    jacket:   { slot: "outer",  fr: "la veste",     en: "the jacket",  col: ["denim", "brown", "black", "red", "green"] },
+    coat:     { slot: "outer",  fr: "le manteau",   en: "the coat",    col: ["camel", "navy", "black", "red", "grey"] },
+    raincoat: { slot: "outer",  fr: "l'imperméable", en: "the raincoat", col: ["yellow", "red", "blue", "green"] },
+    sneakers: { slot: "shoes",  fr: "les baskets",  en: "the trainers", col: ["white", "blue", "red", "green", "pink", "black"] },
+    boots:    { slot: "shoes",  fr: "les bottes",   en: "the boots",   col: ["brown", "black", "red", "yellow"] },
+    sandals:  { slot: "shoes",  fr: "les sandales", en: "the sandals", col: ["brown", "pink", "white", "blue"] },
+    shoes:    { slot: "shoes",  fr: "les chaussures", en: "the shoes", col: ["black", "red", "brown", "navy"] },
+    hat:      { slot: "hat",    fr: "le chapeau",   en: "the hat",     col: ["cream", "brown", "pink", "black"] },
+    cap:      { slot: "hat",    fr: "la casquette", en: "the cap",     col: ["blue", "red", "black", "green"] },
+    beanie:   { slot: "hat",    fr: "le bonnet",    en: "the beanie",  col: ["red", "blue", "yellow", "grey", "pink"] },
+    beret:    { slot: "hat",    fr: "le béret",     en: "the beret",   col: ["red", "black", "navy", "yellow"] },
+    scarf:    { slot: "scarf",  fr: "l'écharpe",    en: "the scarf",   col: ["red", "yellow", "blue", "green", "purple"] },
+    glasses:  { slot: "glasses", fr: "les lunettes", en: "the glasses", col: ["black", "red", "brown", "blue"] },
+    sunglasses: { slot: "glasses", fr: "les lunettes de soleil", en: "the sunglasses", col: ["black", "brown"] },
+    belt:     { slot: "belt",   fr: "la ceinture",  en: "the belt",    col: ["brown", "black", "red"] },
+    tie:      { slot: "tie",    fr: "la cravate",   en: "the tie",     col: ["blue", "red", "green", "purple", "yellow"] },
+    bag:      { slot: "bag",    fr: "le sac",       en: "the bag",     col: ["red", "cream", "black", "pink", "brown"] },
+    backpack: { slot: "bag",    fr: "le sac à dos", en: "the backpack", col: ["blue", "pink", "green", "orange", "black"] }
+  };
+  var STYLES = ["short", "long", "curly", "afro", "braids", "pony", "bun", "bob"];
+  var HCOL = ["black", "brown", "blonde", "red", "grey", "pink", "blue"];
+  var WARD = []; Object.keys(T).forEach(function (t) { T[t].col.forEach(function (c) { WARD.push({ id: t + ":" + c, type: t, color: c, slot: T[t].slot, fr: T[t].fr, en: T[t].en }); }); });
   var TABS = [
-    { id: "top", ic: "tee-red", slots: ["top"] }, { id: "bottom", ic: "jeans-dark", slots: ["bottom"] }, { id: "dress", ic: "dress-pink", slots: ["dress"] },
-    { id: "outer", ic: "coat-camel", slots: ["outer"] }, { id: "shoes", ic: "shoes-blue", slots: ["shoes"] }, { id: "hat", ic: "hat-straw", slots: ["hat"] },
-    { id: "acc", ic: "scarf-red", slots: ["scarf", "glasses", "belt", "tie", "bag"] }, { id: "hair", ic: "hair:curly-brown", slots: ["hair"] }
+    { id: "top", ic: "tee:red", slots: ["top"] }, { id: "bottom", ic: "jeans:denim", slots: ["bottom"] }, { id: "dress", ic: "dress:pink", slots: ["dress"] },
+    { id: "outer", ic: "coat:camel", slots: ["outer"] }, { id: "shoes", ic: "sneakers:blue", slots: ["shoes"] }, { id: "hat", ic: "hat:cream", slots: ["hat"] },
+    { id: "acc", ic: "scarf:red", slots: ["scarf", "glasses", "belt", "tie", "bag"] }, { id: "hair", ic: "hair:curly:brown", slots: ["hair"] }
   ];
+  var Z = { bottom: 2, top: 3, dress: 3, shoes: 4, belt: 5, tie: 5, outer: 6, scarf: 7, bag: 8, glasses: 9, hair: 10, hat: 11 };
 
-  /* ---------- fitting: returns the box (in the body's own pixels) for a garment on a body ---------- */
-  function fit(slot, f, b, it) {
-    var h = b.h, iw = it[0], ih = it[1], asp = ih / iw, w, t, x, hh, hs = (b.headW + b.neckY * .95) / 2;
-    function ctr(wv) { return b.cx - wv / 2; }
-    if (slot === "top") { w = b.chestW * 1.2; t = b.shY - h * .035; hh = w * asp; }
-    else if (slot === "outer") { w = b.chestW * 1.36; t = b.shY - h * .04; hh = w * asp; }
-    else if (slot === "dress") { w = b.chestW * 1.34; t = b.shY - h * .03; hh = b.kneeY + h * .05 - t; }
-    else if (slot === "bottom") {
-      if (/^skirt/.test(f)) { w = b.hipW * 1.18; t = b.hipY - h * .09; hh = w * asp * .92; }
-      else if (/^shorts/.test(f)) { w = b.hipW * 1.1; t = b.hipY - h * .095; hh = w * asp; }
-      else { w = b.hipW * 1.08; t = b.hipY - h * .1; hh = h * .965 - t; }
-    }
-    else if (slot === "shoes") { w = b.hipW * .78; hh = w * asp; t = h * 1.002 - hh; }
-    else if (slot === "hat") { w = hs * 1.22; hh = w * asp; t = h * .13 - hh; }
-    else if (slot === "hair") { w = hs * 1.4; hh = w * asp; t = -h * .074; }
-    else if (slot === "scarf") { w = b.chestW * .72; hh = w * asp; t = b.neckY - h * .012; }
-    else if (slot === "glasses") { w = b.headW * .82; hh = w * asp; t = h * .066; }
-    else if (slot === "belt") { w = b.hipW * .8; hh = w * asp; t = b.hipY - h * .105; }
-    else if (slot === "tie") { w = b.chestW * .22; hh = w * asp; t = b.neckY + h * .02; }
-    else if (slot === "bag") { w = b.hipW * .46; hh = w * asp; t = b.hipY - h * .02; x = b.cx + b.hipW * .36; return { l: x, t: t, w: w, h: hh }; }
-    return { l: ctr(w), t: t, w: w, h: hh };
+  function shade(hex, k) { /* k>0 lighter, k<0 darker */
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, f = function (v) { return Math.max(0, Math.min(255, Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)))); };
+    return "#" + ((1 << 24) + (f(r) << 16) + (f(g) << 8) + f(b)).toString(16).slice(1);
   }
+  function cloth(hex) { return "linear-gradient(90deg,rgba(0,0,0,.2) 0%,rgba(255,255,255,.14) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.18) 100%)," + "linear-gradient(180deg," + shade(hex, .1) + "," + hex + " 55%," + shade(hex, -.12) + ")"; }
 
-  /* ---------- an avatar: body + layers. Used here and by the world scenes ---------- */
+  /* ---------- an avatar: the body, then every garment cut to the body's own outline ---------- */
   function avatar(bodyId, state, H) {
-    var b = BM[bodyId], S = H / b.h, root = el("div", "lp-av"), i, g;
-    root.style.width = Math.round(b.w * S) + "px"; root.style.height = Math.round(H) + "px";
-    var img = el("img", "lp-av-body"); img.src = A + "people/" + bodyId + ".webp"; img.alt = ""; img.draggable = false; root.appendChild(img);
-    function layer(kind, file, slot) {
-      var it = (kind === "hair" ? IM.hair : IM.clothes)[file]; if (!it) return;
-      var p = fit(slot, file, b, it), n = el("img", "lp-av-l"); n.src = A + (kind === "hair" ? "hair/" : "clothes/") + file + ".webp"; n.alt = ""; n.draggable = false;
-      n.style.cssText = "left:" + (p.l * S).toFixed(1) + "px;top:" + (p.t * S).toFixed(1) + "px;width:" + (p.w * S).toFixed(1) + "px;height:" + (p.h * S).toFixed(1) + "px;z-index:" + Z[slot];
-      n.dataset.slot = slot; root.appendChild(n); return n;
+    var b = BM[bodyId], S = H / b.h, root = el("div", "lp-av"), W = b.w, h = b.h, cx = b.cx, url = "url(" + A + "people/" + bodyId + ".webp)";
+    var kid = /^kid/.test(bodyId), nw = Math.max(b.chestW * .2, b.headW * .2);
+    root.style.width = Math.round(W * S) + "px"; root.style.height = Math.round(H) + "px"; root.style.overflow = "visible";
+    var img = el("img", "lp-av-body"); img.src = A + "people/" + bodyId + ".webp"; img.alt = ""; img.draggable = false; img.style.zIndex = 1; root.appendChild(img);
+    function n(v) { return (v * S).toFixed(1); }
+    function P(pts) { return "M" + pts.map(function (p) { return n(p[0]) + " " + n(p[1]); }).join(" L") + " Z"; }
+    /* a coloured layer, cut to the body outline and to a region; dilated a hair so skin never peeks out */
+    function masked(z, color, region, extra) {
+      var wrap = el("div", "lp-av-l"), d = el("div");
+      wrap.style.cssText = "position:absolute;inset:0;z-index:" + z + ";filter:url(#lpDil);pointer-events:none";
+      d.style.cssText = "position:absolute;inset:0;background:" + (extra && extra.bg || cloth(color)) + ";-webkit-mask:" + url + " 0 0/100% 100% no-repeat;mask:" + url + " 0 0/100% 100% no-repeat;clip-path:path('" + region + "')";
+      wrap.appendChild(d); root.appendChild(wrap); return wrap;
     }
-    root._set = function (st) { root.querySelectorAll(".lp-av-l").forEach(function (n) { n.remove(); }); Object.keys(st).forEach(function (s) { if (!st[s]) return; if (s === "hair") layer("hair", st[s], "hair"); else layer("c", st[s], s); }); };
-    root._set(state || {});
-    return root;
+    function svg(z, inner, cls) {
+      var s = el("div", "lp-av-l" + (cls ? " " + cls : "")); s.style.cssText = "position:absolute;inset:0;z-index:" + z + ";pointer-events:none";
+      s.innerHTML = '<svg viewBox="0 0 ' + W + " " + h + '" width="100%" height="100%" style="overflow:visible">' + inner + "</svg>"; root.appendChild(s); return s;
+    }
+    var yTop = b.neckY + (b.shY - b.neckY) * .2, hipHalf = Math.max(b.chestW, b.hipW) * .56, chHalf = b.chestW * .56;
+    /* top / outer: shoulders and sleeves follow the arms, the body follows the torso */
+    function upper(z, color, sleeveY, hemY, o) {
+      o = o || {}; var ND = o.nd != null ? o.nd : h * .014, d = "";
+      d = "M0 " + n(yTop) + " L" + n(cx - nw) + " " + n(yTop) + (o.v ? " L" + n(cx) + " " + n(yTop + ND) + " L" + n(cx + nw) + " " + n(yTop)
+        : " Q" + n(cx - nw) + " " + n(yTop + ND) + " " + n(cx) + " " + n(yTop + ND) + " Q" + n(cx + nw) + " " + n(yTop + ND) + " " + n(cx + nw) + " " + n(yTop)) +
+        " L" + n(W) + " " + n(yTop) + " L" + n(W) + " " + n(sleeveY) + " L" + n(cx + hipHalf) + " " + n(sleeveY) + " L" + n(cx + hipHalf) + " " + n(hemY) + " L" + n(cx - hipHalf) + " " + n(hemY) + " L" + n(cx - hipHalf) + " " + n(sleeveY) + " L0 " + n(sleeveY) + " Z";
+      return masked(z, color, d);
+    }
+    /* the back of the collar, seen behind the neck */
+    function backCollar(color, wide) { svg(0, '<ellipse cx="' + cx + '" cy="' + (yTop - h * .004) + '" rx="' + (nw * 1.35 * (wide || 1)) + '" ry="' + (h * .018) + '" fill="' + shade(color, -.28) + '"/>'); }
+    function band(z, color, y0, y1, x0, x1) { return masked(z, color, "M" + n(x0) + " " + n(y0) + " H" + n(x1) + " V" + n(y1) + " H" + n(x0) + " Z", { bg: "linear-gradient(180deg," + shade(color, -.12) + "," + shade(color, -.22) + ")" }); }
+
+    var G = {};
+    G.tee = function (c) { var hem = b.hipY + h * .012, s = b.shY + h * .07; upper(Z.top, c, s, hem); backCollar(c);
+      svg(Z.top + .1, '<path d="M' + (cx - nw * 1.08) + " " + yTop + " Q" + cx + " " + (yTop + h * .05) + " " + (cx + nw * 1.08) + " " + yTop + '" fill="none" stroke="' + shade(c, -.3) + '" stroke-width="' + (h * .008) + '" stroke-linecap="round"/>'); };
+    G.shirt = function (c) { var hem = b.hipY + h * .03, s = b.hipY + h * .025; upper(Z.top, c, s, hem, { v: 1, nd: h * .04 }); backCollar(c, 1.2);
+      var dk = shade(c, -.3);
+      svg(Z.top + .1, '<path d="M' + (cx - nw * 1.4) + " " + (yTop - h * .006) + " L" + cx + " " + (yTop + h * .05) + " L" + (cx + nw * 1.4) + " " + (yTop - h * .006) + " L" + (cx + nw * .9) + " " + (yTop + h * .028) + " L" + cx + " " + (yTop + h * .06) + " L" + (cx - nw * .9) + " " + (yTop + h * .028) + ' Z" fill="' + shade(c, .15) + '" stroke="' + dk + '" stroke-width="' + h * .004 + '"/><path d="M' + cx + " " + (yTop + h * .06) + " V" + hem + '" stroke="' + dk + '" stroke-width="' + h * .004 + '"/>' +
+        [0, 1, 2, 3, 4].map(function (i) { return '<circle cx="' + cx + '" cy="' + (yTop + h * .09 + i * (hem - yTop - h * .11) / 4.6) + '" r="' + h * .006 + '" fill="' + shade(c, .5) + '"/>'; }).join("")); };
+    G.sweater = function (c) { var hem = b.hipY + h * .04, s = b.hipY + h * .025; upper(Z.top, c, s, hem); backCollar(c, 1.1);
+      band(Z.top + .1, c, hem - h * .028, hem, cx - hipHalf, cx + hipHalf); band(Z.top + .1, c, s - h * .028, s, 0, cx - hipHalf); band(Z.top + .1, c, s - h * .028, s, cx + hipHalf, W);
+      svg(Z.top + .1, '<path d="M' + (cx - nw * 1.2) + " " + (yTop - h * .004) + " Q" + cx + " " + (yTop + h * .055) + " " + (cx + nw * 1.2) + " " + (yTop - h * .004) + '" fill="none" stroke="' + shade(c, -.25) + '" stroke-width="' + (h * .013) + '" stroke-linecap="round"/>'); };
+    G.hoodie = function (c) { var hem = b.hipY + h * .05, s = b.hipY + h * .025; upper(Z.top, c, s, hem, { nd: h * .03 });
+      svg(0, '<path d="M' + (cx - nw * 2.3) + " " + (yTop + h * .01) + " Q" + (cx - nw * 2.2) + " " + (yTop - h * .075) + " " + cx + " " + (yTop - h * .08) + " Q" + (cx + nw * 2.2) + " " + (yTop - h * .075) + " " + (cx + nw * 2.3) + " " + (yTop + h * .01) + ' Z" fill="' + shade(c, -.25) + '"/>');
+      band(Z.top + .1, c, hem - h * .028, hem, cx - hipHalf, cx + hipHalf); band(Z.top + .1, c, s - h * .026, s, 0, cx - hipHalf); band(Z.top + .1, c, s - h * .026, s, cx + hipHalf, W);
+      var pk = shade(c, -.18);
+      svg(Z.top + .1, '<path d="M' + (cx - nw * 1.2) + " " + yTop + " Q" + cx + " " + (yTop + h * .05) + " " + (cx + nw * 1.2) + " " + yTop + '" fill="none" stroke="' + shade(c, -.3) + '" stroke-width="' + h * .012 + '" stroke-linecap="round"/><path d="M' + (cx - nw * .5) + " " + (yTop + h * .035) + " v" + h * .06 + " M" + (cx + nw * .5) + " " + (yTop + h * .035) + " v" + h * .06 + '" stroke="' + shade(c, .55) + '" stroke-width="' + h * .006 + '" stroke-linecap="round"/><path d="M' + (cx - hipHalf * .62) + " " + (hem - h * .09) + " H" + (cx + hipHalf * .62) + " L" + (cx + hipHalf * .72) + " " + (hem - h * .035) + " H" + (cx - hipHalf * .72) + ' Z" fill="' + pk + '" opacity=".75"/>'); };
+    function lower(z, color, y0, y1, o) {
+      o = o || {}; var hw = b.hipW * .56, nr = b.hipW * .47, ys = Math.min(y1, b.hipY + (b.kneeY - b.hipY) * .6);
+      masked(z, color, "M" + n(cx - nr) + " " + n(y0) + " H" + n(cx + nr) + " V" + n(ys) + " H" + n(cx + nr) + " V" + n(y1) + " H" + n(cx - nr) + " V" + n(ys) + " H" + n(cx - nr) + " Z");
+    }
+    G.jeans = function (c) { var y0 = b.hipY - h * .075, y1 = h * .955; lower(Z.bottom, c, y0, y1); band(Z.bottom + .1, c, y0, y0 + h * .02, cx - b.hipW * .56, cx + b.hipW * .56);
+      var dk = shade(c, -.3); svg(Z.bottom + .1, '<path d="M' + cx + " " + (y0 + h * .02) + " V" + (b.hipY + h * .03) + '" stroke="' + dk + '" stroke-width="' + h * .004 + '"/><path d="M' + (cx - b.hipW * .4) + " " + (y0 + h * .028) + " q" + b.hipW * .1 + " " + h * .03 + " " + b.hipW * .18 + " 0" + '" fill="none" stroke="' + shade(c, .3) + '" stroke-width="' + h * .004 + '"/>'); };
+    G.pants = function (c) { var y0 = b.hipY - h * .075, y1 = h * .955; lower(Z.bottom, c, y0, y1); band(Z.bottom + .1, c, y0, y0 + h * .018, cx - b.hipW * .56, cx + b.hipW * .56);
+      svg(Z.bottom + .1, '<path d="M' + cx + " " + (y0 + h * .018) + " V" + (b.hipY + h * .04) + '" stroke="' + shade(c, -.3) + '" stroke-width="' + h * .004 + '"/>'); };
+    G.shorts = function (c) { var y0 = b.hipY - h * .075, y1 = b.kneeY - h * .045; lower(Z.bottom, c, y0, y1); band(Z.bottom + .1, c, y0, y0 + h * .018, cx - b.hipW * .56, cx + b.hipW * .56); band(Z.bottom + .1, c, y1 - h * .016, y1, cx - b.hipW * .56, cx + b.hipW * .56); };
+    function skirtPath(c, z, y0, y1, flare, pleats) {
+      var hw0 = b.hipW * .54, hw1 = b.hipW * flare, wav = h * .012, d = "M" + (cx - hw0) + " " + y0 + " L" + (cx + hw0) + " " + y0 + " L" + (cx + hw1) + " " + y1, i, k = 6;
+      for (i = 1; i <= k; i++) d += " Q" + (cx + hw1 - (2 * hw1) * (i - .5) / k) + " " + (y1 + (i % 2 ? wav : -wav * .2)) + " " + (cx + hw1 - (2 * hw1) * i / k) + " " + y1;
+      d += " Z"; var ln = "";
+      if (pleats) for (i = 1; i < 7; i++) ln += '<path d="M' + (cx - hw0 + 2 * hw0 * i / 7) + " " + y0 + " L" + (cx - hw1 + 2 * hw1 * i / 7) + " " + y1 + '" stroke="' + shade(c, -.2) + '" stroke-width="' + h * .0035 + '" opacity=".7"/>';
+      return '<path d="' + d + '" fill="url(#lpg' + z + ')"/>' + ln + '<rect x="' + (cx - hw0) + '" y="' + y0 + '" width="' + 2 * hw0 + '" height="' + h * .016 + '" fill="' + shade(c, -.2) + '"/>';
+    }
+    function skirt(z, c, y0, y1, flare, pleats) {
+      var id = "lpg" + z + Math.floor(Math.random() * 1e6);
+      svg(z, '<defs><linearGradient id="' + id + '" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="' + shade(c, -.2) + '"/><stop offset=".35" stop-color="' + shade(c, .12) + '"/><stop offset="1" stop-color="' + shade(c, -.16) + '"/></linearGradient></defs>' + skirtPath(c, "", y0, y1, flare, pleats).replace("url(#lpg)", "url(#" + id + ")"));
+    }
+    G.skirt = function (c) { skirt(Z.bottom, c, b.hipY - h * .075, b.kneeY - h * .02, .78, true); };
+    G.dress = function (c) {
+      var s = b.shY + h * .05, hemB = b.hipY - h * .02;
+      var d = "M0 " + n(yTop) + " L" + n(cx - nw) + " " + n(yTop) + " Q" + n(cx - nw) + " " + n(yTop + h * .03) + " " + n(cx) + " " + n(yTop + h * .03) + " Q" + n(cx + nw) + " " + n(yTop + h * .03) + " " + n(cx + nw) + " " + n(yTop) + " L" + n(W) + " " + n(yTop) + " L" + n(W) + " " + n(s) + " L" + n(cx + hipHalf) + " " + n(s) + " L" + n(cx + hipHalf) + " " + n(hemB) + " L" + n(cx - hipHalf) + " " + n(hemB) + " L" + n(cx - hipHalf) + " " + n(s) + " L0 " + n(s) + " Z";
+      masked(Z.dress, c, d); backCollar(c);
+      skirt(Z.dress, c, hemB - h * .01, b.kneeY + h * .03, .86, false);
+      svg(Z.dress + .1, '<rect x="' + (cx - hipHalf) + '" y="' + (hemB - h * .02) + '" width="' + 2 * hipHalf + '" height="' + h * .022 + '" fill="' + shade(c, -.25) + '"/>'); };
+    function openFront(c, hem, buttons, dark) {
+      var dk = shade(c, -.32);
+      svg(Z.outer + .1, '<path d="M' + cx + " " + (yTop + h * .035) + " V" + hem + '" stroke="' + dk + '" stroke-width="' + h * .006 + '"/>' + (buttons ? [0, 1, 2, 3].map(function (i) { return '<circle cx="' + (cx + b.chestW * .08) + '" cy="' + (yTop + h * .1 + i * (hem - yTop - h * .14) / 3.6) + '" r="' + h * .007 + '" fill="' + shade(c, .6) + '"/>'; }).join("") : "") +
+        '<path d="M' + (cx - nw * 1.9) + " " + (yTop - h * .006) + " L" + cx + " " + (yTop + h * .06) + " L" + (cx + nw * 1.9) + " " + (yTop - h * .006) + " L" + (cx + nw * 1.2) + " " + (yTop + h * .03) + " L" + cx + " " + (yTop + h * .075) + " L" + (cx - nw * 1.2) + " " + (yTop + h * .03) + ' Z" fill="' + shade(c, .1) + '" stroke="' + dk + '" stroke-width="' + h * .004 + '"/>'); }
+    G.jacket = function (c) { var hem = b.hipY + h * .045, s = b.hipY + h * .03; upper(Z.outer, c, s, hem, { v: 1, nd: h * .05 }); backCollar(c, 1.3); band(Z.outer + .1, c, hem - h * .02, hem, cx - hipHalf, cx + hipHalf); openFront(c, hem, false); };
+    G.coat = function (c) { var hem = b.kneeY - h * .01, s = b.hipY + h * .03; upper(Z.outer, c, s, hem, { v: 1, nd: h * .05 }); backCollar(c, 1.3); openFront(c, hem, true); };
+    G.raincoat = function (c) { var hem = b.kneeY + h * .01, s = b.hipY + h * .03; upper(Z.outer, c, s, hem, { nd: h * .03 });
+      svg(0, '<path d="M' + (cx - nw * 2.4) + " " + (yTop + h * .01) + " Q" + (cx - nw * 2.3) + " " + (yTop - h * .08) + " " + cx + " " + (yTop - h * .085) + " Q" + (cx + nw * 2.3) + " " + (yTop - h * .08) + " " + (cx + nw * 2.4) + " " + (yTop + h * .01) + ' Z" fill="' + shade(c, -.25) + '"/>'); openFront(c, hem, true); };
+    /* shoes follow the feet */
+    G.sneakers = function (c) { masked(Z.shoes, c, "M0 " + n(h * .952) + " H" + n(W) + " V" + n(h + 4) + " H0 Z"); band(Z.shoes + .1, "#f2f2f2", h * .985, h + 4, 0, W); };
+    G.boots = function (c) { masked(Z.shoes, c, "M0 " + n(h * .8) + " H" + n(W) + " V" + n(h + 4) + " H0 Z"); band(Z.shoes + .1, c, h * .795, h * .815, 0, W); band(Z.shoes + .1, "#2b2b2b", h * .985, h + 4, 0, W); };
+    G.sandals = function (c) { masked(Z.shoes, c, "M0 " + n(h * .975) + " H" + n(W) + " V" + n(h + 4) + " H0 Z"); svg(Z.shoes + .1, [-1, 1].map(function (sd) { return '<path d="M' + (cx + sd * b.hipW * .3 - 8) + " " + h * .955 + " h16" + '" stroke="' + c + '" stroke-width="' + h * .012 + '" stroke-linecap="round"/>'; }).join("")); };
+    G.shoes = function (c) { masked(Z.shoes, c, "M0 " + n(h * .958) + " H" + n(W) + " V" + n(h + 4) + " H0 Z"); band(Z.shoes + .1, "#1f1f1f", h * .99, h + 4, 0, W); };
+    /* head gear: placed from the head measurements */
+    var hr = b.headW / 2, hy = b.neckY * .5, ht = 0;
+    G.hat = function (c) { svg(Z.hat, '<ellipse cx="' + cx + '" cy="' + (b.neckY * .24) + '" rx="' + hr * 1.55 + '" ry="' + hr * .3 + '" fill="' + shade(c, -.1) + '"/><path d="M' + (cx - hr * .82) + " " + (b.neckY * .25) + " Q" + (cx - hr * .8) + " " + (-b.neckY * .22) + " " + cx + " " + (-b.neckY * .22) + " Q" + (cx + hr * .8) + " " + (-b.neckY * .22) + " " + (cx + hr * .82) + " " + (b.neckY * .25) + ' Z" fill="' + c + '"/><rect x="' + (cx - hr * .83) + '" y="' + (b.neckY * .12) + '" width="' + hr * 1.66 + '" height="' + b.neckY * .1 + '" fill="' + shade(c, -.35) + '"/>'); };
+    G.cap = function (c) { svg(Z.hat, '<path d="M' + (cx - hr * 1.02) + " " + (b.neckY * .3) + " Q" + (cx - hr * 1.0) + " " + (-b.neckY * .16) + " " + cx + " " + (-b.neckY * .18) + " Q" + (cx + hr * 1.0) + " " + (-b.neckY * .16) + " " + (cx + hr * 1.02) + " " + (b.neckY * .3) + ' Z" fill="' + c + '"/><path d="M' + (cx - hr * 1.0) + " " + (b.neckY * .28) + " Q" + (cx - hr * 1.7) + " " + (b.neckY * .3) + " " + (cx - hr * 1.5) + " " + (b.neckY * .38) + " Q" + (cx - hr * .8) + " " + (b.neckY * .33) + " " + (cx + hr * .2) + " " + (b.neckY * .33) + ' Z" fill="' + shade(c, -.25) + '"/><circle cx="' + cx + '" cy="' + (-b.neckY * .17) + '" r="' + hr * .08 + '" fill="' + shade(c, -.35) + '"/>'); };
+    G.beanie = function (c) { svg(Z.hat, '<path d="M' + (cx - hr * 1.0) + " " + (b.neckY * .3) + " Q" + (cx - hr * 1.05) + " " + (-b.neckY * .3) + " " + cx + " " + (-b.neckY * .3) + " Q" + (cx + hr * 1.05) + " " + (-b.neckY * .3) + " " + (cx + hr * 1.0) + " " + (b.neckY * .3) + ' Z" fill="' + c + '"/><rect x="' + (cx - hr * 1.04) + '" y="' + (b.neckY * .18) + '" width="' + hr * 2.08 + '" height="' + b.neckY * .15 + '" rx="' + b.neckY * .06 + '" fill="' + shade(c, -.2) + '"/><circle cx="' + cx + '" cy="' + (-b.neckY * .33) + '" r="' + hr * .2 + '" fill="' + shade(c, .25) + '"/>'); };
+    G.beret = function (c) { svg(Z.hat, '<ellipse cx="' + (cx + hr * .12) + '" cy="' + (b.neckY * .1) + '" rx="' + hr * 1.28 + '" ry="' + b.neckY * .24 + '" fill="' + c + '" transform="rotate(-6 ' + cx + " " + b.neckY * .1 + ')"/><rect x="' + (cx - hr * .5) + '" y="' + (-b.neckY * .17) + '" width="' + hr * .2 + '" height="' + b.neckY * .1 + '" rx="2" fill="' + shade(c, -.3) + '"/>'); };
+    G.glasses = function (c) { var ey = b.neckY * .6, dx = b.headW * .22, r = b.headW * .15; svg(Z.glasses, '<g fill="rgba(200,230,255,.25)" stroke="' + c + '" stroke-width="' + b.headW * .035 + '"><circle cx="' + (cx - dx) + '" cy="' + ey + '" r="' + r + '"/><circle cx="' + (cx + dx) + '" cy="' + ey + '" r="' + r + '"/><path d="M' + (cx - dx + r) + " " + ey + " H" + (cx + dx - r) + '" fill="none"/><path d="M' + (cx - dx - r) + " " + ey + " L" + (cx - hr * 1.0) + " " + (ey - 2) + " M" + (cx + dx + r) + " " + ey + " L" + (cx + hr * 1.0) + " " + (ey - 2) + '" fill="none"/></g>'); };
+    G.sunglasses = function (c) { var ey = b.neckY * .6, dx = b.headW * .22, r = b.headW * .16; svg(Z.glasses, '<g fill="' + (c === C.black ? "#1b1b22" : "#4a3020") + '" stroke="' + c + '" stroke-width="' + b.headW * .03 + '"><rect x="' + (cx - dx - r) + '" y="' + (ey - r * .8) + '" width="' + r * 2 + '" height="' + r * 1.6 + '" rx="' + r * .5 + '"/><rect x="' + (cx + dx - r) + '" y="' + (ey - r * .8) + '" width="' + r * 2 + '" height="' + r * 1.6 + '" rx="' + r * .5 + '"/><path d="M' + (cx - dx + r) + " " + ey + " H" + (cx + dx - r) + '" fill="none"/></g>'); };
+    G.scarf = function (c) { var y = yTop - h * .004; svg(Z.scarf, '<path d="M' + (cx - nw * 2) + " " + (y - h * .01) + " Q" + cx + " " + (y + h * .075) + " " + (cx + nw * 2) + " " + (y - h * .01) + " L" + (cx + nw * 2.1) + " " + (y + h * .025) + " Q" + cx + " " + (y + h * .105) + " " + (cx - nw * 2.1) + " " + (y + h * .025) + ' Z" fill="' + c + '"/><path d="M' + (cx + nw * .6) + " " + (y + h * .07) + " l" + nw * .9 + " " + h * .12 + " l" + (-nw * .8) + " " + h * .015 + " l" + (-nw * .55) + " " + (-h * .1) + ' Z" fill="' + shade(c, -.15) + '"/><path d="M' + (cx - nw * 1.6) + " " + (y + h * .02) + " l" + nw * 3.2 + " 0" + '" stroke="' + shade(c, .35) + '" stroke-width="' + h * .004 + '" opacity=".7"/>'); };
+    G.belt = function (c) { var y = b.hipY - h * .085; svg(Z.belt, '<rect x="' + (cx - hipHalf * .96) + '" y="' + y + '" width="' + hipHalf * 1.92 + '" height="' + h * .016 + '" fill="' + c + '"/><rect x="' + (cx - h * .014) + '" y="' + (y - h * .002) + '" width="' + h * .028 + '" height="' + h * .02 + '" fill="#e9c24c" stroke="#8f6a1c" stroke-width="' + h * .002 + '"/>'); };
+    G.tie = function (c) { var y = yTop + h * .04; svg(Z.tie, '<path d="M' + (cx - nw * .35) + " " + y + " h" + nw * .7 + " l" + nw * .25 + " " + h * .05 + " l" + (-nw * .6) + " " + h * .14 + " l" + (-nw * .6) + " " + (-h * .14) + ' Z" fill="' + c + '"/><path d="M' + (cx - nw * .3) + " " + (y + h * .03) + " h" + nw * .6 + '" stroke="' + shade(c, -.3) + '" stroke-width="' + h * .004 + '"/>'); };
+    G.bag = function (c) { var x = cx + b.hipW * .42, y = b.hipY - h * .015, w = b.hipW * .4, hh = h * .1;
+      svg(Z.bag, '<path d="M' + (cx - b.chestW * .2) + " " + (yTop + h * .04) + " L" + (x + w * .3) + " " + y + '" stroke="' + shade(c, -.3) + '" stroke-width="' + h * .008 + '" fill="none"/><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" rx="' + h * .012 + '" fill="' + c + '" stroke="' + shade(c, -.3) + '" stroke-width="' + h * .004 + '"/><path d="M' + x + " " + (y + hh * .35) + " h" + w + '" stroke="' + shade(c, -.3) + '" stroke-width="' + h * .004 + '"/><circle cx="' + (x + w / 2) + '" cy="' + (y + hh * .35) + '" r="' + h * .008 + '" fill="#e9c24c"/>'); };
+    G.backpack = function (c) { svg(0, '<rect x="' + (cx - b.chestW * .42) + '" y="' + (yTop + h * .01) + '" width="' + b.chestW * .84 + '" height="' + h * .2 + '" rx="' + h * .05 + '" fill="' + c + '" stroke="' + shade(c, -.3) + '" stroke-width="' + h * .004 + '"/>');
+      svg(Z.bag, '<path d="M' + (cx - b.chestW * .22) + " " + (yTop + h * .01) + " Q" + (cx - b.chestW * .32) + " " + (b.shY + h * .12) + " " + (cx - b.chestW * .3) + " " + (b.shY + h * .2) + " M" + (cx + b.chestW * .22) + " " + (yTop + h * .01) + " Q" + (cx + b.chestW * .32) + " " + (b.shY + h * .12) + " " + (cx + b.chestW * .3) + " " + (b.shY + h * .2) + '" stroke="' + shade(c, -.25) + '" stroke-width="' + h * .018 + '" fill="none" stroke-linecap="round"/>'); };
+
+    /* hair: back layer (behind the head), front layer (the fringe, the sides) */
+    function hair(style, colorName) {
+      var c = HAIRC[colorName] || "#222", dk = shade(c, -.3), li = shade(c, .25), top = b.neckY * .02, hl = b.neckY * .35, back = "", front = "", i;
+      function cap(extra) { return '<path d="M' + (cx - hr * 1.04) + " " + (b.neckY * .5) + " Q" + (cx - hr * 1.12) + " " + (top - b.neckY * .12) + " " + cx + " " + (top - b.neckY * .14) + " Q" + (cx + hr * 1.12) + " " + (top - b.neckY * .12) + " " + (cx + hr * 1.04) + " " + (b.neckY * .5) + " Q" + (cx + hr * .86) + " " + hl * .9 + " " + (cx + hr * .35) + " " + hl * 1.02 + " Q" + cx + " " + hl * .7 + " " + (cx - hr * .35) + " " + hl * 1.02 + " Q" + (cx - hr * .86) + " " + hl * .9 + " " + (cx - hr * 1.04) + " " + (b.neckY * .5) + ' Z" fill="' + c + '"/>' + (extra || ""); }
+      var shine = '<path d="M' + (cx - hr * .6) + " " + (top + b.neckY * .1) + " Q" + (cx - hr * .1) + " " + (top - b.neckY * .02) + " " + (cx + hr * .35) + " " + (top + b.neckY * .06) + '" stroke="' + li + '" stroke-width="' + b.neckY * .04 + '" fill="none" stroke-linecap="round" opacity=".7"/>';
+      if (style === "short") front = cap(shine);
+      else if (style === "bob") { back = '<path d="M' + (cx - hr * 1.12) + " " + b.neckY * .3 + " Q" + (cx - hr * 1.2) + " " + (b.neckY * 1.0) + " " + (cx - hr * .9) + " " + (b.neckY * 1.05) + " L" + (cx + hr * .9) + " " + (b.neckY * 1.05) + " Q" + (cx + hr * 1.2) + " " + (b.neckY * 1.0) + " " + (cx + hr * 1.12) + " " + b.neckY * .3 + ' Z" fill="' + c + '"/>'; front = cap(shine); }
+      else if (style === "long") { back = '<path d="M' + (cx - hr * 1.1) + " " + b.neckY * .3 + " Q" + (cx - hr * 1.3) + " " + (b.shY + h * .1) + " " + (cx - hr * .7) + " " + (b.shY + h * .16) + " L" + (cx + hr * .7) + " " + (b.shY + h * .16) + " Q" + (cx + hr * 1.3) + " " + (b.shY + h * .1) + " " + (cx + hr * 1.1) + " " + b.neckY * .3 + ' Z" fill="' + c + '"/>'; front = cap(shine) + '<path d="M' + (cx - hr * 1.06) + " " + b.neckY * .45 + " Q" + (cx - hr * 1.25) + " " + (b.shY + h * .02) + " " + (cx - hr * 1.0) + " " + (b.shY + h * .1) + " Q" + (cx - hr * .9) + " " + b.neckY * .8 + " " + (cx - hr * .86) + " " + b.neckY * .45 + ' Z" fill="' + c + '"/><path d="M' + (cx + hr * 1.06) + " " + b.neckY * .45 + " Q" + (cx + hr * 1.25) + " " + (b.shY + h * .02) + " " + (cx + hr * 1.0) + " " + (b.shY + h * .1) + " Q" + (cx + hr * .9) + " " + b.neckY * .8 + " " + (cx + hr * .86) + " " + b.neckY * .45 + ' Z" fill="' + c + '"/>'; }
+      else if (style === "afro") { back = '<circle cx="' + cx + '" cy="' + (b.neckY * .3) + '" r="' + hr * 1.42 + '" fill="' + c + '"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (k) { var a = k / 9 * Math.PI * 2; return '<circle cx="' + (cx + Math.cos(a) * hr * 1.3) + '" cy="' + (b.neckY * .3 + Math.sin(a) * hr * 1.3) + '" r="' + hr * .4 + '" fill="' + c + '"/>'; }).join(""); front = '<path d="M' + (cx - hr * .92) + " " + (hl * 1.1) + " Q" + (cx - hr * .95) + " " + (top - b.neckY * .03) + " " + cx + " " + (top - b.neckY * .04) + " Q" + (cx + hr * .95) + " " + (top - b.neckY * .03) + " " + (cx + hr * .92) + " " + (hl * 1.1) + " Q" + cx + " " + hl * .6 + " " + (cx - hr * .92) + " " + (hl * 1.1) + ' Z" fill="' + c + '"/>'; }
+      else if (style === "curly") { var pts = []; for (i = 0; i < 11; i++) { var a = Math.PI + i / 10 * Math.PI; pts.push([cx + Math.cos(a) * hr * 1.12, b.neckY * .42 + Math.sin(a) * b.neckY * .46]); }
+        back = pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + hr * .32 + '" fill="' + c + '"/>'; }).join(""); front = cap(pts.map(function (p, k) { return k % 2 ? '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + hr * .26 + '" fill="' + li + '" opacity=".35"/>' : ""; }).join("")) + [-.7, -.35, 0, .35, .7].map(function (k) { return '<circle cx="' + (cx + k * hr) + '" cy="' + hl * .86 + '" r="' + hr * .2 + '" fill="' + c + '"/>'; }).join(""); }
+      else if (style === "braids") { front = cap(shine); [-1, 1].forEach(function (sd) { for (i = 0; i < 3; i++) { var x = cx + sd * (hr * (.78 + i * .17)); back += '<path d="M' + x + " " + b.neckY * .4 + " Q" + (x + sd * 4) + " " + (b.neckY * .8) + " " + (x + sd * 2) + " " + (b.shY + h * .12 + i * h * .02) + '" stroke="' + c + '" stroke-width="' + b.headW * .09 + '" fill="none" stroke-linecap="round"/><path d="M' + x + " " + b.neckY * .5 + " Q" + (x + sd * 4) + " " + (b.neckY * .9) + " " + (x + sd * 2) + " " + (b.shY + h * .1 + i * h * .02) + '" stroke="' + dk + '" stroke-width="' + b.headW * .02 + '" stroke-dasharray="3 4" fill="none"/>'; } }); }
+      else if (style === "pony") { front = cap(shine); back = '<path d="M' + (cx + hr * .7) + " " + top + " Q" + (cx + hr * 2.1) + " " + (b.neckY * .2) + " " + (cx + hr * 1.7) + " " + (b.shY + h * .06) + " Q" + (cx + hr * 1.3) + " " + b.neckY * .7 + " " + (cx + hr * .8) + " " + b.neckY * .3 + ' Z" fill="' + c + '"/><circle cx="' + (cx + hr * .86) + '" cy="' + (b.neckY * .22) + '" r="' + hr * .12 + '" fill="#e9507a"/>'; }
+      else if (style === "bun") { front = cap(shine); back = '<circle cx="' + cx + '" cy="' + (top - b.neckY * .22) + '" r="' + hr * .46 + '" fill="' + c + '"/><circle cx="' + (cx - hr * .12) + '" cy="' + (top - b.neckY * .3) + '" r="' + hr * .16 + '" fill="' + li + '" opacity=".5"/>'; }
+      if (back) svg(0, back); if (front) svg(Z.hair, front);
+    }
+    root._set = function (st) {
+      root.querySelectorAll(".lp-av-l").forEach(function (x) { x.remove(); });
+      Object.keys(st).forEach(function (slot) {
+        var v = st[slot]; if (!v) return;
+        if (slot === "hair") { var q = v.split(":"); hair(q[0], q[1]); return; }
+        var p = v.split(":"), t = p[0], col = C[p[1]] || "#888", L = root.children.length; if (G[t]) G[t](col);
+        for (var i = L; i < root.children.length; i++) root.children[i].dataset.slot = slot;
+      });
+    };
+    root._set(state || {}); return root;
   }
   K.avatar = avatar; K.avatarBoot = boot;
+
+  /* ---------- little flat icons for the choosers ---------- */
+  var ICON = {
+    tee: "M30 16 L10 30 L18 46 L30 40 V84 H70 V40 L82 46 L90 30 L70 16 Q50 30 30 16Z",
+    shirt: "M30 14 L8 40 L14 82 L27 80 L29 46 V88 H71 V46 L73 80 L86 82 L92 40 L70 14 L50 34Z",
+    sweater: "M30 16 L8 42 L14 84 L27 82 L29 46 V88 H71 V46 L73 82 L86 84 L92 42 L70 16 Q50 30 30 16Z",
+    hoodie: "M30 20 L8 44 L14 84 L27 82 L29 48 V88 H71 V48 L73 82 L86 84 L92 44 L70 20 Q50 6 30 20Z",
+    jeans: "M28 12 H72 L76 90 H54 L50 36 L46 90 H24 Z", pants: "M28 12 H72 L76 90 H54 L50 36 L46 90 H24 Z", shorts: "M26 18 H74 L80 62 H54 L50 40 L46 62 H20 Z",
+    skirt: "M34 18 H66 L90 82 H10 Z", dress: "M36 10 L38 30 L28 38 L12 88 H88 L72 38 L62 30 L64 10 Q50 24 36 10Z",
+    jacket: "M30 14 L8 40 L14 84 L27 82 L29 46 V88 H71 V46 L73 82 L86 84 L92 40 L70 14 L50 40Z", coat: "M30 12 L8 36 L14 92 L28 90 L29 50 V94 H71 V50 L72 90 L86 92 L92 36 L70 12 L50 38Z",
+    raincoat: "M30 16 L8 40 L14 92 L28 90 L29 50 V94 H71 V50 L72 90 L86 92 L92 40 L70 16 Q50 2 30 16Z",
+    sneakers: "M8 66 Q8 50 26 48 L38 54 L58 58 Q92 60 92 74 V80 H8Z", boots: "M24 10 H52 V54 L84 64 Q94 68 92 80 H20 Z", sandals: "M10 74 H90 V82 H10Z M30 74 Q50 50 70 74", shoes: "M10 64 Q10 50 28 50 L44 60 Q92 60 92 74 V80 H10Z",
+    hat: "M6 66 Q50 76 94 66 Q80 62 72 60 Q70 24 50 24 Q30 24 28 60 Q20 62 6 66Z", cap: "M16 62 Q16 24 50 24 Q84 24 84 58 L96 66 Q60 70 16 62Z", beanie: "M18 66 Q16 24 50 22 Q84 24 82 66Z", beret: "M12 56 Q20 26 56 30 Q92 34 88 58 Q50 70 12 56Z",
+    scarf: "M12 30 Q50 56 88 30 L90 46 Q50 70 10 46Z M60 50 L74 88 L60 90 L48 56Z", belt: "M6 42 H94 V58 H6Z", tie: "M42 12 H58 L62 28 L54 90 L50 96 L46 90 L38 28Z",
+    bag: "M22 38 H78 L82 86 H18Z M34 38 Q34 14 50 14 Q66 14 66 38", backpack: "M26 22 Q26 10 50 10 Q74 10 74 22 V86 H26Z M26 50 H74"
+  };
+  function icon(spec, size) {
+    var s = el("span", "lp-ic"); s.style.cssText = "display:block;width:100%;height:100%";
+    var p = spec.split(":");
+    if (p[0] === "hair") { var hc = HAIRC[p[2]] || "#333", st = p[1]; s.innerHTML = '<svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="26" fill="#f1c9a2"/>' + (st === "afro" ? '<circle cx="50" cy="44" r="38" fill="' + hc + '"/><circle cx="50" cy="60" r="24" fill="#f1c9a2"/>' : st === "long" ? '<path d="M18 50 Q18 14 50 14 Q82 14 82 50 V90 H68 V54 Q50 52 32 54 V90 H18Z" fill="' + hc + '"/>' : st === "bun" ? '<circle cx="50" cy="16" r="13" fill="' + hc + '"/><path d="M22 54 Q20 22 50 22 Q80 22 78 54 Q50 40 22 54Z" fill="' + hc + '"/>' : st === "pony" ? '<path d="M22 54 Q20 22 50 22 Q80 22 78 54 Q50 40 22 54Z" fill="' + hc + '"/><path d="M76 30 Q100 40 92 80 Q80 60 74 40Z" fill="' + hc + '"/>' : st === "curly" ? [26, 38, 50, 62, 74].map(function (x, i) { return '<circle cx="' + x + '" cy="' + (36 - (i % 2) * 6) + '" r="12" fill="' + hc + '"/>'; }).join("") : st === "braids" ? '<path d="M22 54 Q20 22 50 22 Q80 22 78 54 Q50 40 22 54Z" fill="' + hc + '"/><path d="M24 50 V90 M32 52 V92 M76 50 V90 M68 52 V92" stroke="' + hc + '" stroke-width="7" stroke-linecap="round"/>' : '<path d="M22 54 Q20 22 50 22 Q80 22 78 54 Q50 40 22 54Z" fill="' + hc + '"/>') + '<circle cx="40" cy="58" r="3" fill="#2a2430"/><circle cx="60" cy="58" r="3" fill="#2a2430"/></svg>'; return s; }
+    var path = ICON[p[0]] || ICON.tee, col = C[p[1]] || "#888";
+    var extra = "";
+    if (p[0] === "glasses") { s.innerHTML = '<svg viewBox="0 0 100 100"><g fill="rgba(180,220,255,.35)" stroke="' + col + '" stroke-width="5"><circle cx="30" cy="52" r="17"/><circle cx="70" cy="52" r="17"/><path d="M47 52 H53" fill="none"/></g></svg>'; return s; }
+    if (p[0] === "sunglasses") { s.innerHTML = '<svg viewBox="0 0 100 100"><g fill="#262630" stroke="' + col + '" stroke-width="4"><rect x="10" y="38" width="34" height="26" rx="12"/><rect x="56" y="38" width="34" height="26" rx="12"/><path d="M44 48 H56" fill="none"/></g></svg>'; return s; }
+    if (p[0] === "sneakers") extra = '<path d="M8 76 H92" stroke="#f4f4f4" stroke-width="6"/>';
+    s.innerHTML = '<svg viewBox="0 0 100 100"><path d="' + path + '" fill="' + col + '" stroke="' + shade(col, -.3) + '" stroke-width="2.5" stroke-linejoin="round"/>' + extra + "</svg>"; return s;
+  }
 
   /* ---------- the engine ---------- */
   ENG.dress = function (h, a, def, api) {
@@ -120,27 +264,26 @@
       var clear = el("button", "lp-dr-tool"); clear.type = "button"; clear.setAttribute("aria-label", "Start again"); clear.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>';
       again.onclick = gallery; clear.onclick = function () { st = {}; av._set(st); draw(); };
       tools.appendChild(again); tools.appendChild(clear); stage.appendChild(tools);
-      function thumb(src) { var i = el("img"); i.src = src; i.alt = ""; i.draggable = false; return i; }
       TABS.forEach(function (t) {
         var b = el("button", "lp-dr-tab" + (t.id === tab ? " on" : "")); b.type = "button"; b.setAttribute("aria-label", t.id);
-        b.appendChild(thumb(t.ic.indexOf("hair:") === 0 ? A + "hair/" + t.ic.slice(5) + ".webp" : A + "clothes/" + t.ic + ".webp"));
+        b.appendChild(icon(t.ic));
         b.onclick = function () { tab = t.id; tabs.querySelectorAll(".lp-dr-tab").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); draw(); };
         tabs.appendChild(b);
       });
       function draw() {
-        grid.innerHTML = ""; var T = TABS.filter(function (t) { return t.id === tab; })[0];
-        var list = tab === "hair" ? HAIR.map(function (f) { return { f: f, slot: "hair" }; }) : W.filter(function (w) { return T.slots.indexOf(w.slot) >= 0; });
+        grid.innerHTML = ""; var TB = TABS.filter(function (t) { return t.id === tab; })[0], list = [];
+        if (tab === "hair") STYLES.forEach(function (sty) { HCOL.forEach(function (c) { list.push({ id: sty + ":" + c, slot: "hair", ic: "hair:" + sty + ":" + c }); }); });
+        else list = WARD.filter(function (w) { return TB.slots.indexOf(w.slot) >= 0; }).map(function (w) { w.ic = w.id; return w; });
         list.forEach(function (w) {
-          var on = st[w.slot] === w.f, b = el("button", "lp-dr-item" + (on ? " on" : "")); b.type = "button";
-          b.appendChild(thumb(A + (w.slot === "hair" ? "hair/" : "clothes/") + w.f + ".webp"));
+          var on = st[w.slot] === w.id, b = el("button", "lp-dr-item" + (on ? " on" : "")); b.type = "button";
+          b.appendChild(icon(w.ic));
           b.onclick = function () {
-            var was = st[w.slot] === w.f;
-            if (was) delete st[w.slot]; else {
-              st[w.slot] = w.f;
+            if (st[w.slot] === w.id) delete st[w.slot]; else {
+              st[w.slot] = w.id;
               if (w.slot === "dress") { delete st.top; delete st.bottom; } if (w.slot === "top" || w.slot === "bottom") delete st.dress;
               if (w.fr) sayW(w);
             }
-            av._set(st); var n = av.querySelector('[data-slot="' + w.slot + '"]'); if (n) { n.classList.add("lp-av-pop"); }
+            av._set(st); var n = av.querySelector('[data-slot="' + w.slot + '"]'); if (n) n.classList.add("lp-av-pop");
             draw();
           };
           grid.appendChild(b);
