@@ -184,9 +184,9 @@
         var p = pts[pi++ % pts.length], lim = (SC - 1) / 2,
             tx = Math.max(-lim, Math.min(lim, -SC * (p[0] - .5))) * 100 / SC, ty = Math.max(-lim, Math.min(lim, -SC * (p[1] - .5))) * 100 / SC;
         im.style.transform = "scale(" + SC + ") translate(" + tx + "%," + ty + "%)";
-        setTimeout(glide, 1900);
+        setTimeout(glide, 3400);
       }
-      im.style.transition = "transform 1.1s cubic-bezier(.6,0,.2,1)"; im.style.transformOrigin = "50% 50%";
+      im.style.transition = "transform 1.9s cubic-bezier(.45,0,.25,1)"; im.style.transformOrigin = "50% 50%";
       c.appendChild(pic); c.appendChild(pill); c.appendChild(go); c.appendChild(no); document.body.appendChild(c); card = c;
       requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add("in"); }); });
       setTimeout(glide, 500);
