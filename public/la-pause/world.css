@@ -25,3 +25,9 @@ body:has(#home.world) .lp-title{display:none}
 .lw2-pb .lp-av{display:block}
 @keyframes lw2-idle{0%,100%{translate:0 0;rotate:0deg}25%{translate:0 -3px;rotate:-1.4deg}50%{translate:0 0}75%{translate:0 -3px;rotate:1.4deg}}
 @media (prefers-reduced-motion:reduce){.lw2-tag,.lw2-pb{animation:none}.lw2-layer{transition:opacity .4s}}
+
+.lw2-sheet{will-change:transform}
+.lw2-town.touring .lw2-sheet{transition:transform 5.6s cubic-bezier(.55,0,.3,1)}
+.lw2-town:not(.touring) .lw2-sheet{transition:transform .9s cubic-bezier(.3,0,.2,1)}
+.lw2-town.touring{cursor:default}
+.lw2-tag{transition:opacity .5s}.lw2-town.touring .lw2-tag{opacity:0}

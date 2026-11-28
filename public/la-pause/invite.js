@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   if (window.laPause) return;
-  var DEF = { minutes: 3, retryMinutes: 3, headline: "You're doing so well!", sub: "Want to take a break? Something fun, then step inside.", french: "Je te présente La Pause",
+  var DEF = { minutes: 3, retryMinutes: 3, headline: "You're doing so well!", sub: "Fancy a fun break? Je te présente La Pause.", french: "Je te présente La Pause",
     accept: "Cool, let's check it out", decline: "Nah, maybe later",
     audio: "/assets/audio/la-pause/invitation/invite_welcome.mp3" };
   var CFG = DEF;
@@ -170,11 +170,11 @@
     if (card || busy) return;
     css().then(function () {
       if ((!started && !manual) || card || busy) return;
-      var c = el("div", "lpc"), pic = el("div", "lpc-pic"), tx = el("div", "lpc-tx", "<b></b><i></i>"),
+      var c = el("div", "lpc"), pic = el("div", "lpc-pic"), tx = el("div", "lpc-tx", "<u>La Pause</u><b></b><i></i>"),
           go = el("button", "lpc-go"), no = el("button", "lpc-no"), row = el("div", "lpc-row");
       c.setAttribute("role", "dialog"); c.setAttribute("aria-label", CFG.headline);
       pic.innerHTML = '<img src="/assets/la-pause/scenes/town.webp" alt="">';
-      tx.firstChild.textContent = CFG.headline; tx.lastChild.textContent = CFG.sub; var fr = el("small"); fr.textContent = CFG.french; tx.insertBefore(fr, tx.lastChild.nextSibling);
+      tx.querySelector("b").textContent = CFG.headline; tx.querySelector("i").textContent = CFG.sub;
       go.type = no.type = "button"; go.textContent = CFG.accept; no.textContent = CFG.decline;
       row.appendChild(go); row.appendChild(no); tx.appendChild(row);
       c.appendChild(pic); c.appendChild(tx); document.body.appendChild(c); card = c;
@@ -240,7 +240,7 @@
   /* shows the world (first time it loads, after that it simply comes back exactly as it was left) */
   function openWorld(pull) {
     return new Promise(function (resolve) {
-      var w = worldEl, first = !worldReady, closed = false;
+      var w = worldEl, first = !worldReady, closed = false; try { sessionStorage.setItem('lpOpen', '1'); } catch (e) {}
       w.classList.remove("away"); w.classList.remove("slow");
       var first_auto = !w._played; w._played = true;
       function show() { w.classList.add("on"); if (first_auto) setTimeout(function () { tell("music"); }, 600); setTimeout(function () { pull.style.visibility = "hidden"; }, 700); }
@@ -248,7 +248,7 @@
       setTimeout(function () { if (!closed && !worldReady) w.classList.add("slow"); }, 4000);
       w._close = function () {
         if (closed) return; closed = true; w._close = null;
-        tell("pause");
+        tell("pause"); try { sessionStorage.removeItem('lpOpen'); sessionStorage.removeItem('lpHub'); } catch (e) {}
         w.classList.add("leaving"); w.classList.remove("on");
         document.body.classList.remove("lpi-zoom");
         sleep(700).then(function () { w.classList.remove("leaving"); w.classList.add("away"); pull.remove(); resolve(); });
@@ -256,8 +256,17 @@
     });
   }
 
+  function restore() {
+    busy = true;
+    css().then(function () {
+      preload(); worldEl._played = true; var dummy = el("div"); dummy.style.display = "none"; document.body.appendChild(dummy);
+      return openWorld(dummy);
+    }).then(function () { busy = false; sync(); });
+  }
   function init() {
     css(); sideButton(); sync();
+    var was = false; try { was = sessionStorage.getItem("lpOpen") === "1"; } catch (e) {}
+    if (was) restore();
     var p = document.getElementById("pick");
     if (p) new MutationObserver(sync).observe(p, { attributes: true, attributeFilter: ["hidden", "class", "style"] });
     setInterval(sync, 2000);

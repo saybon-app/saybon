@@ -66,6 +66,34 @@
     layer.addEventListener("click", function (e) { if (layer._moved && Date.now() - layer._moved < 250) { e.stopPropagation(); e.preventDefault(); } }, true);
   }
 
+  /* ---------- the camera tour: zoom in on a building, glide to the next, zoom in, and on and on ---------- */
+  var tour = { on: false, i: -1, t: null, idle: null }, ORDER = ["shopping", "engineering", "mind-games", "home-garden"];
+  function tourTo(hid) {
+    var sh = town.firstChild, r = hid ? TOWN.hubs[hid] : null, vw = root.clientWidth, vh = root.clientHeight, W = sh.offsetWidth, H = sh.offsetHeight;
+    sh.style.transformOrigin = "0 0";
+    if (!r) { sh.style.transform = "none"; return; }
+    var sc = 2.1, px = W * (r[0] + r[2] / 2) / 100, py = H * (r[1] + r[3] / 2) / 100;
+    var tx = Math.min(0, Math.max(vw - sc * W, vw / 2 - sc * px)) + town.scrollLeft, ty = Math.min(0, Math.max(vh - sc * H, vh / 2 - sc * py)) + town.scrollTop;
+    sh.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + sc + ")";
+  }
+  function tourStep() {
+    if (!tour.on || cur) return;
+    tour.i = (tour.i + 1) % ORDER.length; tourTo(ORDER[tour.i]);
+    tour.t = setTimeout(tourStep, 7200);
+  }
+  function tourStart() {
+    if (tour.on || cur || !mounted) return; tour.on = true; town.classList.add("touring"); town.style.overflow = "hidden";
+    tour.t = setTimeout(tourStep, 900);
+  }
+  function tourStop(instant) {
+    clearTimeout(tour.t); clearTimeout(tour.idle);
+    if (!tour.on) return; tour.on = false;
+    var sh = town.firstChild; if (instant) sh.style.transition = "none";
+    tourTo(null); town.style.overflow = ""; town.classList.remove("touring");
+    if (instant) { void sh.offsetWidth; sh.style.transition = ""; }
+  }
+  function tourLater() { clearTimeout(tour.idle); tour.idle = setTimeout(function () { if (!cur) tourStart(); }, 14000); }
+
   function spot(r, cls) { var d = el("button", cls); d.type = "button"; d.style.cssText = "left:" + r[0] + "%;top:" + r[1] + "%;width:" + r[2] + "%;height:" + r[3] + "%"; return d; }
   function pill(fr, en, icon) { var t = el("div", "lw2-tag"); t.innerHTML = (icon ? "<i>" + icon + "</i>" : "") + "<span><b></b><em></em></span>"; t.querySelector("b").textContent = fr; t.querySelector("em").textContent = en; return t; }
 
@@ -85,7 +113,7 @@
     root = el("div", "lw2"); root.innerHTML = '<div class="lw2-scroll"></div><div class="lw2-title">La Pause</div>';
     host.appendChild(root); scroll = root.querySelector(".lw2-scroll");
     /* the town */
-    town = el("div", "lw2-layer lw2-town"); var tsh = el("div", "lw2-sheet"); tsh.innerHTML = '<img src="' + SC + TOWN.img + '.webp" alt="" draggable="false">'; town.appendChild(tsh); pan(town);
+    town = el("div", "lw2-layer lw2-town"); var tsh = el("div", "lw2-sheet"); tsh.innerHTML = '<img src="' + SC + TOWN.img + '.webp" alt="" draggable="false">'; town.appendChild(tsh); pan(town); ['pointerdown','wheel','touchstart'].forEach(function (ev) { town.addEventListener(ev, function () { if (tour.on) { tourStop(false); } tourLater(); }, { passive: true }); });
     D.hubs.forEach(function (h) {
       var r = TOWN.hubs[h.id]; if (!r) return;
       var b = spot(r, "lw2-hot"); b.setAttribute("aria-label", h.fr);
@@ -109,22 +137,26 @@
       hubs[h.id] = L; scroll.appendChild(L);
     });
     mounted = true; fitAll();
+    var rh = null; try { rh = sessionStorage.getItem('lpHub'); } catch (e) {}
+    var hh = rh && D.hubs.filter(function (q) { return q.id === rh; })[0];
+    if (hh && HUB[rh]) enter(hh, TOWN.hubs[rh], true); else setTimeout(tourStart, 700);
   }
 
-  function enter(h, r) {
-    if (busy || cur) return; busy = true; cur = h;
+  function enter(h, r, quick) {
+    if (busy || cur) return; busy = true; cur = h; tourStop(true); try { sessionStorage.setItem('lpHub', h.id); } catch (e) {}
     var sh = town.firstChild, ox = sh.offsetLeft + sh.offsetWidth * (r[0] + r[2] / 2) / 100 - town.scrollLeft, oy = sh.offsetTop + sh.offsetHeight * (r[1] + r[3] / 2) / 100 - town.scrollTop;
     town.style.setProperty("--ox", ox + "px"); town.style.setProperty("--oy", oy + "px");
     root.classList.add("inside"); hubs[h.id].classList.add("on");
     var lbl = document.getElementById("backBtnLbl"); if (lbl) { backLbl = backLbl || lbl.textContent; lbl.textContent = "La Pause"; }
-    if (ctx && ctx.say) ctx.say(h);
-    setTimeout(function () { busy = false; }, 1000);
+    if (ctx && ctx.say && !quick) ctx.say(h);
+    setTimeout(function () { busy = false; }, quick ? 100 : 1000);
   }
   function leave() {
     if (!cur || busy) return; busy = true;
     var lbl = document.getElementById("backBtnLbl"); if (lbl && backLbl) lbl.textContent = backLbl;
     hubs[cur.id].classList.remove("on"); root.classList.remove("inside");
-    setTimeout(function () { cur = null; busy = false; }, 800);
+    try { sessionStorage.removeItem('lpHub'); } catch (e) {}
+    setTimeout(function () { cur = null; busy = false; tourLater(); }, 800);
   }
 
   window.LP_WORLD = {
