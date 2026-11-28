@@ -49,8 +49,8 @@ if (w.kind === "school_admin" || w.kind === "student") go(w.kind);
 if (w.kind === "saybon") {
   $("lead").textContent = "Signed in as SayBon staff. No key needed.";
   $("k").style.display = "none"; $("k").required = false;
-  $("f").addEventListener("submit", ev => { ev.preventDefault(); ev.stopImmediatePropagation(); location.href = "/schools/console.html"; }, true);
-  $("foot").innerHTML = '<a href="/schools/console.html">Manage schools</a><a href="/schools/home.html">Open the lessons</a><a href="/schools/pricing.html">Pricing</a><a href="/dashboard/">Dashboard</a>';
+  $("f").addEventListener("submit", ev => { ev.preventDefault(); ev.stopImmediatePropagation(); location.href = "/schools/admin.html"; }, true);
+  $("foot").innerHTML = '<a href="/schools/admin.html">School dashboard</a><a href="/schools/console.html">Manage schools</a><a href="/schools/home.html">Open the lessons</a><a href="/schools/pricing.html">Pricing</a><a href="/dashboard/">Dashboard</a>';
 }
 $("k").addEventListener("input", e => {
   const c = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
