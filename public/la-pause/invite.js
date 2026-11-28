@@ -208,7 +208,7 @@
     return new Promise(function (resolve) {
       var w = el("div", "lpi-world"), f = el("iframe"), back = el("button", "lpi-back");
       back.type = "button"; back.textContent = "Back to the game";
-      f.title = "La Pause"; f.setAttribute("allow", "autoplay"); f.src = "/la-pause/?embed=1&v=1128";
+      f.title = "La Pause"; f.setAttribute("allow", "autoplay"); f.src = "/la-pause/?embed=1&auto=1&v=1128";
       w.appendChild(f); w.appendChild(back); document.body.appendChild(w);
       var closed = false, ready = false;
       function close() {

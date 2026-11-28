@@ -297,6 +297,14 @@
     home = $("home"); hubScr = $("hubScreen");
     if (window.LP_WORLD) LP_WORLD.build({ say: showWord, start: startActivity }); else buildHome();
     buildMusic();
+    /* arriving from the invitation: the music starts by itself (the learner can pause it any time) */
+    if (/[?&]auto=1/.test(location.search)) {
+      load(); var tries = 0, t = setInterval(function () {
+        if (nowV || ++tries > 40) { clearInterval(t); return; }
+        if (tracks && shown.length) { clearInterval(t); playTrack(shown[Math.floor(Math.random() * shown.length)]); }
+        else if (tracks) renderList();
+      }, 300);
+    }
     $("backBtn").onclick = back;
     $("backBtnLbl").textContent = EMBED ? "Back to the game" : "Back to Talkletics";
     window.addEventListener("popstate", function (e) {

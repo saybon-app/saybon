@@ -1,84 +1,26 @@
-/* La Pause world: four hubs seen from above, roofs that lift, rooms you can look into. */
+/* La Pause world v2: picture-based town and open-roof rooms */
 #home.world{padding:0;display:block}
-.lw{position:absolute;inset:0;overflow:hidden;--t:58deg;background:radial-gradient(120% 90% at 50% 18%,#ffe9bd 0%,#ffc98a 34%,#f08a6a 68%,#4a3a6b 100%)}
-.lw-cam{position:absolute;inset:0;perspective:1600px;perspective-origin:50% 36%}
-.lw-rig{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
-.lw-board{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transition:transform 1.55s cubic-bezier(.65,0,.25,1)}
-.lw-ground{position:absolute;left:0;top:0;border-radius:40px;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.08),transparent 30%),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 40px),linear-gradient(#6dbb5d,#4a9a4a);box-shadow:0 0 0 14px #8a6a45,0 40px 80px rgba(0,0,0,.45)}
-.lw-road{position:absolute;background:#6d7279;box-shadow:inset 0 0 0 5px #8a9097}
-.lw-road i{position:absolute;background:repeating-linear-gradient(90deg,#f6e27a 0 26px,transparent 26px 52px);height:4px;left:0;right:0;top:calc(50% - 2px)}
-.lw-road.v i{background:repeating-linear-gradient(180deg,#f6e27a 0 26px,transparent 26px 52px);width:4px;height:auto;left:calc(50% - 2px);top:0;bottom:0}
-.lw-bb{position:absolute;transform-origin:50% 100%;transform:translate(-50%,-100%) rotateX(calc(var(--t) * -1));pointer-events:none}
-.lw-bb img{display:block;height:100%;width:auto;-webkit-user-drag:none;user-select:none;filter:drop-shadow(0 5px 3px rgba(0,0,0,.22))}
-.lw-bb.hot{pointer-events:auto;cursor:pointer}
-.lw-bb.hot:hover img{filter:drop-shadow(0 0 10px #fff6c2) drop-shadow(0 5px 3px rgba(0,0,0,.22))}
-.lw-bob{animation:lw-bob .42s ease-in-out infinite alternate;transform-origin:50% 100%}
-@keyframes lw-bob{from{transform:translateY(0) rotate(-1.4deg)}to{transform:translateY(-3px) rotate(1.4deg)}}
-.lw-sway{animation:lw-sway 3.2s ease-in-out infinite alternate;transform-origin:50% 100%}
-@keyframes lw-sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
-.lw-work{animation:lw-work .7s ease-in-out infinite alternate;transform-origin:50% 100%}
-@keyframes lw-work{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-2px)}}
-.lw-float{animation:lw-float 2.8s ease-in-out infinite alternate}
-@keyframes lw-float{from{transform:translateY(-4px)}to{transform:translateY(6px)}}
-.lw-spin{animation:lw-spin 6s linear infinite}@keyframes lw-spin{to{transform:rotate(360deg)}}
-.lw-shadow{position:absolute;left:50%;bottom:-3px;width:70%;height:9px;margin-left:-35%;border-radius:50%;background:rgba(0,0,0,.28);filter:blur(2px)}
-/* buildings */
-.lw-b{position:absolute;transform-style:preserve-3d;cursor:pointer}
-.lw-b .f{position:absolute;backface-visibility:hidden}
-.lw-shadowbox{position:absolute;inset:-8px;background:rgba(0,0,0,.28);filter:blur(14px);transform:translate(26px,26px)}
-.lw-b .floor{inset:0;background:#e8d9bd;transform:translateZ(1px)}
-.lw-front{left:0;bottom:0;width:100%;transform-origin:50% 100%;transform:rotateX(-90deg);background:linear-gradient(#fff7e6,#efe0bf);transition:opacity .8s .2s}
-.lw-b.open .lw-front{opacity:0;pointer-events:none}.lw-b.open{cursor:default}
-.lw-roofpiv{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 0;transition:transform 1.4s cubic-bezier(.5,0,.2,1),opacity 1s}
-.lw-b.open .lw-roofpiv{transform:translateZ(var(--h)) rotateX(-96deg);opacity:0;pointer-events:none}
-.lw-roof{inset:0;border-radius:6px;overflow:hidden}
-.lw-roof .tiles{position:absolute;inset:0}
-.lw-roof .ridge{position:absolute;left:0;right:0;top:46%;height:8%;background:rgba(255,255,255,.26)}
-.lw-roof .emb{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;color:rgba(255,255,255,.34)}
-.lw-roof .emb svg{width:100%;height:100%;stroke-width:1.3}
-.lw-roof .sk{position:absolute;background:linear-gradient(135deg,#bfe9ff,#6fb7e0);border:4px solid #f4efe4;border-radius:4px;box-shadow:inset 0 0 12px rgba(255,255,255,.7)}
-.lw-roof .ac{position:absolute;width:54px;height:36px;background:#dfe3e6;border-radius:5px;box-shadow:0 8px 0 #9ca3a8}
-.lw-roof .ac::after{content:"";position:absolute;left:8px;top:6px;right:8px;bottom:6px;border-radius:50%;background:repeating-conic-gradient(#8e979c 0 20deg,#cfd5d8 20deg 40deg)}
-.lw-roof .vent{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(#333 0 30%,#aaa 32% 100%);box-shadow:0 6px 0 #8c8c8c}
-.lw-wf{position:absolute;inset:0;overflow:hidden}
-.lw-awn{position:absolute;left:0;right:0;top:0;height:30%;background:repeating-linear-gradient(90deg,var(--c1) 0 36px,#fff7e8 36px 72px);border-radius:0 0 18px 18px/0 0 14px 14px;box-shadow:0 6px 8px rgba(0,0,0,.25)}
-.lw-sign{position:absolute;left:50%;top:34%;transform:translateX(-50%);padding:6px 18px;border-radius:9px;background:#0d2f3a;color:#f8dc8a;font:italic 700 22px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:2px;white-space:nowrap;box-shadow:0 0 0 3px #d9a940}
-.lw-door{position:absolute;bottom:0;left:50%;width:64px;height:58%;transform:translateX(-50%);background:linear-gradient(#fff0c4,#ffcf7e);border-radius:40px 40px 0 0;box-shadow:inset 0 0 0 5px #f1e5c8,0 0 22px rgba(255,200,110,.8)}
-.lw-win{position:absolute;bottom:14%;width:20%;height:30%;background:linear-gradient(#fff3c9,#ffd88a);border:4px solid #f1e5c8;border-radius:6px}
-/* inside */
-.lw-in{position:absolute;inset:0;transform-style:preserve-3d;opacity:0;pointer-events:none;transition:opacity .8s .5s}
-.lw-b.open .lw-in{opacity:1;pointer-events:auto}
-.lw-tilefl{position:absolute;inset:0;transform:translateZ(2px);background-size:84px 84px;box-shadow:inset 0 0 40px rgba(0,0,0,.18)}
-.lw-wallB{position:absolute;left:0;top:0;width:100%;height:128px;transform-origin:50% 0;transform:rotateX(90deg);background:linear-gradient(180deg,var(--wall),color-mix(in srgb,var(--wall) 82%,#000));box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
-.lw-wallB::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:rgba(0,0,0,.12)}
-.lw-wallL{position:absolute;left:0;top:0;height:100%;width:128px;transform-origin:0 50%;transform:rotateY(-90deg);background:linear-gradient(90deg,var(--wall),rgba(0,0,0,.2))}
-.lw-zone{position:absolute;transform:translate(-50%,-100%) rotateX(calc(var(--t) * -1)) scale(.46);transform-origin:50% 100%;cursor:pointer;pointer-events:auto}
-.lw-tag{display:flex;align-items:center;gap:8px;padding:6px 14px 7px 8px;border-radius:99px;background:linear-gradient(180deg,#fffdf5,#f1e5c8);box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 0 0 2px var(--tone);white-space:nowrap;animation:lw-tagpulse 2.4s ease-in-out infinite}
-.lw-tag i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tone);color:#fff}
-.lw-tag i svg{width:18px;height:18px}
-.lw-tag b{display:block;font:700 13px/1.05 "Baloo 2","Poppins",sans-serif;color:#0d2f3a}
-.lw-tag em{display:block;font:italic 600 11px/1 "Cormorant Garamond",Georgia,serif;color:#8a6a1c}
-.lw-zone:hover .lw-tag{transform:scale(1.07);animation:none}
-@keyframes lw-tagpulse{0%,100%{box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 0 0 2px var(--tone),0 0 0 0 rgba(255,255,255,.0)}50%{box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 0 0 2px var(--tone),0 0 0 7px rgba(255,255,255,.32)}}
-/* titles and buttons over the world */
-.lw-title{position:absolute;left:0;right:0;top:max(74px,env(safe-area-inset-top));text-align:center;pointer-events:none;transition:opacity .6s}
-.lw-title b{display:block;font:800 clamp(28px,4.2vw,48px)/1 "Baloo 2",system-ui;color:#fff;text-shadow:0 3px 0 rgba(120,50,50,.45),0 8px 24px rgba(0,0,0,.35)}
-.lw-title small{display:block;margin-top:5px;font:italic 600 clamp(14px,1.6vw,20px) "Cormorant Garamond",Georgia,serif;color:#fff;opacity:.95;text-shadow:0 2px 10px rgba(0,0,0,.3)}
-.lw.inside .lw-title{opacity:0}
-.lw-name{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:11px 26px;border-radius:40px;background:rgba(255,255,255,.95);color:#0d2f3a;text-align:center;font:700 17px/1.1 "Baloo 2","Poppins",sans-serif;opacity:0;transition:opacity .6s;box-shadow:0 10px 30px rgba(0,0,0,.3);pointer-events:none}
-.lw-name i{display:block;font:italic 600 14px/1 "Cormorant Garamond",Georgia,serif;color:#8a6a1c;margin-top:2px}
-.lw.inside .lw-name{opacity:1;transition-delay:1.3s}
-@media (prefers-reduced-motion:reduce){.lw-bob,.lw-sway,.lw-work,.lw-float,.lw-spin,.lw-tag{animation:none}}
-.lw-walk{animation:lw-walk var(--d) linear infinite alternate;animation-delay:var(--dl)}
-@keyframes lw-walk{from{left:var(--x0)}to{left:var(--x1)}}
-.lw-flip{height:100%;animation:lw-flip calc(var(--d) * 2) linear infinite;animation-delay:var(--dl)}
-@keyframes lw-flip{0%,49.99%{transform:scaleX(1)}50%,100%{transform:scaleX(-1)}}
-.lw-flip .lw-bob{height:100%;display:flex;align-items:flex-end;gap:1px}
-.lw-flip .lw-bob>img{height:100%;width:auto}.lw-flip .lw-bob>img.cart{height:46%}
-.lw-bb .lp-av{display:block}.lw-bb .lp-av .lp-av-body{width:100%;height:100%;filter:none}.lw-bb .lp-av .lp-av-l{height:auto}.lw-bb .lp-av img{filter:none}
-.lw-bb:has(.lp-av) img{filter:none}
-.lw.inside .st{opacity:0;transition:opacity .5s;pointer-events:none}.lw.inside .lw-b:not(.open){opacity:0;pointer-events:none;transition:opacity .7s .9s}
 body:has(#home.world) .lp-title{display:none}
-.lw-drive{animation-duration:var(--d)}
-
-.lw-w{height:100%;display:block}.lw-w>img{display:block}
+.lw2{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#bfe4f8,#d9f0fb 60%,#f4e7cf)}
+.lw2-scroll{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;display:flex;align-items:center;-webkit-overflow-scrolling:touch}
+.lw2-layer{position:relative;flex:none;margin:0 auto;transition:transform 1s cubic-bezier(.65,0,.25,1),opacity .8s ease;border-radius:18px}
+.lw2-layer>img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;border-radius:18px;box-shadow:0 14px 40px rgba(40,70,90,.25)}
+.lw2-town{transform-origin:var(--ox,50%) var(--oy,50%)}
+.lw2.inside .lw2-town{transform:scale(2.6);opacity:0;pointer-events:none}
+.lw2-hub{position:absolute;left:0;right:0;top:50%;translate:0 -50%;opacity:0;pointer-events:none;transform:scale(.55)}
+.lw2-hub.on{opacity:1;pointer-events:auto;transform:none;transition-delay:.35s}
+.lw2:not(.inside) .lw2-hub{display:flex}
+.lw2-title{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);padding:5px 18px;border-radius:99px;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);font:800 17px/1 "Baloo 2",system-ui,sans-serif;color:#0d4254;letter-spacing:.5px;pointer-events:none;transition:opacity .5s;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.lw2.inside .lw2-title{opacity:0}
+.lw2-hot{position:absolute;border:0;background:transparent;padding:0;cursor:pointer;border-radius:22px;transition:background .25s,box-shadow .25s}
+.lw2-hot:hover,.lw2-hot:focus-visible{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 3px rgba(255,255,255,.8),0 0 26px rgba(255,255,255,.6);outline:none}
+.lw2-tag{position:absolute;left:50%;bottom:6%;transform:translateX(-50%) scale(calc(var(--k,1) * 1.1 + .2));transform-origin:50% 100%;display:flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:99px;background:rgba(255,255,255,.95);box-shadow:0 5px 14px rgba(0,0,0,.28);white-space:nowrap;pointer-events:none;animation:lw2-bob 3s ease-in-out infinite}
+.lw2-tag i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tone,#d9a940);color:#fff}.lw2-tag i svg{width:16px;height:16px}
+.lw2-tag b{display:block;font:700 13px/1.05 "Baloo 2",Poppins,sans-serif;color:#0d2f3a}.lw2-tag em{display:block;font:italic 600 11px/1.05 "Cormorant Garamond",Georgia,serif;color:#8a6a1c}
+.lw2-hot:hover .lw2-tag{animation:none;transform:translateX(-50%) scale(calc(var(--k,1) * 1.25 + .25))}
+@keyframes lw2-bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.lw2-p{position:absolute;width:0;height:0;pointer-events:none}
+.lw2-pb{position:absolute;left:0;bottom:0;transform:translate(-50%,0) scale(calc(var(--k,1) * .6));transform-origin:50% 100%;animation:lw2-idle var(--sp,3.5s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.lw2-pb .lp-av{display:block}
+@keyframes lw2-idle{0%,100%{translate:0 0;rotate:0deg}25%{translate:0 -3px;rotate:-1.4deg}50%{translate:0 0}75%{translate:0 -3px;rotate:1.4deg}}
+@media (prefers-reduced-motion:reduce){.lw2-tag,.lw2-pb{animation:none}.lw2-layer{transition:opacity .4s}}
