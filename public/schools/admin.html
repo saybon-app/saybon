@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>School administration - French for Schools</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Nunito:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/schools/schools-ui.css">
 <style>
 .addtabs{display:flex;gap:8px;margin:0 0 14px}.addtabs button{padding:8px 16px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font:800 13px "Nunito Sans",sans-serif;color:var(--mute);cursor:pointer}.addtabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
@@ -63,7 +63,7 @@ body{font-family:"Inter",system-ui,sans-serif;margin:0}
 .topm{display:none}
 .card2 svg{max-height:230px}.rowc{cursor:pointer}.rowc:hover td{background:#eef7f1}
 @media(max-width:900px){
- .sh{grid-template-columns:1fr;height:auto;min-height:100vh;overflow:visible}
+ .sh{grid-template-columns:minmax(0,1fr);height:auto;min-height:100vh;overflow:visible}
  .side{position:fixed;left:0;top:0;bottom:0;width:280px;transform:translateX(-102%);transition:transform .25s}.side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}
  .side .logo b{font-size:40px}.side .logo span{font-size:15px}.side .logo svg{width:30px;height:30px}.nav .tab{font-size:16.5px;height:auto;padding:13px 16px}.nav .tab svg{width:26px;height:26px}.nav{padding-top:14px;gap:6px}
  .toapp{bottom:18px;height:auto;padding:12px 16px;font-size:15px;gap:12px}.toapp svg{width:24px;height:24px}
@@ -138,7 +138,73 @@ body{font-family:"Inter",system-ui,sans-serif;margin:0}
 .okc{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:16px;background:#e3f5eb;color:#0b5a3a;font:600 15px "Inter";margin-bottom:16px}.okc svg{width:24px;stroke:currentColor;fill:none;stroke-width:2.6}
 .setg{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.setc{padding:20px;border-radius:18px;border:1px solid #d9eadf;background:#fff}.setc.soft{background:linear-gradient(160deg,#eaf7f0,#dff1e7)}.setc h3{font:700 20px "Source Serif 4",Georgia,serif;color:#0b3d2b;margin:0 0 12px}
 .stp{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:8px;font:500 14px "Inter"}.stp i{width:36px;height:36px;border-radius:10px;background:#e1f3ea;display:grid;place-items:center;flex:none}.stp i svg{width:19px;stroke:#0b6a45;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.stp em{font-style:normal;font-weight:700;color:#0b6a45}
-.sheetc .card2{border-radius:16px;border:1px solid #d9eadf;box-shadow:0 4px 14px rgba(11,74,51,.06)}
+.sheetc 
+/* ---- SayBon app look for every page except the landing: dark glass over a slowly panning photo, Nunito, mint and gold ---- */
+@keyframes spanx{from{transform:translateX(0)}to{transform:translateX(-25.9%)}}
+.mainx.dk{background:#0a1512}
+.mainx.dk::before{background:linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.58)),url(/assets/levels/bg/bg-b2.webp) center/cover no-repeat;filter:none;width:calc((100vw - 18.3rem)*1.35);right:auto;animation:spanx 90s ease-in-out infinite alternate}
+.dk .content.sheetc{background:rgba(14,30,26,.58);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.45);color:#eef6f1;font-family:"Nunito","Inter",sans-serif}
+.dk .sheetc *{font-family:"Nunito","Inter",sans-serif}
+.dk .ph{border-bottom-color:rgba(255,255,255,.12)}.dk .pht h2,.dk .rbar h3,.dk .cd h4,.dk .lsh h4{color:#fff;font-family:"Nunito",sans-serif;font-weight:800}.dk .pht p,.dk .small,.dk .lead{color:#a9c2b5}
+.dk .phi{background:linear-gradient(160deg,#2cb97b,#14825a)}
+.dk .ab,.dk .ib{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#eef6f1}.dk .ab:hover,.dk .ib:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}.dk .ab.pri{background:linear-gradient(160deg,#2cb97b,#14825a);border-color:transparent}.dk .ab.gold{background:linear-gradient(160deg,#f4cb5a,#d9a21d);color:#2b1f04}.dk .ib.bad{color:#ff8f84}
+.dk .steps{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}.dk .steps>div:not(.ar){background:rgba(255,255,255,.08);box-shadow:none}.dk .steps i,.dk .stp i,.dk .drop i,.dk .kp i{background:rgba(95,211,154,.16)}.dk .steps i svg,.dk .stp i svg,.dk .drop i svg,.dk .kp i svg{stroke:#5fd39a}.dk .steps span,.dk .stp{color:#eef6f1}.dk .steps em,.dk .stp em{color:#7fe3b2}
+.dk .kp,.dk .cd,.dk .setc,.dk .lr,.dk .sr{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13);box-shadow:none}.dk .setc.soft{background:rgba(95,211,154,.1)}
+.dk .kp b,.dk .us b,.dk .ln b,.dk .lsh-h h2,.dk .ov b{color:#fff}.dk .kp span,.dk .ln small,.dk .mini small{color:#9fb8ab}
+.dk .kp.live i{background:rgba(95,211,154,.2)}.dk .kp.quiet i{background:rgba(232,194,90,.2)}.dk .kp.quiet i svg{stroke:#e8c25a}.dk .kp.idle i{background:rgba(255,143,132,.18)}.dk .kp.idle i svg{stroke:#ff8f84}
+.dk .lh:hover{background:rgba(255,255,255,.05)}.dk .lr.open{border-color:rgba(95,211,154,.5);box-shadow:0 14px 34px rgba(0,0,0,.35)}.dk .lr.open .lbi{border-top-color:rgba(255,255,255,.1)}
+.dk .mini>div{background:rgba(255,255,255,.12)}.dk .mini i{background:linear-gradient(90deg,#2cb97b,#5fd39a)}
+.dk .act.live{color:#7fe3b2}.dk .act.quiet{color:#e8c25a}.dk .act.idle{color:#ff8f84}.dk .cv svg{stroke:#a9c2b5}
+.dk .chip{background:rgba(95,211,154,.16);color:#9ff0c8}.dk .chip.dark{background:#14825a;color:#fff}.dk .chip.bad{background:rgba(255,143,132,.16);color:#ff8f84}
+.dk .paybar,.dk .duec{background:linear-gradient(160deg,rgba(244,203,90,.18),rgba(217,162,29,.1));border-color:rgba(232,194,90,.4)}.dk .paybar b,.dk .duec h3{color:#ffe08a}.dk .paybar>div>span,.dk .dr,.dk .dr em,.dk .dpay small{color:#e9dcb0}.dk .dr{border-bottom-color:rgba(232,194,90,.25)}
+.dk .okc{background:rgba(95,211,154,.15);color:#9ff0c8}
+.dk .kt th{background:rgba(255,255,255,.07);color:#a9c2b5}.dk .kt td{border-bottom-color:rgba(255,255,255,.08);color:#eef6f1}.dk .kt tr.sumr td{background:rgba(255,255,255,.07);color:#fff}.dk .rowc:hover td{background:rgba(255,255,255,.06)}
+.dk .field span{color:#a9c2b5}.dk .field input,.dk .field select,.dk .cell,.dk .sr input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}.dk .sr input::placeholder{color:#9fb8ab}.dk .cell option,.dk select option{color:#10231b;background:#fff}.dk .sr svg{stroke:#9fb8ab}
+.dk .drop{background:rgba(255,255,255,.05);border-color:rgba(95,211,154,.4)}.dk .drop b{color:#fff;font-family:"Nunito",sans-serif}.dk .drop span{color:#a9c2b5}
+.dk .kk{background:rgba(255,255,255,.1);color:#fff}.dk .av{background:linear-gradient(160deg,#2cb97b,#14825a)}
+.dk .rev,.dk .rev table{color:#eef6f1}.dk .eyebrow{color:#7fe3b2}.dk .sum{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#fff}.dk .sum .t{color:#fff}
+.dk .btn{background:linear-gradient(160deg,#2cb97b,#14825a)}.dk .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.25)}
+.dk .err{color:#ff9d92}
+/* lessons grid */
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin:10px 0 6px;max-width:560px}
+.lc{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-style:normal}
+.lc svg{width:18px;height:18px;fill:none;stroke:rgba(255,255,255,.38);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lc small{position:absolute;left:3px;top:1px;font:700 8.5px "Nunito";color:rgba(255,255,255,.5)}
+.lc.done{background:rgba(95,211,154,.2);border-color:rgba(95,211,154,.55)}.lc.done svg{stroke:#7fe3b2;stroke-width:2.6}.lc.done small{color:#9ff0c8}
+.lc em{position:absolute;right:-5px;bottom:-5px;display:flex;align-items:center;gap:1px;padding:1px 4px;border-radius:8px;background:#e8c25a;color:#2b1f04;font:800 9px "Nunito";font-style:normal;box-shadow:0 2px 6px rgba(0,0,0,.4)}.lc em svg{width:9px;height:9px;stroke:#2b1f04;stroke-width:3}
+.lgk{display:flex;gap:16px;flex-wrap:wrap;font:600 11.5px "Nunito";color:#9fb8ab;margin-top:8px}.lgk span{display:flex;align-items:center;gap:6px}.lgk .lc{width:20px;aspect-ratio:1}.lgk .lc svg{width:12px;height:12px}.lgk .rtk{background:#e8c25a;border-color:#e8c25a}.lgk .rtk svg{stroke:#2b1f04}
+.inl{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 4px;font:600 13px "Nunito";color:#bcd2c6}.inl span{display:flex;align-items:center;gap:6px}.inl svg{width:16px;height:16px;stroke:#5fd39a;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.inl b{color:#fff}
+/* dashboard */
+.vd{display:flex;align-items:center;gap:10px;padding:11px 16px;margin:0 0 12px;border-radius:14px;background:rgba(95,211,154,.12);border:1px solid rgba(95,211,154,.3);font:700 14px "Nunito";color:#d6f5e6}.vd svg{width:20px;stroke:#5fd39a;fill:none;stroke-width:2;flex:none}
+.g3{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;gap:12px;margin:0 0 6px;align-items:start}.cd svg[viewBox*="120"]{max-height:120px}
+.cd{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13)}.cd h4{margin:0 0 10px;font:800 14px "Nunito"}
+.dnw{display:flex;align-items:center;gap:14px}.dn{font:800 26px "Nunito";fill:#fff}.ds{font:600 10px "Nunito";fill:#9fb8ab}
+.lgd{list-style:none;margin:0;padding:0;font:600 12.5px "Nunito";color:#d9e8df;display:grid;gap:6px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.sb{margin:8px 0}.sb div{display:flex;justify-content:space-between;font:700 12.5px "Nunito";color:#d9e8df}.sb i{display:block;height:8px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:4px}.sb u{display:block;height:100%;border-radius:5px;text-decoration:none}.sb u.g{background:#5fd39a}.sb u.y{background:#e8c25a}.sb u.r{background:#ff8f84}
+.ov{margin-top:10px;font:700 13px "Nunito";color:#bcd2c6}
+.lscroll{max-height:30vh;overflow:auto;border-radius:12px}.lscroll .kt th{position:sticky;top:0;z-index:2}
+.stc{display:inline-block;padding:3px 10px;border-radius:999px;font:800 11px "Nunito";white-space:nowrap}.stc.g{background:rgba(95,211,154,.18);color:#9ff0c8}.stc.r{background:rgba(255,143,132,.18);color:#ff8f84}.stc.n{background:rgba(255,255,255,.12);color:#c9d8cf}
+.dlm{position:absolute;right:0;top:calc(100% + 6px);display:none;flex-direction:column;min-width:150px;padding:6px;border-radius:12px;background:rgba(18,34,30,.97);border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 34px rgba(0,0,0,.5);z-index:10}.dlm.on{display:flex}.dlm button{display:flex;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:#fff;font:700 14px "Nunito";cursor:pointer}.dlm button:hover{background:rgba(255,255,255,.1)}.dlm svg{width:17px;height:17px;stroke:#5fd39a;fill:none;stroke-width:2}
+.ph{position:relative}
+.dk .ph .dlm{right:0}
+/* learner sheet + dark modal */
+.modal .sheet{background:rgba(14,30,26,.94);color:#eef6f1;border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(20px);font-family:"Nunito","Inter",sans-serif}.modal .sheet *{font-family:inherit}
+.modal .sheet h2{color:#fff}.modal .sheet .lead{color:#a9c2b5}.modal .sheet.wide{width:min(720px,100%)}
+.modal .sheet .field input,.modal .sheet .field select{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}.modal .sheet .field span{color:#a9c2b5}
+.modal .sheet .ib{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}.modal .sheet .ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.modal .sheet .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.25)}.modal .sheet .key{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+.lsh-h{display:flex;align-items:center;gap:12px;margin-bottom:4px}.lsh-h h2{margin:0;font:800 22px "Nunito"}.lsh-h p{margin:0;font:600 13px "Nunito";color:#a9c2b5}.lsh-h .stc{margin-left:auto}
+.lsh .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(160deg,#2cb97b,#14825a);color:#fff;display:grid;place-items:center;font:800 18px "Nunito";flex:none}
+.lsh h4{margin:14px 0 6px;font:800 14px "Nunito";color:#fff}.lsh .two{display:grid;grid-template-columns:1fr 1.4fr;gap:18px}
+.lsh .sb div,.lsh .ov{color:#d9e8df}
+@media(max-width:900px){
+ .mainx.dk::before{display:block;left:0;width:135vw;top:0;bottom:0;position:fixed}
+ .mainx.dk{background:#0a1512}.dk .content.sheetc{margin:12px 10px 22px;padding:14px 12px}
+ .g3{grid-template-columns:minmax(0,1fr)}.g3>*,.kpis>*,.cd{min-width:0}.mainx{min-width:0;overflow-x:hidden}.lscroll{overflow-x:auto}.lscroll .kt{display:table;min-width:420px}.lscroll{max-height:none}.hm{display:none}.lsh .two{grid-template-columns:1fr}.lsh-h .stc{display:none}
+ .kpis.four{grid-template-columns:1fr 1fr}.ph{gap:12px}.phi{width:42px;height:42px}.pht h2{font-size:22px}.ph .ab span{display:none}.ph .ab{padding:10px}.lg{grid-template-columns:repeat(auto-fill,minmax(34px,1fr))}
+ .kt th:nth-child(n+7):not(:last-child){display:none}
+}
+.card2{border-radius:16px;border:1px solid #d9eadf;box-shadow:0 4px 14px rgba(11,74,51,.06)}
 .sheetc table th{font:700 11px "Inter";letter-spacing:.1em}.sheetc .chip{font:700 11px "Inter"}
 @media(max-width:900px){.steps{flex-direction:column}.steps .ar{display:none}.kpis,.kpis.four{grid-template-columns:1fr 1fr}.mini,.act{display:none}.us{grid-template-columns:1fr 1fr}.dts{grid-template-columns:repeat(9,1fr)}.duec,.setg{grid-template-columns:1fr}.pht h2{font-size:23px}.kt{display:block;overflow:auto}}
 .card2{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.card2 h3{margin:0 0 10px;font:700 15px "Source Serif 4",Georgia,serif;color:var(--g)}@media(max-width:900px){#body [style*="repeat(3"]{grid-template-columns:1fr!important}}</style></head><body>
@@ -211,7 +277,7 @@ const LEVELS = [["a0", "A0 · Absolute beginner"], ["a1", "A1 · Beginner"], ["a
 let me = null, data = null, tab = "home", review = [], mode = null, lastCreated = null, showKeys = false;
 
 function toast(m) { const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
-function sheet(html) { $("sheet").innerHTML = html; $("modal").classList.add("on"); }
+function sheet(html) { $("sheet").className = "sheet"; $("sheet").innerHTML = html; $("modal").classList.add("on"); }
 function closeSheet() { $("modal").classList.remove("on"); }
 $("modal").addEventListener("click", e => { if (e.target === $("modal")) closeSheet(); });
 $("out").onclick = async () => { await signOut(auth); location.replace("/schools/"); };
@@ -298,6 +364,7 @@ const S = {
  x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  file: '<svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/></svg>',
  shield: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>',
+ info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></svg>',
  star: '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>'
 };
 const ph = (ic, title, sub, actions) => '<div class="ph"><div class="phi">' + S[ic] + '</div><div class="pht"><h2>' + title + '</h2><p>' + sub + '</p></div><div class="sp"></div>' + (actions || "") + '</div>';
@@ -339,17 +406,14 @@ function renderRoster() {
   return '<div class="rbar"><h3>Your learners</h3><div class="sp"></div><div class="sr">' + S.search + '<input id="fQ" placeholder="Search by name"></div><select id="fCls" class="cell" style="width:150px"><option value="">All classes</option>' + cl.map(c => '<option>' + E(c) + "</option>").join("") + '</select></div><div class="lrs" id="rosterBody">' + list.map(lrow).join("") + (off.length ? '<div class="offh">Switched off</div>' + off.map(lrow).join("") : "") + '</div>';
 }
 function lrow(s) {
-  const u = Object.assign({}, s, USE[s.id] || {}), act = s.status === "active", a = act ? activity(u) : { c: "off", t: "Switched off" }, done = new Set((u.detail || []).filter(d => d.level === s.level).map(d => d.lesson)), pct = Math.min(100, Math.round(u.lessons / 25 * 100));
-  const dots = Array.from({ length: 25 }, (_, i) => { const d = (u.detail || []).find(x => x.level === s.level && x.lesson === i + 1); return '<i class="dt ' + (d ? "on" : "") + '" title="Lesson ' + (i + 1) + (d ? ": " + d.tries + (d.tries === 1 ? " attempt" : " attempts") + ", " + d.stars + " star" + (d.stars === 1 ? "" : "s") : ": not done") + '">' + (d ? d.tries : "") + '</i>'; }).join("");
+  const u = Object.assign({}, s, USE[s.id] || {}), act = s.status === "active", a = act ? activity(u) : { c: "off", t: "Switched off" }, pct = Math.min(100, Math.round(u.lessons / 25 * 100));
   return '<div class="lr ' + (act ? "" : "off") + '" data-id="' + s.id + '" data-name="' + E(s.name.toLowerCase()) + '" data-cls="' + E(s.className) + '">' +
-    '<div class="lh"><span class="av">' + E(s.name.trim().charAt(0).toUpperCase()) + '</span><div class="ln"><b>' + E(s.name) + '</b><small>' + E(s.className || "No class") + '</small></div><span class="chip">' + s.level.toUpperCase() + '</span><div class="mini"><div><i style="width:' + pct + '%"></i></div><small>' + u.lessons + ' lessons done</small></div><span class="act ' + a.c + '"><i></i>' + a.t + '</span><span class="cv">' + S.chev + '</span></div>' +
+    '<div class="lh"><span class="av">' + E(s.name.trim().charAt(0).toUpperCase()) + '</span><div class="ln"><b>' + E(s.name) + '</b><small>' + E(s.className || "No class") + '</small></div><span class="chip">' + s.level.toUpperCase() + '</span><div class="mini"><div><i style="width:' + pct + '%"></i></div><small>' + u.lessons + ' of 25 lessons</small></div><span class="act ' + a.c + '"><i></i>' + a.t + '</span><span class="cv">' + S.chev + '</span></div>' +
     '<div class="lb"><div class="lbi">' + (act ?
-    '<div class="us"><div><b>' + u.lessons + '</b><span>Lessons completed</span></div><div><b>' + (u.tries || 0) + '</b><span>Times lessons were used</span></div><div><b>' + (u.stars || 0) + '</b><span>Stars earned</span></div><div><b>' + (s.last ? E(s.last) : "·") + '</b><span>Last active</span></div></div>' +
-    '<div class="dtw"><small>Lessons 1 to 25 of ' + s.level.toUpperCase() + '. Each filled circle is a finished lesson, the number is how many times it was used.</small><div class="dts">' + dots + '</div></div>' +
-    '<div class="lact"><span class="mono kk" data-k="' + E(s.key) + '">••••-••••</span>' + ibtn("eye", "Show or hide key", 'data-showk="1"') + ibtn("refresh", "Issue a new key", 'data-replace="' + s.id + '"') + ibtn("power", "Switch off this key", 'data-off="' + s.id + '"', "bad") + '<div class="sp"></div>' + lvlSel(s.id, s.level, "").replace('class="cell "', 'class="cell" style="width:90px"') + abtn("chart", "Full results", 'data-res="' + s.id + '"') + '</div>'
+    '<div class="inl"><span>' + S.check + '<b>' + u.lessons + '</b> done</span><span>' + S.refresh + '<b>' + (u.tries || 0) + '</b> times used</span><span>' + S.star + '<b>' + (u.stars || 0) + '</b></span><span>' + S.clock + '<b>' + (s.last ? E(s.last) : "never") + '</b></span></div>' + lessonGrid(s.level, u.detail) +
+    '<div class="lact"><span class="mono kk" data-k="' + E(s.key) + '">••••-••••</span>' + ibtn("eye", "Show or hide key", 'data-showk="1"') + ibtn("refresh", "Issue a new key", 'data-replace="' + s.id + '"') + ibtn("power", "Switch off this key", 'data-off="' + s.id + '"', "bad") + '<div class="sp"></div>' + lvlSel(s.id, s.level, "").replace('class="cell "', 'class="cell" style="width:84px"') + ibtn("chart", "Full results", 'data-res="' + s.id + '"') + '</div>'
     : '<div class="lact"><span class="small" style="margin:0">This key is switched off. Their progress is kept.</span><div class="sp"></div>' + abtn("refresh", "Issue a new key", 'data-replace="' + s.id + '"') + '</div>') + '</div></div></div>';
 }
-
 function keyRow(s) {
   const act = s.status === "active";
   return '<tr class="' + (act ? "" : "off") + '" data-name="' + E(s.name.toLowerCase()) + '" data-cls="' + E(s.className) + '"><td><span class="av sm">' + E(s.name.trim().charAt(0).toUpperCase()) + '</span><b>' + E(s.name) + '</b></td><td>' + E(s.className) + '</td><td><span class="chip">' + s.level.toUpperCase() + '</span></td><td>' + (act ? '<span class="mono kk" data-k="' + E(s.key) + '">••••-••••</span> ' + ibtn("eye", "Show or hide key", 'data-showk="1"') : "") + '</td><td>' + (!act ? '<span class="chip bad">Switched off</span>' : s.activated ? '<span class="chip dark">Signed in</span>' : '<span class="chip">Not used yet</span>') + '</td><td style="text-align:right;white-space:nowrap">' + (act ? ibtn("refresh", "Issue a new key", 'data-replace="' + s.id + '"') + ibtn("power", "Switch off this key", 'data-off="' + s.id + '"', "bad") : ibtn("refresh", "Issue a new key", 'data-replace="' + s.id + '"')) + '</td></tr>';
@@ -440,87 +504,76 @@ function printSheets(rows) {
 }
 
 // ------------------------------------------------------------------ results dashboard
+// ------------------------------------------------------------------ lessons grid, charts, dashboard
+const LK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>', CK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', RT = '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 00-14.5-4M4 4v4h4M4 13a8 8 0 0014.5 4M20 20v-4h-4"/></svg>';
+function lessonGrid(level, detail) {
+  const by = {}; (detail || []).filter(d => d.level === level).forEach(d => by[d.lesson] = d);
+  return '<div class="lg">' + Array.from({ length: 25 }, (_, i) => { const d = by[i + 1], n = i + 1;
+    return d ? '<span class="lc done" title="Lesson ' + n + ': done, ' + d.tries + (d.tries === 1 ? " attempt, " : " attempts, ") + d.stars + (d.stars === 1 ? " star" : " stars") + '">' + CK + '<small>' + n + '</small>' + (d.tries > 1 ? '<em>' + RT + d.tries + '</em>' : "") + '</span>' : '<span class="lc" title="Lesson ' + n + ': not done yet">' + LK + '<small>' + n + '</small></span>'; }).join("") + '</div><div class="lgk"><span><i class="lc done">' + CK + '</i>Done</span><span><i class="lc">' + LK + '</i>Not done yet</span><span><i class="lc done rtk">' + RT + '</i>Taken again</span></div>';
+}
 function spark(v, w, h) {
   if (!v || v.length < 2) return '<span class="chip">too early</span>';
-  const x = i => 2 + i * (w - 4) / (v.length - 1), y = n => h - 3 - n / 100 * (h - 6), up = v[v.length - 1] >= v[0], c = up ? "#1f5c43" : "#a33";
-  return '<svg width="' + w + '" height="' + h + '"><polyline fill="none" stroke="' + c + '" stroke-width="2" points="' + v.map((n, i) => x(i) + "," + y(n)).join(" ") + '"/><circle cx="' + x(v.length - 1) + '" cy="' + y(v[v.length - 1]) + '" r="3" fill="' + c + '"/></svg>';
+  const x = i => 2 + i * (w - 4) / (v.length - 1), y = n => h - 3 - n / 100 * (h - 6), up = v[v.length - 1] >= v[0], c = up ? "#5fd39a" : "#ff8f84";
+  return '<svg width="' + w + '" height="' + h + '"><polyline fill="none" stroke="' + c + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="' + v.map((n, i) => x(i) + "," + y(n)).join(" ") + '"/><circle cx="' + x(v.length - 1) + '" cy="' + y(v[v.length - 1]) + '" r="3" fill="' + c + '"/></svg>';
 }
-function donut(parts) {
-  const tot = parts.reduce((a, p) => a + p.n, 0) || 1; let acc = 0; const R = 54, C = 2 * Math.PI * R;
-  return '<svg width="150" height="150" viewBox="0 0 150 150"><g transform="rotate(-90 75 75)">' + parts.map(p => { const len = p.n / tot * C, o = '<circle cx="75" cy="75" r="' + R + '" fill="none" stroke="' + p.c + '" stroke-width="22" stroke-dasharray="' + len + " " + (C - len) + '" stroke-dashoffset="' + -acc + '"/>'; acc += len; return o; }).join("") + '</g><text x="75" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#14382a">' + tot + '</text><text x="75" y="90" text-anchor="middle" font-size="10" fill="#6b7d73">students</text></svg>';
+function donut(parts, centre) {
+  const tot = parts.reduce((a, p) => a + p.n, 0) || 1; let acc = 0; const R = 50, C = 2 * Math.PI * R;
+  return '<svg width="130" height="130" viewBox="0 0 130 130"><g transform="rotate(-90 65 65)"><circle cx="65" cy="65" r="' + R + '" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="16"/>' + parts.filter(p => p.n).map(p => { const len = p.n / tot * C, o = '<circle cx="65" cy="65" r="' + R + '" fill="none" stroke="' + p.c + '" stroke-width="16" stroke-dasharray="' + Math.max(len - 2, 0) + " " + (C - len + 2) + '" stroke-dashoffset="' + (-acc) + '"/>'; acc += len; return o; }).join("") + '</g><text x="65" y="63" text-anchor="middle" class="dn">' + centre + '</text><text x="65" y="80" text-anchor="middle" class="ds">learners</text></svg>';
 }
 function bigTrend(v) {
-  if (!v || v.length < 2) return '<p class="lead" style="margin:0">Not enough attempts yet to draw a trend.</p>';
-  const W = 560, H = 150, x = i => 30 + i * (W - 50) / (v.length - 1), y = n => H - 20 - n / 100 * (H - 34), up = v[v.length - 1] >= v[0], c = up ? "#1f5c43" : "#a33";
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%">' + [0, 50, 100].map(g => '<line x1="30" x2="' + (W - 20) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="#dcebe2"/><text x="2" y="' + (y(g) + 4) + '" font-size="10" fill="#6b7d73">' + g + '</text>').join("") + '<polyline fill="none" stroke="' + c + '" stroke-width="2.5" points="' + v.map((n, i) => x(i) + "," + y(n)).join(" ") + '"/>' + v.map((n, i) => '<circle cx="' + x(i) + '" cy="' + y(n) + '" r="3.5" fill="' + c + '"/>').join("") + '</svg>';
+  if (!v || v.length < 2) return '<p class="small" style="margin:0;text-align:left">Not enough attempts yet to draw a trend.</p>';
+  const W = 520, H = 120, x = i => 28 + i * (W - 40) / (v.length - 1), y = n => H - 16 - n / 100 * (H - 28), up = v[v.length - 1] >= v[0], c = up ? "#5fd39a" : "#ff8f84";
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%">' + [0, 50, 100].map(g => '<line x1="28" x2="' + (W - 8) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="rgba(255,255,255,.12)"/><text x="0" y="' + (y(g) + 4) + '" font-size="10" fill="#9fb8ab">' + g + '</text>').join("") + '<polyline fill="none" stroke="' + c + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="' + v.map((n, i) => x(i) + "," + y(n)).join(" ") + '"/>' + v.map((n, i) => '<circle cx="' + x(i) + '" cy="' + y(n) + '" r="3.5" fill="' + c + '"/>').join("") + '</svg>';
 }
+const skBars = sk => SK.map(k => { const v = sk[k[0]]; return '<div class="sb"><div><span>' + k[1] + '</span><b>' + (v == null ? "·" : v + "%") + '</b></div><i><u class="' + (v >= 75 ? "g" : v >= 50 ? "y" : "r") + '" style="width:' + (v || 0) + '%"></u></i></div>'; }).join("");
+const statusOf = s => s.dropping ? { c: "r", t: "Scores dropping" } : !s.lessons ? { c: "n", t: "Not started" } : s.overall != null && s.overall < 50 ? { c: "r", t: "Needs support" } : { c: "g", t: "On track" };
 function learnerSheet(s) {
-  const status = s.dropping ? '<span class="chip" style="color:#a33">Scores dropping</span>' : !s.lessons ? '<span class="chip">Not started</span>' : s.overall != null && s.overall < 50 ? '<span class="chip" style="color:#a33">Needs support</span>' : '<span class="chip" style="color:var(--g)">On track</span>';
-  const bars = SK.map(k => { const v = s.skills[k[0]]; return '<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>' + k[1] + '</span><span>' + (v == null ? "·" : v + "%") + '</span></div><div style="height:10px;background:var(--mint);border-radius:6px;overflow:hidden"><i style="display:block;height:100%;width:' + (v || 0) + '%;background:' + (v >= 75 ? "#1f5c43" : v >= 50 ? "#c9a227" : "#a33") + '"></i></div></div>'; }).join("");
-  sheet('<div class="eyebrow">Learner</div><h2 style="margin-bottom:4px">' + E(s.name) + '</h2><p class="lead" style="margin:0 0 10px">' + E(s.className) + ' · ' + s.level.toUpperCase() + ' · ' + s.lessons + ' lessons done · ' + s.tries + ' attempts · ' + s.stars + ' stars · last active ' + E(s.last || "never") + ' &nbsp;' + status + '</p>' +
-    '<div style="display:grid;grid-template-columns:1fr 1.4fr;gap:18px;margin:12px 0"><div><h3 style="margin:0 0 6px;font-size:16px">Average by skill</h3>' + bars + '<div style="font-size:13px;font-weight:700;margin-top:10px">Overall: ' + (s.overall == null ? "·" : s.overall + "%") + '</div></div><div><h3 style="margin:0 0 6px;font-size:16px">Score trend</h3>' + bigTrend(s.trend) + '</div></div>' +
-    (s.detail.length ? '<h3 style="margin:8px 0 6px;font-size:16px">Lesson by lesson</h3><div style="max-height:30vh;overflow:auto"><table><thead><tr><th>Lesson</th><th>Stars</th>' + SK.map(k => "<th>" + k[1] + "</th>").join("") + '<th>Attempts</th><th>Date</th></tr></thead><tbody>' + s.detail.map(d => '<tr><td>' + d.level.toUpperCase() + ' · ' + d.lesson + '</td><td>' + "★".repeat(d.stars) + '</td>' + SK.map(k => "<td>" + pc(d.skills[k[0]] || null) + "</td>").join("") + '<td>' + d.tries + '</td><td>' + E(d.last || "") + '</td></tr>').join("") + '</tbody></table></div>' : '<p class="lead">This learner has not completed a lesson yet.</p>') +
-    '<div class="row"><button class="btn" id="cl">Close</button></div>'); $("cl").onclick = closeSheet;
+  const st = statusOf(s);
+  sheet('<div class="lsh"><div class="lsh-h"><span class="av">' + E(s.name.trim().charAt(0).toUpperCase()) + '</span><div><h2>' + E(s.name) + '</h2><p>' + E(s.className || "No class") + ' · ' + s.level.toUpperCase() + '</p></div><span class="stc ' + st.c + '">' + st.t + '</span><button class="ib" id="cl" title="Close" aria-label="Close">' + S.x + '</button></div>' +
+    '<div class="inl"><span>' + S.check + '<b>' + s.lessons + '</b> lessons done</span><span>' + S.refresh + '<b>' + s.tries + '</b> times used</span><span>' + S.star + '<b>' + s.stars + '</b> stars</span><span>' + S.clock + 'Last active <b>' + E(s.last || "never") + '</b></span></div>' +
+    '<div class="two"><div><h4>Average by skill</h4>' + skBars(s.skills) + '<div class="ov">Overall <b>' + (s.overall == null ? "·" : s.overall + "%") + '</b></div></div><div><h4>Score trend</h4>' + bigTrend(s.trend) + '</div></div>' +
+    '<h4>Lessons</h4>' + lessonGrid(s.level, s.detail) + '</div>');
+  $("sheet").classList.add("wide"); $("cl").onclick = closeSheet;
+}
+function reportHtml(P, school) {
+  const ST = P.students, t = P.totals, d = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>French for Schools results - ' + E(school) + '</title><style>body{font-family:Georgia,serif;color:#16342a;margin:24mm 16mm}h1{font-size:26px;margin:0}h2{font-size:16px;margin:20px 0 6px;color:#0a4430}.s{font:12px Arial;color:#5b7a6e}table{width:100%;border-collapse:collapse;font:12px Arial}th{background:#e8f3ec;text-align:left;padding:6px;border:1px solid #c9dccf}td{padding:6px;border:1px solid #d8e6dd}.k{display:inline-block;margin:0 14px 8px 0;font:13px Arial}.k b{font-size:20px;display:block}@media print{body{margin:10mm}}</style></head><body><h1>SayBon · French for Schools</h1><div class="s">Learner results for ' + E(school) + ' · ' + d + '</div>' +
+    '<h2>Summary</h2><span class="k"><b>' + ST.length + '</b>Learners</span><span class="k"><b>' + t.active + '</b>Have started</span><span class="k"><b>' + t.lessons + '</b>Lessons completed</span>' + SK.map(k => '<span class="k"><b>' + (t.skills[k[0]] == null ? "·" : t.skills[k[0]] + "%") + '</b>' + k[1] + '</span>').join("") +
+    '<h2>Every learner</h2><table><thead><tr><th>Learner</th><th>Class</th><th>Level</th><th>Lessons</th><th>Times used</th><th>Speaking</th><th>Reading</th><th>Sentences</th><th>Writing</th><th>Overall</th><th>Last active</th><th>Status</th></tr></thead><tbody>' + ST.map(s => '<tr><td>' + E(s.name) + '</td><td>' + E(s.className) + '</td><td>' + s.level.toUpperCase() + '</td><td>' + s.lessons + '</td><td>' + s.tries + '</td>' + SK.map(k => '<td>' + (s.skills[k[0]] == null ? "·" : s.skills[k[0]] + "%") + '</td>').join("") + '<td>' + (s.overall == null ? "·" : s.overall + "%") + '</td><td>' + E(s.last || "") + '</td><td>' + statusOf(s).t + '</td></tr>').join("") + '</tbody></table></body></html>';
 }
 async function renderResults() {
   $("body").innerHTML = '<p class="lead">Loading results...</p>';
   try {
-    const p = await api("/api/schools/progress"), ST = p.students, t = p.totals, started = ST.filter(s => s.lessons > 0);
-    if (!ST.length) { $("body").innerHTML = '<p class="lead">No students yet. Register them on the first tab.</p>'; return; }
-    const band = s => s.lessons === 0 ? "n" : s.overall == null ? "n" : s.overall >= 75 ? "s" : s.overall >= 50 ? "m" : "w";
-    const cnt = { s: 0, m: 0, w: 0, n: 0 }; ST.forEach(s => cnt[band(s)]++);
-    const free = ST.filter(s => s.detail.filter(d => d.level === s.level && d.lesson <= 10).length >= 10).length;
-    const avgAll = started.filter(s => s.overall != null).length ? Math.round(started.filter(s => s.overall != null).reduce((a, s) => a + s.overall, 0) / started.filter(s => s.overall != null).length) : null;
-    const dropping = ST.filter(s => s.dropping), weak = ST.filter(s => band(s) === "w"), idle = ST.filter(s => band(s) === "n");
-    const parts = [{ n: cnt.s, c: "#1f5c43", l: "Strong (75% and above)" }, { n: cnt.m, c: "#c9a227", l: "Steady (50 to 74%)" }, { n: cnt.w, c: "#a33", l: "Needs support (below 50%)" }, { n: cnt.n, c: "#c8d5cd", l: "Not started" }];
-    const wk = t.weekly || [], mx = Math.max(1, ...wk.map(w => w.attempts));
-    const bars = wk.length ? '<svg width="100%" viewBox="0 0 ' + (wk.length * 46 + 10) + ' 150">' + wk.map((w, i) => '<rect x="' + (10 + i * 46) + '" y="' + (110 - w.attempts / mx * 90) + '" width="30" height="' + (w.attempts / mx * 90) + '" rx="3" fill="#b7d8c6"/><text x="' + (25 + i * 46) + '" y="' + (104 - w.attempts / mx * 90) + '" text-anchor="middle" font-size="10" fill="#14382a">' + w.attempts + '</text><text x="' + (25 + i * 46) + '" y="126" text-anchor="middle" font-size="9" fill="#6b7d73">' + w.week.slice(5) + '</text>').join("") + '<polyline fill="none" stroke="#14382a" stroke-width="2" points="' + wk.map((w, i) => (25 + i * 46) + "," + (110 - w.avg * 0.9)).join(" ") + '"/>' + wk.map((w, i) => '<circle cx="' + (25 + i * 46) + '" cy="' + (110 - w.avg * 0.9) + '" r="3" fill="#14382a"/>').join("") + '</svg><div class="small">Bars: lesson attempts per week. Line: average score that week.</div>' : '<p class="lead">Weekly activity appears once students start.</p>';
-    const sk = SK.map(k => { const v = t.skills[k[0]]; return '<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>' + k[1] + '</span><span>' + (v == null ? "·" : v + "%") + '</span></div><div style="height:10px;background:var(--mint);border-radius:6px;overflow:hidden"><i style="display:block;height:100%;width:' + (v || 0) + '%;background:' + (v >= 75 ? "#1f5c43" : v >= 50 ? "#c9a227" : "#a33") + '"></i></div></div>'; }).join("");
-    const names = a => a.length ? a.map(s => E(s.name)).join(", ") : "None";
-    const verdict = !started.length ? "Your students have not started yet." : free / ST.length >= .5 && (avgAll || 0) >= 60 ? "Most of your students are working through the free lessons and scoring well. They are ready for lessons 11 to 25." : (avgAll || 0) >= 50 ? "Progress is steady. A good share of students are doing well; see the students who need support below." : "Scores are low so far. Look at the weakest skill and the students who need support before deciding.";
-    const row = s => '<tr class="rowc" data-d="' + s.id + '"><td><b>' + E(s.name) + '</b></td><td>' + E(s.className) + '</td><td>' + s.lessons + '</td><td>' + pc(s.overall) + '</td><td>' + spark(s.trend, 110, 30) + '</td><td>' + (s.dropping ? '<span class="chip" style="color:#a33">Dropping</span>' : band(s) === "w" ? '<span class="chip" style="color:#a33">Needs support</span>' : band(s) === "n" ? '<span class="chip">Not started</span>' : '<span class="chip" style="color:var(--g)">On track</span>') + '</td></tr>';
+    const P = await api("/api/schools/progress"), ST = P.students, t = P.totals, started = ST.filter(s => s.lessons > 0);
+    const scored = started.filter(s => s.overall != null), avg = scored.length ? Math.round(scored.reduce((a, s) => a + s.overall, 0) / scored.length) : null;
+    const band = s => s.lessons === 0 || s.overall == null ? "n" : s.overall >= 75 ? "s" : s.overall >= 50 ? "m" : "w", cnt = { s: 0, m: 0, w: 0, n: 0 }; ST.forEach(s => cnt[band(s)]++);
+    const free = ST.filter(s => s.detail.filter(d => d.level === s.level && d.lesson <= 10).length >= 10).length, drop = ST.filter(s => s.dropping), weak = ST.filter(s => band(s) === "w"), idle = ST.filter(s => band(s) === "n");
+    const verdict = !started.length ? "Your learners have not started yet." : drop.length || weak.length ? "Most learners are on track. " + (drop.length ? drop.length + " with dropping scores" : "") + (drop.length && weak.length ? " and " : "") + (weak.length ? weak.length + " needing support" : "") + " are listed first below." : "Your learners are using the lessons and scoring well.";
+    const DL = ST.length ? abtn("down", "Download", 'id="dlBtn"', "pri") + '<div class="dlm" id="dlm"><button id="dlPdf">' + S.file + 'PDF</button><button id="dlDoc">' + S.file + 'Word</button></div>' : "";
+    if (!ST.length) { $("body").innerHTML = ph("chart", "Dashboard", "How your learners are using and doing in their lessons.") + '<div class="drop" style="cursor:default"><i>' + S.users + '</i><b>No learners yet</b><span>Register your learners and their results appear here.</span></div>'; return; }
+    const wk = t.weekly || [], mx = Math.max(1, ...wk.map(w => w.attempts)), bw = Math.min(46, Math.floor(260 / Math.max(wk.length, 1)));
+    const weekly = wk.length ? '<svg viewBox="0 0 ' + (wk.length * bw + 10) + ' 120" width="100%" preserveAspectRatio="xMidYMid meet">' + wk.map((w, i) => { const h = w.attempts / mx * 70; return '<rect x="' + (6 + i * bw) + '" y="' + (86 - h) + '" width="' + (bw - 10) + '" height="' + h + '" rx="4" fill="rgba(95,211,154,.35)"/><text x="' + (6 + i * bw + (bw - 10) / 2) + '" y="' + (80 - h) + '" text-anchor="middle" font-size="10" fill="#eef6f1">' + w.attempts + '</text><text x="' + (6 + i * bw + (bw - 10) / 2) + '" y="104" text-anchor="middle" font-size="9" fill="#9fb8ab">' + E(w.week.slice(5)) + '</text>'; }).join("") + '</svg>' : '<p class="small" style="text-align:left">No activity yet.</p>';
     const order = [...ST].sort((a, b) => (b.dropping - a.dropping) || ((a.overall == null ? 999 : a.overall) - (b.overall == null ? 999 : b.overall)));
-    $("body").innerHTML = '<div class="how"><b>' + E(verdict) + '</b></div>' +
-      '<div class="stat"><div><b>' + (avgAll == null ? "·" : avgAll + "%") + '</b><span>Average score</span></div><div><b>' + free + ' / ' + ST.length + '</b><span>Finished all 10 free lessons</span></div><div><b>' + dropping.length + '</b><span>Scores dropping</span></div><div><b>' + weak.length + '</b><span>Need support</span></div></div>' +
-      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 14px"><div class="card2"><h3>How your students are doing</h3><div style="display:flex;gap:12px;align-items:center">' + donut(parts) + '<div style="font-size:12px;font-weight:700;line-height:1.9">' + parts.map(x => '<div><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:' + x.c + ';margin-right:6px"></i>' + x.n + " " + x.l + '</div>').join("") + '</div></div></div><div class="card2"><h3>Average by skill</h3>' + sk + '</div><div class="card2"><h3>Activity and scores by week</h3>' + bars + '</div></div>' +
-      '<div class="card2" style="margin-bottom:14px"><h3>Students to look at first</h3><div style="font-size:13px;font-weight:600;line-height:1.7"><b>Dropping:</b> ' + names(dropping) + '<br><b>Need support:</b> ' + names(weak) + '<br><b>Not started:</b> ' + names(idle) + '</div></div>' +
-      '<div class="row" style="margin:6px 0 8px"><h3 style="font:700 22px \'Source Serif 4\',Georgia,serif;color:#0b3d2b">Every learner</h3><span class="small" style="margin-left:10px">Click a learner to see everything about them.</span><div class="sp"></div><button class="btn ghost sm" id="csvRes">Download results (CSV)</button></div><table><thead><tr><th>Student</th><th>Class</th><th>Lessons</th><th>Average</th><th>Score trend</th><th>Status</th></tr></thead><tbody>' + order.map(row).join("") + '</tbody></table>';
-    document.querySelectorAll("[data-d]").forEach(r => r.onclick = () => learnerSheet(ST.find(x => x.id === r.dataset.d)));
-    $("csvRes").onclick = () => {
-      const rows = [["Name", "Class", "Level", "Lessons done", "Speaking %", "Reading %", "Sentences %", "Writing %", "Overall %", "Stars", "Attempts", "Last active"]].concat(ST.map(s => [s.name, s.className, s.level.toUpperCase(), s.lessons, s.skills.speaking, s.skills.reading, s.skills.building, s.skills.writing, s.overall, s.stars, s.tries, s.last || ""]));
-      const csvT = "\ufeff" + rows.map(r => r.map(v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"').join(",")).join("\r\n");
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csvT], { type: "text/csv" })); a.download = "french-for-schools-results.csv"; a.click();
-    };
+    const row = s => { const st = statusOf(s); return '<tr class="rowc" data-d="' + s.id + '"><td><span class="av sm">' + E(s.name.trim().charAt(0).toUpperCase()) + '</span><b>' + E(s.name) + '</b></td><td class="hm">' + E(s.className) + '</td><td>' + s.level.toUpperCase() + '</td><td>' + s.lessons + '</td><td class="hm">' + s.tries + '</td><td>' + (s.overall == null ? "·" : s.overall + "%") + '</td><td class="hm">' + spark(s.trend, 70, 22) + '</td><td><span class="stc ' + st.c + '">' + st.t + '</span></td></tr>'; };
+    $("body").innerHTML = ph("chart", "Dashboard", "How your learners are using and doing in their lessons.", DL) +
+      '<div class="vd">' + S.info + '<span>' + verdict + '</span></div>' +
+      '<div class="kpis four"><div class="kp live"><i>' + S.chart + '</i><b>' + (avg == null ? "·" : avg + "%") + '</b><span>Average score</span></div><div class="kp"><i>' + S.users + '</i><b>' + t.active + ' / ' + ST.length + '</b><span>Have started</span></div><div class="kp"><i>' + S.book + '</i><b>' + t.lessons + '</b><span>Lessons completed</span></div><div class="kp ' + (drop.length ? "idle" : "live") + '"><i>' + S.alert + '</i><b>' + drop.length + '</b><span>Scores dropping</span></div></div>' +
+      '<div class="g3"><div class="cd"><h4>Learners by result</h4><div class="dnw">' + donut([{ n: cnt.s, c: "#5fd39a" }, { n: cnt.m, c: "#e8c25a" }, { n: cnt.w, c: "#ff8f84" }, { n: cnt.n, c: "rgba(255,255,255,.28)" }], ST.length) + '<ul class="lgd"><li><i style="background:#5fd39a"></i>' + cnt.s + ' Strong</li><li><i style="background:#e8c25a"></i>' + cnt.m + ' Steady</li><li><i style="background:#ff8f84"></i>' + cnt.w + ' Need support</li><li><i style="background:rgba(255,255,255,.28)"></i>' + cnt.n + ' Not started</li></ul></div></div>' +
+      '<div class="cd"><h4>Average by skill</h4>' + skBars(t.skills) + '</div><div class="cd"><h4>Lessons used each week</h4>' + weekly + '</div></div>' +
+      '<div class="rbar"><h3>Every learner</h3><span class="small" style="margin:0 0 0 6px;text-align:left">Select a learner for the full picture.</span></div><div class="lscroll"><table class="kt"><thead><tr><th>Learner</th><th class="hm">Class</th><th>Level</th><th>Lessons</th><th class="hm">Used</th><th>Avg</th><th class="hm">Trend</th><th>Status</th></tr></thead><tbody>' + order.map(row).join("") + '</tbody></table></div>';
+    document.querySelectorAll("[data-d]").forEach(r => r.onclick = () => { const u = ST.find(x => x.id === r.dataset.d), m = data.students.find(x => x.id === u.id); learnerSheet(Object.assign({}, u, { unlocked: m ? m.unlocked : [] })); });
+    if (ST.length) {
+      $("dlBtn").onclick = e => { e.stopPropagation(); $("dlm").classList.toggle("on"); };
+      document.addEventListener("click", () => { const m = $("dlm"); if (m) m.classList.remove("on"); }, { once: true });
+      $("dlPdf").onclick = () => { const w = window.open("", "_blank"); if (!w) return toast("Allow pop-ups to download the PDF."); w.document.write(reportHtml(P, data.school.name) + '<script>setTimeout(function(){window.print()},400)<\/script>'); w.document.close(); };
+      $("dlDoc").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + reportHtml(P, data.school.name)], { type: "application/msword" })); a.download = "french-for-schools-results.doc"; a.click(); toast("Word file downloaded"); };
+    }
   } catch (e) { $("body").innerHTML = '<p class="err">' + E(e.message) + "</p>"; }
 }
-
-// ------------------------------------------------------------------ progress
 const SK = [["speaking", "Speaking"], ["reading", "Reading"], ["building", "Sentences"], ["writing", "Writing"]];
-const pc = v => v == null ? '<span class="chip">·</span>' : '<b style="color:' + (v >= 75 ? "var(--g)" : v >= 50 ? "#8a6d1d" : "#a33") + '">' + v + '%</b>';
-async function renderProgress() {
-  $("body").innerHTML = '<p class="lead">Loading progress...</p>';
-  try {
-    const p = await api("/api/schools/progress"), t = p.totals, ST = p.students;
-    $("body").innerHTML = '<div class="stat"><div><b>' + t.students + '</b><span>Active students</span></div><div><b>' + t.active + '</b><span>Have started</span></div><div><b>' + t.lessons + '</b><span>Lessons completed</span></div>' + SK.map(k => '<div><b>' + (t.skills[k[0]] == null ? "·" : t.skills[k[0]] + "%") + '</b><span>' + k[1] + ' average</span></div>').join("") + '</div>' +
-      (ST.length ? '<div class="row" style="margin:0 0 10px"><input id="pq" placeholder="Search a student" style="max-width:240px"><button class="btn ghost sm" id="pcsv">Download results (CSV)</button></div><table><thead><tr><th>Name</th><th>Class</th><th>Level</th><th>Lessons</th>' + SK.map(k => "<th>" + k[1] + "</th>").join("") + '<th>Overall</th><th>Stars</th><th>Last active</th><th></th></tr></thead><tbody id="pb"></tbody></table>' : '<p class="lead">No students yet. Register them on the first tab.</p>');
-    if (!ST.length) return;
-    const draw = () => {
-      const q = ($("pq").value || "").toLowerCase();
-      $("pb").innerHTML = ST.filter(s => !q || s.name.toLowerCase().includes(q) || s.className.toLowerCase().includes(q)).map(s => '<tr><td><b>' + E(s.name) + '</b>' + (s.lessons && s.overall != null && s.overall < 50 ? ' <span class="chip" style="color:#a33">Needs support</span>' : "") + '</td><td>' + E(s.className) + '</td><td>' + s.level.toUpperCase() + '</td><td>' + s.lessons + '</td>' + SK.map(k => "<td>" + pc(s.skills[k[0]]) + "</td>").join("") + '<td>' + pc(s.overall) + '</td><td>' + s.stars + '</td><td>' + (s.last ? E(s.last) : '<span class="chip">Not started</span>') + '</td><td>' + (s.lessons ? '<button class="btn ghost sm" data-d="' + s.id + '">Details</button>' : "") + '</td></tr>').join("");
-      document.querySelectorAll("[data-d]").forEach(el => el.onclick = () => { const s = ST.find(x => x.id === el.dataset.d); sheet('<h2>' + E(s.name) + '</h2><p class="lead">' + E(s.className) + ' · ' + s.level.toUpperCase() + ' · ' + s.lessons + ' lessons · ' + s.tries + ' attempts</p><div style="max-height:46vh;overflow:auto"><table><thead><tr><th>Lesson</th><th>Stars</th>' + SK.map(k => "<th>" + k[1] + "</th>").join("") + '<th>Attempts</th><th>Date</th></tr></thead><tbody>' + s.detail.map(d => '<tr><td>' + d.level.toUpperCase() + ' · ' + d.lesson + '</td><td>' + "★".repeat(d.stars) + '</td>' + SK.map(k => "<td>" + pc(d.skills[k[0]] || null) + "</td>").join("") + '<td>' + d.tries + '</td><td>' + E(d.last || "") + '</td></tr>').join("") + '</tbody></table></div><div class="row"><button class="btn" id="cl">Close</button></div>'); $("cl").onclick = closeSheet; });
-    };
-    draw(); $("pq").oninput = draw;
-    $("pcsv").onclick = () => {
-      const rows = [["Name", "Class", "Level", "Lessons done", "Speaking %", "Reading %", "Sentences %", "Writing %", "Overall %", "Stars", "Attempts", "Last active"]].concat(ST.map(s => [s.name, s.className, s.level.toUpperCase(), s.lessons, s.skills.speaking, s.skills.reading, s.skills.building, s.skills.writing, s.overall, s.stars, s.tries, s.last || ""]));
-      const csv = "\ufeff" + rows.map(r => r.map(v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"').join(",")).join("\r\n");
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "french-for-schools-results.csv"; a.click();
-    };
-  } catch (e) { $("body").innerHTML = '<p class="err">' + E(e.message) + "</p>"; }
-}
 
-// ------------------------------------------------------------------ billing
 function render() {
-  const main = $("body"); main.className = tab === "home" ? "content" : "content sheetc";
+  const main = $("body"); main.className = tab === "home" ? "content" : "content sheetc"; $("mainx").classList.toggle("dk", tab !== "home");
   document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.t === (tab === "home" ? "dashboard" : tab)));
   [["gHome", "home"], ["gDash", "dashboard"]].forEach(p => $(p[0]).classList.toggle("on", tab === p[1]));
   if (tab === "home") renderHome();
