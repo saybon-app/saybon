@@ -170,14 +170,14 @@
     if (card || busy) return;
     css().then(function () {
       if ((!started && !manual) || card || busy) return;
-      var c = el("div", "lpc"), pic = el("div", "lpc-pic"), tx = el("div", "lpc-tx", "<u>La Pause</u><b></b><i></i>"),
-          go = el("button", "lpc-go"), no = el("button", "lpc-no"), row = el("div", "lpc-row");
-      c.setAttribute("role", "dialog"); c.setAttribute("aria-label", CFG.headline);
+      var c = el("div", "lpx"), pic = el("div", "lpx-pic"), pill = el("div", "lpx-pill", "<i></i><span>La Pause</span><i></i>"),
+          go = el("button", "lpx-go"), no = el("button", "lpx-x");
+      c.setAttribute("role", "dialog"); c.setAttribute("aria-label", "La Pause");
       pic.innerHTML = '<img src="/assets/la-pause/scenes/town.webp" alt="">';
-      tx.querySelector("b").textContent = CFG.headline; tx.querySelector("i").textContent = CFG.sub;
-      go.type = no.type = "button"; go.textContent = CFG.accept; no.textContent = CFG.decline;
-      row.appendChild(go); row.appendChild(no); tx.appendChild(row);
-      c.appendChild(pic); c.appendChild(tx); document.body.appendChild(c); card = c;
+      go.type = no.type = "button"; go.innerHTML = 'Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+      no.setAttribute("aria-label", "Not now"); no.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      c.insertAdjacentHTML("beforeend", '<svg class="lpx-wave" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 40 C90 6 170 24 250 56 S360 70 400 30 V90 H0Z" fill="#0c4a37" opacity=".85"/><path d="M0 62 C100 30 190 80 280 70 S370 44 400 34" fill="none" stroke="#e9c566" stroke-width="2" opacity=".7"/></svg>');
+      c.appendChild(pic); c.appendChild(pill); c.appendChild(go); c.appendChild(no); document.body.appendChild(c); card = c;
       requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add("in"); }); });
       go.onclick = function () { var rc = pic.getBoundingClientRect(); if (card) { card.remove(); card = null; } summon(false, rc); };
       no.onclick = function () { closeCard(); if (!manual) schedule(CFG.retryMinutes); };
