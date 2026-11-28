@@ -76,7 +76,7 @@ async function grade(blob, text) {
 function shell(inner, opts) {
   opts = opts || {};
   const dots = STEPS.map((s, i) => '<i class="' + (i < step ? "on" : i === step ? "cur" : "") + '"></i>').join("");
-  root.innerHTML = '<div class="lp-top"><a class="lp-back" href="/schools/home.html">Lessons</a><div class="lp-title"><small>' + LEVEL.toUpperCase() + " · Lesson " + N + "</small>" + E(L.title) + '</div><div class="lp-steps" title="' + STEPS[step] + '">' + dots + '</div></div><div class="lp-card">' + inner + "</div>";
+  root.innerHTML = '<a class="lp-corner lp-cl" href="/schools/home.html" aria-label="Back to my lessons" title="My lessons"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></a><a class="lp-corner lp-cr" href="/dashboard/" aria-label="SayBon dashboard" title="SayBon dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg></a><div class="lp-top"><div class="lp-title"><small>' + LEVEL.toUpperCase() + " · Lesson " + N + "</small>" + E(L.title) + '</div><div class="lp-steps" title="' + STEPS[step] + '">' + dots + '</div></div><div class="lp-card">' + inner + "</div>";
 }
 
 // ---------------------------------------------------------------- 1 and 2: say it, read it aloud
