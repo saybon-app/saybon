@@ -68,7 +68,7 @@
         var an = f.animate([{ transform: "translate(0,0) scale(1)", offset: 0 }, { transform: "translate(" + dx * .55 + "px," + (dy * .55 - 80) + "px) scale(.8)", offset: .55 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.35)", offset: 1 }], { duration: 640, easing: "ease-in" });
         an.onfinish = function () {
           f.remove(); cart.push({ it: it, key: key });
-          cnt.textContent = cart.length; var li = im(key, "lp-mt-li"); li.style.setProperty("--r", (Math.random() * 30 - 15).toFixed(0) + "deg"); load.appendChild(li); if (load.children.length > 14) load.removeChild(load.firstChild); tot.textContent = "€ " + cart.reduce(function (s, x) { return s + (PRICE[x.key] || 1); }, 0);
+          cnt.textContent = cart.length; var li = im(key, "lp-mt-li"); var nn = load.children.length % 15, ly = Math.floor(nn / 4), cx = (nn % 4 + (ly % 2) * .5) / 4.5; li.style.setProperty("--r", (Math.random() * 24 - 12).toFixed(0) + "deg"); li.style.left = (cx * 100).toFixed(1) + "%"; li.style.bottom = (ly * 15) + "px"; li.style.zIndex = 10 + ly; if (load.children.length >= 15) load.removeChild(load.children[nn]); load.insertBefore(li, load.children[nn] || null); tot.textContent = "€ " + cart.reduce(function (s, x) { return s + (PRICE[x.key] || 1); }, 0);
           cartBox.classList.remove("hop"); void cartBox.offsetWidth; cartBox.classList.add("hop"); pay.hidden = false;
         };
       }
