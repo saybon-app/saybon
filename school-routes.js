@@ -295,6 +295,19 @@ module.exports = function (app, ctx) {
     } catch (e) { console.error("schools progress get", e); res.status(500).json({ error: "failed" }); }
   });
 
+  // the school administrator updates their own billing email
+  app.post("/api/schools/settings", json, async function (req, res) {
+    var me = await who(req, res); if (!me) return;
+    var sc = await schoolOf(req, res, me, true); if (!sc) return;
+    try {
+      var email = squash((req.body || {}).billingEmail).toLowerCase();
+      if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: "That email does not look right." });
+      await sc.ref.update({ billingEmail: email });
+      await log(sc.id, me.role === "saybon_admin" ? me.email : "school admin", "settings", "billing email");
+      res.json({ ok: true, billingEmail: email });
+    } catch (e) { console.error("schools settings", e); res.status(500).json({ error: "failed" }); }
+  });
+
   // ---- payment: per student, per pack. GHS 30 unlocks the other 15 lessons of the starting level; GHS 50 unlocks each further level of 25 lessons ----
   var SITE = process.env.SITE_URL || "https://saybonapp.com";
   async function plan(ref) {

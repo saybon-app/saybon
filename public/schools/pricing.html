@@ -1,36 +1,37 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pricing - French for Schools - SayBon</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
-html,body{height:100%;margin:0;overflow:hidden;background:#0a0a0b;font-family:var(--sans);color:#fff}
-.bg{position:fixed;top:0;left:0;height:100%;width:135%;background:url(/assets/levels/bg/bg-b2.webp) center/cover no-repeat;animation:pan 70s ease-in-out infinite alternate}
-@keyframes pan{from{transform:translateX(0)}to{transform:translateX(-25.9%)}}
-@media (prefers-reduced-motion:reduce){.bg{animation:none;width:100%}}
-.shade{position:fixed;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.7) 50%,rgba(0,0,0,.45) 100%)}
-.page{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:0 clamp(24px,6vw,96px)}
-.top{padding:28px 0}.mark{font:400 26px var(--serif);color:#fff;text-decoration:none}
-.mid{align-self:center;max-width:640px}
-.eyebrow{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:18px}
-h1{font:400 clamp(44px,6vw,76px)/1 var(--serif);margin:0 0 34px;letter-spacing:-.01em}
-.row{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:baseline;padding:20px 0;border-top:1px solid rgba(255,255,255,.2)}
-.row:last-child{border-bottom:1px solid rgba(255,255,255,.2)}
-.row b{font:400 clamp(34px,4vw,48px)/1 var(--serif)}
-.row span{font-size:16px;line-height:1.5;color:rgba(255,255,255,.8)}
-.foot{padding:0 0 28px;font-size:13px}.foot a{color:rgba(255,255,255,.7);text-decoration:none}.foot a:hover{color:#fff}
-@media(max-width:700px){.row{grid-template-columns:1fr;gap:6px;padding:14px 0}.shade{background:rgba(0,0,0,.75)}}
+:root{--serif:"Source Serif 4",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;font-family:var(--sans);color:#10231b;background:#f6faf6 url(/assets/schools/bg-desktop.webp) right top/cover no-repeat}
+.page{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:0 clamp(24px,6vw,96px)}
+.top{padding:30px 0}.mark{font:700 38px/1 var(--serif);color:#0b3d2b;text-decoration:none}
+.mark small{display:block;font:600 14px var(--sans);color:#0e6b49;margin-top:8px}
+.mid{align-self:center}
+h1{font:700 clamp(40px,5vw,66px)/1.05 var(--serif);color:#0b3d2b;margin:0 0 8px}
+.sub{font-size:18px;color:#1d2b25;margin:0 0 28px}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1040px}
+.o{padding:22px;border-radius:20px;background:#e4f4ec;box-shadow:0 10px 26px rgba(11,74,51,.1);border:1px solid rgba(255,255,255,.7)}.o.g{background:#fdf0d6}
+.o h3{font:700 22px var(--sans);margin:0 0 10px}.tag{display:inline-block;font:700 16px var(--sans);padding:6px 16px;border-radius:999px;margin-bottom:12px;background:#0f9a5e;color:#fff}.tag.y{background:#fbd75a;color:#1d1a0a}
+.o p{margin:0;font-size:15.5px;line-height:1.5;color:#26352e}
+.foot{padding:0 0 70px;font:600 14px var(--sans)}.foot a{color:#0e6b49;text-decoration:none}
+.wave{position:fixed;left:0;right:0;bottom:0;height:64px;pointer-events:none}.wave i{position:absolute;left:-5%;right:-5%;bottom:-40px;height:84px;border-radius:50% 50% 0 0;background:#0a4430}.wave i:first-child{bottom:-28px;background:#8fd1b1}
+@media(max-width:800px){html,body{background:linear-gradient(180deg,rgba(246,250,246,0) 300px,#f6faf6 470px) 0 0/100% 100% no-repeat,url(/assets/schools/bg-mobile.webp) right top/100% auto no-repeat #f6faf6;overflow:auto}.page{min-height:100%;height:auto}.mid{margin-top:120px}.offers{grid-template-columns:1fr}h1{font-size:40px}}
 </style></head><body>
-<div class="bg"></div><div class="shade"></div>
 <div class="page">
-  <div class="top"><a class="mark" href="/dashboard/">SayBon</a></div>
+  <div class="top"><a class="mark" href="/dashboard/">SayBon<small>French for Schools</small></a></div>
   <div class="mid">
-    <div class="eyebrow">French for Schools</div>
     <h1>Simple pricing.</h1>
-    <div class="row"><b>Free</b><span>The first 10 lessons, for every student.</span></div>
-    <div class="row"><b>GH₵30</b><span>per student unlocks all 25 lessons of the level.</span></div>
-    <div class="row"><b>GH₵50</b><span>per student for each next level of 25 lessons. Paid once, no terms.</span></div>
+    <p class="sub">Paid once per student. No terms, no renewals.</p>
+    <div class="offers">
+      <div class="o"><h3>Lessons 1 – 10</h3><span class="tag">Free</span><p>All learners have access to the first 10 lessons.</p></div>
+      <div class="o g"><h3>Lessons 11 – 25</h3><span class="tag y">GH₵30 per student</span><p>Unlock the next 15 lessons (Lessons 11 – 25) with a one-time payment.</p></div>
+      <div class="o"><h3>Lessons 26 – 50</h3><span class="tag y">GH₵50 per student</span><p>After completing Lesson 25, unlock the next 25 lessons (Lessons 26 – 50).</p></div>
+    </div>
   </div>
   <div class="foot"><a href="/schools/">Back</a></div>
 </div>
+<div class="wave"><i></i><i></i></div>
 </body></html>

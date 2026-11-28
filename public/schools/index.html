@@ -1,45 +1,45 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>French for Schools - SayBon</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/schools/schools-ui.css">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
-html,body{height:100%;margin:0;overflow:hidden;background:#0a0a0b;font-family:var(--sans);color:#fff}
-.bg{position:fixed;top:0;left:0;height:100%;width:135%;background:url(/assets/levels/bg/bg-b1.webp) center/cover no-repeat;animation:pan 70s ease-in-out infinite alternate;will-change:transform}
-@keyframes pan{from{transform:translateX(0)}to{transform:translateX(-25.9%)}}
-@media (prefers-reduced-motion:reduce){.bg{animation:none;width:100%}}
-.shade{position:fixed;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.66) 42%,rgba(0,0,0,.34) 100%)}
-.page{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:0 clamp(24px,6vw,96px)}
-.top{padding:28px 0}
-.mark{font:400 26px var(--serif);color:#fff;text-decoration:none}
-.mid{align-self:center;max-width:560px}
-.eyebrow{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:20px}
-h1{font:400 clamp(60px,9vw,128px)/.95 var(--serif);color:#fff;margin:0 0 22px;letter-spacing:-.02em}
-.sub{font-size:18px;line-height:1.5;color:rgba(255,255,255,.8);margin:0 0 30px}
-.bar{display:flex;gap:8px;width:min(480px,100%);padding:6px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3)}
-.bar input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:500 16px var(--sans);letter-spacing:.12em;padding:0 20px;text-transform:uppercase}
-.bar input::placeholder{color:rgba(255,255,255,.45)}
-.bar button{border:0;border-radius:999px;background:#fff;color:#111;font:600 15px var(--sans);padding:14px 30px;cursor:pointer;transition:background .2s}
-.bar button:hover{background:#e9dcb4}.bar button:disabled{opacity:.6}
-.err{min-height:20px;margin-top:12px;font-size:13px;color:#ffb4a8}
-.foot{display:flex;gap:26px;padding:0 0 28px;font-size:13px}
-.foot a{color:rgba(255,255,255,.7);text-decoration:none}.foot a:hover{color:#fff}
-@media(max-width:700px){.shade{background:rgba(0,0,0,.72)}h1{font-size:64px}.sub{font-size:16px}}
+:root{--serif:"Source Serif 4",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;font-family:var(--sans);color:#10231b;background:#f6faf6 url(/assets/schools/bg-desktop.webp) right top/cover no-repeat}
+.page{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:0 clamp(24px,6vw,96px)}
+.top{padding:30px 0}
+.mark{font:700 38px/1 var(--serif);color:#0b3d2b;text-decoration:none;letter-spacing:-.5px}
+.mark small{display:block;font:600 14px var(--sans);color:#0e6b49;margin-top:8px;letter-spacing:0}
+.mid{align-self:center;max-width:600px;margin-top:-4vh}
+.pill{display:inline-block;background:linear-gradient(180deg,#19a066,#0e8450);color:#fff;font:700 14px var(--sans);letter-spacing:.8px;padding:10px 24px;border-radius:999px;box-shadow:0 8px 18px rgba(14,132,80,.3);margin-bottom:22px}
+h1{font:700 clamp(54px,7.4vw,104px)/1 var(--serif);color:#0b3d2b;margin:0 0 14px;letter-spacing:-.02em}
+.sub{font-size:19px;line-height:1.5;color:#1d2b25;margin:0 0 30px}
+.key{display:flex;gap:8px;width:min(500px,100%);padding:7px;border-radius:999px;background:#fff;border:2px solid #bfe3d0;box-shadow:0 12px 30px rgba(11,74,51,.12)}
+.key input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#0b3d2b;font:600 17px var(--sans);letter-spacing:.12em;padding:0 20px;text-transform:uppercase}
+.key input::placeholder{color:#8fb3a1;font-weight:500}
+.key button{border:0;border-radius:999px;background:linear-gradient(180deg,#19a066,#0e8450);color:#fff;font:700 16px var(--sans);padding:15px 34px;cursor:pointer;box-shadow:0 6px 14px rgba(14,132,80,.35)}
+.key button:disabled{opacity:.6}
+.err{min-height:20px;margin-top:12px;font-size:14px;color:#b3261e;font-weight:600}
+.foot{display:flex;gap:26px;padding:0 0 70px;font:600 14px var(--sans);position:relative;z-index:2}
+.foot a{color:#0e6b49;text-decoration:none}.foot a:hover{text-decoration:underline}
+.wave{position:fixed;left:0;right:0;bottom:0;height:64px;pointer-events:none}
+.wave i{position:absolute;left:-5%;right:-5%;bottom:-40px;height:84px;border-radius:50% 50% 0 0;background:#0a4430}
+.wave i:first-child{bottom:-28px;height:84px;background:#8fd1b1}
+@media(max-width:800px){html,body{background:linear-gradient(180deg,rgba(246,250,246,0) 300px,#f6faf6 470px) 0 0/100% 100% no-repeat,url(/assets/schools/bg-mobile.webp) right top/100% auto no-repeat #f6faf6;overflow:auto}.page{min-height:100%;height:auto}.mid{margin-top:150px;max-width:100%}h1{font-size:56px}.sub{font-size:16px}.top{padding:22px 0 0}.mark{font-size:32px}}
 </style>
 </head><body>
-<div class="bg"></div><div class="shade"></div>
 <div class="page">
-  <div class="top"><a class="mark" href="/dashboard/">SayBon</a></div>
+  <div class="top"><a class="mark" href="/dashboard/">SayBon<small>French for Schools</small></a></div>
   <form class="mid" id="f" autocomplete="off">
-    <div class="eyebrow">French for Schools</div>
+    <span class="pill">FRENCH FOR SCHOOLS</span>
     <h1>Bienvenue.</h1>
     <p class="sub" id="lead">Enter your key to begin.</p>
-    <div class="bar"><input id="k" placeholder="Your key" maxlength="24" spellcheck="false" autocapitalize="characters" aria-label="Your key"><button id="go" type="submit">Enter</button></div>
+    <div class="key"><input id="k" placeholder="Your key" maxlength="24" spellcheck="false" autocapitalize="characters" aria-label="Your key"><button id="go" type="submit">Enter</button></div>
     <div class="err" id="e" role="alert"></div>
   </form>
   <div class="foot" id="foot"><a href="/schools/pricing.html">Pricing</a><a href="/dashboard/">Back to dashboard</a></div>
 </div>
+<div class="wave"><i></i><i></i></div>
 <script type="module">
 import { whoAmI, redeem } from "/schools/schools-session.js";
 const $ = id => document.getElementById(id);

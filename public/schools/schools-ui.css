@@ -2,7 +2,7 @@
 :root{--g:#14513c;--g2:#1b6b4d;--g3:#0f3d2d;--mint:#d9f3e6;--mint2:#eef8f2;--ivory:#fbfaf5;--ink:#16342a;--mute:#5b7a6e;--line:#d6e6dc;--gold:#b8892b;--bad:#a63a32;--ok:#1b6b4d}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:"Inter",system-ui,sans-serif;color:var(--ink);background:linear-gradient(165deg,#0f3d2d,#14513c 60%,#1d7454);background-attachment:fixed}
-h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0;color:var(--g)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;margin:0;color:var(--g)}
 .fs{min-height:100vh;display:grid;place-items:center;padding:16px}
 .card{width:min(460px,100%);background:var(--ivory);border-radius:22px;padding:30px 28px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center}
 .card img{width:72px;height:auto;margin-bottom:6px}
@@ -22,7 +22,7 @@ h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0;c
 /* app shell (admin, home, console) */
 .app{min-height:100vh;display:flex;flex-direction:column}
 .bar{display:flex;align-items:center;gap:14px;padding:12px 22px;color:#e8f6ee}
-.bar .brand{font:400 18px "Instrument Serif",Georgia,serif;letter-spacing:.2px}
+.bar .brand{font:600 18px "Source Serif 4",Georgia,serif;letter-spacing:.2px}
 .bar .brand small{display:block;font:800 10px "Nunito Sans",sans-serif;letter-spacing:1.6px;text-transform:uppercase;opacity:.7}
 .bar .sp{flex:1}.bar .who{font-weight:700;font-size:14px;text-align:right;line-height:1.2}.bar .who small{display:block;opacity:.7;font-weight:600}
 .bar a.out,.bar button.out{color:#e8f6ee;border:1px solid rgba(255,255,255,.4);background:transparent;border-radius:8px;padding:7px 14px;font:800 13px "Nunito Sans",sans-serif;cursor:pointer;text-decoration:none}
@@ -48,16 +48,16 @@ tr.off td{opacity:.5}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:1px}
 .stat{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 18px}
 .stat div{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.stat b{display:block;font:400 28px "Instrument Serif",Georgia,serif;color:var(--g)}.stat span{font:800 11px "Nunito Sans",sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
+.stat b{display:block;font:600 28px "Source Serif 4",Georgia,serif;color:var(--g)}.stat span{font:800 11px "Nunito Sans",sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--mute)}
 .drop{border:2px dashed #b7dcc8;border-radius:16px;padding:26px;text-align:center;background:#fff;cursor:pointer}
 .drop:hover,.drop.on{background:var(--mint2);border-color:var(--g2)}
-.drop b{display:block;font:400 19px "Instrument Serif",Georgia,serif;color:var(--g);margin-bottom:4px}
+.drop b{display:block;font:600 19px "Source Serif 4",Georgia,serif;color:var(--g);margin-bottom:4px}
 .modal{position:fixed;inset:0;background:rgba(8,32,23,.62);display:none;place-items:center;padding:16px;z-index:50}.modal.on{display:grid}
 .sheet{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--ivory);border-radius:20px;padding:28px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
 .sheet h2{font-size:26px;margin:4px 0 6px}
 .list{margin:12px 0 18px;padding:0;list-style:none}.list li{padding:9px 0 9px 28px;position:relative;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line)}
 .list li:before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:2.5px solid var(--g2);border-bottom:2.5px solid var(--g2);transform:rotate(-45deg)}
 .sum{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
-.sum div{display:flex;justify-content:space-between;padding:4px 0;font-weight:700}.sum .t{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font:400 22px "Instrument Serif",Georgia,serif;color:var(--g)}
+.sum div{display:flex;justify-content:space-between;padding:4px 0;font-weight:700}.sum .t{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font:600 22px "Source Serif 4",Georgia,serif;color:var(--g)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--g3);color:#fff;padding:11px 20px;border-radius:10px;font-weight:700;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 @media(max-width:700px){.body{padding:16px}.bar{padding:10px 14px}.tab{padding:10px 12px}}
