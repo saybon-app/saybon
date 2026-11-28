@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pad demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/schools/schools-ui.css"></head><body>
+<div class="fs"><div class="card" style="width:min(560px,100%)"><h1>Trace the letter</h1><p>Follow the grey letter with your finger.</p>
+<div id="pad"></div><div class="err" id="msg"></div>
+<button class="btn alt sm" id="u">Undo</button> <button class="btn alt sm" id="c">Clear</button> <button class="btn sm" id="ok">Check</button></div></div>
+<script type="module">
+import { createPad } from "/schools/writing-pad.js";
+const pad = createPad(document.getElementById("pad"), { guide: "é", mode: "trace" });
+window.pad = pad;
+u.onclick = () => pad.undo(); c.onclick = () => { pad.clear(); msg.textContent = ""; };
+ok.onclick = () => { const r = pad.check(); msg.style.color = r.pass ? "#14513c" : "#b3261e";
+  msg.textContent = r.empty ? "Write on the pad first." : r.pass ? "Très bien !" : "Almost! Follow the grey letter again."; window.lastCheck = r; };
+</script></body></html>
