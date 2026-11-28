@@ -95,7 +95,40 @@ import { openPaywall } from "/schools/schools-paywall.js";
 const $ = id => document.getElementById(id);
 const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let SCHOOL = new URLSearchParams(location.search).get("school"), SCHOOLS = [];
-const api = (p, o) => rawApi(p + (SCHOOL ? (p.includes("?") ? "&" : "?") + "school=" + encodeURIComponent(SCHOOL) : ""), o);
+let DEMO = new URLSearchParams(location.search).has("preview");
+// ---- sample school (staff preview): in memory only, nothing is saved or charged ----
+const DM = { name: "Greenfield International School", billingEmail: "bursar@greenfield.edu.gh", n: 20, paid: false, students: [
+  ["Ama Boateng", "Basic 3", "a0", 14, [82, 90, 78, 60], 1], ["Kofi Owusu", "Basic 3", "a0", 10, [74, 80, 66, 55], 1], ["Esi Mensah", "Basic 3", "a0", 12, [91, 95, 88, 82], 1], ["Yaw Asante", "Basic 4", "a1", 8, [58, 62, 49, 40], 1], ["Akosua Darko", "Basic 4", "a1", 6, [66, 70, 60, 52], 1],
+  ["Nana Adjei", "Basic 5", "a2", 3, [45, 50, 38, 30], 1], ["Abena Kyei", "Basic 5", "a2", 0, [0, 0, 0, 0], 0], ["Kwame Tetteh", "Basic 3", "a0", 0, [0, 0, 0, 0], 0]
+].map((r, i) => ({ id: "d" + i, name: r[0], className: r[1], level: r[2], lessonsN: r[3], sk: r[4], activated: !!r[5], status: "active", unlocked: [], key: "STU-DEMO-" + String(1000 + i), last: r[3] ? "2026-11-" + (20 + (i % 8)) : null })) };
+function demoProgress() {
+  const keys = ["speaking", "reading", "building", "writing"], rows = DM.students.filter(s => s.status === "active").map((s, i) => {
+    const skills = {}; keys.forEach((k, j) => skills[k] = s.lessonsN ? s.sk[j] : null);
+    const v = s.lessonsN ? Object.values(skills) : [], overall = v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null;
+    const trend = !s.lessonsN ? [] : i === 3 || i === 5 ? [72, 70, 66, 61, 55, 50, 46] : i === 1 ? [60, 66, 70, 74, 78] : [overall - 6, overall - 2, overall + 3, overall - 1, overall + 4, overall];
+    const detail = Array.from({ length: s.lessonsN }, (_, n) => ({ level: s.level, lesson: n + 1, stars: 1 + ((n + i) % 3), tries: 1 + (n % 2), skills, last: "2026-11-2" + (n % 8) }));
+    return { id: s.id, name: s.name, className: s.className, level: s.level, lessons: s.lessonsN, stars: detail.reduce((a, d) => a + d.stars, 0), tries: s.lessonsN + 2, skills, overall, trend, dropping: i === 3 || i === 5, detail, last: s.last };
+  });
+  const tot = { students: rows.length, active: rows.filter(r => r.lessons).length, lessons: rows.reduce((a, r) => a + r.lessons, 0), skills: {}, weekly: [{ week: "2026-10-26", attempts: 9, avg: 71 }, { week: "2026-11-02", attempts: 14, avg: 69 }, { week: "2026-11-09", attempts: 18, avg: 72 }, { week: "2026-11-16", attempts: 22, avg: 68 }, { week: "2026-11-23", attempts: 25, avg: 64 }] };
+  keys.forEach(k => { const v = rows.map(r => r.skills[k]).filter(Boolean); tot.skills[k] = v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; });
+  return { students: rows, totals: tot };
+}
+async function demoApi(p, o) {
+  o = o || {}; const b = o.body || {}, path = p.split("?")[0], st = id => DM.students.find(x => x.id === id);
+  const pub = () => DM.students.map(s => ({ id: s.id, name: s.name, className: s.className, level: s.level, unlocked: s.unlocked, status: s.status, activated: s.activated, key: s.status === "active" ? s.key : null, lessons: s.lessonsN, last: s.last }));
+  if (path === "/api/schools/students") return { school: { id: "demo", name: DM.name, billingEmail: DM.billingEmail }, students: pub() };
+  if (path === "/api/schools/progress") return demoProgress();
+  if (path === "/api/schools/students/register") { const created = [], skipped = []; (b.students || []).forEach(r => { if (DM.students.some(x => x.status === "active" && x.name.toLowerCase() === String(r.name).toLowerCase() && x.className === (r.className || ""))) return skipped.push({ name: r.name, reason: "already registered" }); const id = "d" + (++DM.n), key = "STU-DEMO-" + (1000 + DM.n); DM.students.push({ id, name: r.name, className: r.className || "", level: r.level || "a0", lessonsN: 0, sk: [0, 0, 0, 0], activated: false, status: "active", unlocked: [], key, last: null }); created.push({ id, name: r.name, className: r.className || "", level: r.level || "a0", key }); }); return { created, skipped }; }
+  if (path === "/api/schools/students/replace") { const s = st(b.id); s.key = "STU-DEMO-" + (2000 + (++DM.n)); s.activated = false; return { ok: true, key: s.key }; }
+  if (path === "/api/schools/students/revoke") { st(b.id).status = "revoked"; return { ok: true }; }
+  if (path === "/api/schools/students/level") { st(b.id).level = b.level; return { ok: true }; }
+  if (path === "/api/schools/settings") { DM.billingEmail = b.billingEmail; return { ok: true }; }
+  if (path === "/api/schools/pay/quote") { const a = DM.students.filter(x => x.status === "active"), n = a.length; return { students: n, items: [{ level: "a0", kind: "balance", label: "Lessons 11 to 25 (sample)", count: n, unit: 30, subtotal: 30 * n }], total: 30 * n, maxed: 0, currency: "GHS", billingEmail: DM.billingEmail }; }
+  if (path === "/api/schools/pay/history") return { receipts: [] };
+  if (path === "/api/schools/pay/init") { const e = new Error("This is a sample school, so no payment is taken. Add a real school to take payments."); throw e; }
+  throw new Error("Not available in the sample school.");
+}
+const api = (p, o) => DEMO ? demoApi(p, o) : rawApi(p + (SCHOOL ? (p.includes("?") ? "&" : "?") + "school=" + encodeURIComponent(SCHOOL) : ""), o);
 const LEVELS = [["a0", "A0 · Absolute beginner"], ["a1", "A1 · Beginner"], ["a2", "A2 · Elementary"], ["b1", "B1 · Intermediate (soon)"], ["b2", "B2 · Upper intermediate (soon)"]];
 let me = null, data = null, tab = "dashboard", review = [], mode = "upload", lastCreated = null, showKeys = false;
 
@@ -112,16 +145,16 @@ async function boot() {
   if (me.kind === "saybon") {
     try { SCHOOLS = (await rawApi("/api/schools/admin/list")).schools || []; } catch (e) { SCHOOLS = []; }
     if (!SCHOOL) { const last = (() => { try { return localStorage.getItem("sfs_school"); } catch (e) { return null; } })(); SCHOOL = SCHOOLS.find(x => x.id === last) ? last : (SCHOOLS[0] || {}).id; }
-    if (!SCHOOL) return location.replace("/schools/console.html");
-    const m = $("menu"); m.insertAdjacentHTML("afterbegin", SCHOOLS.map(x => '<button data-sw="' + E(x.id) + '">' + E(x.name) + '</button>').join("") + '<hr style="border:0;border-top:1px solid #dcebe2;margin:6px 0">');
-    m.querySelectorAll("[data-sw]").forEach(b => b.onclick = async () => { SCHOOL = b.dataset.sw; try { localStorage.setItem("sfs_school", SCHOOL); } catch (e) {} lastCreated = null; review = []; await load(); go("dashboard"); });
+    if (!SCHOOL) DEMO = true;
+    const m = $("menu"); m.insertAdjacentHTML("afterbegin", SCHOOLS.map(x => '<button data-sw="' + E(x.id) + '">' + E(x.name) + '</button>').join("") + '<button data-sw="__demo">Sample school (preview)</button><hr style="border:0;border-top:1px solid #dcebe2;margin:6px 0">');
+    m.querySelectorAll("[data-sw]").forEach(b => b.onclick = async () => { DEMO = b.dataset.sw === "__demo"; SCHOOL = DEMO ? SCHOOL : b.dataset.sw; try { if (!DEMO) localStorage.setItem("sfs_school", SCHOOL); } catch (e) {} lastCreated = null; review = []; await load(); go("dashboard"); });
   }
   await load(); render(); notify();
 }
 async function load() {
   try { data = await api("/api/schools/students"); }
   catch (e) { if (e.status === 401 || e.status === 403) return location.replace("/schools/"); throw e; }
-  const s = data.school; $("schoolName").textContent = s.name; $("who").textContent = me.kind === "saybon" ? "SayBon staff view" : "School administrator"; if (me.kind === "saybon") $("toConsole").style.display = "block";
+  const s = data.school; $("schoolName").textContent = s.name; $("who").textContent = DEMO ? "Sample school (preview)" : me.kind === "saybon" ? "SayBon staff view" : "School administrator"; if (me.kind === "saybon") $("toConsole").style.display = "block";
 }
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => go(b.dataset.t));
 function go(t) { tab = t; if (t === "keys") showKeys = true; if (t === "students") showKeys = false; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.t === t)); $("side").classList.remove("open"); $("menu").classList.remove("on"); $("mainx").scrollTop = 0; render(); }
@@ -304,7 +337,7 @@ async function renderBilling() {
       '<div class="how"><b>How it works.</b> The first 10 lessons are free for every student. <b>GH₵30 per student</b> unlocks the other 15 lessons of their level. After that, each next level of 25 lessons is <b>GH₵50 per student</b>. Paid once per student, no terms.</div>' +
       (q.items.length ? '<div class="sum">' + q.items.map(i => '<div><span>' + E(i.label) + ' · ' + i.count + ' student' + (i.count > 1 ? "s" : "") + ' × GH₵' + i.unit + '</span><span>GH₵' + i.subtotal.toLocaleString("en-GH") + '</span></div>').join("") + '<div class="t"><span>Total</span><span>GH₵' + q.total.toLocaleString("en-GH") + '</span></div></div><div class="row"><button class="btn gold" id="unlock">Unlock lessons for ' + q.students + ' students</button></div><p class="small" style="text-align:left">Pay by mobile money or card through Paystack. Lessons open the moment the payment is confirmed, and your receipt is shown here and sent by email.</p>' : '<p class="lead">Everything available is unlocked for your registered students.</p><button id="unlock" style="display:none"></button>') +
       '<h3 style="font-size:22px;margin:22px 0 8px">Receipts</h3>' + (h.receipts.length ? '<table><thead><tr><th>Receipt</th><th>Date</th><th>Students</th><th>Amount</th><th></th></tr></thead><tbody>' + h.receipts.map(r => '<tr><td class="mono">' + E(r.number) + '</td><td>' + E(r.paidOn) + '</td><td>' + r.students + '</td><td>GH₵' + r.amount + '</td><td><a class="btn sm ghost" href="/schools/pay-success.html?reference=' + encodeURIComponent(r.reference) + (SCHOOL ? "&school=" + encodeURIComponent(SCHOOL) : "") + '">View</a></td></tr>').join("") + "</tbody></table>" : '<p class="lead">No payments yet.</p>');
-    $("unlock").onclick = () => openPaywall({ role: "school_admin", school: s, schoolId: SCHOOL, reason: "", onRegister: () => document.querySelector('[data-t="students"]').click() });
+    $("unlock").onclick = () => openPaywall({ role: "school_admin", school: s, schoolId: DEMO ? "" : SCHOOL, api: DEMO ? api : undefined, reason: "", onRegister: () => document.querySelector('[data-t="students"]').click() });
   } catch (e) { $("body").innerHTML = '<p class="err">' + E(e.message) + "</p>"; }
 }
 function subnav(active) {
@@ -346,7 +379,7 @@ function renderDashboard() {
   const sc = data.school.name || "your school";
   const offer = (cls, icon, title, tag, text) => '<div class="offer2 ' + cls + '"><div class="oi">' + I[icon] + '</div><div><h3>' + title + '</h3><span class="tag ' + (tag.y ? "y" : "") + '">' + tag.t + '</span><p>' + text + '</p></div></div>';
   const q = (cls, icon, t, d, to) => '<button class="qcard ' + cls + '" data-go="' + to + '"><span class="qi">' + I[icon] + '<b>' + t + '</b><span>' + d + '</span></span><span class="ar">' + I.arrow + '</span></button>';
-  $("body").innerHTML = '<div class="welcome"><span class="pill2">SCHOOL ADMIN</span><h1>Bienvenue,<span>' + E(sc) + '!</span></h1><p>Manage your school\'s French programme and learner access.</p></div>' +
+  $("body").innerHTML = (DEMO ? '<div class="how" style="max-width:760px;margin-bottom:14px"><b>Sample school.</b> This is a preview with sample learners. Nothing here is saved or charged. <a href="/schools/console.html" style="color:#0b4a33;font-weight:700">Add a real school</a></div>' : "") + '<div class="welcome"><span class="pill2">SCHOOL ADMIN</span><h1>Bienvenue,<span>' + E(sc) + '!</span></h1><p>Manage your school\'s French programme and learner access.</p></div>' +
     '<div class="offers">' + offer("", "book", "Lessons 1 – 10", { t: "Free" }, "All learners have access to the first 10 lessons.") + offer("gold", "lock", "Lessons 11 – 25", { t: "GH₵30 per student", y: 1 }, "Unlock the next 15 lessons (Lessons 11 – 25) with a one-time payment.") + offer("", "layers", "Lessons 26 – 50", { t: "GH₵50 per student", y: 1 }, "After completing Lesson 25, unlock the next 25 lessons (Lessons 26 – 50).") + '</div>' +
     '<div class="qa"><h2>Quick Actions</h2><div class="qgrid">' + q("", "users", "Learners", "Register and manage student accounts", "students") + q("gold", "key", "Access Keys", "Generate, replace or cancel learner keys", "keys") + q("", "card", "Payments", "Make a payment to unlock the next batch of lessons", "billing") + q("lime", "gear", "Settings", "Update your school information", "settings") + '</div></div>';
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));

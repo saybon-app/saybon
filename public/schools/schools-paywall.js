@@ -2,7 +2,7 @@
 //   school administrator -> a clear price breakdown and a Pay button (Paystack, GHS)
 //   student               -> a plain explanation and a note to hand to the school administrator
 // Nobody has to contact SayBon to unlock a level: the school pays here and everything opens straight away.
-import { api } from "/schools/schools-session.js";
+import { api as apiReal } from "/schools/schools-session.js";
 const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const BENEFITS = ["Every lesson in the pack: speaking, reading, sentence building and writing", "Paid once per student, yours to keep: no terms, no renewals", "All progress and stars so far are kept", "A receipt by email and a printable copy for your school accounts"];
 let box = null;
@@ -10,7 +10,7 @@ function mount() { if (!box) { box = document.createElement("div"); box.classNam
 export function close() { if (box) box.classList.remove("on"); }
 
 export async function openPaywall(o) {
-  o = o || {}; const m = mount(), role = o.role || "student", school = o.school || {};
+  o = o || {}; const api = o.api || apiReal; const m = mount(), role = o.role || "student", school = o.school || {};
   const why = "Unlock the full lessons", lead = "The first 10 lessons are free. GH₵30 per student unlocks the other 15 lessons of the level. Each next level of 25 lessons is GH₵50 per student.";
   if (role === "student") {
     const t = o.reason === "lessons" ? "Lessons 11 to 25 are locked" : "This level is locked";
