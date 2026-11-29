@@ -5134,7 +5134,8 @@ app.get("/api/clientJob", rateLimit("cjb",120,600000), async(req,res)=>{
       var h = req.headers.authorization || "";
       if(h.indexOf("Bearer ") === 0){
         var t = await admin.auth().verifyIdToken(h.slice(7)), em = String(t.email || "").toLowerCase();
-        mine = !!em && (em === String(d.email || "").toLowerCase() || ["adlaideduah@gmail.com","saybon.fr@gmail.com"].indexOf(em) >= 0);
+        mine = !!em && em === String(d.email || "").toLowerCase();
+        if(!mine && em){ var ac = await db.collection("accessControl").where("email","==",em).limit(1).get(); mine = !ac.empty; }
       }
     }catch(e){}
     res.json({ jobId: d.jobId || jd.id, email: mine ? (d.email || "") : _trMask(d.email), emailMasked: !mine, plan: d.plan || "standard",

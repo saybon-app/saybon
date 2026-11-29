@@ -15,15 +15,16 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // Translation jobs - signed-in users can read (job board); only admins can change them.
+    // Translation jobs - hold client emails and documents, so only admins read them directly.
+    // Translators and customers get what they need through the server (/api/translatorBoard, /api/clientJob ...).
     match /translationJobs/{jobId} {
-      allow read: if signedIn();
+      allow read: if isAdmin();
       allow update: if isAdmin();
     }
 
-    // Job submissions - read for signed-in users (My Jobs / Under Review tabs).
+    // Job submissions - admin only; translators see their own through /api/translatorBoard.
     match /jobSubmissions/{submissionId} {
-      allow read: if signedIn();
+      allow read: if isAdmin();
     }
 
     // Translator applications - public register + test flow, but only the fields
