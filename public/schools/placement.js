@@ -121,13 +121,21 @@ function say(t) { const m = document.getElementById("say"); if (m) m.innerHTML =
 
 function intro() {
   const nm = who ? ", " + E(who) : "";
-  card('<div class="top">' + chip("PLACEMENT") + "</div>" +
-    '<div class="stage"><div class="big">Bonjour' + nm + " !</div>" +
-    '<p class="note">Let\'s see where your French starts. You will <b>listen and speak</b>, <b>read out loud</b> and <b>type</b> a few words. It takes about ten minutes. Headphones help, and a quiet place is best.</p>' +
-    '<p class="note">There is no stress. Just do your best!</p>' + (role !== "student" ? '<p class="note">Preview only: nothing is saved.</p>' : "") + "</div>" +
-    '<div class="btns" style="margin:10px 0 4px"><button class="go" id="go">Start</button></div><div style="text-align:center"><button class="skip" id="later">Not now</button></div>');
+  document.body.classList.add("pi-on");
+  const A = "/assets/schools/placement/";
+  root.innerHTML = '<div class="pi"><img class="pi-girl" src="' + A + 'girl.webp" alt="" />' +
+    '<div class="pi-main"><span class="pi-chip">Placement</span>' +
+    '<h1 class="pi-h">Bonjour' + nm + ' !</h1><svg class="pi-sw" viewBox="0 0 160 14" aria-hidden="true"><path d="M3 4C40 14 100 14 157 3" fill="none" stroke="#ffc928" stroke-width="4" stroke-linecap="round"/></svg>' +
+    '<p class="pi-sub">Let\'s find your <b>French level.</b></p>' +
+    '<p class="pi-p">Listen and speak, read out loud and type a few words.<br>It takes about <b class="pi-u">10 minutes.</b></p>' +
+    '<div class="pi-f"><div><img src="' + A + 'head.png" alt="" /><span>Listen &amp; Speak</span></div><div><img src="' + A + 'book.png" alt="" /><span>Read Aloud</span></div><div><img src="' + A + 'kbd.png" alt="" /><span>Type Words</span></div></div>' +
+    '<div class="pi-ok"><img src="' + A + 'check.png" alt="" /><i></i><span>It only helps us <b>place you accurately</b> at the right level.</span></div>' +
+    (role !== "student" ? '<p class="pi-pv">Preview only: nothing is saved.</p>' : "") +
+    '<button class="pi-go" id="go">Start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>' +
+    '<button class="skip pi-later" id="later">Not now</button></div></div>';
   document.getElementById("later").onclick = () => { try { sessionStorage.setItem("sfs_skip_pl", "1"); } catch (e) {} location.href = "/schools/home.html"; };
   document.getElementById("go").onclick = async () => {
+    document.body.classList.remove("pi-on");
     if (!canRecord() && !T.record) micOn = false;
     else { try { if (!T.record) await getStream(); } catch (e) { micOn = false; } }
     startMusic();

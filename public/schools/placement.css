@@ -32,3 +32,41 @@
 @keyframes rbpulse{0%{box-shadow:0 0 0 0 rgba(255,214,120,.75),0 8px 26px rgba(0,0,0,.4)}100%{box-shadow:0 0 0 30px rgba(255,214,120,0),0 8px 26px rgba(0,0,0,.4)}}
 @keyframes rbrec{0%,100%{scale:1}50%{scale:1.08}}
 .pt .pct{font:800 clamp(3.4rem,11vh,6rem)/1 "Baloo 2";color:#ffe28c;text-shadow:0 4px 0 rgba(60,30,140,.7),0 0 30px rgba(255,210,80,.5);margin-top:6px}
+
+/* intro screen: the indigo design with the photo on the left */
+body.pi-on{background:linear-gradient(135deg,#2a1d78 0%,#1b2670 55%,#18205f 100%)}
+body.pi-on .bg{display:none}
+.pi{position:fixed;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:Manrope,sans-serif;color:#fff}
+.pi::before{content:"";position:absolute;right:-12vw;bottom:-22vh;width:60vw;height:50vh;border-radius:50%;background:radial-gradient(closest-side,rgba(124,86,232,.55),rgba(124,86,232,0));pointer-events:none}
+.pi-girl{position:absolute;left:0;top:0;height:100%;width:auto;max-width:46vw;object-fit:cover;object-position:left top}
+.pi-main{position:relative;margin-left:min(36vw,calc(100vh*.62));width:min(780px,calc(100vw - min(36vw,calc(100vh*.62)) - 28px));display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(6px,1.6vh,16px);padding:0 6px}
+.pi-chip{padding:clamp(5px,.9vh,9px) clamp(18px,2.4vw,30px);border-radius:999px;background:linear-gradient(180deg,#7a56e6,#5b3dc4);font:700 clamp(.95rem,2.2vh,1.3rem) "Baloo 2";box-shadow:0 4px 14px rgba(40,20,120,.5)}
+.pi-h{margin:0;font:800 clamp(2.6rem,10.5vh,6rem)/1 "Baloo 2";text-shadow:0 4px 0 rgba(20,10,90,.45)}
+.pi-sw{width:clamp(90px,16vh,170px);margin-top:calc(-1 * clamp(4px,1vh,10px));height:auto}
+.pi-sub{margin:0;font:800 clamp(1.3rem,4.6vh,2.6rem)/1.15 "Baloo 2"}.pi-sub b{color:#ffc928}
+.pi-p{margin:0;font:500 clamp(.95rem,2.5vh,1.5rem)/1.4 Manrope,sans-serif;color:rgba(255,255,255,.92)}
+.pi-p b{font-weight:800;color:#fff}.pi-u{border-bottom:4px solid #ffc928;padding-bottom:2px}
+.pi-f{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.6vw,20px);width:100%;margin-top:clamp(2px,1vh,10px)}
+.pi-f div{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1vh,10px);padding:clamp(8px,1.8vh,18px) 6px;border-radius:clamp(14px,2.4vh,24px);background:rgba(120,100,230,.22);border:1.5px solid rgba(150,130,255,.45)}
+.pi-f img{width:clamp(38px,8.6vh,88px);height:auto}
+.pi-f span{font:800 clamp(.85rem,2.2vh,1.3rem)/1.15 "Baloo 2"}
+.pi-ok{display:flex;align-items:center;gap:clamp(10px,1.6vw,18px);width:100%;box-sizing:border-box;padding:clamp(8px,1.5vh,14px) clamp(14px,2vw,26px);border-radius:999px;background:rgba(80,70,190,.35);border:1.5px solid rgba(130,110,240,.6);text-align:left;font:500 clamp(.85rem,2.1vh,1.25rem)/1.3 Manrope,sans-serif}
+.pi-ok img{width:clamp(30px,5.6vh,56px);height:auto}.pi-ok i{width:1.5px;align-self:stretch;background:rgba(255,255,255,.28)}.pi-ok b{font-weight:800}
+.pi-pv{margin:0;font:700 .9rem Manrope;color:#ffc928}
+.pi-go{display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,520px);margin-top:clamp(4px,1.2vh,12px);padding:clamp(8px,1.6vh,16px) 0;border:0;border-radius:999px;background:linear-gradient(180deg,#ffd84d,#ffb800);color:#2a1a74;font:800 clamp(1.5rem,4.4vh,2.6rem) "Baloo 2";cursor:pointer;box-shadow:0 5px 0 #c58500,0 14px 30px rgba(0,0,0,.35);transition:transform .12s}
+.pi-go:hover{transform:translateY(-2px)}.pi-go:active{transform:translateY(3px);box-shadow:0 2px 0 #c58500}
+.pi-go svg{width:1.1em;height:1.1em}
+.pi-later{margin:0;padding:2px 8px}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  .pi-girl{display:none}
+  .pi-main{margin-left:0;width:min(560px,calc(100vw - 32px));gap:clamp(6px,1.4vh,16px)}
+  .pi-h{font-size:clamp(2.6rem,9vh,4.6rem)}
+  .pi-sw{width:clamp(90px,14vh,150px)}
+  .pi-sub{font-size:clamp(1.2rem,3.6vh,2rem)}
+  .pi-p{font-size:clamp(.95rem,2.4vh,1.3rem)}
+  .pi-f img{width:clamp(44px,8vh,80px)}
+  .pi-f{gap:0}.pi-f div{background:none;border:0;border-radius:0;border-right:1.5px solid rgba(150,130,255,.4)}.pi-f div:last-child{border:0}
+  .pi-go{width:100%}
+}
+.pi .pi-later{background:none;border:0;color:rgba(255,255,255,.75);font:700 clamp(.85rem,2vh,1.05rem) "Baloo 2";text-decoration:underline;cursor:pointer}
+@media(max-width:760px),(max-aspect-ratio:1/1){.pi{padding-top:52px;box-sizing:border-box}.pi-h{font-size:clamp(2.4rem,7.6vh,4.2rem)}}
