@@ -43,6 +43,12 @@ import { whoAmI, redeem } from "/schools/schools-session.js";
 const $ = id => document.getElementById(id);
 const go = r => location.replace(r === "school_admin" ? "/schools/admin.html" : "/schools/home.html");
 const w = await whoAmI();
+// the dashboard icon: whoever is signed in goes to their own home, not to the SayBon app login
+(function(){ var d = document.querySelector(".corner.dash"); if (!d) return;
+  if (w.kind === "saybon") d.href = "/schools/console.html";
+  else if (w.kind === "school_admin") d.href = "/schools/admin.html";
+  else if (w.kind === "student") d.href = "/schools/home.html";
+})();
 if (w.kind === "school_admin" || w.kind === "student") go(w.kind);
 if (w.kind === "saybon") {
   $("ttl").textContent = "Welcome back"; $("lead").textContent = "You are signed in as SayBon staff.";
