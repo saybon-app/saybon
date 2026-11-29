@@ -66,12 +66,16 @@ const ORDER = ["a0", "a1", "a2", "b1", "b2"], BUILT = ["a0", "a1", "a2"], NAMES 
 const LOCK = '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg>', TL = '<svg class="lp-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A2.5 2.5 0 0 1 20 12.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-7A2.5 2.5 0 0 1 6.5 10H7zm2.2 0h5.6V7.5a2.8 2.8 0 0 0-5.6 0V10zM12 14a1.7 1.7 0 0 0-.9 3.15V18.5h1.8v-1.35A1.7 1.7 0 0 0 12 14z"/></svg>', STAR = '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
 $("toApp").onclick = () => location.href = staff ? "/dashboard/" : "/schools/home.html";
 $("out").onclick = async () => { await signOut(auth); location.replace("/schools/"); };
+// staff and school administrators: the corner button goes back to the page they came from. Learners keep "sign out" to the key gate.
+function backPage() { try { const r = new URL(document.referrer); if (r.origin === location.origin && /^\/(schools\/(admin|console)\.html|dashboard\/)/.test(r.pathname)) return r.pathname + r.search; } catch (e) {} return "/schools/admin.html"; }
+function backButton() { $("out").title = "Back"; $("out").setAttribute("aria-label", "Back"); $("out").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'; $("out").onclick = () => location.href = backPage(); }
 
 const w = await whoAmI();
 if (w.kind === "none" || w.kind === "other") location.replace("/schools/");
 const staff = w.kind === "saybon", admin = w.kind === "school_admin", viewer = staff || admin, me = w.me || {}, school = me.school || {};
+if (staff) backButton();
 let A = null;   // a school administrator previews what their school has open
-if (admin) { try { A = schoolAccess((await api("/api/schools/students")).students); } catch (e) { location.replace("/schools/admin.html"); } $("out").title = "Back to your page"; $("out").setAttribute("aria-label", "Back"); $("out").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'; $("out").onclick = () => location.href = "/schools/admin.html"; $("toApp").onclick = () => location.href = "/schools/admin.html"; $("toApp").title = "Your dashboard"; }
+if (admin) { try { A = schoolAccess((await api("/api/schools/students")).students); } catch (e) { location.replace("/schools/admin.html"); } backButton(); $("out").onclick = () => location.href = "/schools/admin.html"; $("toApp").onclick = () => location.href = "/schools/admin.html"; $("toApp").title = "Your dashboard"; }
 const acc = admin ? { start: "a0", unlocked: [] } : (me.access || { start: me.level || "a0", unlocked: [] }), active = true;
 const hasFull = l => staff || (admin ? A[l].open === 25 : acc.unlocked.includes(l));   // all 25 lessons paid for
 const top = acc.unlocked.reduce((m, l) => Math.max(m, ORDER.indexOf(l)), ORDER.indexOf(acc.start));

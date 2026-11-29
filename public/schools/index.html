@@ -45,9 +45,10 @@ const go = r => location.replace(r === "school_admin" ? "/schools/admin.html" : 
 const w = await whoAmI();
 // the dashboard icon: whoever is signed in goes to their own home, not to the SayBon app login
 (function(){ var d = document.querySelector(".corner.dash"); if (!d) return;
-  if (w.kind === "saybon") d.href = "/schools/console.html";
+  if (w.kind === "saybon") d.href = "/dashboard/";
   else if (w.kind === "school_admin") d.href = "/schools/admin.html";
   else if (w.kind === "student") d.href = "/schools/home.html";
+  else d.style.display = "none";   // signed out: there is no dashboard to open without logging in
 })();
 if (w.kind === "school_admin" || w.kind === "student") go(w.kind);
 if (w.kind === "saybon") {
