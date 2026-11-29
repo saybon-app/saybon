@@ -224,7 +224,17 @@ body{font-family:"Inter",system-ui,sans-serif;margin:0}
 .card2{border-radius:16px;border:1px solid #d9eadf;box-shadow:0 4px 14px rgba(11,74,51,.06)}
 .sheetc table th{font:700 11px "Inter";letter-spacing:.1em}.sheetc .chip{font:700 11px "Inter"}
 @media(max-width:900px){.steps{flex-direction:column}.steps .ar{display:none}.kpis,.kpis.four{grid-template-columns:1fr 1fr}.mini,.act{display:none}.us{grid-template-columns:1fr 1fr}.dts{grid-template-columns:repeat(9,1fr)}.duec,.setg{grid-template-columns:1fr}.pht h2{font-size:23px}.kt{display:block;overflow:auto}}
-.card2{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.card2 h3{margin:0 0 10px;font:700 15px "Source Serif 4",Georgia,serif;color:var(--g)}@media(max-width:900px){#body [style*="repeat(3"]{grid-template-columns:1fr!important}}</style></head><body>
+.card2{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.card2 h3{margin:0 0 10px;font:700 15px "Source Serif 4",Georgia,serif;color:var(--g)}@media(max-width:900px){#body [style*="repeat(3"]{grid-template-columns:1fr!important}}/* ---- Levels hub button + cards lowered so the kids show to the chest ---- */
+.lvh{position:relative;display:inline-block;margin-left:.9rem;vertical-align:middle}
+.lvh>button{display:inline-flex;align-items:center;gap:.7rem;height:3.4rem;padding:0 1.6rem;border-radius:999px;border:1px solid #9fd3b9;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);color:#0b4a33;font:700 1.3rem "Inter",sans-serif;cursor:pointer;box-shadow:0 .4rem 1rem rgba(11,74,51,.15)}
+.lvh>button:hover{background:#fff}
+.lvh>button svg{width:1.8rem;height:1.8rem;stroke:#0a6b43;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lvh .lm{display:none;position:absolute;left:0;top:calc(100% + .6rem);min-width:17rem;padding:.5rem;border-radius:1rem;background:#fff;box-shadow:0 1rem 2.4rem rgba(10,40,30,.28);z-index:60}.lvh.open .lm{display:block}
+.lvh .lm a{display:flex;justify-content:space-between;gap:1rem;padding:.7rem .9rem;border-radius:.6rem;color:#0a4430;font:600 1.15rem "Inter",sans-serif;text-decoration:none}.lvh .lm a:hover{background:#e6f4ec}.lvh .lm a small{font:500 1rem "Inter";color:#5b7c6d}
+.lvh .lm hr{border:0;border-top:1px solid #e3eee8;margin:.4rem .3rem}
+@media(min-width:901px){.welcome p{margin-bottom:6.4rem!important}}
+@media(max-width:900px){.lvh{margin:10px 0 0 0;display:block}.lvh>button{height:40px;font-size:14px}.lvh .lm a{font-size:14px}.offers{margin-top:70px!important}}
+</style></head><body>
 <div class="sh">
   <aside class="side" id="side">
     <div class="logo"><b>SayBon</b><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 19v-6h6v6M3 19h18"/></svg>French for Schools</span></div>
@@ -615,10 +625,12 @@ function renderHome() {
   const sc = data.school.name || "your school";
   const offer = (cls, icon, title, tag, text) => '<div class="offer2 ' + cls + '"><div class="oi">' + I[icon] + '</div><div><h3>' + title + '</h3><span class="tag ' + (tag.y ? "y" : "") + '">' + tag.t + '</span><p>' + text + '</p></div></div>';
   const q = (cls, icon, t, d, to) => '<button class="qcard ' + cls + '" data-go="' + to + '"><span class="qi">' + I[icon] + '<b>' + t + '</b><span>' + d + '</span></span><span class="ar">' + I.arrow + '</span></button>';
-  $("body").innerHTML = '<div class="welcome"><span class="pill2">SCHOOL ADMIN</span><h1>Bienvenue,<span>' + E(sc) + '!</span></h1><p>Manage your school\'s French programme and learner access.</p></div>' +
+  $("body").innerHTML = '<div class="welcome"><span class="pill2">SCHOOL ADMIN</span><div class="lvh" id="lvh"><button type="button" id="lvhb" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="M3 20h4v-6H3zM10 20h4V9h-4zM17 20h4V4h-4z"/></svg>Levels hub</button><div class="lm"><a href="/schools/home.html">All levels <small>hub</small></a><hr><a href="/schools/home.html?level=a0">A0 <small>Les Petits</small></a><a href="/schools/home.html?level=a1">A1 <small>25 lessons</small></a><a href="/schools/home.html?level=a2">A2 <small>25 lessons</small></a><a href="/schools/home.html?level=b1">B1</a><a href="/schools/home.html?level=b2">B2</a></div></div><h1>Bienvenue,<span>' + E(sc) + '!</span></h1><p>Manage your school\'s French programme and learner access.</p></div>' +
     '<div class="offers">' + offer("", "book", "Lessons 1 – 10", { t: "Free" }, "All learners have access to the first 10 lessons.") + offer("gold", "lock", "Lessons 11 – 25", { t: "GH₵30 per student", y: 1 }, "Unlock the next 15 lessons (Lessons 11 – 25) with a one-time payment.") + offer("", "layers", "Lessons 26 – 50", { t: "GH₵50 per student", y: 1 }, "After completing Lesson 25, unlock the next 25 lessons (Lessons 26 – 50).") + '</div>' +
     '<div class="qa"><h2>Quick Actions</h2><div class="qgrid">' + q("", "users", "Learners", "Register and manage student accounts", "students") + q("gold", "key", "Access Keys", "Generate, replace or cancel learner keys", "keys") + q("", "card", "Payments", "Make a payment to unlock the next batch of lessons", "billing") + q("lime", "gear", "Settings", "Update your school information", "settings") + '</div></div>';
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+  const lh = $("lvh"), lb = $("lvhb");
+  if (lh && lb) { lb.onclick = e => { e.stopPropagation(); lh.classList.toggle("open"); }; document.addEventListener("click", () => lh.classList.remove("open")); }
 }
 boot();
 </script></body></html>
