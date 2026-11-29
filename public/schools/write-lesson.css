@@ -1,0 +1,39 @@
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1410;font-family:"Manrope",system-ui,sans-serif;color:#fff}
+.bg{position:fixed;inset:-4%;background:#10241c center/cover no-repeat;animation:pan 46s ease-in-out infinite alternate;z-index:0}
+.bg::after{content:"";position:absolute;inset:0;background:rgba(6,12,10,.5)}
+@keyframes pan{from{transform:scale(1.08) translateX(-2.2%)}to{transform:scale(1.08) translateX(2.2%)}}
+.corner{position:fixed;top:14px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;color:#fff;padding:0}
+.corner.b{left:14px}.corner.d{right:14px}
+.corner svg{width:22px;height:22px}
+#w{position:relative;z-index:2;height:100%;display:grid;place-items:center;padding:64px 12px 12px;box-sizing:border-box}
+.card{width:min(920px,100%);max-height:100%;box-sizing:border-box;padding:clamp(14px,2.6vh,28px) clamp(14px,3vw,34px) clamp(12px,2.4vh,26px);border-radius:30px;background:rgba(12,20,17,.72);border:1px solid rgba(255,255,255,.26);box-shadow:0 24px 70px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;text-align:center;transition:box-shadow .3s,border-color .3s}
+.card.yes{border-color:rgba(124,230,160,.8);box-shadow:0 0 0 3px rgba(124,230,160,.25),0 24px 70px rgba(0,0,0,.4)}
+.card.no{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chip{font:800 .72rem "Manrope";letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}.dots i.d{background:#7ce6a0}.dots i.c{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.say{font:700 clamp(1.05rem,2.4vh + .4rem,1.5rem) "Baloo 2","Manrope",sans-serif;margin:clamp(8px,2vh,22px) 0 0;color:#ffe9a8;min-height:1.4em}
+.stage{margin:clamp(6px,1.6vh,18px) 0 0;min-height:clamp(96px,17vh,170px);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.word{font:600 clamp(2.2rem,7vh + .6rem,4.4rem)/1.1 "Fraunces",Georgia,serif;letter-spacing:.01em}
+.word.hid .q{opacity:.35;letter-spacing:.3em;font-size:.7em}
+.mean{margin-top:8px;font:600 clamp(.95rem,1.8vh + .4rem,1.25rem) "Manrope";opacity:.8}
+.line{min-height:clamp(46px,7vh,64px);margin:clamp(8px,1.8vh,18px) 0;padding:6px 14px;min-width:min(520px,92%);border-bottom:2px solid rgba(255,255,255,.35);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
+.t{display:inline-grid;place-items:center;min-width:1.05em;height:1.55em;padding:0 .12em;font:700 clamp(1.4rem,3.8vh + .3rem,2.3rem) "Fraunces",Georgia,serif;border-radius:10px;background:rgba(255,255,255,.12)}
+.t.sp{min-width:.5em;background:none}
+.t.r{background:rgba(88,200,128,.38);color:#d9ffe6}.t.x{background:rgba(236,110,150,.42);color:#ffe1ea}
+.cur{width:2px;height:1.5em;background:#ffe9a8;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.kb{width:100%;margin-top:auto;display:flex;flex-direction:column;gap:clamp(4px,.9vh,8px)}
+.kr{display:flex;justify-content:center;gap:clamp(3px,.7vw,7px)}
+.k{flex:1 1 0;max-width:62px;height:clamp(34px,6.2vh,52px);border-radius:11px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;font:700 clamp(1rem,2.4vh + .2rem,1.4rem) "Manrope";cursor:pointer;padding:0;text-transform:none}
+.k:active{background:rgba(255,255,255,.34);transform:scale(.96)}
+.kr.acc .k{background:rgba(255,226,150,.2);border-color:rgba(255,226,150,.5);color:#ffe9a8;max-width:56px}
+.k.wide{flex:1.6 1 0;max-width:110px}.k.space{flex:5 1 0;max-width:340px}
+.k.go2{background:linear-gradient(180deg,#34c987,#1f9f68);border-color:#7ce6a0;font-size:clamp(.85rem,1.9vh + .2rem,1.1rem);white-space:nowrap}
+.fin{padding:clamp(24px,5vh,56px) clamp(18px,4vw,50px)}
+.fin h1{font:600 clamp(1.7rem,4vh + .6rem,2.6rem) "Fraunces",Georgia,serif;margin:14px 0 4px}
+.stars{display:flex;gap:10px;margin-top:22px}.stars svg{width:clamp(48px,9vh,76px);fill:rgba(255,255,255,.18);stroke:none}.stars svg.on{fill:#ffd24a;filter:drop-shadow(0 0 14px rgba(255,200,60,.6))}
+.btns{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;justify-content:center}
+.go,.ghost{padding:13px 26px;border-radius:999px;font:700 1rem "Manrope";cursor:pointer;border:0}
+.go{background:linear-gradient(135deg,#ffd68c,#f0a94a);color:#2b1a05}.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.6);color:#fff}
