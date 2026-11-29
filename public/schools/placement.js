@@ -125,7 +125,8 @@ function intro() {
     '<div class="stage"><div class="big">Bonjour' + nm + " !</div>" +
     '<p class="note">Let\'s see where your French starts. You will <b>listen and speak</b>, <b>read out loud</b> and <b>type</b> a few words. It takes about ten minutes. Headphones help, and a quiet place is best.</p>' +
     '<p class="note">There is no stress. Just do your best!</p>' + (role !== "student" ? '<p class="note">Preview only: nothing is saved.</p>' : "") + "</div>" +
-    '<div class="btns" style="margin:10px 0 4px"><button class="go" id="go">Start</button></div>');
+    '<div class="btns" style="margin:10px 0 4px"><button class="go" id="go">Start</button></div><div style="text-align:center"><button class="skip" id="later">Not now</button></div>');
+  document.getElementById("later").onclick = () => { try { sessionStorage.setItem("sfs_skip_pl", "1"); } catch (e) {} location.href = "/schools/home.html"; };
   document.getElementById("go").onclick = async () => {
     if (!canRecord() && !T.record) micOn = false;
     else { try { if (!T.record) await getStream(); } catch (e) { micOn = false; } }
@@ -137,37 +138,58 @@ function intro() {
 }
 function startMusic() { /* the test is silent on purpose: voices only */ }
 
+/* ---- the round button: the same speaker and microphone icons the lessons use ---- */
+const ICON = {
+  spk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></svg>'
+};
+function rbtn() { return '<button type="button" class="rbtn" id="rb" aria-label="Voice"></button>'; }
+function setBtn(mode) { const b = document.getElementById("rb"); if (!b) return; b.className = "rbtn " + mode; b.innerHTML = mode.indexOf("spk") === 0 ? ICON.spk : ICON.mic; }
+// after a try: the score, then retake or move on. Resolves "retake" or "next".
+function scored(pct, canRetake, extra) {
+  return new Promise(res => {
+    const st = document.getElementById("stage"); if (!st) return res("next"); say("Here is your score");
+    st.innerHTML = '<div class="pct">' + pct + '%</div><p class="sub">' + (extra || "Your score") + '</p>' +
+      '<div class="btns" style="margin:14px 0 0">' + (canRetake ? '<button class="ghost" id="rt">Retake</button>' : "") + '<button class="go" id="nx">Move on</button></div>';
+    const rt = document.getElementById("rt"); if (rt) rt.onclick = () => res("retake"); document.getElementById("nx").onclick = () => res("next");
+  });
+}
+const MAXRETAKE = 2;      // the best of up to three tries counts
+
 /* ---- 1. speaking (audio only) ---- */
 async function speaking() {
   const ok = [];
   for (let i = 0; i < SPEAK.length; i++) {
     const it = SPEAK[i];
-    card('<div class="top">' + chip("SPEAKING") + dots(5, i, ok) + '<span class="streak">Listen</span></div><p class="say" id="say"><span>Listen…</span></p><div class="stage"><div class="orb" id="orb"></div><p class="hint" id="hint">&nbsp;</p></div><div class="btns" style="margin:0"><button class="skip" id="sk">I can\'t speak now</button></div>');
+    card('<div class="top">' + chip("SPEAKING") + dots(5, i, ok) + '<span class="streak">Question ' + (i + 1) + '</span></div><p class="say" id="say"><span>Listen attentively</span></p><div id="stage" class="stage">' + rbtn() + '<p class="hint" id="hint">Listen attentively, then respond when prompted.</p></div><div class="btns" style="margin:0"><button class="skip" id="sk">I can\'t speak now</button></div>');
     let skipped = false; document.getElementById("sk").onclick = () => { skipped = true; try { qa.pause(); qa.onended && qa.onended(); } catch (e) {} };
-    const orb = document.getElementById("orb");
-    let understood = false, passed = false, best = 0, said = "";
-    for (let a = 0; a < 2 && !skipped && !passed; a++) {
-      orb.className = "orb talk"; say(a ? "Once more, listen…" : "Listen…");
+    let understood = false, passed = false, best = 0, said = "", tries = 0;
+    for (let a = 0; a <= MAXRETAKE && !skipped; a++) {
+      const stage = document.getElementById("stage"); if (a) { stage.innerHTML = rbtn() + '<p class="hint" id="hint"></p>'; }
+      setBtn("spk talk"); say("Listen attentively"); msg("Listen attentively, then respond when prompted.");
       let url = null; try { url = await tts(it.say); } catch (e) {}
       if (url) await play(url); else { msg("Voice unavailable: " + it.say); await wait(1500); }
       if (skipped) break;
-      orb.className = "orb rec"; say("Your turn!"); msg("Say your answer");
-      const blob = await recordOne(orb); orb.style.transform = "";
+      setBtn("mic rec"); say("Respond now!"); msg("Say your answer");
+      const blob = await recordOne(document.getElementById("rb")); const rb = document.getElementById("rb"); if (rb) rb.style.transform = "";
       if (skipped) break;
-      if (!blob) { orb.className = "orb soft"; msg("I could not hear you. Try again!"); await wait(900); continue; }
-      orb.className = "orb"; say("Checking…");
-      let r1; try { r1 = await assess(blob, it.ref); } catch (e) { r1 = { ok: false }; }
-      if (!r1.ok || typeof r1.j.finalScore !== "number") { msg("One more time."); await wait(700); continue; }
-      said = r1.j.recognizedText || "";
-      const h = heard(said), m = it.rx.test(h); let score = r1.j.finalScore;
-      if (m && heard(it.ref) !== h) { // a correct answer that is different from my example (another age, another food): mark it against what they actually said
-        const ref2 = norm(said).replace(/[.!?]+$/, "") + "."; try { const r2 = await assess(blob, ref2); if (r2.ok && typeof r2.j.finalScore === "number") score = r2.j.finalScore; } catch (e) {}
+      tries++; let pct = 0, m = false, got = "";
+      if (blob) {
+        setBtn("mic"); say("Checking…"); msg("");
+        let r1; try { r1 = await assess(blob, it.ref); } catch (e) { r1 = { ok: false }; }
+        if (r1.ok && typeof r1.j.finalScore === "number") {
+          got = r1.j.recognizedText || ""; const h = heard(got); m = it.rx.test(h); let score = r1.j.finalScore;
+          if (m && heard(it.ref) !== h) { const ref2 = norm(got).replace(/[.!?]+$/, "") + "."; try { const r2 = await assess(blob, ref2); if (r2.ok && typeof r2.j.finalScore === "number") score = r2.j.finalScore; } catch (e) {} }
+          const cv = curve(score, it.lv); pct = (m && cv.heard) ? cv.v : 0;
+        }
       }
-      const cv = curve(score, it.lv); best = Math.max(best, cv.heard ? cv.v : 0); understood = understood || m;
-      passed = m && cv.heard && cv.v >= PASS;
-      orb.className = "orb " + (passed ? "good" : "soft"); say(passed ? "Très bien !" : "Good try!"); msg(""); await wait(900);
+      if (pct >= best) said = got || said; best = Math.max(best, pct); understood = understood || m;
+      const what = !blob ? "I could not hear you" : !m ? "I did not catch the answer" : "Your score";
+      const act = await scored(pct, a < MAXRETAKE, what);
+      if (act === "next") break;
     }
-    R.detail.push({ part: "speak", lv: it.lv, ok: passed, score: best, said });
+    passed = understood && best >= PASS;
+    R.detail.push({ part: "speak", lv: it.lv, ok: passed, score: best, said, tries });
     R.sc.speaking.push(best); R.sc.listening.push(understood ? 100 : 0);
     if (!R.stopL && understood) R.passes.listening++; else R.stopL = true;
     if (!R.stopS && passed) R.passes.speaking++; else R.stopS = true;
@@ -182,24 +204,29 @@ async function reading() {
   const ok = [];
   for (let i = 0; i < READ.length; i++) {
     const text = READ[i];
-    card('<div class="top">' + chip("READING") + dots(5, i, ok) + '<span class="streak">Read</span></div><p class="say" id="say"><span>Read it out loud</span></p><div class="stage"><div class="read ' + (text.length > 60 ? "long" : "") + '">' + E(text) + '</div><div class="orb" id="orb" style="width:clamp(64px,11vh,96px)"></div><p class="hint" id="hint">&nbsp;</p></div><div class="btns" style="margin:0"><button class="go" id="rd">Ready, I\'ll read</button><button class="skip" id="sk">I can\'t read now</button></div>');
-    const orb = document.getElementById("orb"); let skipped = false, passed = false, best = 0, said = "";
-    const btn = document.getElementById("rd");
-    document.getElementById("sk").onclick = () => { skipped = true; btn.onclick && btn.onclick(); };
-    for (let a = 0; a < 2 && !skipped && !passed; a++) {
-      btn.textContent = a ? "Try again" : "Ready, I'll read"; btn.style.visibility = "visible";
-      await new Promise(res => { btn.onclick = () => { btn.style.visibility = "hidden"; btn.onclick = null; res(); }; });
+    card('<div class="top">' + chip("READING") + dots(5, i, ok) + '<span class="streak">Sentence ' + (i + 1) + '</span></div><p class="say" id="say"><span>Read it out loud</span></p><div id="stage" class="stage"><div class="read ' + (text.length > 60 ? "long" : "") + '">' + E(text) + '</div>' + rbtn() + '<p class="hint" id="hint">Tap the microphone, then read.</p></div><div class="btns" style="margin:0"><button class="skip" id="sk">I can\'t read now</button></div>');
+    let skipped = false, best = 0, said = "", tries = 0; const first = document.getElementById("rb");
+    document.getElementById("sk").onclick = () => { skipped = true; const b = document.getElementById("rb"); b && b.onclick && b.onclick(); };
+    for (let a = 0; a <= MAXRETAKE && !skipped; a++) {
+      const stage = document.getElementById("stage"); if (a) stage.innerHTML = '<div class="read ' + (text.length > 60 ? "long" : "") + '">' + E(text) + "</div>" + rbtn() + '<p class="hint" id="hint"></p>';
+      setBtn("mic ready"); say(a ? "Try once more" : "Read it out loud"); msg("Tap the microphone, then read.");
+      await new Promise(res => { const b = document.getElementById("rb"); b.onclick = () => { b.onclick = null; res(); }; });
       if (skipped) break;
-      orb.className = "orb rec"; say(a ? "Try once more!" : "Your turn!"); msg("Read the sentence");
-      const blob = await recordOne(orb); orb.style.transform = "";
-      if (!blob) { orb.className = "orb soft"; say("Good try!"); msg("I could not hear you."); await wait(900); continue; }
-      orb.className = "orb"; say("Checking…");
-      let r; try { r = await assess(blob, text); } catch (e) { r = { ok: false }; }
-      if (!r.ok || typeof r.j.finalScore !== "number") { say("One more time"); msg(""); await wait(700); continue; }
-      said = r.j.recognizedText || ""; const cv = curve(r.j.finalScore, i); best = Math.max(best, cv.heard ? cv.v : 0); passed = cv.heard && cv.v >= PASS;
-      orb.className = "orb " + (passed ? "good" : "soft"); say(passed ? "Très bien !" : "Good try!"); msg(""); await wait(900);
+      setBtn("mic rec"); say("Respond now!"); msg("Read the sentence");
+      const blob = await recordOne(document.getElementById("rb")); const rb = document.getElementById("rb"); if (rb) rb.style.transform = "";
+      if (skipped) break;
+      tries++; let pct = 0, got = "";
+      if (blob) {
+        setBtn("mic"); say("Checking…"); msg("");
+        let r; try { r = await assess(blob, text); } catch (e) { r = { ok: false }; }
+        if (r.ok && typeof r.j.finalScore === "number") { got = r.j.recognizedText || ""; const cv = curve(r.j.finalScore, i); pct = cv.heard ? cv.v : 0; }
+      }
+      if (pct >= best) said = got || said; best = Math.max(best, pct);
+      const act = await scored(pct, a < MAXRETAKE, blob ? "Your score" : "I could not hear you");
+      if (act === "next") break;
     }
-    R.detail.push({ part: "read", lv: i, ok: passed, score: best, said });
+    const passed = best >= PASS;
+    R.detail.push({ part: "read", lv: i, ok: passed, score: best, said, tries });
     R.sc.reading.push(best); ok[i] = passed;
     if (passed) R.passes.reading++; else break;
   }
@@ -232,22 +259,25 @@ const gnorm = s => norm(s).toLowerCase();
 async function writing() {
   const ok = [];
   for (let lv = 0; lv < 5; lv++) {
-    let passedLv = false, pts = 0;
-    for (let j = 0; j < 2 && !passedLv; j++) {
-      const g = GAPS[lv][j]; typed = ""; locked = false;
-      card('<div class="top">' + chip("WRITING") + dots(5, lv, ok) + '<span class="streak">Type</span></div><p class="say" id="say"><span>Fill the gap</span></p>' +
-        '<div class="stage">' + (g.q ? '<div class="ask">' + E(g.q) + "</div>" : "") + '<div class="ask">' + E(g.s).replace("___", '<span class="gap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>') + "</div>" + (g.en && lv < 3 ? '<div class="sub">' + E(g.en) + "</div>" : "") + "</div>" +
+    const g = GAPS[lv][0]; let best = 0, tries = 0, said = "", right = false;
+    for (let a = 0; a <= MAXRETAKE; a++) {
+      typed = ""; locked = false;
+      card('<div class="top">' + chip("WRITING") + dots(5, lv, ok) + '<span class="streak">Question ' + (lv + 1) + '</span></div><p class="say" id="say"><span>Fill the gap</span></p>' +
+        '<div class="stage" id="stage">' + (g.q ? '<div class="ask">' + E(g.q) + "</div>" : "") + '<div class="ask">' + E(g.s).replace("___", '<span class="gap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>') + "</div>" + (g.en && lv < 3 ? '<div class="sub">' + E(g.en) + "</div>" : "") + "</div>" +
         '<div class="line" id="line">' + slots("") + '</div><div class="kb" id="kb">' + kbHtml() + "</div>");
       document.getElementById("kb").onclick = e => { const b = e.target.closest(".k"); if (b) press(b.dataset.k); };
       const got = await new Promise(res => { onSubmit = () => { if (!typed.trim()) return; locked = true; res(typed); }; });
-      const g1 = gnorm(got), right = g.a.some(a => gnorm(a) === g1);
-      const near = (g.low || []).some(a => gnorm(a) === g1);
-      R.detail.push({ part: "write", lv, ok: right, score: right ? (j === 0 ? 100 : 60) : 0, said: got + (near ? " (right, but a lower level)" : "") });
-      onSubmit = null; const c = document.querySelector(".card"); if (c) c.classList.add(right ? "yes" : "no"); say(right ? pick(["Très bien !", "Yes!", "Parfait !"]) : "Not quite, let's go on"); await wait(900);
-      if (right) { passedLv = true; pts = j === 0 ? 1 : .6; }
+      onSubmit = null; tries++;
+      const g1 = gnorm(got), isRight = g.a.some(x => gnorm(x) === g1), near = (g.low || []).some(x => gnorm(x) === g1), pct = isRight ? (a === 0 ? 100 : 60) : 0;
+      if (pct >= best) said = got + (near ? " (right, but a lower level)" : ""); best = Math.max(best, pct); right = right || isRight;
+      const kb = document.getElementById("kb"), ln = document.getElementById("line"); if (kb) kb.style.display = "none"; if (ln) ln.style.display = "none";
+      const st = document.getElementById("stage"); if (st) st.insertAdjacentHTML("afterbegin", "");
+      const act = await scored(pct, a < MAXRETAKE, isRight ? "Correct!" : "Not quite");
+      if (act === "next") break;
     }
-    R.sc.writing.push(Math.round(pts * 100)); ok[lv] = passedLv;
-    if (passedLv) R.passes.writing++; else break;
+    R.detail.push({ part: "write", lv, ok: right, score: best, said, tries });
+    R.sc.writing.push(best); ok[lv] = right;
+    if (right) R.passes.writing++; else break;
   }
   finish();
 }

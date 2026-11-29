@@ -22,3 +22,13 @@
 .pt .big{font:800 clamp(1.7rem,4.2vh + .6rem,2.8rem)/1.1 "Baloo 2";text-align:center;margin:10px 0 0;text-shadow:0 3px 0 rgba(60,30,140,.6)}
 .pt .lvbadge{display:inline-block;margin:12px 0;padding:10px 30px;border-radius:999px;background:linear-gradient(180deg,#ffd24a,#f3a91f);color:#26134f;font:800 clamp(2rem,5vh + .6rem,3.4rem) "Baloo 2";box-shadow:0 5px 0 #b87413,0 12px 26px rgba(0,0,0,.35)}
 @media(max-width:600px){.pt .card{min-height:0}}
+
+/* the lessons' round recorder / speaker button */
+.rbtn{width:clamp(84px,16vh,124px);aspect-ratio:1;border-radius:50%;border:0;display:grid;place-items:center;margin:clamp(6px,2vh,18px) auto;color:#4a1c00;background:linear-gradient(160deg,#ffe9a6,#ffb85c);box-shadow:0 0 0 0 rgba(255,214,120,.7),0 8px 26px rgba(0,0,0,.4);cursor:default;transition:transform .12s,background .2s}
+.rbtn svg{width:42%;height:42%}
+.rbtn.spk.talk{animation:rbpulse 1.6s ease-out infinite}
+.rbtn.ready{cursor:pointer;animation:rbpulse 1.8s ease-out infinite}
+.rbtn.rec{background:linear-gradient(160deg,#ff9a8a,#e0412f);color:#fff;animation:rbrec 1s ease-in-out infinite}
+@keyframes rbpulse{0%{box-shadow:0 0 0 0 rgba(255,214,120,.75),0 8px 26px rgba(0,0,0,.4)}100%{box-shadow:0 0 0 30px rgba(255,214,120,0),0 8px 26px rgba(0,0,0,.4)}}
+@keyframes rbrec{0%,100%{scale:1}50%{scale:1.08}}
+.pt .pct{font:800 clamp(3.4rem,11vh,6rem)/1 "Baloo 2";color:#ffe28c;text-shadow:0 4px 0 rgba(60,30,140,.7),0 0 30px rgba(255,210,80,.5);margin-top:6px}

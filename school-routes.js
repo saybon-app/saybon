@@ -337,7 +337,7 @@ module.exports = function (app, ctx) {
         var v = b.skills && b.skills[k]; sk[k] = (v == null || v === "") ? null : Math.max(0, Math.min(100, Math.round(+v) || 0));
       });
       (Array.isArray(b.detail) ? b.detail : []).slice(0, 40).forEach(function (d) {
-        det.push({ part: String(d.part || "").slice(0, 12), lv: lvl(d.lv), ok: d.ok ? 1 : 0, score: Math.max(0, Math.min(100, Math.round(+d.score || 0))), said: String(d.said || "").slice(0, 120) });
+        det.push({ part: String(d.part || "").slice(0, 12), lv: lvl(d.lv), ok: d.ok ? 1 : 0, tries: Math.max(1, Math.min(5, parseInt(d.tries, 10) || 1)), score: Math.max(0, Math.min(100, Math.round(+d.score || 0))), said: String(d.said || "").slice(0, 120) });
       });
       var pl = { at: new Date().toISOString(), level: startFromPasses(pass, sk), passes: pass, skills: sk, detail: det, applied: false };
       await stRef.update({ placement: pl });
