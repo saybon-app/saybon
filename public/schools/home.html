@@ -1,49 +1,41 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My lessons - French for Schools</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Manrope:wght@400;600;700&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="/schools/schools-ui.css">
+<!-- The hub is the Les Petits hub itself: same stylesheet, same swinging title, same tiles. -->
+<link rel="stylesheet" href="/levels/A0/les-petits/hub.css?v=2">
 <style>
-/* Same hub as Les Petits: panning children's picture, glossy rectangular tiles, a lock on what is not open */
-*{box-sizing:border-box}
-html{background:#27a8f5;min-height:100%}
-body{margin:0;min-height:100%;color:#fff;font-family:"Baloo 2","Manrope",system-ui,sans-serif;overflow-x:hidden;background:transparent!important}
-body::before{content:"";position:fixed;inset:-7%;z-index:-1;pointer-events:none;background:#27a8f5 url('/assets/levels/petits/bg-desktop.webp') center bottom/cover no-repeat;animation:lpPan 26s ease-in-out infinite alternate;will-change:transform}
-@keyframes lpPan{0%{transform:scale(1.02) translate3d(-2.5%,0,0)}50%{transform:scale(1.07) translate3d(0,-1.5%,0)}100%{transform:scale(1.03) translate3d(2.5%,.8%,0)}}
-@media(max-width:700px),(max-aspect-ratio:1/1){body::before{background-image:url('/assets/levels/petits/bg-mobile.webp')!important}}
-@media(prefers-reduced-motion:reduce){body::before{animation:none}}
-.lp-corner-icon{position:fixed;top:14px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2fb3d6,#0d6a93);border:3px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;z-index:50;box-shadow:0 4px 0 rgba(8,70,105,.55),0 8px 16px rgba(0,40,80,.3);transition:transform .12s ease;padding:0}
-.lp-corner-icon:active{transform:scale(.92)}.lp-corner-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.cl{left:14px}.cr{right:14px}
-.stage{max-width:1000px;margin:0 auto;padding:18px 20px 40px;text-align:center}
-.eyebrow2{display:inline-block;margin-top:6px;padding:3px 14px;border-radius:999px;background:rgba(255,255,255,.28);backdrop-filter:blur(8px);font:800 12px "Baloo 2";letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 1px 2px rgba(0,50,90,.4)}
-.stage h1{margin:4px 0 6px;font:800 clamp(2rem,4.6vw,3.2rem)/1.05 "Baloo 2",sans-serif;color:#fff;text-shadow:0 4px 0 rgba(8,70,105,.45),0 8px 18px rgba(0,40,80,.35)}
-.pills{display:flex;gap:10px;justify-content:center;margin:2px 0 12px;flex-wrap:wrap}
-.pills span{display:inline-flex;align-items:center;gap:7px;padding:5px 16px;border-radius:999px;background:rgba(255,255,255,.92);color:#4b2386;font:800 15px "Baloo 2";box-shadow:0 3px 0 rgba(8,70,105,.3)}
-.pills svg{width:16px;height:16px;fill:#f5a623;stroke:none}
+body{background:transparent!important;color:#fff;font-family:"Baloo 2","Manrope",sans-serif}
+.lp-stage{padding-top:0}
+.lp-title{margin-bottom:12px}
+.lp-meta{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 auto 14px}
+.lp-meta .who{font:800 1.05rem "Baloo 2";color:#fff;text-shadow:0 3px 0 rgba(8,70,105,.45),0 6px 14px rgba(0,40,80,.3)}
+.lp-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#4b2386;font:800 .92rem "Baloo 2";box-shadow:0 3px 0 rgba(8,70,105,.3)}
+.lp-pill svg{width:14px;height:14px;fill:#f5a623}
 .lv{display:flex;gap:8px;justify-content:center;margin:0 0 16px;flex-wrap:wrap}
-.lv button{display:inline-flex;align-items:center;gap:6px;padding:6px 18px;border-radius:999px;border:2px solid rgba(255,255,255,.85);background:rgba(13,106,147,.55);backdrop-filter:blur(6px);color:#fff;font:800 15px "Baloo 2";cursor:pointer;box-shadow:0 3px 0 rgba(8,70,105,.4)}
+.lv button{display:inline-flex;align-items:center;gap:6px;padding:5px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.85);background:rgba(13,106,147,.6);color:#fff;font:800 .95rem "Baloo 2";cursor:pointer;box-shadow:0 3px 0 rgba(8,70,105,.4)}
 .lv button.on{background:linear-gradient(180deg,#ffdf55,#ffa81d);color:#4b2386;border-color:#fff}.lv button.lk{opacity:.8}
-.lv svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.6}
-.lesson-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:860px;margin:0 auto}
-.lesson{position:relative;width:calc((100% - 126px)/8);aspect-ratio:1/.92;border:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-family:"Baloo 2",sans-serif;transition:transform .12s ease;text-decoration:none;padding:0}
-.lesson:active{transform:scale(.94) translateY(3px)}
-.lp-num{font-weight:800;font-size:clamp(1.2rem,2.2vw,1.7rem);line-height:1;color:#5d3f94}
-.locked{background:linear-gradient(180deg,#f3efff,#ddd3f8);box-shadow:0 5px 0 rgba(140,120,205,.55),0 10px 16px rgba(20,60,130,.22),inset 0 2px 0 #fff;cursor:default}
-.lp-lock{width:clamp(20px,2.4vw,28px);height:auto;color:#8c82aa;margin-top:4px;fill:currentColor}
-.unlocked{background:linear-gradient(180deg,#ffdf55,#ffa81d);box-shadow:0 5px 0 #d58410,0 10px 18px rgba(150,80,0,.3),inset 0 2px 0 rgba(255,255,255,.7)}
-.unlocked .lp-num{color:#4b2386}
-.unlocked::after{content:"";width:clamp(26px,3vw,36px);aspect-ratio:1;margin-top:4px;border-radius:50%;background:#5b2bb0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/70% no-repeat;box-shadow:0 2px 0 rgba(40,10,90,.4)}
-.done{background:linear-gradient(180deg,#8be8b0,#2fb36a);box-shadow:0 5px 0 #1d8a4e,0 10px 18px rgba(0,80,40,.3),inset 0 2px 0 rgba(255,255,255,.7)}
-.done .lp-num{color:#0d4a2a}.done::after{content:"";width:clamp(26px,3vw,36px);aspect-ratio:1;margin-top:4px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%231d8a4e' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat;box-shadow:0 2px 0 rgba(0,60,30,.4)}
-.next{outline:4px solid #fff;outline-offset:2px}
-.banner{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:760px;margin:0 auto 14px;padding:10px 18px;border-radius:18px;background:rgba(255,255,255,.92);color:#4b2386;font:700 15px "Baloo 2";box-shadow:0 4px 0 rgba(8,70,105,.3)}
+.lv svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.6}
+.lesson.done::after{background:#2fb36a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat}
+.lesson.done{background:linear-gradient(180deg,#ffdf55,#ffa81d)}.lesson.done .lp-num{color:#4b2386}
+.lesson.done{box-shadow:0 5px 0 #d58410,0 10px 18px rgba(150,80,0,.3),inset 0 2px 0 rgba(255,255,255,.7)}
+.lesson.done::after{content:"";width:clamp(26px,3vw,36px);aspect-ratio:1;margin-top:4px;border-radius:50%;box-shadow:0 2px 0 rgba(0,60,30,.4)}
+.banner{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:760px;margin:0 auto 14px;padding:9px 18px;border-radius:18px;background:rgba(255,255,255,.92);color:#4b2386;font:700 .95rem "Baloo 2";box-shadow:0 4px 0 rgba(8,70,105,.3)}
 .banner .btn{font-family:"Baloo 2";border-radius:999px}
-@media(max-width:700px){.stage{padding:14px 16px 40px}.lesson-grid{gap:12px}.lesson{width:calc((100% - 36px)/4);border-radius:20px}.lp-num{font-size:1.35rem}.lp-corner-icon{width:44px;height:44px;top:12px}.cl{left:12px}.cr{right:12px}}
+.lesson-grid{margin-bottom:10px}
 </style></head><body>
-<button class="lp-corner-icon cl" id="toApp" aria-label="SayBon dashboard" title="SayBon dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg></button>
-<button class="lp-corner-icon cr" id="out" aria-label="Sign out" title="Sign out"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.6a8 8 0 1011.4 0"/></svg></button>
-<main class="stage" id="body"><p>Loading...</p></main>
+<button class="lp-corner-icon lp-corner-back" id="out" aria-label="Sign out" title="Sign out">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M6.3 6.6a8 8 0 1011.4 0"/></svg>
+</button>
+<button class="lp-corner-icon lp-corner-dash" id="toApp" aria-label="SayBon dashboard" title="SayBon dashboard">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect></svg>
+</button>
+<div class="lp-stage">
+  <h1 class="sr">French for Schools - Let's Play!</h1>
+  <img class="lp-title" src="/assets/levels/petits/title.webp" alt="Let's Play!" width="1000" height="545">
+  <div id="body"><p>Loading...</p></div>
+</div>
 <div class="modal" id="m"></div>
 <script type="module">
 import { whoAmI, api, signOut, auth } from "/schools/schools-session.js";
@@ -51,7 +43,7 @@ import { openPaywall } from "/schools/schools-paywall.js";
 const $ = id => document.getElementById(id);
 const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ORDER = ["a0", "a1", "a2", "b1", "b2"], BUILT = ["a0", "a1", "a2"], NAMES = { a0: "Absolute beginner", a1: "Beginner", a2: "Elementary", b1: "Intermediate", b2: "Upper intermediate" };
-const LOCK = '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg>', TL = '<svg class="lp-lock" viewBox="0 0 24 24"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A2.5 2.5 0 0 1 20 12.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-7A2.5 2.5 0 0 1 6.5 10H7zm2.2 0h5.6V7.5a2.8 2.8 0 0 0-5.6 0z"/></svg>', STAR = '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+const LOCK = '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg>', TL = '<svg class="lp-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A2.5 2.5 0 0 1 20 12.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-7A2.5 2.5 0 0 1 6.5 10H7zm2.2 0h5.6V7.5a2.8 2.8 0 0 0-5.6 0V10zM12 14a1.7 1.7 0 0 0-.9 3.15V18.5h1.8v-1.35A1.7 1.7 0 0 0 12 14z"/></svg>', STAR = '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
 $("toApp").onclick = () => location.href = "/dashboard/";
 $("out").onclick = async () => { await signOut(auth); location.replace("/schools/"); };
 
@@ -83,18 +75,18 @@ async function render() {
   const full = hasFull(level);
   if (!staff && built && !full && level === acc.start) { let f = 0; for (let i = 1; i <= 10; i++) if (done[level + "_" + i]) f++; if (f === 10) h += '<div class="banner"><span><b>You finished the 10 free lessons. Bravo !</b> Lessons 11 to 25 are locked until your school unlocks them.</span></div>'; }
   if (level === (qs.get("done") || "") && total === 25) h += '<div class="banner ok"><span>Bravo ! You finished every lesson of ' + level.toUpperCase() + ".</span></div>";
-  h += '<span class="eyebrow2">' + level.toUpperCase() + " · " + NAMES[level] + '</span><h1>' + (staff ? "Lessons" : "Bonjour, " + E((me.name || "").split(" ")[0]) + " !") + '</h1>' + (built ? '<div class="pills"><span>' + total + " / " + (full ? 25 : 10) + (full ? " lessons" : " free lessons") + '</span><span>' + STAR + stars + '</span></div>' : "");
+  h += '<div class="lp-meta">' + (staff ? "" : '<span class="who">Bonjour, ' + E((me.name || "").split(" ")[0]) + " !</span>") + (built ? '<span class="lp-pill">' + total + " / " + (full ? 25 : 10) + (full ? " lessons" : " free") + '</span><span class="lp-pill">' + STAR + stars + "</span>" : "") + "</div>";
   h += '<div class="lv">' + ORDER.map(l => { const ok = canOpen(l); return '<button data-l="' + l + '" class="' + (l === level ? "on" : ok ? "" : "lk") + '">' + (ok ? "" : LOCK) + l.toUpperCase() + "</button>"; }).join("") + "</div>";
   if (!built) h += '<div class="banner"><span>The ' + level.toUpperCase() + ' lessons are in preparation and will open in a coming term.</span></div>';
   else if (!unlocked) {
-    h += '<div class="lesson-grid">' + Array.from({ length: 25 }, (_, i) => '<button class="lesson locked" data-pw="' + level + '"><span class="lp-num">' + (i + 1) + "</span>" + TL + "</button>").join("") + "</div>";
+    h += '<main class="lesson-grid">' + Array.from({ length: 25 }, (_, i) => '<button class="lesson locked" data-pw="' + level + '"><span class="lp-num">' + (i + 1) + "</span>" + TL + "</button>").join("") + "</main>";
   } else {
-    h += '<div class="lesson-grid">' + Array.from({ length: 25 }, (_, i) => {
+    h += '<main class="lesson-grid">' + Array.from({ length: 25 }, (_, i) => {
       const k = i + 1, d = done[level + "_" + k], open = staff || k === 1 || done[level + "_" + (k - 1)] || d;
       if (k > 10 && !full) return '<button class="lesson locked" data-pw="' + level + '" data-why="lessons"><span class="lp-num">' + k + "</span>" + TL + "</button>";
       if (!open) return '<button class="lesson locked"><span class="lp-num">' + k + "</span>" + TL + "</button>";
-      return '<a class="lesson ' + (d ? "done" : "unlocked" + (k === next ? " next" : "")) + '" href="/schools/' + level + "/lesson" + k + '.html"><span class="lp-num">' + k + "</span></a>";
-    }).join("") + "</div>";
+      return '<button class="lesson unlocked' + (d ? " done" : "") + '" data-go-l="/schools/' + level + "/lesson" + k + '.html"><span class="lp-num">' + k + "</span></button>";
+    }).join("") + "</main>";
   }
   // after a finished level: what comes next
   if (!staff && built && total === 25) {
@@ -104,6 +96,7 @@ async function render() {
   }
   $("body").innerHTML = h;
   document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const l = b.dataset.l; if (!canOpen(l) && BUILT.includes(l)) return paywall(l); level = l; history.replaceState(null, "", "?level=" + l); render(); });
+  document.querySelectorAll("[data-go-l]").forEach(b => b.onclick = () => { location.href = b.dataset.goL; });
   document.querySelectorAll("[data-pw]").forEach(b => b.onclick = () => paywall(b.dataset.pw, b.dataset.why));
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const l = b.dataset.go; if (canOpen(l) && BUILT.includes(l)) { level = l; history.replaceState(null, "", "?level=" + l); render(); } else paywall(l); });
 }

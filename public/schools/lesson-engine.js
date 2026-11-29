@@ -1,3 +1,4 @@
+import * as SCH from "/schools/sch-lesson.js";
 import { auth } from "/js/firebase-core.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
@@ -22,13 +23,8 @@ document.addEventListener("ended", function(e){
     if(window.resumeAppBgMusicAfterRecording){ window.resumeAppBgMusicAfterRecording(); }
   }
 }, true);
-import "/schools/schools-guard.js";
-/* C'est bon for Schools: lessons 1-3 are the Le Petit lessons 1-3, and every later lesson reuses them in turn.
-   LEVEL / LESSON pick the CONTENT. SCH_LEVEL / LESSON_REAL are what progress is saved under. */
-const SCH_LEVEL = (location.pathname.match(/\/schools\/([a-z0-9]+)\//) || [null, "a0"])[1];
-const LESSON_REAL = parseInt((location.pathname.match(/lesson(\d+)\.html/) || [null, "1"])[1]);
 const LEVEL = "a0-les-petits";
-const LESSON = ((LESSON_REAL - 1) % 3) + 1;
+const LESSON = parseInt((location.pathname.match(/lesson(\d+)\.html/) || [null, "1"])[1]);
 
 var root = document.getElementById("lsRoot");
 var allAssets = [];
@@ -38,9 +34,12 @@ var mediaRecorder = null;
 var recordedChunks = [];
 var currentStream = null;
 var lsAudioCtx = null;
-var lsWaveAnimId = null;/*PSB*/var psScene=null;(function(){var N=LESSON||1,OFF={"a0-tout-public":0,"a0-les-petits":1,"a1":2,"a2":0,"b1":1,"b2":2,"c1":0}[LEVEL]||0;var lv=LEVEL==="a0-les-petits"?"Les Petits":String(LEVEL).split("-")[0].toUpperCase();window.__psMeta={level:lv,lesson:N,title:(LEVEL==="a0-tout-public"&&N===1)?"Les salutations":""};window.__psTitle=function(){try{for(var i=0;i<allAssets.length;i++){var a=allAssets[i],t=a.lessonTitle||a.title||a.topic;if(t)return t;}}catch(e){}return "";};var th=(N-1+OFF)%3,st=(N-1+Math.floor((N-1)/3)+OFF)%3;document.body.classList.add("ps-wait");window.psRender=function(p,b,c){return window.__psUI?window.__psUI(p,b,c):false;};function go(){document.body.classList.remove("ps-wait");}var l=document.createElement("link");l.rel="stylesheet";l.href="/levels/scene-paris/scene-paris.css?v=48";document.head.appendChild(l);var s=document.createElement("script");s.src="/levels/scene-paris/scene-paris.js?v=48";s.onerror=go;s.onload=function(){try{document.body.classList.add("ps-on");psScene=(LEVEL==="a0-les-petits"&&window.PetitsScene)?PetitsScene.mount({lesson:N}):ParisScene.mount({mic:false,overlay:true,theme:th,start:st});window.__psScene=psScene;var u=document.createElement("script");u.src="/levels/scene-paris/scene-ui.js?v=62";u.onerror=go;u.onload=function(){go();if(allAssets.length){renderPart(currentPart,getPartLabel(currentPart));}};document.head.appendChild(u);}catch(e){console.error("scene",e);go();}};if(LEVEL==="a0-les-petits"){var pc=document.createElement("link");pc.rel="stylesheet";pc.href="/levels/scene-petits/scene-petits.css?v=3";document.head.appendChild(pc);var pj=document.createElement("script");pj.src="/levels/scene-petits/scene-petits.js?v=4";pj.onload=pj.onerror=function(){document.head.appendChild(s);};document.head.appendChild(pj);}else{document.head.appendChild(s);}setTimeout(go,6000);})();window.__psLevel=LEVEL;window.__psMax=function(){try{return getMaxPart();}catch(e){return 0;}};window.psHook=function(){};/*PSE*/
+var lsWaveAnimId = null;/*PSB*/var psScene=null;(function(){var N=LESSON||1,OFF={"a0-tout-public":0,"a0-les-petits":1,"a1":2,"a2":0,"b1":1,"b2":2,"c1":0}[LEVEL]||0;var lv=LEVEL==="a0-les-petits"?"Les Petits":String(LEVEL).split("-")[0].toUpperCase();window.__psMeta={level:lv,lesson:({a0:1000,a1:2000,a2:3000,b1:4000,b2:5000}[(location.pathname.match(/\/schools\/([a-z0-9]+)\//)||[])[1]]||1000)+N,title:(LEVEL==="a0-tout-public"&&N===1)?"Les salutations":""};window.__psTitle=function(){try{for(var i=0;i<allAssets.length;i++){var a=allAssets[i],t=a.lessonTitle||a.title||a.topic;if(t)return t;}}catch(e){}return "";};var th=(N-1+OFF)%3,st=(N-1+Math.floor((N-1)/3)+OFF)%3;document.body.classList.add("ps-wait");window.psRender=function(p,b,c){return window.__psUI?window.__psUI(p,b,c):false;};function go(){document.body.classList.remove("ps-wait");}var l=document.createElement("link");l.rel="stylesheet";l.href="/levels/scene-paris/scene-paris.css?v=48";document.head.appendChild(l);var s=document.createElement("script");s.src="/levels/scene-paris/scene-paris.js?v=48";s.onerror=go;s.onload=function(){try{document.body.classList.add("ps-on");psScene=(LEVEL==="a0-les-petits"&&window.PetitsScene)?PetitsScene.mount({lesson:N}):ParisScene.mount({mic:false,overlay:true,theme:th,start:st});window.__psScene=psScene;var u=document.createElement("script");u.src="/levels/scene-paris/scene-ui.js?v=62";u.onerror=go;u.onload=function(){try{SCH.install();}catch(e){console.error("sch",e);}go();if(allAssets.length){renderPart(currentPart,getPartLabel(currentPart));}};document.head.appendChild(u);}catch(e){console.error("scene",e);go();}};if(LEVEL==="a0-les-petits"){var pc=document.createElement("link");pc.rel="stylesheet";pc.href="/levels/scene-petits/scene-petits.css?v=3";document.head.appendChild(pc);var pj=document.createElement("script");pj.src="/levels/scene-petits/scene-petits.js?v=4";pj.onload=pj.onerror=function(){document.head.appendChild(s);};document.head.appendChild(pj);}else{document.head.appendChild(s);}setTimeout(go,6000);})();window.__psLevel=LEVEL;window.__psMax=function(){try{return getMaxPart();}catch(e){return 0;}};window.psHook=function(){};/*PSE*/
 
 function render(html){ root.innerHTML = html; }
+function schStars(){var r=SCH.results(),h="";for(var i=0;i<3;i++)h+=i<r.stars?"&#9733;":'<span style="opacity:.3">&#9733;</span>';return h;}
+function schSkills(){var r=SCH.results(),L={speaking:"Speaking",reading:"Reading",building:"Sentences",writing:"Writing"},o=[];Object.keys(r.skills).forEach(function(k){if(r.skills[k]!=null)o.push(L[k]+" "+r.skills[k]+"%");});return o.length?'<p style="color:rgba(255,255,255,.7);font:500 .82rem Poppins,system-ui,sans-serif;margin:-10px 0 18px;">'+o.join(" · ")+'</p>':"";}
+
 
 var lsTeacherAudioCounter = 0;
 document.addEventListener("play", function(e){
@@ -185,7 +184,7 @@ function getPartLabel(partNum){ var match = allAssets.find(function(a){ return a
 function getPartTransitionMode(partNum){ var match = allAssets.find(function(a){ return a.part === partNum; }); return (match && match.transitionMode) ? match.transitionMode : "button"; }
 window.lsGoToPart1 = function(){ recordedBlob = null; currentPart = 1; renderPart(1, getPartLabel(1)); };
 
-function renderPart(partNum, label){if(window.psRender&&window.psRender(partNum,getPartAssets(partNum),{root:root,api:API_BASE})){return;}
+function renderPart(partNum, label){window.__schCur=partNum;if(window.psRender&&window.psRender(partNum,getPartAssets(partNum),{root:root,api:API_BASE})){return;}
   var blocks = getPartAssets(partNum);
   var promptBlock = blocks.find(function(b){ return b.recordPrompt; });
   var needsRecording = !!promptBlock;
@@ -406,65 +405,20 @@ window.lsGoNext = function(){
   }
   else {
     markLessonComplete();
-    render('<div class="ls-card" style="text-align:center;padding:34px 22px 28px;"><div style="font-size:2.4rem;letter-spacing:.22em;color:#ffd24a;text-shadow:0 0 18px rgba(255,200,60,.55);margin-bottom:10px;">&#9733;&#9733;&#9733;</div><p class="ls-part-label" style="letter-spacing:.16em;">LESSON COMPLETE</p><p style="color:#fff;font:700 1.9rem Poppins,system-ui,sans-serif;margin:6px 0 4px;">Bravo !</p><p style="color:rgba(255,255,255,.86);font:500 1rem Poppins,system-ui,sans-serif;margin:0 0 22px;">You did it!</p><button class="ls-btn ls-btn-primary" id="lsBackBtn" style="display:block;width:100%;max-width:300px;margin:10px auto 0;padding:14px 20px;border-radius:999px;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;border:0;background:linear-gradient(135deg,#ffd68c,#f0a94a);color:#2b1a05;box-shadow:0 8px 24px rgba(240,169,74,.35);">Back to lessons</button><button class="ls-btn" id="lsRedoBtn" style="display:block;width:100%;max-width:300px;margin:10px auto 0;padding:14px 20px;border-radius:999px;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;border:1.5px solid rgba(255,214,140,.7);background:transparent;color:#ffd68c;">Redo lesson</button></div>');setTimeout(function(){var b=document.getElementById('lsBackBtn'),r=document.getElementById('lsRedoBtn');if(b)b.onclick=function(){location.href='./';};if(r)r.onclick=function(){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('psL1:')===0||k.indexOf('psResume:')===0)localStorage.removeItem(k);});}catch(e){}location.reload();};},0);
+    render('<div class="ls-card" style="text-align:center;padding:34px 22px 28px;"><div style="font-size:2.4rem;letter-spacing:.22em;color:#ffd24a;text-shadow:0 0 18px rgba(255,200,60,.55);margin-bottom:10px;">' + schStars() + '</div><p class="ls-part-label" style="letter-spacing:.16em;">LESSON COMPLETE</p><p style="color:#fff;font:700 1.9rem Poppins,system-ui,sans-serif;margin:6px 0 4px;">Bravo !</p><p style="color:rgba(255,255,255,.86);font:500 1rem Poppins,system-ui,sans-serif;margin:0 0 22px;">You did it!</p>' + schSkills() + '<button class="ls-btn ls-btn-primary" id="lsBackBtn" style="display:block;width:100%;max-width:300px;margin:10px auto 0;padding:14px 20px;border-radius:999px;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;border:0;background:linear-gradient(135deg,#ffd68c,#f0a94a);color:#2b1a05;box-shadow:0 8px 24px rgba(240,169,74,.35);">Back to lessons</button><button class="ls-btn" id="lsRedoBtn" style="display:block;width:100%;max-width:300px;margin:10px auto 0;padding:14px 20px;border-radius:999px;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;border:1.5px solid rgba(255,214,140,.7);background:transparent;color:#ffd68c;">Redo lesson</button></div>');setTimeout(function(){var b=document.getElementById('lsBackBtn'),r=document.getElementById('lsRedoBtn');if(b)b.onclick=function(){location.href='/schools/home.html';};if(r)r.onclick=function(){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('psL1:')===0||k.indexOf('psResume:')===0)localStorage.removeItem(k);});}catch(e){}location.reload();};},0);
   }
 };
 
-function markLessonComplete(){
-  try{ if(window.SayBonActivity) window.SayBonActivity.complete("lesson_complete"); }catch(e){}
-  var uid = window.lsCurrentUid;
-  if(!uid) return;
-  fetch(API_BASE + "/api/levelProgressComplete", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ uid: uid, level: "schools-" + SCH_LEVEL, lesson: LESSON_REAL })
-  }).catch(function(err){ console.error("Could not save progress:", err); });
-}
+function markLessonComplete(){ SCH.finish(); }
 
-fetch(API_BASE + "/api/levelAssets?level=" + LEVEL + "&lesson=" + LESSON)
-  .then(function(res){ return res.json(); })
-  .then(function(assets){
-    allAssets = assets || [];if(LEVEL==="a0-les-petits"&&allAssets.length===0&&[2,3,4,5,6,7,8,9,10,11,12,14,15,16,17,18,20,21,22,23,24].indexOf(LESSON)>-1){allAssets=[1,2,3,4,5].map(function(p){return {part:p,type:"text",content:" "};});}/*LPALL*/if(LEVEL==="a0-les-petits"&&allAssets.length===0&&[2,3,4,5,6,7,8,9,10,11,12,14,15,16,17,18,20,21,22,23,24].indexOf(LESSON)>-1){allAssets=[1,2,3,4,5].map(function(p){return {part:p,type:"text",content:" "};});}/*LPALL*/if(LEVEL==="a0-les-petits"&&allAssets.length===0&&[2,3,4,5,6,7,8,9,10,11,12].indexOf(LESSON)>-1){allAssets=[1,2,3,4,5].map(function(p){return {part:p,type:"text",content:" "};});}/*LPALL*/if(LEVEL==="a0-les-petits"&&allAssets.length===0&&[2,3,4,5,6,7,8,9,10,11,12].indexOf(LESSON)>-1){allAssets=[1,2,3,4,5].map(function(p){return {part:p,type:"text",content:" "};});}/*LPALL*/if(LEVEL==="a0-les-petits"&&allAssets.length===0&&[2,3,4,5,6,7,8,9,10,11,12].indexOf(LESSON)>-1){allAssets=[1,2,3,4,5].map(function(p){return {part:p,type:"text",content:" "};});}/*LPALL*/if(LEVEL==="a0-les-petits"&&allAssets.length===0&&[2,3,4,5,6,7,8,9,10,11,12].indexOf(LESSON)>-1){allAssets=[1,2,3,4,5].map(function(p){return {part:p,type:"text",content:" "};});}/*LPALL*/
-    if(allAssets.length === 0){
-      render('<div class="ls-card" style="text-align:center;"><p style="color:#fff;">This lesson\'s content hasn\'t been added yet.</p></div>');
-      return;
-    }
-    renderPart(1, getPartLabel(1));
-  })
-  .catch(function(err){
-    console.error(err);
-    render('<div class="ls-card" style="text-align:center;"><p style="color:#ff8a8a;">Could not load this lesson.</p></div>');
-  });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+SCH.buildAssets().then(function(assets){
+  allAssets = assets || [];
+  if(allAssets.length === 0){
+    render('<div class="ls-card" style="text-align:center;"><p class="ls-part-label">' + SCH.LEVEL.toUpperCase() + '</p><p style="color:#fff;font:700 1.4rem Poppins,system-ui,sans-serif;margin:6px 0 8px;">This level is in preparation</p><p style="color:rgba(255,255,255,.8);margin:0 0 18px;">These lessons will open in a coming term.</p><button class="ls-btn ls-btn-primary" onclick="location.href=\'/schools/home.html\'" style="max-width:260px;margin:0 auto;display:block">Back to lessons</button></div>');
+    return;
+  }
+  renderPart(1, getPartLabel(1));
+}).catch(function(err){
+  console.error(err);
+  render('<div class="ls-card" style="text-align:center;"><p style="color:#ff8a8a;">Could not load this lesson.</p></div>');
+});
