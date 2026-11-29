@@ -17,9 +17,10 @@ const SAY = {
   show: ["Here it is. Look, then type it once more."]
 };
 const keyRows = [
-  "azertyuiop".split(""), "qsdfghjklm".split(""), "wxcvbn".split("").concat(["'", ",", ".", "?", "!"])
+  "azertyuiopé".split(""), "qsdfghjklmèà".split(""), ["⇧"].concat("wxcvbnm".split(""), ["'", "ç", "⌫"])
 ];
-const accents = "é è ê ë à â ù û ô î ï ç œ".split(" ");
+const extra = "ê â î ô û ù ë ï œ , . ? !".split(" ");
+let shift = false;
 
 function norm(s) { return String(s).replace(/[’‘`]/g, "'").replace(/\s+/g, " ").trim(); }
 function strip(s) { return norm(s).replace(/\s*([?!.,;:])\s*$/, "").toLowerCase(); }
@@ -38,12 +39,10 @@ function startMusic() {
 function fadeMusic(to) { if (!music) return; const t = setInterval(() => { const d = to - music.volume; if (Math.abs(d) < 0.02) { clearInterval(t); return; } music.volume = Math.max(0, Math.min(1, music.volume + (d > 0 ? 0.02 : -0.02))); }, 120); }
 function welcome() {
   root.innerHTML =
-    '<div class="card welcome"><div class="top"><span class="chip">' + LV.toUpperCase() + ' · Writing</span></div>' +
-    '<div class="pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>' +
-    '<h1>Bonjour' + (who ? ', ' + E(who) : '') + ' !</h1>' +
-    '<p class="lead">Welcome to your writing lesson.</p>' +
-    '<p class="sub">You will copy a few French words, then type them from memory. Take your time, and have fun!</p>' +
-    '<div class="btns"><button class="go" id="start">Let\'s write</button></div></div>';
+    '<div class="card welcome"><div class="top"><span class="chip">' + LV.toUpperCase() + ' \u2022 WRITING</span></div>' +
+    '<img class="art" src="/assets/schools/writing/welcome-art.webp" alt="Bonjour! Your French writing lesson. Read the word, type it, then type it from memory.">' +
+    '<p class="ready">' + (who ? 'Ready, ' + E(who) + '? ' : '') + 'Take your time and have fun!</p>' +
+    '<button class="lw" id="start" aria-label="Let\'s write"><img src="/assets/schools/writing/btn-letswrite.webp" alt="Let\'s write!"></button></div>';
   document.getElementById("start").onclick = begin;
 }
 function begin() { if (started) return; started = true; startMusic(); draw(); }
@@ -83,8 +82,8 @@ function draw(msg, mark) {
   const s = steps[i], w = s.w, mem = s.m === "mem", reveal = !mem || tries >= 3;
   root.innerHTML =
     '<div class="card">' +
-      '<div class="top"><span class="chip">' + LV.toUpperCase() + ' · Writing</span>' + dots() + '</div>' +
-      '<p class="say" id="say">' + E(msg || pick(SAY[s.m])) + '</p>' +
+      '<div class="top"><span class="chip">' + LV.toUpperCase() + ' \u2022 WRITING</span>' + dots() + '</div>' +
+      '<p class="say" id="say"><span>' + E(msg || pick(SAY[s.m])) + '</span></p>' +
       '<div class="stage">' +
         '<div class="word' + (reveal ? "" : " hid") + '">' + (reveal ? E(w.fr) : '<span class="q">? ? ?</span>') + '</div>' +
         '<div class="mean">' + E(w.en || "") + '</div>' +
@@ -95,16 +94,18 @@ function draw(msg, mark) {
   bind();
 }
 function kbHtml() {
-  const k = c => '<button type="button" class="k" data-k="' + E(c) + '">' + E(c) + '</button>';
-  return '<div class="kr acc">' + accents.map(k).join("") + '</div>' +
-    keyRows.map(r => '<div class="kr">' + r.map(k).join("") + '</div>').join("") +
-    '<div class="kr"><button type="button" class="k wide" data-k="⌫" aria-label="Delete">⌫</button><button type="button" class="k space" data-k=" " aria-label="Space"></button><button type="button" class="k wide go2" data-k="↵" aria-label="Check">Check ✓</button></div>';
+  const k = c => '<button type="button" class="k' + (c === "\u21e7" ? " sh" + (shift ? " on" : "") : "") + '" data-k="' + E(c) + '">' + E(shift && c.length === 1 && c !== "\u21e7" ? c.toUpperCase() : c) + '</button>';
+  return keyRows.map(r => '<div class="kr">' + r.map(k).join("") + '</div>').join("") +
+    '<div class="kr acc">' + extra.map(k).join("") + '</div>' +
+    '<div class="kr"><button type="button" class="k space" data-k=" " aria-label="Space"></button></div>' +
+    '<div class="kr"><button type="button" class="k go2" data-k="\u21b5" aria-label="Check">Check \u2713</button></div>';
 }
 function press(c) {
   if (locked) return;
+  if (c === "\u21e7") { shift = !shift; const kb = document.getElementById("kb"); if (kb) kb.innerHTML = kbHtml(); return; }
   if (c === "⌫") typed = typed.slice(0, -1);
   else if (c === "↵") return check();
-  else if (typed.length < 60) typed += c;
+  else if (typed.length < 60) { typed += shift && c.length === 1 ? c.toUpperCase() : c; if (shift) { shift = false; const kb = document.getElementById("kb"); if (kb) kb.innerHTML = kbHtml(); } }
   const l = document.getElementById("line"); if (l) l.innerHTML = slots(steps[i].w.fr, typed, false);
 }
 function bind() {
