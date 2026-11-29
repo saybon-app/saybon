@@ -6,11 +6,12 @@
 // Free: lessons 1 to 10 of the starting level. Paying unlocks the rest of it (25 lessons), then each further level.
 // The levels a package includes are checked here for the pages, and on the server for the data (progress, keys, students).
 import "/js/usage-track.js";
-import { whoAmI } from "/schools/schools-session.js";
+import { whoAmI, api } from "/schools/schools-session.js";
+import { schoolAccess } from "/schools/schools-access.js";
 
 document.documentElement.style.visibility = "hidden";
 
-export const schoolsReady = whoAmI().then(function(w){
+export const schoolsReady = whoAmI().then(async function(w){
   var level = (location.pathname.match(/^\/schools\/(a0|a1|a2|b1|b2)\//) || [])[1] || null;
   var lessonNo = parseInt((location.pathname.match(/lesson(\d+)\.html/) || [])[1] || "0", 10);
   if (w.kind === "saybon") { document.documentElement.style.visibility = "visible"; return { user: w.user, admin: true, role: "saybon", level: level }; }
@@ -22,7 +23,24 @@ export const schoolsReady = whoAmI().then(function(w){
     document.documentElement.style.visibility = "visible";
     return { user: w.user, admin: false, role: "student", name: w.me.name, school: s, level: level, myLevel: w.me.level || "a0", access: acc };
   }
-  if (w.kind === "school_admin") { location.replace("/schools/admin.html"); return new Promise(function(){}); }
+  if (w.kind === "school_admin") {
+    // A school administrator may preview any lesson their school has open (nothing is saved); everything else goes back to their page.
+    if (level && lessonNo > 0) {
+      try {
+        var d = await api("/api/schools/students"), a = schoolAccess(d.students)[level];
+        if (a && a.built && lessonNo <= a.open) {
+          document.documentElement.style.visibility = "visible";
+          var pill = document.createElement("div");
+          pill.textContent = "Preview \u00b7 nothing is saved";
+          pill.style.cssText = "position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;padding:6px 16px;border-radius:999px;background:rgba(10,30,24,.78);color:#e8f6ee;font:600 12.5px Manrope,sans-serif;letter-spacing:.04em;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)";
+          document.addEventListener("DOMContentLoaded", function(){ document.body.appendChild(pill); });
+          if (document.body) document.body.appendChild(pill);
+          return { user: w.user, admin: false, role: "school_admin", preview: true, level: level };
+        }
+      } catch (e) {}
+    }
+    location.replace("/schools/admin.html"); return new Promise(function(){});
+  }
   location.replace("/schools/");
   return new Promise(function(){});
 });
