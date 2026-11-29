@@ -1,29 +1,49 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My lessons - French for Schools</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Manrope:wght@400;600;700&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="/schools/schools-ui.css">
-<!-- The hub is the Les Petits hub itself: same stylesheet, same swinging title, same tiles. -->
-<link rel="stylesheet" href="/levels/A0/les-petits/hub.css?v=2">
 <style>
-body{background:transparent!important;color:#fff;font-family:"Baloo 2","Manrope",sans-serif}
-.lp-stage{padding-top:0}
-.lp-title{margin-bottom:12px}
+/* School level hubs (A0 to B2): the lesson scene painting behind quiet glass tiles. */
+html{background:#0a1a16!important}
+html,body{margin:0;min-height:100%}
+body{background:transparent!important;color:#fff;font-family:"Inter",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:-6%;z-index:-2;background:url(/levels/scene-petits/img/p3.webp?v=1) center/cover no-repeat;animation:hubz 34s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,22,20,.76) 0%,rgba(7,22,20,.68) 45%,rgba(7,22,20,.82) 100%)}
+@keyframes hubz{from{transform:scale(1.04) translate3d(-1.5%,0,0)}to{transform:scale(1.15) translate3d(1.5%,-1%,0)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lp-corner-icon{position:fixed;top:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .15s,transform .12s}
+.lp-corner-icon:hover{background:rgba(255,255,255,.24)}.lp-corner-icon:active{transform:scale(.94)}
+.lp-corner-icon svg{width:20px;height:20px}.lp-corner-back{left:14px}.lp-corner-dash{right:14px}
+.lp-stage{max-width:1060px;margin:0 auto;padding:64px 22px 56px}
+.hh{text-align:center;margin-bottom:16px}
+.he{font:700 12px "Inter";letter-spacing:.18em;text-transform:uppercase;color:#9fe0bf;margin-bottom:8px}
+.hh h1{font:600 clamp(30px,4.6vw,46px)/1.1 "Source Serif 4",Georgia,serif;color:#fff;letter-spacing:-.01em}
+.hh p{font:500 15px "Inter";color:rgba(255,255,255,.76);margin-top:8px}
 .lp-meta{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 auto 14px}
-.lp-meta .who{font:800 1.05rem "Baloo 2";color:#fff;text-shadow:0 3px 0 rgba(8,70,105,.45),0 6px 14px rgba(0,40,80,.3)}
-.lp-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:#4b2386;font:800 .92rem "Baloo 2";box-shadow:0 3px 0 rgba(8,70,105,.3)}
-.lp-pill svg{width:14px;height:14px;fill:#f5a623}
-.lv{display:flex;gap:8px;justify-content:center;margin:0 0 16px;flex-wrap:wrap}
-.lv button{display:inline-flex;align-items:center;gap:6px;padding:5px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.85);background:rgba(13,106,147,.6);color:#fff;font:800 .95rem "Baloo 2";cursor:pointer;box-shadow:0 3px 0 rgba(8,70,105,.4)}
-.lv button.on{background:linear-gradient(180deg,#ffdf55,#ffa81d);color:#4b2386;border-color:#fff}.lv button.lk{opacity:.8}
-.lv svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.6}
-.lesson.done::after{background:#2fb36a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat}
-.lesson.done{background:linear-gradient(180deg,#ffdf55,#ffa81d)}.lesson.done .lp-num{color:#4b2386}
-.lesson.done{box-shadow:0 5px 0 #d58410,0 10px 18px rgba(150,80,0,.3),inset 0 2px 0 rgba(255,255,255,.7)}
-.lesson.done::after{content:"";width:clamp(26px,3vw,36px);aspect-ratio:1;margin-top:4px;border-radius:50%;box-shadow:0 2px 0 rgba(0,60,30,.4)}
-.banner{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:760px;margin:0 auto 14px;padding:9px 18px;border-radius:18px;background:rgba(255,255,255,.92);color:#4b2386;font:700 .95rem "Baloo 2";box-shadow:0 4px 0 rgba(8,70,105,.3)}
-.banner .btn{font-family:"Baloo 2";border-radius:999px}
-.lesson-grid{margin-bottom:10px}
+.lp-meta .who{font:600 15px "Inter";color:#fff}
+.lp-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font:600 13px "Inter";backdrop-filter:blur(8px)}
+.lp-pill svg{width:13px;height:13px;fill:#e0c07a}
+.lv{display:flex;gap:10px;justify-content:center;margin:0 0 20px;flex-wrap:wrap}
+.lv button{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:14px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.09);color:#fff;font:600 15px "Source Serif 4",Georgia,serif;cursor:pointer;backdrop-filter:blur(10px);transition:background .2s}
+.lv button:hover{background:rgba(255,255,255,.17)}
+.lv button.on{background:linear-gradient(150deg,rgba(212,175,106,.38),rgba(212,175,106,.14));border-color:rgba(232,201,138,.8);color:#f8edd2}
+.lv button.lk{opacity:.72}
+.lv svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.4}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin-bottom:14px}
+.lesson{position:relative;aspect-ratio:1.15;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s,border-color .18s;font-family:"Source Serif 4",Georgia,serif;padding:0}
+.lesson:hover{transform:translateY(-3px)}
+.lp-num{font:600 28px/1 "Source Serif 4",Georgia,serif}
+.lesson.unlocked{background:linear-gradient(150deg,rgba(212,175,106,.36),rgba(212,175,106,.12));border-color:rgba(232,201,138,.7);color:#f8edd2}
+.lesson.done{background:linear-gradient(150deg,rgba(224,192,122,.62),rgba(212,175,106,.3));border-color:rgba(240,214,152,.95);color:#fff8e6}
+.lesson.done::after{content:"";position:absolute;top:7px;right:7px;width:20px;height:20px;border-radius:50%;background:#e0c07a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23201808' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/68% no-repeat}
+.lesson.locked{cursor:pointer}.lesson.locked .lp-num{font-size:20px;color:rgba(255,255,255,.55)}
+.lp-lock{width:17px;height:17px;color:rgba(255,255,255,.55)}
+.banner{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:780px;margin:0 auto 16px;padding:11px 20px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);color:#fff;font:500 14px/1.5 "Inter";backdrop-filter:blur(10px)}
+.banner.ok{border-color:rgba(232,201,138,.7);background:rgba(212,175,106,.16)}
+.banner .btn{font-family:"Inter";border-radius:999px;padding:9px 20px;font-size:13.5px}
+@media(max-width:700px){.lp-stage{padding:60px 14px 40px}.lesson-grid{grid-template-columns:repeat(4,1fr);gap:9px}.lesson{border-radius:13px}.lp-num{font-size:23px}.lp-corner-icon{top:12px}.lp-corner-back{left:12px}.lp-corner-dash{right:12px}}
 </style></head><body>
 <button class="lp-corner-icon lp-corner-back" id="out" aria-label="Sign out" title="Sign out">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M6.3 6.6a8 8 0 1011.4 0"/></svg>
@@ -32,8 +52,7 @@ body{background:transparent!important;color:#fff;font-family:"Baloo 2","Manrope"
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect></svg>
 </button>
 <div class="lp-stage">
-  <h1 class="sr">French for Schools - Let's Play!</h1>
-  <img class="lp-title" src="/assets/levels/petits/title.webp" alt="Let's Play!" width="1000" height="545">
+  <div class="hh"><div class="he">French for Schools</div><h1 id="ttl">Your lessons</h1><p id="sub"></p></div>
   <div id="body"><p>Loading...</p></div>
 </div>
 <div class="modal" id="m"></div>
@@ -94,6 +113,7 @@ async function render() {
     if (nx && !BUILT.includes(nx)) h += '<div class="banner ok" style="margin-top:14px"><span><b>Next: ' + nx.toUpperCase() + ' · ' + NAMES[nx] + '</b> is in preparation and will open in a coming term. You can revise any earlier level.</span></div>';
     else if (nx) h += '<div class="banner' + (canOpen(nx) ? " ok" : "") + '" style="margin-top:14px"><span><b>Next: ' + nx.toUpperCase() + " · " + NAMES[nx] + "</b>" + (canOpen(nx) ? "" : " is locked. Your school unlocks it for you.") + '</span>' + (canOpen(nx) ? '<button class="btn sm" data-go="' + nx + '">Open ' + nx.toUpperCase() + "</button>" : "") + "</div>";
   }
+  $("ttl").textContent = level.toUpperCase() + " \u00b7 " + NAMES[level]; $("sub").textContent = built ? "25 lessons. Finish one to open the next." : "In preparation";
   $("body").innerHTML = h;
   document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const l = b.dataset.l; if (!canOpen(l) && BUILT.includes(l)) return paywall(l); level = l; history.replaceState(null, "", "?level=" + l); render(); });
   document.querySelectorAll("[data-go-l]").forEach(b => b.onclick = () => { location.href = b.dataset.goL; });
