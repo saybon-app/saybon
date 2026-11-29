@@ -10,6 +10,10 @@ body:before{content:"";position:fixed;inset:0;background:url(/assets/schools/bg-
 .top{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:18px;background:linear-gradient(120deg,#0a4430,#0e5a3f);color:#fff;box-shadow:0 14px 34px rgba(10,68,48,.3)}
 .top b{font:600 28px "Playfair Display","Source Serif 4",Georgia,serif}.top small{display:block;font:600 11px "Inter";letter-spacing:.2em;text-transform:uppercase;color:#bfe6d2}
 .top a,.top .who{color:#e8f6ee;font:500 13px "Inter";text-decoration:none}.top a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(255,255,255,.35);border-radius:11px}.top a:hover{background:rgba(255,255,255,.12)}
+.lv{position:relative}.lv>button{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(255,255,255,.35);border-radius:11px;background:none;color:#e8f6ee;font:500 13px "Inter";cursor:pointer}.lv>button:hover{background:rgba(255,255,255,.12)}
+.lv .menu{display:none;position:absolute;right:0;top:calc(100% + 8px);min-width:210px;padding:8px;border-radius:14px;background:#fff;box-shadow:0 16px 40px rgba(10,40,30,.28);z-index:30}.lv.open .menu{display:block}
+.top .lv .menu a{display:flex;justify-content:space-between;border:0;border-radius:9px;padding:10px 12px;color:#0a4430;font:600 13.5px "Inter"}.top .lv .menu a:hover{background:#e6f4ec}.top .lv .menu a small{display:inline;font:500 12px "Inter";letter-spacing:0;text-transform:none;color:#5b7c6d}
+.top .lv .menu hr{border:0;border-top:1px solid #e3eee8;margin:6px 4px}
 .top svg,.ab svg,.ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cardx{margin-top:18px;background:rgba(255,255,255,.97);border-radius:22px;padding:22px 24px;box-shadow:0 18px 50px rgba(11,74,51,.16)}
 .ph{display:flex;align-items:center;gap:16px;margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid #dcebe2;flex-wrap:wrap}
@@ -24,7 +28,7 @@ body:before{content:"";position:fixed;inset:0;background:url(/assets/schools/bg-
 </style>
 </head><body>
 <div class="wrap">
-  <div class="top"><div><b>SayBon</b><small>French for Schools · Staff</small></div><div style="flex:1"></div><span class="who" id="who"></span><a href="/schools/admin.html" title="Open the school hub preview"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>School hub</a><a href="/dashboard/" title="SayBon dashboard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>SayBon App</a></div>
+  <div class="top"><div><b>SayBon</b><small>French for Schools · Staff</small></div><div style="flex:1"></div><span class="who" id="who"></span><div class="lv" id="lv"><button type="button" id="lvb" aria-haspopup="true" title="Open the levels hub"><svg viewBox="0 0 24 24"><path d="M3 20h4v-6H3zM10 20h4V9h-4zM17 20h4V4h-4z"/></svg>Levels hub</button><div class="menu"><a href="/schools/home.html">All levels <small>hub</small></a><hr><a href="/schools/home.html?level=a0">A0 <small>Les Petits</small></a><a href="/schools/home.html?level=a1">A1 <small>25 lessons</small></a><a href="/schools/home.html?level=a2">A2 <small>25 lessons</small></a><a href="/schools/home.html?level=b1">B1</a><a href="/schools/home.html?level=b2">B2</a></div></div><a href="/schools/admin.html" title="Open the school hub preview"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>School hub</a><a href="/dashboard/" title="SayBon dashboard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>SayBon App</a></div>
   <div class="cardx" id="body"><p class="lead">Loading...</p></div>
 </div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
@@ -69,4 +73,4 @@ function terms(id) {
   $("y").onclick = async () => { try { await api("/api/schools/admin/update", { method: "POST", body: { schoolId: id, disabled: $("d").value === "1" } }); close(); await load(); } catch (e) { $("er").textContent = e.message; } };
 }
 load().catch(e => { $("body").innerHTML = '<p class="err">' + E(e.message) + "</p>"; });
-</script></body></html>
+</script><script>(function(){var l=document.getElementById("lv"),b=document.getElementById("lvb");if(!l||!b)return;b.addEventListener("click",function(e){e.stopPropagation();l.classList.toggle("open")});document.addEventListener("click",function(){l.classList.remove("open")})})();</script></body></html>
