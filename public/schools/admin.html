@@ -230,6 +230,7 @@ body{font-family:"Inter",system-ui,sans-serif;margin:0}
     <div class="logo"><b>SayBon</b><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 19v-6h6v6M3 19h18"/></svg>French for Schools</span></div>
     <nav class="nav" id="nav">
       <button class="tab on" data-t="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Dashboard</button>
+      <button class="tab" data-t="lessons"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>Lessons</button>
       <button class="tab" data-t="students"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.7 0 4.5 1.6 4.5 4.4"/></svg>Learners</button>
       <button class="tab" data-t="keys"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>Access Keys</button>
       <button class="tab" data-t="billing"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>Payments</button>
@@ -318,7 +319,7 @@ async function load() {
   const s = data.school; $("schoolName").textContent = s.name; $("who").textContent = me.kind === "saybon" ? "SayBon staff view" : "School administrator"; if (me.kind === "saybon") $("toConsole").style.display = "block";
 }
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => go(b.dataset.t));
-function go(t) { tab = t; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.t === t)); $("side").classList.remove("open"); $("menu").classList.remove("on"); $("mainx").scrollTop = 0; render(); }
+function go(t) { if (t === "lessons") { location.href = "/schools/home.html"; return; } tab = t; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.t === t)); $("side").classList.remove("open"); $("menu").classList.remove("on"); $("mainx").scrollTop = 0; render(); }
 async function notify() {
   const items = []; const st = data.students.filter(x => x.status === "active");
   if (!st.length) items.push({ t: "Register your learners to get started.", to: "students" });

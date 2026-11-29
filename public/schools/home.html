@@ -59,6 +59,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 <script type="module">
 import { whoAmI, api, signOut, auth } from "/schools/schools-session.js";
 import { openPaywall } from "/schools/schools-paywall.js";
+import { schoolAccess } from "/schools/schools-access.js";
 const $ = id => document.getElementById(id);
 const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ORDER = ["a0", "a1", "a2", "b1", "b2"], BUILT = ["a0", "a1", "a2"], NAMES = { a0: "Absolute beginner", a1: "Beginner", a2: "Elementary", b1: "Intermediate", b2: "Upper intermediate" };
@@ -68,21 +69,23 @@ $("out").onclick = async () => { await signOut(auth); location.replace("/schools
 
 const w = await whoAmI();
 if (w.kind === "none" || w.kind === "other") location.replace("/schools/");
-if (w.kind === "school_admin") location.replace("/schools/admin.html");
-const staff = w.kind === "saybon", me = w.me || {}, school = me.school || {};
-const acc = me.access || { start: me.level || "a0", unlocked: [] }, active = true;
-const hasFull = l => staff || acc.unlocked.includes(l);   // all 25 lessons paid for
+const staff = w.kind === "saybon", admin = w.kind === "school_admin", viewer = staff || admin, me = w.me || {}, school = me.school || {};
+let A = null;   // a school administrator previews what their school has open
+if (admin) { try { A = schoolAccess((await api("/api/schools/students")).students); } catch (e) { location.replace("/schools/admin.html"); } $("out").title = "Back to your page"; $("out").setAttribute("aria-label", "Back"); $("out").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'; $("out").onclick = () => location.href = "/schools/admin.html"; $("toApp").onclick = () => location.href = "/schools/admin.html"; $("toApp").title = "Your dashboard"; }
+const acc = admin ? { start: "a0", unlocked: [] } : (me.access || { start: me.level || "a0", unlocked: [] }), active = true;
+const hasFull = l => staff || (admin ? A[l].open === 25 : acc.unlocked.includes(l));   // all 25 lessons paid for
 const top = acc.unlocked.reduce((m, l) => Math.max(m, ORDER.indexOf(l)), ORDER.indexOf(acc.start));
 let done = {};
-if (!staff) { try { done = (await api("/api/schools/progress")).done || {}; } catch (e) { if (e.status === 401) location.replace("/schools/"); } }
+if (!viewer) { try { done = (await api("/api/schools/progress")).done || {}; } catch (e) { if (e.status === 401) location.replace("/schools/"); } }
 const qs = new URLSearchParams(location.search);
-let level = qs.get("level") || qs.get("done") || (staff ? "a0" : ORDER[top]);
-if (!staff && !(hasFull(level) || level === acc.start)) level = ORDER[top];
+let level = qs.get("level") || qs.get("done") || (viewer ? "a0" : ORDER[top]);
+if (!viewer && !(hasFull(level) || level === acc.start)) level = ORDER[top];
 const cache = {};
 async function titles(l) { if (cache[l]) return cache[l]; try { const r = await fetch("/schools/data/lessons-" + l + ".json?v=1"); cache[l] = r.ok ? (await r.json()).lessons : []; } catch (e) { cache[l] = []; } return cache[l]; }
-const canOpen = l => staff || (BUILT.includes(l) && (hasFull(l) || l === acc.start));
+const canOpen = l => staff || (BUILT.includes(l) && (admin ? A[l].open > 0 : (hasFull(l) || l === acc.start)));
 
 function paywall(l, why) {
+  if (admin) { location.href = "/schools/admin.html"; return; }   // unlocking is done from Payments on the school page
   openPaywall({ role: "student", school: school, reason: why || "", levelLabel: why === "lessons" ? "" : l ? l.toUpperCase() : "" });
 }
 async function render() {
@@ -92,28 +95,28 @@ async function render() {
   const next = (() => { for (let i = 1; i <= 25; i++) if (!done[level + "_" + i]) return i; return 0; })();
   let h = "";
   const full = hasFull(level);
-  if (!staff && built && !full && level === acc.start) { let f = 0; for (let i = 1; i <= 10; i++) if (done[level + "_" + i]) f++; if (f === 10) h += '<div class="banner"><span><b>You finished the 10 free lessons. Bravo !</b> Lessons 11 to 25 are locked until your school unlocks them.</span></div>'; }
+  if (!viewer && built && !full && level === acc.start) { let f = 0; for (let i = 1; i <= 10; i++) if (done[level + "_" + i]) f++; if (f === 10) h += '<div class="banner"><span><b>You finished the 10 free lessons. Bravo !</b> Lessons 11 to 25 are locked until your school unlocks them.</span></div>'; }
   if (level === (qs.get("done") || "") && total === 25) h += '<div class="banner ok"><span>Bravo ! You finished every lesson of ' + level.toUpperCase() + ".</span></div>";
-  h += '<div class="lp-meta">' + (staff ? "" : '<span class="who">Bonjour, ' + E((me.name || "").split(" ")[0]) + " !</span>") + (built ? '<span class="lp-pill">' + total + " / " + (full ? 25 : 10) + (full ? " lessons" : " free") + '</span><span class="lp-pill">' + STAR + stars + "</span>" : "") + "</div>";
+  h += '<div class="lp-meta">' + (admin ? '<span class="who">Preview \u00b7 nothing is saved</span>' : staff ? "" : '<span class="who">Bonjour, ' + E((me.name || "").split(" ")[0]) + " !</span>") + (built && !admin ? '<span class="lp-pill">' + total + " / " + (full ? 25 : 10) + (full ? " lessons" : " free") + '</span><span class="lp-pill">' + STAR + stars + "</span>" : "") + "</div>";
   h += '<div class="lv">' + ORDER.map(l => { const ok = canOpen(l); return '<button data-l="' + l + '" class="' + (l === level ? "on" : ok ? "" : "lk") + '">' + (ok ? "" : LOCK) + l.toUpperCase() + "</button>"; }).join("") + "</div>";
   if (!built) h += '<div class="banner"><span>The ' + level.toUpperCase() + ' lessons are in preparation and will open in a coming term.</span></div>';
   else if (!unlocked) {
     h += '<main class="lesson-grid">' + Array.from({ length: 25 }, (_, i) => '<button class="lesson locked" data-pw="' + level + '"><span class="lp-num">' + (i + 1) + "</span>" + TL + "</button>").join("") + "</main>";
   } else {
     h += '<main class="lesson-grid">' + Array.from({ length: 25 }, (_, i) => {
-      const k = i + 1, d = done[level + "_" + k], open = staff || k === 1 || done[level + "_" + (k - 1)] || d;
+      const k = i + 1, d = done[level + "_" + k], open = viewer || k === 1 || done[level + "_" + (k - 1)] || d;
       if (k > 10 && !full) return '<button class="lesson locked" data-pw="' + level + '" data-why="lessons"><span class="lp-num">' + k + "</span>" + TL + "</button>";
       if (!open) return '<button class="lesson locked"><span class="lp-num">' + k + "</span>" + TL + "</button>";
       return '<button class="lesson unlocked' + (d ? " done" : "") + '" data-go-l="/schools/' + level + "/lesson" + k + '.html"><span class="lp-num">' + k + "</span></button>";
     }).join("") + "</main>";
   }
   // after a finished level: what comes next
-  if (!staff && built && total === 25) {
+  if (!viewer && built && total === 25) {
     const nx = ORDER[ORDER.indexOf(level) + 1];
     if (nx && !BUILT.includes(nx)) h += '<div class="banner ok" style="margin-top:14px"><span><b>Next: ' + nx.toUpperCase() + ' · ' + NAMES[nx] + '</b> is in preparation and will open in a coming term. You can revise any earlier level.</span></div>';
     else if (nx) h += '<div class="banner' + (canOpen(nx) ? " ok" : "") + '" style="margin-top:14px"><span><b>Next: ' + nx.toUpperCase() + " · " + NAMES[nx] + "</b>" + (canOpen(nx) ? "" : " is locked. Your school unlocks it for you.") + '</span>' + (canOpen(nx) ? '<button class="btn sm" data-go="' + nx + '">Open ' + nx.toUpperCase() + "</button>" : "") + "</div>";
   }
-  $("ttl").textContent = level.toUpperCase() + " \u00b7 " + NAMES[level]; $("sub").textContent = built ? "25 lessons. Finish one to open the next." : "In preparation";
+  $("ttl").textContent = level.toUpperCase() + " \u00b7 " + NAMES[level]; $("sub").textContent = built ? (admin ? "25 lessons. Open ones can be previewed." : "25 lessons. Finish one to open the next.") : "In preparation";
   $("body").innerHTML = h;
   document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const l = b.dataset.l; if (!canOpen(l) && BUILT.includes(l)) return paywall(l); level = l; history.replaceState(null, "", "?level=" + l); render(); });
   document.querySelectorAll("[data-go-l]").forEach(b => b.onclick = () => { location.href = b.dataset.goL; });
