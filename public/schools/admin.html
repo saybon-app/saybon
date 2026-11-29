@@ -273,6 +273,7 @@ body{font-family:"Inter",system-ui,sans-serif;margin:0}
 .pl-sel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:9px;padding:6px 8px;font:800 13px "Nunito"}.pl-sel option{color:#0a1a12}
 .pl-ok{font:800 12px "Nunito";color:#9ff0c8}
 .pl-note{margin:12px 2px 0;font:600 12.5px/1.5 "Nunito";color:#9fb8ab}
+body{opacity:0;transition:opacity .7s ease}body.rdy{opacity:1}
 </style></head><body>
 <div class="sh">
   <aside class="side" id="side">
@@ -367,7 +368,17 @@ async function boot() {
     m.querySelectorAll("[data-sw]").forEach(b => b.onclick = async () => { DEMO = b.dataset.sw === "__demo"; SCHOOL = DEMO ? SCHOOL : b.dataset.sw; try { if (!DEMO) localStorage.setItem("sfs_school", SCHOOL); } catch (e) {} lastCreated = null; review = []; await load(); go("dashboard"); });
   }
   await load(); render(); notify();
+  reveal();
 }
+// the whole page comes in together: wait for the data, the fonts and the background picture, then fade it in once
+function reveal() {
+  const bg = innerWidth <= 760 ? "/assets/schools/bg-mobile.webp" : "/assets/schools/bg-desktop.webp";
+  const img = new Image(); img.src = bg;
+  const ready = [img.decode ? img.decode().catch(() => {}) : Promise.resolve(), document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()];
+  const go = () => requestAnimationFrame(() => requestAnimationFrame(() => { document.body.classList.add("rdy"); try { new Image().src = "/assets/levels/bg/bg-b2.webp"; } catch (e) {} }));
+  Promise.race([Promise.all(ready), new Promise(r => setTimeout(r, 4000))]).then(go);
+}
+setTimeout(() => document.body.classList.add("rdy"), 9000);
 async function load() {
   try { data = await api("/api/schools/students"); }
   catch (e) { if (e.status === 401 || e.status === 403) return location.replace("/schools/"); throw e; }
