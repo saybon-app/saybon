@@ -34,13 +34,14 @@ export function clipId(text) {
 let manifest = new Set(), petits = {};
 async function loadAudioMaps() {
   try { const r = await fetch("/schools/audio/manifest.json?v=" + Date.now()); if (r.ok) manifest = new Set(await r.json()); } catch (e) {}
-  if (LEVEL === "a0") {
+  // the words of a writing lesson come from the lessons it follows, so their recordings are the ones already made for those lessons
+  await Promise.all(((S.L && S.L.from) || []).map(async f => {
     try {
       const c = new AbortController(); setTimeout(() => c.abort(), 2500);
-      const r = await fetch(SCHOOLS_API + "/api/levelAssets?level=a0-les-petits&lesson=" + N, { signal: c.signal });
+      const r = await fetch(SCHOOLS_API + "/api/levelAssets?level=" + (f.t === "lp" ? "a0-les-petits" : "a0-tout-public") + "&lesson=" + f.l, { signal: c.signal });
       (await r.json()).forEach(a => { if (a && a.url && a.expectedText) petits[norm(a.expectedText)] = a.url; });
     } catch (e) {}
-  }
+  }));
 }
 // A recorded clip when there is one (the Les Petits teacher, or the Eryn clips); otherwise a silent clip that the browser's French voice talks over.
 // The engine just plays "an audio file", so it behaves the same either way.
@@ -135,7 +136,7 @@ export async function buildAssets() {
   document.title = "Lesson " + N + " - " + LEVEL.toUpperCase() + " - French for Schools";
   // Eryn's recorded lesson, when it has been built; otherwise the browser voice carries the same lesson
   const id = ID(), base = AUD + id;
-  const [hasIntro, d1, d2, d3, dlg] = await Promise.all([exists(base + "_part1.mp3", "audio"), exists(base + "_drill_d1.json", "json"), exists(base + "_drill_d2.json", "json"), exists(base + "_drill_d3.json", "json"), exists(base + "_drill_dialogue.json", "json")]);
+  const hasIntro = false, d1 = false, d2 = false, d3 = false, dlg = false;
   const drill = [d1, d2, d3], A = [], t = L.title; let p = 1;
   const add = (kind, extra, blocks) => { S.meta[p] = Object.assign({ kind: kind }, extra || {}); (blocks || [{ type: "text", content: " " }]).forEach(b => A.push(Object.assign({ part: p, lessonTitle: t }, b))); p++; };
   S.drillMap = {};
@@ -155,7 +156,7 @@ export async function buildAssets() {
   L.say.slice(0, 5).forEach(it => prefetchVoice(it.fr));
   return A;
 }
-export function introText(L) { return "Bonjour ! Aujourd'hui : " + L.title + ". Écoute, puis répète !"; }
+export function introText(L) { return L.type === "write" ? "Bonjour ! Aujourd'hui, on écrit. Regarde, écoute, puis écris !" : "Bonjour ! Aujourd'hui : " + L.title + ". Écoute, puis répète !"; }
 
 // ------------------------------------------------------------------ extra parts, drawn in the Les Petits card
 const ACCENTS = ["é", "è", "ê", "ë", "à", "â", "î", "ï", "ô", "ù", "û", "ç", "œ", "É", "À", "Ç"];
