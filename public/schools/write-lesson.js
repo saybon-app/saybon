@@ -60,7 +60,11 @@ async function boot() {
   base.forEach(w => steps.push({ m: "copy", w }));
   base.forEach(w => steps.push({ m: "mem", w }));
   sents.forEach(w => { steps.push({ m: "copy", w }); steps.push({ m: "mem", w }); });
-  document.querySelector(".bg").style.backgroundImage = "url(/levels/scene-petits/img/p" + ((N % 9) + 1) + ".webp)";
+  // the artwork and the painting are loaded and decoded first, so the card appears complete instead of building up piece by piece
+  const bgUrl = "/levels/scene-petits/img/p" + ((N % 9) + 1) + ".webp";
+  const load = u => new Promise(res => { const im = new Image(); im.onload = () => (im.decode ? im.decode().catch(() => {}).then(res) : res()); im.onerror = res; im.src = u; });
+  await Promise.race([Promise.all([bgUrl, "/assets/schools/writing/welcome-art.webp", "/assets/schools/writing/btn-letswrite.webp"].map(load)), new Promise(r => setTimeout(r, 6000))]);
+  document.querySelector(".bg").style.backgroundImage = "url(" + bgUrl + ")";
   document.documentElement.style.visibility = "visible";
   who = String((S && S.name) || "").trim().split(/\s+/)[0] || "";
   welcome();
