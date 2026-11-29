@@ -41,7 +41,7 @@ async function draw() {
   const data = await avail(st.tr, st.lv), box = document.getElementById("list"), note = document.getElementById("note");
   if (!data) { box.innerHTML = ""; note.textContent = "These mock exams are coming soon."; return; }
   note.textContent = st.lv === "c2" ? "Pass: 50/100 overall and at least 10/50 in each of the two papers." : "Pass: 50/100 overall and at least 5/25 in each paper.";
-  box.innerHTML = data.map(m => '<a href="/delf/mock.html?id=' + m.id + '" class="' + (st.done[m.id] != null ? "done" : "") + '"><b>Mock ' + m.n + "</b>" + m.theme + (st.done[m.id] != null ? '<br><span class="mk-small">Best: ' + st.done[m.id] + " / 100</span>" : "") + "</a>").join("");
+  box.innerHTML = data.map(m => '<a href="/delf/mock.html?id=' + m.id + '" class="' + (st.done[m.id] != null ? "done" : "") + '"><b>Mock ' + m.n + "</b>" + m.theme + (st.done[m.id] != null ? '<br><span class="mk-small">Best: ' + st.done[m.id] + " / 100 · " + (st.done[m.id] >= 50 ? "passed" : "not yet") + "</span>" : "") + "</a>").join("");
 }
 document.addEventListener("click", e => { const b = e.target.closest("button[data-t],button[data-l]"); if (!b) return; if (b.dataset.t) st.tr = b.dataset.t; if (b.dataset.l) st.lv = b.dataset.l; draw(); });
 async function access() {

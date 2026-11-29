@@ -282,10 +282,23 @@ function decorateOnly(saved) {
   root.querySelectorAll(".tabs button").forEach(b => { const k = b.dataset.tab; const keep = (ONLY === "co" || ONLY === "ce") ? k === "rv" : ONLY === "pe" ? k === "wr" : k === "sp"; if (!keep) b.remove(); });
   const row = root.querySelector(".mk-row"); if (row) row.innerHTML = '<button class="mk-btn" onclick="location.href=\'' + BACK + '\'">' + (JL ? "Back to my journey" : "Back") + '</button><button class="mk-btn ghost" onclick="location.reload()">Retake</button>';
 }
+function insight(f, m) {
+  // strongest and weakest paper, in plain words, plus what to do next
+  const mx = m.scheme === "c2" ? 50 : 25, rows = SECS.filter(s => f.sc[s[0]] != null).map(s => ({ k: s[0], n: s[1], v: f.sc[s[0]], p: f.sc[s[0]] / mx }));
+  if (!f.ok || rows.length < 2) return "";
+  const hi = rows.reduce((a, b) => b.p > a.p ? b : a), lo = rows.reduce((a, b) => b.p < a.p ? b : a);
+  const pc = r => Math.round(r.p * 100) + "%";
+  let h = '<div class="mk-ex" style="text-align:left;margin-top:14px">';
+  if (hi.k !== lo.k) h += "<b>Your strongest paper:</b> " + hi.n + " (" + pc(hi) + ").<br><b>Needs the most work:</b> " + lo.n + " (" + pc(lo) + ").<br>";
+  const jl = JL || (/^(a1|a2|b1|b2|c1)$/.test(m.level) ? m.level : "");
+  if (f.pass) h += "<br>Well done: you are at the pass mark for this level." + (lo.p < 0.5 && hi.k !== lo.k ? " Keep practising " + lo.n.toLowerCase() + " so the real exam feels easy." : "");
+  else h += "<br>You are under the pass mark. This is only practice, so use it: " + (jl && m.track === "tp" ? "go back to your journey and take the extra lessons for <b>" + lo.n.toLowerCase() + '</b>, then try another mock. <a href="/delf/journey.html?l=' + jl + '" style="color:inherit;text-decoration:underline">Open my journey</a>.' : "practise " + lo.n.toLowerCase() + " first, then try another mock.");
+  return h + "</div>";
+}
 function results(saved) {
   const f = S.final, m = S.mock;
   const tiles = SECS.filter(s => f.sc[s[0]] != null).map(s => '<div class="mk-tile ' + (f.sc[s[0]] < (m.scheme === "c2" ? 10 : 5) ? "low" : "") + '"><span class="mk-small">' + s[1] + '</span><b>' + f.sc[s[0]] + '</b><span class="mk-small">/ ' + (m.scheme === "c2" ? 50 : 25) + '</span></div>').join("");
-  root.innerHTML = '<p class="mk-eyebrow">Your result</p><div class="mk-card" style="text-align:center"><div class="mk-score">' + f.total + '<span style="font-size:1.4rem"> / 100</span></div><p style="margin:10px 0"><span class="mk-pass ' + (f.pass ? "y" : "n") + '">' + (f.pass ? "PASS LEVEL" : "NOT YET") + "</span></p><p class='mk-small'>" + (m.scheme === "c2" ? "Pass mark: 50/100 overall and at least 10/50 in each paper." : "Pass mark: 50/100 overall and at least 5/25 in each paper.") + "</p><div class='mk-grid4'>" + tiles + "</div>" +
+  root.innerHTML = '<p class="mk-eyebrow">Your result</p><div class="mk-card" style="text-align:center"><div class="mk-score">' + f.total + '<span style="font-size:1.4rem"> / 100</span></div><p style="margin:10px 0"><span class="mk-pass ' + (f.pass ? "y" : "n") + '">' + (f.pass ? "PASS LEVEL" : "NOT YET") + "</span></p><p class='mk-small'>" + (m.scheme === "c2" ? "Pass mark: 50/100 overall and at least 10/50 in each paper." : "Pass mark: 50/100 overall and at least 5/25 in each paper.") + "</p><div class='mk-grid4'>" + tiles + "</div>" + insight(f, m) +
     (f.ok ? "" : '<p class="mk-small" style="color:var(--bad)">Some of your writing or speaking could not be marked (connection problem). That paper counts as 0 here. Please try again later.</p>') +
     (saved === true ? '<p class="mk-small">Saved to your DELF progress.</p>' : saved === false ? '<p class="mk-small">Could not save this result. Take a screenshot to keep it.</p>' : "") + "</div>" +
     '<div class="tabs">' + (m.scheme === "c2" ? "" : '<button class="on" data-tab="rv">Answers</button>') + '<button data-tab="wr">Writing</button><button data-tab="sp">Speaking</button></div><div id="mkTab"></div>' +
