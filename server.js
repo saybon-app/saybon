@@ -5065,6 +5065,90 @@ async function requireAdminAuth(req, res, next){ try{ var authHeader = req.heade
 
 
 
+// ================================================================
+// TRANSLATION READS THROUGH THE SERVER
+// Customer documents are no longer readable straight from Firestore by every signed-in user.
+//   translators: /api/translatorBoard, /api/translatorJob   (passkey)
+//   customers:   /api/clientJob                              (job code; email shown only to its owner)
+//   admin:       /api/adminAllJobs                           (admin token)
+// ================================================================
+async function _trByKey(key){
+  key = String(key || "").trim();
+  if(!key || key.length > 60) return null;
+  var s = await db.collection("translatorApplications").where("passkey","==",key).limit(1).get();
+  return s.empty ? null : s.docs[0];
+}
+function _trMs(v){ try{ if(!v) return 0; if(v.toMillis) return v.toMillis(); if(v._seconds) return v._seconds*1000; return new Date(v).getTime() || 0; }catch(e){ return 0; } }
+function _trBoardJob(id, d){
+  return { id: id, jobId: d.jobId || id, plan: d.plan || "standard", wordCount: d.wordCount || 0,
+    sourceLanguage: d.sourceLanguage || "", targetLanguage: d.targetLanguage || "", clientFile: d.clientFile || "",
+    price: Number(d.price) || 0, status: d.status || "", participants: Array.isArray(d.participants) ? d.participants : [],
+    createdAtMs: _trMs(d.createdAt), formattingUnlocked: !!d.formattingUnlocked, formattingComplete: !!d.formattingComplete,
+    selectedSubmissionId: d.selectedSubmissionId || null };
+}
+app.get("/api/translatorBoard", rateLimit("tbd",90,600000), async(req,res)=>{
+  try{
+    var me = await _trByKey(req.query.key);
+    var key = me ? String(req.query.key).trim() : "";
+    var openSnap = await db.collection("translationJobs").where("status","==","open").get();
+    var open = [];
+    openSnap.forEach(function(d){ var x = d.data(); if(!x.formattingUnlocked) open.push(_trBoardJob(d.id, x)); });
+    var out = { open: open, mine: [], review: [], known: !!me };
+    if(me){
+      var mineSnap = await db.collection("translationJobs").where("participants","array-contains",key).get();
+      var mineById = {};
+      mineSnap.forEach(function(d){ var j = _trBoardJob(d.id, d.data()); out.mine.push(j); mineById[d.id] = j; });
+      var subSnap = await db.collection("jobSubmissions").where("translator","==",key).where("passed","==",true).get();
+      for(var i = 0; i < subSnap.docs.length; i++){
+        var sub = subSnap.docs[i].data(), job = mineById[sub.jobId];
+        if(!job){ var jd = await db.collection("translationJobs").doc(String(sub.jobId || "x")).get(); if(!jd.exists) continue; job = _trBoardJob(jd.id, jd.data()); }
+        if(job.formattingComplete) continue;
+        out.review.push({ id: sub.jobId, sub: { finalScore: sub.finalScore }, job: job, isWinner: job.selectedSubmissionId === subSnap.docs[i].id });
+      }
+    }
+    res.json(out);
+  }catch(e){ console.error("translatorBoard", e); res.status(500).json({error:"could not load the board"}); }
+});
+app.get("/api/translatorJob", rateLimit("tjb",90,600000), async(req,res)=>{
+  try{
+    var me = await _trByKey(req.query.key);
+    if(!me) return res.status(403).json({error:"unknown passkey"});
+    var jd = await db.collection("translationJobs").doc(String(req.query.jobId || "x")).get();
+    if(!jd.exists) return res.status(404).json({error:"no such job"});
+    var d = jd.data();
+    if(!Array.isArray(d.participants) || d.participants.indexOf(String(req.query.key).trim()) < 0) return res.status(403).json({error:"accept the job first"});
+    res.json({ jobId: d.jobId || jd.id, wordCount: d.wordCount || 0, sourceLanguage: d.sourceLanguage || "", targetLanguage: d.targetLanguage || "",
+      originalFileUrl: d.originalFileUrl || "", originalFileType: d.originalFileType || "", aiTranslationStatus: d.aiTranslationStatus || "",
+      aiSegments: Array.isArray(d.aiSegments) ? d.aiSegments : [] });
+  }catch(e){ console.error("translatorJob", e); res.status(500).json({error:"could not load the job"}); }
+});
+function _trMask(email){ email = String(email || ""); var i = email.indexOf("@"); if(i < 1) return ""; return email.slice(0,1) + "***" + email.slice(i); }
+app.get("/api/clientJob", rateLimit("cjb",120,600000), async(req,res)=>{
+  try{
+    var id = String(req.query.jobId || "").slice(0,80);
+    if(!id) return res.status(400).json({error:"job code needed"});
+    var jd = await db.collection("translationJobs").doc(id).get();
+    if(!jd.exists) return res.status(404).json({error:"not found"});
+    var d = jd.data(), mine = false;
+    try{
+      var h = req.headers.authorization || "";
+      if(h.indexOf("Bearer ") === 0){
+        var t = await admin.auth().verifyIdToken(h.slice(7)), em = String(t.email || "").toLowerCase();
+        mine = !!em && (em === String(d.email || "").toLowerCase() || ["adlaideduah@gmail.com","saybon.fr@gmail.com"].indexOf(em) >= 0);
+      }
+    }catch(e){}
+    res.json({ jobId: d.jobId || jd.id, email: mine ? (d.email || "") : _trMask(d.email), emailMasked: !mine, plan: d.plan || "standard",
+      wordCount: d.wordCount || 0, targetLanguage: d.targetLanguage || "", sourceLanguage: d.sourceLanguage || "", price: Number(d.price) || 0,
+      priceGhs: Number(d.priceGhs) || 0, paid: d.paid === true, status: d.status || "", clientFile: d.clientFile || "", createdAtMs: _trMs(d.createdAt) });
+  }catch(e){ console.error("clientJob", e); res.status(500).json({error:"could not load the job"}); }
+});
+app.get("/api/adminAllJobs", requireAdminAuth, async(req,res)=>{
+  try{
+    var snap = await db.collection("translationJobs").orderBy("createdAt","desc").limit(500).get();
+    res.json(snap.docs.map(function(d){ var x = d.data(); return { id: d.id, jobId: x.jobId || d.id, email: x.email || "", wordCount: x.wordCount || 0, price: Number(x.price) || 0, status: x.status || "" }; }));
+  }catch(e){ console.error("adminAllJobs", e); res.status(500).json({error:"could not load jobs"}); }
+});
+
 app.get("/api/jobsByEmail", rateLimit("jbe",30,600000), async(req,res)=>{ try{ var email = (req.query.email || "").toLowerCase(); var excludeJobId = req.query.excludeJobId || ""; if(!email) return res.json([]); var snapshot = await db.collection("translationJobs").where("email","==",email).get(); var results = []; snapshot.forEach(function(docSnap){ if(docSnap.id === excludeJobId) return; var data = docSnap.data(); results.push({ jobId: data.jobId || docSnap.id, status: data.status || "", paid: data.paid === true, price: data.price || 0, wordCount: data.wordCount || 0, plan: data.plan || "" }); }); res.json(results); }catch(err){ console.error(err); res.status(500).json([]); } });
 
 app.get("/api/proxyFile", rateLimit("pf",60,600000), function(req,res){ try{ var fileUrl = req.query.url || ""; var _pu=null; try{ _pu=new URL(fileUrl); }catch(e){} if(!_pu || _pu.protocol!=="https:" || _pu.hostname!=="firebasestorage.googleapis.com" || _pu.username || _pu.password){ return res.status(400).json({error:"invalid file URL"}); } https.get(fileUrl, function(proxyRes){ res.set("Content-Type", proxyRes.headers["content-type"] || "application/octet-stream"); proxyRes.pipe(res); }).on("error", function(err){ console.error(err); res.status(500).json({error:"could not proxy file"}); }); }catch(err){ console.error(err); res.status(500).json({error:"could not proxy file"}); } });

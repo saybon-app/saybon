@@ -479,9 +479,10 @@ padding:14px 28px;
 .just-graded-alert.expanded .just-graded-breakdown{ display:block; }
 </style>
 
+<link rel="stylesheet" href="/translation/tr-theme.css?v=1">
 </head>
 
-<body>
+<body data-side="translator">
 
 <div class="app">
 
@@ -507,10 +508,10 @@ padding:14px 28px;
 <div class="nav-section-label">Account</div>
 <button class="nav-item" onclick="location.href='translator-profile.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Profile</button>
 <button class="nav-item" onclick="location.href='translator-payment-methods.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Payment Methods</button>
-<div class="nav-item inert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 12.5 11 14l3.5-3.5"/></svg>NDA &amp; Agreements</div>
-<div class="nav-item inert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</div>
-<div class="nav-item inert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Help Center</div>
-<div class="nav-item inert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Logout</div>
+<button class="nav-item" onclick="openNdaRead()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 12.5 11 14l3.5-3.5"/></svg>NDA &amp; Agreements</button>
+<button class="nav-item" onclick="location.href=\'translator-profile.html\'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
+<button class="nav-item" onclick="location.href=\'mailto:support@saybonapp.com?subject=Translator%20help\'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Help Center</button>
+<button class="nav-item" onclick="logoutTranslator()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Logout</button>
 </div>
 
 <div class="quality-box">
@@ -672,6 +673,18 @@ By accepting this job, you also confirm that the work you submit reflects your o
 </div>
 </div>
 
+<div id="ndaReadModal" class="modal-overlay" style="display:none;">
+<div class="modal-box">
+<h3>SayBon Confidentiality &amp; NDA Terms</h3>
+<div class="nda-terms-text" id="ndaReadText"></div>
+<p style="font-size:12.5px;color:#41605f;margin:12px 0 0">You accept these terms each time you take a job. Nothing else to sign here.</p>
+<button class="modal-confirm-btn" style="margin-top:14px" onclick="document.getElementById('ndaReadModal').style.display='none'">Close</button>
+</div>
+</div>
+<script>
+function openNdaRead(){var s=document.querySelector("#ndaModal .nda-terms-text");document.getElementById("ndaReadText").innerHTML=s?s.innerHTML:"";document.getElementById("ndaReadModal").style.display="flex";}
+function logoutTranslator(){sessionStorage.removeItem("saybonTranslatorPasskey");location.href="/translation/translators.html";}
+</script>
 <div id="passkeyGateModal" class="gate-overlay" style="display:none;">
 <div class="gate-box">
 <h3>Welcome, Translator</h3>
@@ -1039,21 +1052,28 @@ window.selectJob = function(id){
   document.getElementById("jobs").scrollIntoView({ behavior:"smooth", block:"start" });
 }
 
-async function loadJobs(){
-
-const snapshot = await getDocs(collection(db,"translationJobs"));
-
-allJobs = [];
-
-snapshot.forEach(job=>{
-const data = job.data();
-if(data.status === "open" && !data.formattingUnlocked){
-allJobs.push({ id: job.id, data });
+// everything on this page now comes from the server (documents and client details never reach the browser)
+const TR_API = "https://saybonapp-server.onrender.com";
+let _board = null;
+function withMs(j){ return Object.assign({}, j, { createdAt: { toMillis: function(){ return j.createdAtMs || 0; } } }); }
+function fetchBoard(force){
+  const key = sessionStorage.getItem("saybonTranslatorPasskey") || "";
+  if(!force && _board && _board.key === key) return _board.p;
+  const p = fetch(TR_API + "/api/translatorBoard?key=" + encodeURIComponent(key)).then(function(r){ if(!r.ok) throw new Error("board " + r.status); return r.json(); });
+  _board = { key: key, p: p };
+  p.catch(function(){ _board = null; });
+  return p;
 }
-});
 
-renderJobs();
-
+async function loadJobs(){
+  try{
+    const board = await fetchBoard(true);
+    allJobs = (board.open || []).map(function(j){ return { id: j.id, data: withMs(j) }; });
+  }catch(err){
+    console.error("BOARD LOAD ERROR:", err);
+    allJobs = [];
+  }
+  renderJobs();
 }
 
 loadJobs();
@@ -1067,18 +1087,18 @@ async function loadMyJobs(){
     return;
   }
   try{
-    const q = query(collection(db,"translationJobs"), where("participants","array-contains",passkey));
-    const snapshot = await getDocs(q);
-    if(snapshot.empty){
+    const board = await fetchBoard();
+    const mine = board.mine || [];
+    if(!mine.length){
       container.innerHTML = "<div class=\"empty-state\">You have not accepted any jobs yet.</div>";
       if(badge) badge.textContent = "0";
       return;
     }
     container.innerHTML = "";
     let count = 0;
-    snapshot.forEach(function(docSnap){
-      const data = docSnap.data();
-      const id = docSnap.id;
+    mine.forEach(function(j){
+      const data = j;
+      const id = j.id;
       count++;
       const words = data.wordCount || 0;
       const div = document.createElement("div");
@@ -1108,20 +1128,8 @@ async function loadUnderReview(){
     return;
   }
   try{
-    const q = query(collection(db,"jobSubmissions"), where("translator","==",passkey), where("passed","==",true));
-    const snapshot = await getDocs(q);
-    const rows = [];
-    for(const docSnap of snapshot.docs){
-      const sub = docSnap.data();
-      const jobDoc = await getDocs(query(collection(db,"translationJobs")));
-      const jobSnap = jobDoc.docs.find(function(d){ return d.id === sub.jobId; });
-      if(!jobSnap) continue;
-      const job = jobSnap.data();
-      if(!job.formattingComplete){
-        const isWinner = job.selectedSubmissionId === docSnap.id;
-        rows.push({ id: sub.jobId, job: job, sub: sub, isWinner: isWinner });
-      }
-    }
+    const board = await fetchBoard();
+    const rows = (board.review || []).map(function(r){ return { id: r.id, job: r.job, sub: r.sub, isWinner: r.isWinner }; });
     if(rows.length === 0){
       container.innerHTML = "<div class=\"empty-state\">You have no submissions currently under review.</div>";
       if(badge) badge.textContent = "0";

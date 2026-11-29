@@ -391,21 +391,17 @@ async function loadAllJobs(){
 
   try{
 
-    const snapshot = await getDocs(collection(db, "translationJobs"));
+    const tk = auth.currentUser ? await auth.currentUser.getIdToken() : "";
+    const lr = await fetch("https://saybonapp-server.onrender.com/api/adminAllJobs", { headers: { Authorization: "Bearer " + tk } });
+    if(!lr.ok) throw new Error("list " + lr.status);
+    const list = await lr.json();
 
-    if(snapshot.empty){
+    if(!list.length){
       listEl.innerHTML = "<div class=\"job-list-empty\">No jobs found.</div>";
       return;
     }
 
-    const jobs = [];
-    snapshot.forEach(docSnap => jobs.push({ id: docSnap.id, data: docSnap.data() }));
-
-    jobs.sort((a, b) => {
-      const aTime = a.data.createdAt && a.data.createdAt.toMillis ? a.data.createdAt.toMillis() : 0;
-      const bTime = b.data.createdAt && b.data.createdAt.toMillis ? b.data.createdAt.toMillis() : 0;
-      return bTime - aTime;
-    });
+    const jobs = list.map(x => ({ id: x.id, data: x }));
 
     jobs.forEach(({ id, data }) => {
 
@@ -481,14 +477,15 @@ async function loadJob(){
 
   try{
 
-    const jobSnap = await getDoc(doc(db, "translationJobs", jobId));
-
-    if(!jobSnap.exists()){
+    let tk = "";
+    try{ tk = auth.currentUser ? await auth.currentUser.getIdToken() : ""; }catch(e){}
+    const jr = await fetch("https://saybonapp-server.onrender.com/api/clientJob?jobId=" + encodeURIComponent(jobId), tk ? { headers: { Authorization: "Bearer " + tk } } : undefined);
+    if(!jr.ok){
       document.getElementById("message").innerText = "No job found for this code.";
       return;
     }
 
-    const data = jobSnap.data();
+    const data = await jr.json();
 
     document.getElementById("job").innerText = data.jobId || jobId;
     document.getElementById("email").innerText = data.email || "-";
@@ -517,7 +514,7 @@ async function loadJob(){
       document.getElementById("message").innerText = "Awaiting payment confirmation.";
     }
 
-    if(data.email){ loadOtherJobs(data.email, jobId); }
+    if(data.email && !data.emailMasked){ loadOtherJobs(data.email, jobId); }
 
   }catch(err){
     console.error("DESK LOAD ERROR:", err);

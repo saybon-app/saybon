@@ -1,0 +1,42 @@
+/* SayBon translation: one look for the whole service.
+   body[data-side] picks the photo: client, translator, work, admin. A dark overlay (no blur on the photo) keeps cards readable. */
+html{min-height:100%;background:#071014}
+body[data-side]{background:transparent!important;min-height:100vh;position:relative}
+body[data-side]::before{content:"";position:fixed;inset:-2%;z-index:-2;background:var(--tr-bg) center/cover no-repeat;animation:trpan 40s ease-in-out infinite alternate;will-change:transform}
+body[data-side]::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,13,17,.48),rgba(5,13,17,.70))}
+@keyframes trpan{from{transform:scale(1.03) translate3d(-1.2%,0,0)}to{transform:scale(1.09) translate3d(1.2%,-.8%,0)}}
+@media(prefers-reduced-motion:reduce){body[data-side]::before{animation:none}}
+body[data-side=client]{--tr-bg:url(/assets/images/levels-cinema-3.jpg)}
+body[data-side=translator]{--tr-bg:url(/assets/images/levels-cinema-2.jpg)}
+body[data-side=work]{--tr-bg:url(/assets/images/levels-cinema-3.jpg)}
+body[data-side=admin]{--tr-bg:url(/assets/images/levels-cinema-2.jpg)}
+@media(max-width:700px){
+ body[data-side=client]{--tr-bg:url(/assets/images/levels-cinema-m-3.jpg)}
+ body[data-side=translator]{--tr-bg:url(/assets/images/levels-cinema-m-2.jpg)}
+ body[data-side=work]{--tr-bg:url(/assets/images/levels-cinema-m-3.jpg)}
+ body[data-side=admin]{--tr-bg:url(/assets/images/levels-cinema-m-2.jpg)}
+}
+/* shared pieces used by the rebuilt pages */
+.tr-nav{position:fixed;top:18px;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:60;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 22px rgba(0,0,0,.25);padding:0}
+.tr-nav:hover{background:rgba(255,255,255,.18)}.tr-nav svg{width:22px;height:22px}
+.tr-back{left:18px}.tr-dash{right:18px}
+.tr-glass{background:rgba(14,28,34,.62);border:1px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tr-wrap{min-height:100vh;display:grid;place-items:center;padding:84px 18px 40px;font-family:"Inter",system-ui,sans-serif;color:#e8f1ef}
+.tr-card{width:100%;max-width:440px;padding:28px 26px}
+.tr-eyebrow{font:700 11px "Inter";letter-spacing:.2em;text-transform:uppercase;color:#d4af6a}
+.tr-card h1{font:600 28px/1.15 "Playfair Display","Cormorant Garamond",Georgia,serif;margin:6px 0 8px;color:#fff}
+.tr-card p{margin:0 0 16px;font-size:14px;line-height:1.6;color:#c4d6d2}
+.tr-card input{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:500 15px "Inter";outline:0;letter-spacing:.04em}
+.tr-card input:focus{border-color:#d4af6a}
+.tr-btn{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:#d4af6a;color:#10201f;font:700 15px "Inter";cursor:pointer}
+.tr-btn:hover{background:#e0bd7c}.tr-btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+.tr-err{min-height:20px;margin-top:10px;font-size:13px;color:#ffb4a8}
+.tr-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.tr-links a{flex:1;text-align:center;color:#d4af6a;font:600 13px "Inter";text-decoration:none;padding:10px;border-radius:10px;border:1px solid rgba(212,175,106,.35)}
+/* make the existing cards readable over the office photo */
+body[data-side=translator] .acc-item,body[data-side=translator] .section-card,body[data-side=translator]:not([data-card=light]) .card,
+body[data-side=work] .card,body[data-side=work] .panel,body[data-side=admin] .stat-card,body[data-side=client] .tp-card{
+ background:rgba(12,26,32,.80)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 20px 50px rgba(0,0,0,.35)!important;color:#e8f1ef}
+body[data-side] .nav-icon-btn{background:rgba(12,26,32,.7)!important}
+body[data-side=translator] header h1,body[data-side=translator] header p,body[data-side=translator] .page>h1,body[data-side=translator] .page>p{text-shadow:0 2px 14px rgba(0,0,0,.6)}
+body[data-card=light] .card{background:rgba(255,255,255,.93)!important;border:1px solid rgba(255,255,255,.8)!important;box-shadow:0 20px 50px rgba(0,0,0,.3)!important}
+body[data-card=light] header h1,body[data-card=light] .page>h1{color:#fff}

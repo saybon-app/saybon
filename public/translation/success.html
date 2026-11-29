@@ -51,8 +51,7 @@ td{padding:11px 0;border-bottom:1px solid #e3ece6;font:500 14px "Inter"}
 <div class="tools" id="tools" style="display:none"><button class="pri" id="dl"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download PDF</button><button class="desk" id="desk"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Translation Desk</button></div>
 <div id="root"><div class="err">Loading receipt…</div></div>
 <script type="module">
-import { db } from "/js/firebase-init.js";
-import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { auth } from "/js/firebase-init.js";
 const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const params = new URLSearchParams(location.search), sessionId = params.get("session_id"), root = document.getElementById("root");
 const fallbackJob = localStorage.getItem("saybon_last_job");
@@ -80,9 +79,12 @@ const dateOf = d => { try { const x = d && d.toDate ? d.toDate() : (d ? new Date
 async function load(n) {
   const jobId = await resolveJobId();
   if (!jobId) throw new Error("No job reference was found for this receipt.");
-  const snap = await getDoc(doc(db, "translationJobs", jobId));
-  if (!snap.exists()) throw new Error("Receipt data could not be found.");
-  const d = snap.data();
+  let tk = "";
+  try { tk = auth.currentUser ? await auth.currentUser.getIdToken() : ""; } catch (e) {}
+  const jr = await fetch("https://saybonapp-server.onrender.com/api/clientJob?jobId=" + encodeURIComponent(jobId), tk ? { headers: { Authorization: "Bearer " + tk } } : undefined);
+  if (!jr.ok) throw new Error("Receipt data could not be found.");
+  const d = await jr.json();
+  d.createdAt = d.createdAtMs ? new Date(d.createdAtMs) : null;
   if (d.paid !== true && n < 4) { await new Promise(s => setTimeout(s, 2500)); return load(n + 1); }
   return d;
 }

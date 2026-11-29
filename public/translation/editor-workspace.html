@@ -218,9 +218,10 @@ font-weight:650; font-size:13px; cursor:pointer;
 
 .preview-panel{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;margin-bottom:22px;} .preview-header{display:flex;justify-content:space-between;align-items:center;cursor:pointer;} .preview-title{font-weight:650;font-size:13px;color:#D4AF6A;} .preview-toggle-btn{background:none;border:none;color:#D4AF6A;font-size:12px;cursor:pointer;} .preview-body{margin-top:12px;max-height:340px;overflow-y:auto;background:#fff;border-radius:8px;} .preview-body iframe{width:100%;height:340px;border:none;border-radius:8px;} .preview-body-html{padding:16px;color:#222;font-size:13px;line-height:1.6;} .preview-body-html h1,.preview-body-html h2,.preview-body-html h3{color:#111;} .preview-body pre{padding:16px;margin:0;white-space:pre-wrap;color:#222;font-size:12.5px;} .preview-empty{padding:16px;color:#8FA8A3;font-size:12px;} </style>
 
+<link rel="stylesheet" href="/translation/tr-theme.css?v=1">
 </head>
 
-<body>
+<body data-side="work">
 
 <button class="nav-icon-btn back-btn" onclick="location.href='/translation/job-board.html'" aria-label="Back">
 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -402,14 +403,21 @@ async function loadJob(){
 
   try{
 
-    const jobSnap = await getDoc(doc(db, "translationJobs", jobId));
-
-    if(!jobSnap.exists()){
+    if(!translatorPasskey){
+      document.getElementById("jobmeta").innerText = "Enter your passkey to open this job.";
+      return;
+    }
+    const jr = await fetch("https://saybonapp-server.onrender.com/api/translatorJob?key=" + encodeURIComponent(translatorPasskey) + "&jobId=" + encodeURIComponent(jobId));
+    if(jr.status === 403){
+      document.getElementById("jobmeta").innerText = "This job is not open to your passkey. Accept it on the job board first.";
+      return;
+    }
+    if(!jr.ok){
       document.getElementById("jobmeta").innerText = "No job found for this code.";
       return;
     }
 
-    const data = jobSnap.data(); renderPreview(data.originalFileUrl, data.originalFileType);
+    const data = await jr.json(); renderPreview(data.originalFileUrl, data.originalFileType);
     currentJobWordCount = data.wordCount || 0;
 
     document.getElementById("jobmeta").innerText =
@@ -439,6 +447,7 @@ window.confirmPasskey = function(){
 
   document.getElementById("passkeyPrompt").style.display = "none";
   document.getElementById("workAreaContent").style.display = "block";
+  loadJob();
 
 }
 

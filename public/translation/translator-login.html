@@ -1,57 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
 <title>Translator Login - SayBon</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/translation/tr-theme.css?v=1">
 </head>
-<body>
-
-<h2>Translator Access</h2>
-
-<input id="key" placeholder="Enter Passkey">
-
-<button onclick="login()">Enter</button>
-
+<body data-side="translator">
+<button class="tr-nav tr-back" onclick="location.href='/translation/translators.html'" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button class="tr-nav tr-dash" onclick="location.href='/dashboard/'" aria-label="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></button>
+<main class="tr-wrap"><form class="tr-card tr-glass" id="f" autocomplete="off">
+<div class="tr-eyebrow">SayBon Translator Pool</div>
+<h1>Welcome back</h1>
+<p>Enter the passkey we gave you when you were accepted. It opens your job board, wallet and profile.</p>
+<input id="key" placeholder="SB-XXXXXXXX" autocapitalize="characters" spellcheck="false" aria-label="Translator passkey">
+<div class="tr-err" id="err" role="alert"></div>
+<button class="tr-btn" id="go" type="submit">Open my job board</button>
+<div class="tr-links"><a href="/translation/translator-test.html">Apply to join</a><a href="/translation/translator-profile.html">My profile</a></div>
+</form></main>
 <script>
-
-async function login(){
-
-const key=document.getElementById("key").value
-
-const res=await fetch("/api/verifyTranslatorKey",{
-
-method:"POST",
-
-headers:{"Content-Type":"application/json"},
-
-body:JSON.stringify({key})
-
-})
-
-const data=await res.json()
-
-if(data.valid){
-
-sessionStorage.setItem("translatorKey",key)
-
-window.location="/translation/translator-dashboard.html"
-
-}else{
-
-alert("Invalid key")
-
-}
-
-}
-
-</script>
-
-</body>
-</html>
-
-
-
-
-
-
+var API="https://saybonapp-server.onrender.com";
+document.getElementById("f").addEventListener("submit",async function(e){
+  e.preventDefault();
+  var key=document.getElementById("key").value.trim(),err=document.getElementById("err"),b=document.getElementById("go");
+  if(!key){err.textContent="Please enter your passkey.";return;}
+  b.disabled=true;b.textContent="Checking...";err.textContent="";
+  try{
+    var r=await fetch(API+"/api/verifyTranslatorKey",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:key})});
+    var d=await r.json();
+    if(d&&d.valid){sessionStorage.setItem("saybonTranslatorPasskey",key);location.href="/translation/job-board.html";return;}
+    err.textContent=r.status===429?"Too many tries. Please wait a few minutes.":"That passkey was not recognised. Check it and try again.";
+  }catch(x){err.textContent="Could not reach the server. Check your connection and try again.";}
+  b.disabled=false;b.textContent="Open my job board";
+});
+</script></body></html>
