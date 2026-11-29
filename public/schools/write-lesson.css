@@ -50,3 +50,22 @@ html,body{margin:0;height:100%;overflow:hidden;background:#150f33;font-family:"B
 .btns{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;justify-content:center}
 .go,.ghost{padding:13px 28px;border-radius:999px;font:800 1.05rem "Baloo 2";cursor:pointer;border:0}
 .go{background:linear-gradient(180deg,#ffd24a,#f3a91f);color:#26134f;box-shadow:0 4px 0 #b87413}.ghost{background:transparent;border:2px solid rgba(255,255,255,.7);color:#fff}
+
+/* the game: progress, streak and the clock */
+.top{gap:12px}
+.prog{flex:1;max-width:420px;height:12px;border-radius:999px;background:rgba(20,10,60,.55);border:1.5px solid rgba(255,255,255,.3);overflow:hidden}
+.prog i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7ce6a0,#3fe28a);transition:width .4s}
+.streak{padding:5px 14px;border-radius:999px;background:rgba(20,10,60,.55);border:1.5px solid rgba(255,255,255,.3);font:800 clamp(.72rem,1.4vh + .2rem,.95rem) "Baloo 2";white-space:nowrap;opacity:.8}
+.streak.hot{background:linear-gradient(180deg,#ffd24a,#f3a91f);color:#26134f;opacity:1;border-color:#fff0b0;animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.15)}}
+.clock{display:flex;align-items:center;gap:10px;width:min(780px,94%);margin-top:clamp(4px,1vh,10px)}
+.tbar{flex:1;height:clamp(10px,1.6vh,16px);border-radius:999px;background:rgba(20,10,60,.55);border:1.5px solid rgba(255,255,255,.3);overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#8a6bff,#c0a8ff);transition:width .12s linear}
+.tbar i.low{background:linear-gradient(90deg,#ff6b8f,#ff9b6b)}
+#ttxt{min-width:2.4em;text-align:right;font:800 clamp(.95rem,2vh + .2rem,1.3rem) "Baloo 2";color:#ffe28c}
+.line{margin-top:clamp(4px,1vh,10px)}
+
+.gr{font-size:clamp(1.4rem,4.2vh,2.2rem);font-weight:800;color:#fff;margin:.35rem 0}.gr .gold{color:#ffd54a;text-shadow:0 0 14px rgba(255,213,74,.55)}
+
+.word.lg{font-size:clamp(1.7rem,5.6vh + .4rem,3.4rem)}.word.xl{font-size:clamp(1.4rem,4.6vh + .3rem,2.8rem)}
+@media(max-width:600px){.word.lg{font-size:clamp(1.5rem,7.5vw,2.2rem)}.word.xl{font-size:clamp(1.3rem,6.2vw,1.9rem)}}
