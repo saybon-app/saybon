@@ -25,7 +25,28 @@ function norm(s) { return String(s).replace(/[’‘`]/g, "'").replace(/\s+/g, "
 function strip(s) { return norm(s).replace(/\s*([?!.,;:])\s*$/, "").toLowerCase(); }
 function ok(got, want) { return strip(got) === strip(want); }
 
-let steps = [], i = 0, typed = "", tries = 0, scores = [], locked = false, S = null;
+let steps = [], i = 0, typed = "", tries = 0, scores = [], locked = false, S = null, started = false, music = null, who = "";
+// a soft, slow jazz bed (no singing) under the whole lesson; it starts when the learner taps "Let's write", which is also what lets phones play sound
+function startMusic() {
+  try {
+    music = new Audio("/assets/audio/lesson-jazz.mp3"); music.loop = true; music.volume = 0;
+    const p = music.play(); if (p && p.catch) p.catch(() => {});
+    let v = 0; const t = setInterval(() => { v = Math.min(0.28, v + 0.02); try { music.volume = v; } catch (e) {} if (v >= 0.28) clearInterval(t); }, 120);
+    document.addEventListener("visibilitychange", () => { try { document.hidden ? music.pause() : music.play().catch(() => {}); } catch (e) {} });
+  } catch (e) {}
+}
+function fadeMusic(to) { if (!music) return; const t = setInterval(() => { const d = to - music.volume; if (Math.abs(d) < 0.02) { clearInterval(t); return; } music.volume = Math.max(0, Math.min(1, music.volume + (d > 0 ? 0.02 : -0.02))); }, 120); }
+function welcome() {
+  root.innerHTML =
+    '<div class="card welcome"><div class="top"><span class="chip">' + LV.toUpperCase() + ' · Writing</span></div>' +
+    '<div class="pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>' +
+    '<h1>Bonjour' + (who ? ', ' + E(who) : '') + ' !</h1>' +
+    '<p class="lead">Welcome to your writing lesson.</p>' +
+    '<p class="sub">You will copy a few French words, then type them from memory. Take your time, and have fun!</p>' +
+    '<div class="btns"><button class="go" id="start">Let\'s write</button></div></div>';
+  document.getElementById("start").onclick = begin;
+}
+function begin() { if (started) return; started = true; startMusic(); draw(); }
 
 async function boot() {
   S = await schoolsReady;
@@ -42,7 +63,8 @@ async function boot() {
   sents.forEach(w => { steps.push({ m: "copy", w }); steps.push({ m: "mem", w }); });
   document.querySelector(".bg").style.backgroundImage = "url(/levels/scene-petits/img/p" + ((N % 9) + 1) + ".webp)";
   document.documentElement.style.visibility = "visible";
-  draw();
+  who = String((S && S.name) || "").trim().split(/\s+/)[0] || "";
+  welcome();
 }
 
 function dots() { return '<div class="dots">' + steps.map((s, k) => '<i class="' + (k < i ? "d" : k === i ? "c" : "") + '"></i>').join("") + '</div>'; }
@@ -89,6 +111,7 @@ function bind() {
   document.getElementById("kb").onclick = e => { const b = e.target.closest(".k"); if (b) press(b.dataset.k); };
 }
 document.addEventListener("keydown", e => {
+  if (!started) { if (e.key === "Enter" && steps.length) { e.preventDefault(); begin(); } return; }
   if (!steps.length || i >= steps.length || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === "Backspace") { e.preventDefault(); press("⌫"); }
   else if (e.key === "Enter") { e.preventDefault(); press("↵"); }
@@ -125,7 +148,7 @@ function check() {
 async function done() {
   const m = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
   const stars = m >= 80 ? 3 : m >= 55 ? 2 : 1;
-  window.__schResult = { skills: { writing: m }, stars };
+  window.__schResult = { skills: { writing: m }, stars }; fadeMusic(0.12);
   root.innerHTML =
     '<div class="card fin"><div class="top"><span class="chip">' + LV.toUpperCase() + ' · Writing</span></div>' +
     '<div class="stars">' + [1, 2, 3].map(n => '<svg viewBox="0 0 24 24" class="' + (n <= stars ? "on" : "") + '"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>').join("") + '</div>' +

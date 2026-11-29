@@ -37,3 +37,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b1410;font-family:"M
 .btns{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;justify-content:center}
 .go,.ghost{padding:13px 26px;border-radius:999px;font:700 1rem "Manrope";cursor:pointer;border:0}
 .go{background:linear-gradient(135deg,#ffd68c,#f0a94a);color:#2b1a05}.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.welcome{padding:clamp(26px,6vh,64px) clamp(18px,4vw,56px);justify-content:center}
+.welcome .top{position:absolute;left:0;right:0;top:0;padding:18px 26px;box-sizing:border-box}
+.welcome{position:relative;min-height:min(520px,70vh)}
+.pen{width:clamp(54px,9vh,84px);height:clamp(54px,9vh,84px);border-radius:50%;display:grid;place-items:center;background:rgba(255,226,150,.16);border:1px solid rgba(255,226,150,.5);color:#ffe9a8}
+.pen svg{width:52%;height:52%}
+.welcome h1{font:600 clamp(2rem,6vh + .6rem,3.6rem) "Fraunces",Georgia,serif;margin:18px 0 6px}
+.welcome .lead{font:700 clamp(1.1rem,2.6vh + .4rem,1.6rem) "Baloo 2","Manrope",sans-serif;color:#ffe9a8;margin:0}
+.welcome .sub{max-width:34ch;font:500 clamp(.95rem,1.9vh + .4rem,1.2rem)/1.5 "Manrope";opacity:.85;margin:12px 0 0}
+.welcome .btns{margin-top:clamp(18px,4vh,34px)}
