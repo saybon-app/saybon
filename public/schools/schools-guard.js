@@ -11,7 +11,15 @@ import { schoolAccess } from "/schools/schools-access.js";
 
 document.documentElement.style.visibility = "hidden";
 
+// The dashboard icon on every lesson page: a school learner or administrator has no SayBon app account, so it must take them to their own page, not to the app's login.
+function fixDash(kind) {
+  var target = kind === "student" ? "/schools/home.html" : kind === "school_admin" ? "/schools/admin.html" : null;
+  if (!target) return;
+  var run = function () { document.querySelectorAll(".lp-corner-dash,.corner.d,.corner.dash,#toApp").forEach(function (el) { el.onclick = function (e) { if (e) e.preventDefault(); location.href = target; }; if (el.tagName === "A") el.setAttribute("href", target); }); };
+  run(); document.addEventListener("DOMContentLoaded", run);
+}
 export const schoolsReady = whoAmI().then(async function(w){
+  fixDash(w.kind);
   var level = (location.pathname.match(/^\/schools\/(a0|a1|a2|b1|b2)\//) || [])[1] || null;
   var lessonNo = parseInt((location.pathname.match(/lesson(\d+)\.html/) || [])[1] || "0", 10);
   if (w.kind === "saybon") { document.documentElement.style.visibility = "visible"; return { user: w.user, admin: true, role: "saybon", level: level }; }

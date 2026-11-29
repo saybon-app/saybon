@@ -64,7 +64,7 @@ const $ = id => document.getElementById(id);
 const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ORDER = ["a0", "a1", "a2", "b1", "b2"], BUILT = ["a0", "a1", "a2"], NAMES = { a0: "Absolute beginner", a1: "Beginner", a2: "Elementary", b1: "Intermediate", b2: "Upper intermediate" };
 const LOCK = '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg>', TL = '<svg class="lp-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A2.5 2.5 0 0 1 20 12.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-7A2.5 2.5 0 0 1 6.5 10H7zm2.2 0h5.6V7.5a2.8 2.8 0 0 0-5.6 0V10zM12 14a1.7 1.7 0 0 0-.9 3.15V18.5h1.8v-1.35A1.7 1.7 0 0 0 12 14z"/></svg>', STAR = '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
-$("toApp").onclick = () => location.href = "/dashboard/";
+$("toApp").onclick = () => location.href = staff ? "/dashboard/" : "/schools/home.html";
 $("out").onclick = async () => { await signOut(auth); location.replace("/schools/"); };
 
 const w = await whoAmI();
