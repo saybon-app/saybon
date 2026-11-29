@@ -76,6 +76,11 @@ function playText(text) {
 function cheer(k) { try { new Audio("/audio/feedback/kids-" + (k || "k3") + "-" + (1 + Math.floor(Math.random() * 4)) + ".mp3").play().catch(() => {}); } catch (e) {} }
 
 // ------------------------------------------------------------------ school lesson -> the parts the Les Petits engine plays
+const ID = () => ({ a0: 1000, a1: 2000, a2: 3000, b1: 4000, b2: 5000 }[LEVEL] || 1000) + N;
+const AUD = "/assets/audio/lp/lesson";
+async function exists(url, kind) {
+  try { const c = new AbortController(); setTimeout(() => c.abort(), 4000); const r = await fetch(url, { signal: c.signal, cache: "no-store" }); const t = (r.headers.get("content-type") || "").toLowerCase(); return r.ok && t.indexOf(kind) > -1; } catch (e) { return false; }
+}
 export async function buildAssets() {
   S.ctx = await schoolsReady;
   let data = null;
@@ -84,10 +89,18 @@ export async function buildAssets() {
   if (!L) return [];
   S.L = L; await loadAudioMaps();
   document.title = "Lesson " + N + " - " + LEVEL.toUpperCase() + " - French for Schools";
-  const A = [], t = L.title; let p = 1;
+  // Eryn's recorded lesson, when it has been built; otherwise the browser voice carries the same lesson
+  const id = ID(), base = AUD + id;
+  const [hasIntro, d1, d2, d3, dlg] = await Promise.all([exists(base + "_part1.mp3", "audio"), exists(base + "_drill_d1.json", "json"), exists(base + "_drill_d2.json", "json"), exists(base + "_drill_d3.json", "json"), exists(base + "_drill_dialogue.json", "json")]);
+  const drill = [d1, d2, d3], A = [], t = L.title; let p = 1;
   const add = (kind, extra, blocks) => { S.meta[p] = Object.assign({ kind: kind }, extra || {}); (blocks || [{ type: "text", content: " " }]).forEach(b => A.push(Object.assign({ part: p, lessonTitle: t }, b))); p++; };
-  add("intro", {}, [{ type: "audio", url: urlFor(introText(L)) }]);
-  L.say.forEach(it => add("say", { fr: it.fr, en: it.en }, [{ type: "audio", url: urlFor(it.fr) }, { type: "text", content: " ", recordPrompt: it.fr, expectedText: it.fr }]));
+  S.drillMap = {};
+  add("intro", {}, [{ type: "audio", url: hasIntro ? base + "_part1.mp3?v=1" : urlFor(introText(L)) }]);
+  L.say.forEach((it, i) => {
+    if (i < 3 && drill[i]) { const k = "d" + (i + 1); S.drillMap[p] = [k, it.fr]; add("drill", { fr: it.fr, en: it.en, dk: k }, [{ type: "text", content: " " }]); }
+    else add("say", { fr: it.fr, en: it.en }, [{ type: "audio", url: urlFor(it.fr) }, { type: "text", content: " ", recordPrompt: it.fr, expectedText: it.fr }]);
+    if (i === 2 && dlg) { S.drillMap[p] = ["dialogue", "Conversation"]; add("drill", { dk: "dialogue" }, [{ type: "text", content: " " }]); }
+  });
   (L.snd || []).forEach(s => add("snd", { fr: s, en: "" }, [{ type: "audio", url: urlFor(s) }, { type: "text", content: " ", recordPrompt: s, expectedText: s }]));
   if (L.txt) L.q.forEach((q, i) => add("readq", { qi: i }, [{ type: "text", content: " ", _sch: 1 }]));
   if (L.bld && L.bld.length) add("break", {}, [{ type: "text", content: " ", _sch: 1 }]);
@@ -243,6 +256,7 @@ export function install() {
   const orig = window.__psUI;
   window.__psUI = function (p, b, c) {
     cleanupCustom();
+    try { const T = window.__schTabs && window.__schTabs(); if (T) { const id = ID(); Object.keys(S.drillMap || {}).forEach(k => { T[0][id + "-" + k] = S.drillMap[k][0]; T[1][S.drillMap[k][0]] = S.drillMap[k][1]; }); } } catch (e) {}
     const card = c && c.root && c.root.querySelector(".pc");
     if (!(b && b[0] && b[0]._sch)) { if (card) card.classList.remove("sch-tall"); return orig.apply(this, arguments); }
     // a part Les Petits does not have: let the engine open a fresh panel (it also tidies the previous part), then fill it
