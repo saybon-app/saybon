@@ -233,6 +233,7 @@ async function startPaystackPayment(){
       amount: Math.round(convertedAmount * 100),
       currency: selectedCurrency,
       ref: "SB-PS-" + Date.now(),
+      metadata: { jobId: jobData.jobId },
       callback: function(response){
         document.getElementById("payStatus").textContent = "Verifying payment...";
         fetch(API_BASE + "/api/verifyPaystackTranslation", {

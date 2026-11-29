@@ -11,7 +11,8 @@ const sonioxClient = new SonioxNodeClient()
 const app=express()
 
 app.use(cors())
-app.use(bodyParser.json())
+// the payment webhooks need the exact raw bytes to check their signature, so keep a copy for those two routes
+app.use(bodyParser.json({ verify: function(req,res,buf){ if(req.url && (req.url.indexOf("/api/paystackWebhook")===0 || req.url.indexOf("/api/stripeWebhook")===0)) req.rawBody = buf; } }))
 
 admin.initializeApp({credential:admin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT))})
 
@@ -4534,6 +4535,8 @@ currency,
 
 const jobDoc = await db.collection("translationJobs").doc(jobId).get();
 const jobData = jobDoc.exists ? jobDoc.data() : {};
+// already confirmed: a page reload or a webhook must never reopen a claimed job or redo the AI draft
+if(jobData.paid === true) return;
 
 let aiSegments = [];
 let aiTranslationStatus = "skipped";
@@ -4592,6 +4595,51 @@ res.json({jobId})
 console.error(err);
 res.status(500).json({error:"could not create translation job"})
 }
+});
+
+// ---------------------------------------------------------------
+// PAYMENT WEBHOOKS (translation): the payment provider tells us even when the buyer closes the tab.
+//   Paystack: dashboard > Settings > API Keys & Webhooks > Webhook URL = https://saybonapp-server.onrender.com/api/paystackWebhook
+//   Stripe:   Developers > Webhooks > endpoint .../api/stripeWebhook, event checkout.session.completed, secret in STRIPE_WEBHOOK_SECRET
+// Both are idempotent (confirmTranslationJobPaid does nothing if the job is already paid).
+// ---------------------------------------------------------------
+app.post("/api/paystackWebhook", async(req,res)=>{
+try{
+const secretKey = process.env.PAYSTACK_SECRET_KEY;
+if(!secretKey) return res.status(503).end();
+if(!req.rawBody) return res.status(400).end();
+const sig = String(req.headers["x-paystack-signature"] || "");
+const want = require("crypto").createHmac("sha512", secretKey).update(req.rawBody).digest("hex");
+if(!sig || sig.length !== want.length || !require("crypto").timingSafeEqual(Buffer.from(sig), Buffer.from(want))) return res.status(401).end();
+res.status(200).end();
+const ev = req.body;
+if(ev.event !== "charge.success" || !ev.data) return;
+const jobId = ev.data.metadata && ev.data.metadata.jobId;
+if(!jobId) return;
+const reference = ev.data.reference;
+const jobDoc = await db.collection("translationJobs").doc(String(jobId)).get();
+const chk = await checkPaystackTranslationPayment(jobDoc, ev.data, reference, String(jobId));
+if(!chk.ok){ console.warn("PAYSTACK WEBHOOK REJECTED", jobId, reference, chk.why); return; }
+if(chk.already) return;
+await confirmTranslationJobPaid(String(jobId), "translation_paystack_" + reference, Number(jobDoc.data().price) || 0, "USD");
+}catch(e){ console.error("paystackWebhook", e); try{ res.headersSent || res.status(500).end(); }catch(x){} }
+});
+
+app.post("/api/stripeWebhook", async(req,res)=>{
+try{
+const whSecret = process.env.STRIPE_WEBHOOK_SECRET;
+if(!whSecret) return res.status(503).end();
+let ev;
+if(!req.rawBody) return res.status(400).end();
+try{ ev = stripe.webhooks.constructEvent(req.rawBody, req.headers["stripe-signature"], whSecret); }
+catch(e){ return res.status(400).send("bad signature"); }
+res.status(200).json({received:true});
+if(ev.type !== "checkout.session.completed") return;
+const session = ev.data.object;
+const jobId = session.metadata && session.metadata.jobId;
+if(!jobId || session.payment_status !== "paid") return;
+await confirmTranslationJobPaid(String(jobId), "translation_" + jobId, (session.amount_total || 0) / 100, String(session.currency || "usd").toUpperCase());
+}catch(e){ console.error("stripeWebhook", e); try{ res.headersSent || res.status(500).end(); }catch(x){} }
 });
 
 app.post("/api/verifyPaystackTranslation", express.json(), async(req,res)=>{
