@@ -96,6 +96,8 @@ async function render() {
   let h = "";
   const full = hasFull(level);
   if (!viewer && built && !full && level === acc.start) { let f = 0; for (let i = 1; i <= 10; i++) if (done[level + "_" + i]) f++; if (f === 10) h += '<div class="banner"><span><b>You finished the 10 free lessons. Bravo !</b> Lessons 11 to 25 are locked until your school unlocks them.</span></div>'; }
+  if (!viewer && me.placement && me.placement.open && !me.placement.taken) h += '<div class="banner ok"><span><b>Placement test</b> Your teacher has opened it. About 10 minutes: listen, speak, read and type.</span><a class="btn" href="/schools/placement.html">Start the test</a></div>';
+  if (staff) h += '<div class="banner"><span><b>Placement test</b> Try it yourself (nothing is saved).</span><a class="btn" href="/schools/placement.html">Open</a></div>';
   if (level === (qs.get("done") || "") && total === 25) h += '<div class="banner ok"><span>Bravo ! You finished every lesson of ' + level.toUpperCase() + ".</span></div>";
   h += '<div class="lp-meta">' + (admin ? '<span class="who">Preview \u00b7 nothing is saved</span>' : staff ? "" : '<span class="who">Bonjour, ' + E((me.name || "").split(" ")[0]) + " !</span>") + (built && !admin ? '<span class="lp-pill">' + total + " / " + (full ? 25 : 10) + (full ? " lessons" : " free") + '</span><span class="lp-pill">' + STAR + stars + "</span>" : "") + "</div>";
   h += '<div class="lv">' + ORDER.map(l => { const ok = canOpen(l); return '<button data-l="' + l + '" class="' + (l === level ? "on" : ok ? "" : "lk") + '">' + (ok ? "" : LOCK) + l.toUpperCase() + "</button>"; }).join("") + "</div>";

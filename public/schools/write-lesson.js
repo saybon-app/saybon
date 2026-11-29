@@ -39,8 +39,37 @@ const GR = {
   "a0:23": { title: "J'aime / Je n'aime pas", rows: [["J'aime", "les pommes", 0], ["Je n'aime pas", "les pommes", 0]], note: "To say no, wrap the verb: je n'aime pas.", drills: [["J'aime les pommes", "I like apples"], ["Je n'aime pas les pommes", "I don't like apples"]], fix: [["Je n'aime les pommes", "Je n'aime pas les pommes"]] }
 };
 
+// A1 to B2: one idea each, matched to the lesson pair. g(title, rows, note, drills, fix)
+const g = (title, rows, note, drills, fix) => ({ title, rows, note, drills, fix });
+Object.assign(GR, {
+  "a1:3": g("Il fait...", [["Il fait", "beau", 1], ["Il fait", "chaud", 1]], "For the weather, French says il fait + a word. Rain is different: il pleut.", [["Il fait beau.", "It is nice weather"], ["Il fait chaud.", "It is hot"], ["Il pleut.", "It is raining"]], [["Il fais beau.", "Il fait beau."], ["Il fait pleut.", "Il pleut."]]),
+  "a1:7": g("Mon or ma?", [["mon", "pull", 0], ["ma", "robe", 0]], "My = mon (boy word) or ma (girl word).", [["mon pull", "my jumper"], ["ma robe", "my dress"], ["mon chapeau", "my hat"]], [["ma pull", "mon pull"], ["mon robe", "ma robe"]]),
+  "a1:11": g("Friend or grown-up?", [["S'il", "te plaît", 1], ["S'il", "vous plaît", 1]], "Te is for a friend. Vous is for a grown-up or for more than one person.", [["S'il te plaît", "To a friend: please"], ["S'il vous plaît", "To a teacher: please"], ["Merci beaucoup", "Thank you very much"]], [["S'il te vous plaît", "S'il vous plaît"], ["S'il vous plait", "S'il vous plaît"]]),
+  "a1:15": g("J'ai, tu as", [["J'ai", "cinq ans", 0], ["Tu as", "six ans", 0], ["Il a", "sept ans", 0]], "In French you HAVE an age: j'ai, tu as, il a.", [["J'ai cinq ans.", "I am five"], ["Tu as six ans.", "You are six"], ["Il a sept ans.", "He is seven"]], [["Je suis cinq ans.", "J'ai cinq ans."], ["Tu es six ans.", "Tu as six ans."]]),
+  "a1:19": g("Un or une?", [["un", "gâteau", 0], ["une", "carte", 0]], "Un for boy words, une for girl words. You have to learn each word with its little word.", [["un gâteau", "a cake"], ["un cadeau", "a present"], ["une carte", "a card"]], [["une gâteau", "un gâteau"], ["un carte", "une carte"]]),
+  "a1:23": g("De or du?", [["Je viens", "de France", 1], ["Je viens", "du Ghana", 1]], "De for most countries. Du for countries that use le: le Ghana, le Canada.", [["Je viens du Ghana.", "I come from Ghana"], ["Je viens de France.", "I come from France"], ["Je viens du Canada.", "I come from Canada"]], [["Je viens de Ghana.", "Je viens du Ghana."], ["Je viens du France.", "Je viens de France."]]),
+  "a2:3": g("C'est un, c'est une", [["C'est", "un téléphone", 1], ["C'est", "une clé", 1]], "Answer What is it? with c'est + un or une.", [["C'est un téléphone.", "It's a phone"], ["C'est une clé.", "It's a key"], ["C'est un livre.", "It's a book"]], [["C'est une téléphone.", "C'est un téléphone."], ["C'est un clé.", "C'est une clé."]]),
+  "a2:7": g("Il est... heures", [["Il est", "trois heures", 1], ["Il est", "quatre heures", 1]], "To tell the time, French says il est + number + heures.", [["Il est trois heures.", "It's three o'clock"], ["Il est deux heures.", "It's two o'clock"], ["Il est cinq heures.", "It's five o'clock"]], [["Il es trois heures.", "Il est trois heures."], ["Il est trois heure.", "Il est trois heures."]]),
+  "a2:11": g("Polite: je voudrais", [["Je veux", "un café", 0], ["Je voudrais", "un café", 0]], "Je veux = I want. Je voudrais = I would like. It sounds much more polite!", [["Je voudrais un café, s'il vous plaît.", "I'd like a coffee, please"], ["Un thé, s'il vous plaît.", "A tea, please"]], [["Je veux un café.", "Je voudrais un café, s'il vous plaît."]]),
+  "a2:15": g("A kilo OF apples", [["un kilo", "de pommes", 1], ["une bouteille", "d'eau", 1]], "After a quantity, use de (or d' before a vowel): un kilo de pommes.", [["Un kilo de pommes.", "A kilo of apples"], ["Une bouteille d'eau.", "A bottle of water"], ["Un kilo de riz.", "A kilo of rice"]], [["Un kilo des pommes.", "Un kilo de pommes."], ["Une bouteille de eau.", "Une bouteille d'eau."]]),
+  "a2:19": g("Où est...?", [["Où est", "la gare ?", 1], ["Où est", "le café ?", 1]], "Où est + le or la + the place. The answer: c'est + where.", [["Où est la gare ?", "Where is the station?"], ["Où est le café ?", "Where is the cafe?"], ["J'habite à Accra.", "I live in Accra"]], [["Où et la gare ?", "Où est la gare ?"], ["Où est le gare ?", "Où est la gare ?"]]),
+  "a2:23": g("Du, de la, des", [["du", "riz", 0], ["de la", "viande", 0], ["des", "légumes", 0]], "To say some of something: du (boy word), de la (girl word), des (many).", [["Je mange du riz.", "I eat rice"], ["Je mange de la viande.", "I eat meat"], ["Je mange des légumes.", "I eat vegetables"]], [["Je mange de riz.", "Je mange du riz."], ["Je mange du légumes.", "Je mange des légumes."]]),
+  "b1:3": g("Before the past: plus-que-parfait", [["j'avais", "mangé", 1], ["elle était", "arrivée", 1]], "Had done = avoir or être in the imparfait (avais, était) + a participle.", [["J'avais déjà mangé.", "I had already eaten"], ["Le train était déjà parti.", "The train had already left"]], [["J'étais déjà mangé.", "J'avais déjà mangé."], ["Le train avait déjà parti.", "Le train était déjà parti."]]),
+  "b1:7": g("After il faut que...", [["Il faut que", "je parte", 1], ["Je veux que", "tu viennes", 1]], "After il faut que and je veux que, the verb changes: this is the subjunctive.", [["Il faut que je parte.", "I must leave"], ["Je veux que tu viennes.", "I want you to come"]], [["Il faut que je pars.", "Il faut que je parte."], ["Je veux que tu viens.", "Je veux que tu viennes."]]),
+  "b1:11": g("Qui, que, où", [["L'ami", "qui habite à Paris", 0], ["Le film", "que j'ai vu", 0], ["La ville", "où je suis né", 0]], "Qui = does the action. Que = receives it. Où = a place.", [["L'ami qui habite à Paris", "the friend who lives in Paris"], ["Le film que j'ai vu", "the film I saw"], ["La ville où je suis né", "the city where I was born"]], [["Le film qui j'ai vu", "Le film que j'ai vu"], ["La ville que je suis né", "La ville où je suis né"]]),
+  "b1:15": g("Link your ideas", [["D'abord,", "c'est utile.", 0], ["De plus,", "c'est gratuit.", 0]], "Little linking words (d'abord, de plus, enfin) put your opinion in order.", [["D'abord, c'est utile.", "Firstly, it's useful"], ["De plus, c'est gratuit.", "Moreover, it's free"], ["Selon moi, c'est important.", "In my view it's important"]], [["Je suis pas de votre avis.", "Je ne suis pas de votre avis."], ["Selon moi c'est important", "Selon moi, c'est important."]]),
+  "b1:19": g("Il faut + infinitive", [["Il faut", "recycler.", 1], ["On pourrait", "planter des arbres.", 1]], "After il faut and on pourrait, the next verb stays in its basic form.", [["Il faut recycler.", "We must recycle"], ["On pourrait planter des arbres.", "We could plant trees"], ["Il faut vérifier les infos.", "We must check the news"]], [["Il faut recyclons.", "Il faut recycler."], ["On pourrait plantons des arbres.", "On pourrait planter des arbres."]]),
+  "b1:23": g("The passive", [["Mes bagages", "ont été perdus.", 1], ["Mon vol", "a été annulé.", 1]], "Passive = avoir + été + a participle. It agrees with the thing: perdus, annulé.", [["Mes bagages ont été perdus.", "My bags have been lost"], ["Mon vol a été annulé.", "My flight has been cancelled"]], [["Mes bagages a été perdus.", "Mes bagages ont été perdus."], ["Mon vol ont été annulé.", "Mon vol a été annulé."]]),
+  "b2:3": g("The future: -ai", [["Je", "commencerai", 1], ["Je", "finirai", 1]], "Future = the whole infinitive + ai: commencer + ai, finir + ai.", [["Je commencerai par...", "I will begin with..."], ["Pour finir, je résumerai.", "To finish, I will sum up"]], [["Je commencera par...", "Je commencerai par..."], ["Je finirais par...", "Je finirai par..."]]),
+  "b2:7": g("Bien que + subjunctive", [["Bien qu'", "il soit tard,", 1], ["Pour que", "tu comprennes,", 1]], "Bien que, pour que, avant que: the verb that follows goes into the subjunctive.", [["Bien qu'il soit tard,...", "Although it's late,..."], ["Pour que tu comprennes,...", "So that you understand,..."], ["Avant qu'il parte", "Before he leaves"]], [["Bien qu'il est tard,...", "Bien qu'il soit tard,..."], ["Avant qu'il part", "Avant qu'il parte"]]),
+  "b2:11": g("Passive agreement", [["La loi", "a été votée.", 1], ["La décision", "sera prise demain.", 1]], "In the passive, the participle agrees: loi (girl word) gives votée, prise.", [["La loi a été votée.", "The law was passed"], ["La décision sera prise demain.", "The decision will be made tomorrow"]], [["La loi a été voté.", "La loi a été votée."], ["La décision sera pris demain.", "La décision sera prise demain."]]),
+  "b2:15": g("Reporting the news", [["Selon", "les informations,", 1], ["On apprend", "que...", 1]], "Selon and on apprend que are ways to say where information comes from.", [["Selon les informations,...", "According to the news,..."], ["On apprend que...", "We learn that..."], ["Cela me semble préoccupant.", "This seems worrying to me"]], [["Selon des informations...", "Selon les informations,..."], ["On apprend de...", "On apprend que..."]]),
+  "b2:19": g("Nuance with adverbs", [["C'est", "plutôt cher.", 1], ["C'est", "assez cher.", 1]], "Little adverbs (plutôt, assez, très) go BEFORE the adjective.", [["C'est plutôt cher.", "It's rather expensive"], ["Il viendra sans doute.", "He will probably come"]], [["C'est cher plutôt.", "C'est plutôt cher."], ["Il viendra doute sans.", "Il viendra sans doute."]]),
+  "b2:23": g("Imparfait or passé composé?", [["L'air", "sentait la pluie.", 1], ["Tout à coup,", "j'ai entendu un bruit.", 0]], "The imparfait paints the scene (sentait). The passé composé is what suddenly happens (j'ai entendu).", [["Autrement dit...", "In other words..."], ["Tout à coup,...", "Suddenly,..."], ["Plus précisément...", "More precisely..."]], [["L'air a senti la pluie.", "L'air sentait la pluie."], ["Tout à coup, j'entendais un bruit.", "Tout à coup, j'ai entendu un bruit."]])
+});
+
 function norm(s) { return String(s).replace(/[\u2019\u2018`]/g, "'").replace(/\s+/g, " ").trim(); }
-function strip(s) { return norm(s).replace(/\s*([?!.,;:])\s*$/, "").toLowerCase(); }
+function strip(s) { return norm(s).replace(/[\s?!.,;:\u2026]+$/, "").toLowerCase(); }
 function ok(got, want) { return strip(got) === strip(want); }
 
 let steps = [], i = 0, typed = "", tries = 0, timeouts = 0, scores = [], locked = false, S = null, started = false, music = null, who = "", streak = 0, best = 0, timerId = null, t0 = 0, tmax = 10;
@@ -58,11 +87,11 @@ function welcome() {
   root.innerHTML =
     '<div class="card welcome"><div class="top"><span class="chip">' + LV.toUpperCase() + ' \u2022 WRITING</span></div>' +
     '<img class="art" src="/assets/schools/writing/welcome-art.webp" alt="Bonjour! Your French writing lesson. Read the word, type it, then type it from memory.">' +
-    '<p class="ready">' + (who ? 'Ready, ' + E(who) + '? ' : '') + 'Take your time and have fun!</p>' +
+    '<p class="ready">' + (who ? 'Ready, ' + E(who) + '? ' : '') + 'Take your time and have fun!</p><p class="tip">Tip: you can type with your own keyboard too. Use ours just for the French accents: \u00e9 \u00e8 \u00ea \u00e0 \u00e7 \u0153 and friends.</p>' +
     '<button class="lw" id="start" aria-label="Let\'s write"><img src="/assets/schools/writing/btn-letswrite.webp" alt="Let\'s write!"></button></div>';
   document.getElementById("start").onclick = begin;
 }
-function begin() { if (started) return; started = true; startMusic(); draw(); }
+function begin() { if (started) return; started = true; startMusic(); draw("Tip: use your own keyboard too. Ours is for the accents!"); }
 
 async function boot() {
   S = await schoolsReady;
@@ -71,7 +100,7 @@ async function boot() {
   document.title = "Lesson " + N + " - " + LV.toUpperCase() + " - French for Schools";
   if (!L || !(L.wr || []).length) { root.innerHTML = '<div class="card"><h1>Not ready yet</h1><button class="go" onclick="location.href=\'/schools/home.html\'">Back to lessons</button></div>'; return; }
   const items = []; (L.wr || []).forEach(w => { if (!items.some(x => x.fr === w.fr)) items.push(w); });
-  const words = items.filter(w => w.k === "copy").slice(0, 3), sents = items.filter(w => w.k !== "copy").slice(0, 2);
+  const gr0 = GR[LV + ":" + N], words = items.filter(w => w.k === "copy").slice(0, gr0 ? 2 : 3), sents = items.filter(w => w.k !== "copy").slice(0, 2);
   const phrases = (words.length ? words : items.slice(0, 3)).concat(sents);
   steps = buildSteps(phrases, GR[LV + ":" + N]);
   // the artwork and the painting are loaded and decoded first, so the card appears complete instead of building up piece by piece
@@ -89,7 +118,7 @@ async function boot() {
 function pieces(fr) {
   const raw = norm(fr).split(" "), out = [];
   raw.forEach(t => { if (/^[?!.,;:]+$/.test(t) && out.length) out[out.length - 1] += " " + t; else out.push(t); });
-  if (out.length > 4) { const g = []; for (let k = 0; k < out.length; k += 2) g.push(out.slice(k, k + 2).join(" ")); return g; }
+  if (out.length > 3) { const g = [], n = Math.ceil(out.length / 3); for (let k = 0; k < out.length; k += n) g.push(out.slice(k, k + n).join(" ")); return g; }   // never more than three pieces
   return out;
 }
 function seconds(text, f) { return Math.max(7, Math.round((6 + norm(text).length * 0.9) * f)); }
@@ -110,7 +139,7 @@ function buildSteps(phrases, g) {
     ds.forEach(d => phrases = phrases.concat([d]));
   }
   // the last round: everything again, shuffled, all from memory
-  phrases.slice().sort(() => Math.random() - 0.5).forEach(w => st.push({ w, text: w.fr, m: "mem", say: "final", f: 1.5 }));
+  phrases.slice().sort(() => Math.random() - 0.5).slice(0, 5).forEach(w => st.push({ w, text: w.fr, m: "mem", say: "final", f: 1.5 }));
   return st;
 }
 function bar() { return '<div class="prog"><i style="width:' + Math.round(100 * i / Math.max(1, steps.length)) + '%"></i></div>'; }

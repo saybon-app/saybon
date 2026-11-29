@@ -234,6 +234,45 @@ body{font-family:"Inter",system-ui,sans-serif;margin:0}
 .lvh .lm hr{border:0;border-top:1px solid #e3eee8;margin:.4rem .3rem}
 @media(min-width:901px){.welcome p{margin-bottom:6.4rem!important}}
 @media(max-width:900px){.lvh{margin:10px 0 0 0;display:block}.lvh>button{height:40px;font-size:14px}.lvh .lm a{font-size:14px}.offers{margin-top:70px!important}}
+
+/* ---- landing, calmer: two frosted dark-glass panels instead of seven loose cards ---- */
+.gl{background:linear-gradient(160deg,rgba(7,38,29,.84),rgba(6,28,24,.76));border:1px solid rgba(255,255,255,.22);border-radius:1.6rem;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 1.2rem 3rem rgba(4,24,18,.38),inset 0 1px 0 rgba(255,255,255,.14);color:#fff;font-family:"Inter",sans-serif}
+.gl+.gl{margin-top:1.1rem}
+.gl-h{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:1.15rem 1.7rem .3rem}
+.gl-h h2{margin:0;font:700 1.2rem "Inter";letter-spacing:.16em;text-transform:uppercase;color:#9ff0c8}
+.gl-h span{font:500 1.1rem "Inter";color:#b9d0c4}
+.lstrip{display:grid;grid-template-columns:repeat(3,1fr);padding:.5rem .6rem 1.1rem}
+.lseg{display:flex;gap:1.2rem;align-items:center;padding:.7rem 1.4rem;border-right:1px solid rgba(255,255,255,.14)}.lseg:last-child{border-right:0}
+.lseg .oi{flex:none}.lseg .oi svg{width:3.6rem;height:3.6rem;stroke:#7fe3b2;fill:rgba(127,227,178,.14);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lseg.gold .oi svg{stroke:#f0cd6a;fill:rgba(240,205,106,.16)}
+.lseg h3{margin:0;font:700 1.6rem "Inter";color:#fff}
+.lseg .tag{display:inline-block;margin:.45rem 0 .1rem;font:700 1.15rem "Inter";padding:.22rem .9rem;border-radius:999px;background:rgba(95,211,154,.22);color:#b8f5d6;border:1px solid rgba(95,211,154,.4)}.lseg.gold .tag{background:rgba(240,205,106,.2);color:#ffe08a;border-color:rgba(240,205,106,.45)}
+.lseg p{margin:.35rem 0 0;font:500 1.1rem/1.4 "Inter";color:#cfe3d8}
+.gtiles{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem;padding:.7rem 1.1rem 1.2rem}
+.gt{position:relative;display:flex;flex-direction:column;gap:.35rem;text-align:left;padding:1.1rem 1.2rem 1rem;min-height:9rem;border-radius:1.2rem;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-family:"Inter",sans-serif;transition:background .2s,transform .2s,border-color .2s}
+.gt:hover{background:rgba(255,255,255,.13);border-color:rgba(159,240,200,.55);transform:translateY(-2px)}
+.gt svg.ic{width:2.8rem;height:2.8rem;stroke:#7fe3b2;fill:rgba(127,227,178,.12);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.35rem}
+.gt b{font:700 1.45rem "Inter";color:#fff}.gt>span{font:500 1.05rem/1.35 "Inter";color:#c3d9cd}
+.gt .go{position:absolute;right:1rem;bottom:.9rem;width:2.3rem;height:2.3rem;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}.gt .go svg{width:1.2rem;height:1.2rem;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gt.hot{border-color:rgba(240,205,106,.6);background:linear-gradient(160deg,rgba(240,205,106,.2),rgba(240,205,106,.07))}.gt.hot svg.ic{stroke:#f0cd6a;fill:rgba(240,205,106,.18)}
+.gt .new{position:absolute;right:1rem;top:.9rem;font:800 .95rem "Inter";letter-spacing:.1em;padding:.15rem .6rem;border-radius:999px;background:#f0cd6a;color:#2b1f04}
+@media(min-width:901px){.welcome p{margin-bottom:5rem!important}}
+@media(max-width:900px){
+ .gl{border-radius:20px}.gl+.gl{margin-top:12px}.gl-h{padding:14px 16px 2px}.gl-h h2{font-size:12px}.gl-h span{font-size:13px}
+ .lstrip{grid-template-columns:1fr;padding:6px 6px 10px}.lseg{padding:12px 12px;gap:14px;border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}.lseg:last-child{border-bottom:0}
+ .lseg .oi svg{width:40px;height:40px}.lseg h3{font-size:19px;display:inline-block;margin-right:8px}.lseg .tag{font-size:13px;padding:3px 11px;margin:0}.lseg p{font-size:14px}
+ .gtiles{grid-template-columns:1fr 1fr;gap:10px;padding:8px 10px 14px}.gt{min-height:0;padding:14px 12px 44px}.gt svg.ic{width:30px;height:30px}.gt b{font-size:17px}.gt>span{font-size:13px}.gt .go{width:30px;height:30px;right:10px;bottom:10px}.gt .go svg{width:16px;height:16px}.gt .new{font-size:10px;right:10px;top:10px}
+ .lpanel{margin-top:70px}
+}
+/* ---- placement tab ---- */
+.pl-top{display:flex;align-items:center;gap:16px;padding:14px 18px;margin:0 0 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);flex-wrap:wrap}
+.pl-top b{display:block;font:800 17px "Nunito";color:#fff}.pl-top small{font:600 13px "Nunito";color:#a9c2b5}.pl-top .sp{flex:1}
+.pl-st{display:inline-flex;align-items:center;gap:8px;font:800 13px "Nunito";padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.1);color:#d9e8df}.pl-st i{width:9px;height:9px;border-radius:50%;background:#aaa}.pl-st.on{background:rgba(95,211,154,.18);color:#9ff0c8}.pl-st.on i{background:#16b36f;box-shadow:0 0 0 3px rgba(22,179,111,.25)}
+.pl-how{display:flex;gap:10px;margin:0 0 14px;flex-wrap:wrap}.pl-how div{flex:1;min-width:200px;display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);font:600 13px/1.4 "Nunito";color:#cfe3d8}.pl-how b{flex:none;width:22px;height:22px;border-radius:50%;background:#14825a;color:#fff;display:grid;place-items:center;font:800 12px "Nunito"}
+.pb{display:inline-block;vertical-align:middle;width:70px;height:7px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden;margin-right:7px}.pb i{display:block;height:100%;background:linear-gradient(90deg,#2cb97b,#5fd39a)}.pb.lo i{background:linear-gradient(90deg,#e0a320,#f0cd6a)}.pb.vl i{background:linear-gradient(90deg,#e0675a,#ff8f84)}
+.pm{color:#8aa397}.pl-t td small{font:700 12px "Nunito";color:#d9e8df}
+.pl-sel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:9px;padding:6px 8px;font:800 13px "Nunito"}.pl-sel option{color:#0a1a12}
+.pl-ok{font:800 12px "Nunito";color:#9ff0c8}
+.pl-note{margin:12px 2px 0;font:600 12.5px/1.5 "Nunito";color:#9fb8ab}
 </style></head><body>
 <div class="sh">
   <aside class="side" id="side">
@@ -242,6 +281,7 @@ body{font-family:"Inter",system-ui,sans-serif;margin:0}
       <button class="tab on" data-t="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Dashboard</button>
       <button class="tab" data-t="lessons"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>Lessons</button>
       <button class="tab" data-t="students"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.7 0 4.5 1.6 4.5 4.4"/></svg>Learners</button>
+      <button class="tab" data-t="placement"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3zM9 13l2 2 4-4"/></svg>Placement</button>
       <button class="tab" data-t="keys"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg>Access Keys</button>
       <button class="tab" data-t="billing"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>Payments</button>
       <button class="tab" data-t="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>Settings</button>
@@ -294,6 +334,11 @@ async function demoApi(p, o) {
   if (path === "/api/schools/students/replace") { const s = st(b.id); s.key = "STU-DEMO-" + (2000 + (++DM.n)); s.activated = false; return { ok: true, key: s.key }; }
   if (path === "/api/schools/students/revoke") { st(b.id).status = "revoked"; return { ok: true }; }
   if (path === "/api/schools/students/level") { st(b.id).level = b.level; return { ok: true }; }
+  if (path === "/api/schools/placement") { DM.pl = DM.pl || { open: true, by: {} }; if (!DM.pl.init) { DM.pl.init = 1; [["a1", 3, 70, 62, 85, 55], ["a0", 1, 48, 40, 100, 30], ["b1", 4, 88, 91, 100, 82], ["a2", 3, 76, 70, 100, 66]].forEach((x, i) => { const s = DM.students[i]; if (s) DM.pl.by[s.id] = { level: x[0], skills: { speaking: x[2], reading: x[3], listening: x[4], writing: x[5] }, applied: i === 2 }; }); }
+    return { open: DM.pl.open, students: DM.students.filter(x => x.status === "active").map(x => ({ id: x.id, name: x.name, className: x.className, level: x.level, placement: DM.pl.by[x.id] || null })) }; }
+  if (path === "/api/schools/placement/open") { DM.pl.open = !!b.open; return { ok: true }; }
+  if (path === "/api/schools/placement/apply") { const s = st(b.id); s.level = b.level; DM.pl.by[b.id].level = b.level; DM.pl.by[b.id].applied = true; return { ok: true }; }
+  if (path === "/api/schools/placement/reset") { delete DM.pl.by[b.id]; return { ok: true }; }
   if (path === "/api/schools/settings") { DM.billingEmail = b.billingEmail; return { ok: true }; }
   if (path === "/api/schools/pay/quote") { const a = DM.students.filter(x => x.status === "active"), n = a.length; return { students: n, items: [{ level: "a0", kind: "balance", label: "Lessons 11 to 25 (sample)", count: n, unit: 30, subtotal: 30 * n }], total: 30 * n, maxed: 0, currency: "GHS", billingEmail: DM.billingEmail }; }
   if (path === "/api/schools/pay/history") return { receipts: [] };
@@ -393,6 +438,7 @@ const S = {
  file: '<svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/></svg>',
  shield: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>',
  info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></svg>',
+ clip: '<svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3zM9 13l2 2 4-4"/></svg>',
  star: '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg>'
 };
 const ph = (ic, title, sub, actions) => '<div class="ph"><div class="phi">' + S[ic] + '</div><div class="pht"><h2>' + title + '</h2><p>' + sub + '</p></div><div class="sp"></div>' + (actions || "") + '</div>';
@@ -479,6 +525,31 @@ function renderSettings() {
     '<div class="setg"><div class="setc"><label class="field"><span>School name</span><input value="' + E(s.name) + '" disabled></label><label class="field"><span>Billing email. Receipts are sent here.</span><input id="stEmail" type="email" value="' + E(s.billingEmail || "") + '" placeholder="bursar@yourschool.edu.gh"></label><div class="err" id="stErr"></div><div class="row">' + abtn("check", "Save", 'id="stSave"', "pri") + '</div></div>' +
     '<div class="setc soft"><h3>How learners sign in</h3><div class="stp"><i>' + S.mail + '</i><span>Sign in to SayBon with their email</span></div><div class="stp"><i>' + S.grid + '</i><span>Open <em>SayBon Schools</em> on their dashboard</span></div><div class="stp"><i>' + S.key + '</i><span>Enter the personal access key you generated for them</span></div></div></div>';
   $("stSave").onclick = async () => { try { await api("/api/schools/settings", { method: "POST", body: { billingEmail: $("stEmail").value } }); data.school.billingEmail = $("stEmail").value.trim().toLowerCase(); toast("Saved"); } catch (e) { $("stErr").textContent = e.message; } };
+}
+
+
+// ------------------------------------------------------------------ Placement test
+const LVN = { a0: "A0", a1: "A1", a2: "A2", b1: "B1", b2: "B2" };
+async function renderPlacement() {
+  $("body").innerHTML = ph("clip", "Placement test", "Find out where each learner should start.") + '<p class="lead">Loading...</p>';
+  let r; try { r = await api("/api/schools/placement"); } catch (e) { $("body").innerHTML = ph("clip", "Placement test", "Find out where each learner should start.") + '<p class="err">' + E(e.message || "Could not load") + '</p>'; return; }
+  const rows = r.students || [], tested = rows.filter(x => x.placement), wait = rows.length - tested.length, cnt = {}; tested.forEach(x => cnt[x.placement.level] = (cnt[x.placement.level] || 0) + 1);
+  const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+  const bar = v => v == null ? '<span class="pm">&ndash;</span>' : '<span class="pb ' + (v < 40 ? "vl" : v < 65 ? "lo" : "") + '"><i style="width:' + v + '%"></i></span><small>' + v + '%</small>';
+  const body = rows.map(x => { const p = x.placement, sk = p ? p.skills || {} : {};
+    return '<tr><td><b>' + E(x.name) + '</b><br><small style="color:#9fb8ab">' + E(x.className) + '</small></td>' + (p ? ["speaking", "reading", "listening", "writing"].map(k => '<td>' + bar(sk[k]) + '</td>').join("") +
+      '<td><select class="pl-sel" data-id="' + x.id + '">' + Object.keys(LVN).map(l => '<option value="' + l + '"' + (l === p.level ? " selected" : "") + '>' + LVN[l] + '</option>').join("") + '</select></td>' +
+      '<td class="nr">' + (p.applied ? '<span class="pl-ok">Applied &#10003;</span>' : '<button class="ab pri" data-apply="' + x.id + '">Use this level</button>') + ibtn("refresh", "Let them retake", 'data-reset="' + x.id + '"') + '</td>'
+      : '<td colspan="4" class="pm">Not taken yet</td><td>&ndash;</td><td></td>') + '</tr>'; }).join("");
+  $("body").innerHTML = ph("clip", "Placement test", "Find out where each learner should start.") +
+    '<div class="pl-top"><span class="pl-st ' + (r.open ? "on" : "") + '"><i></i>' + (r.open ? "Open for learners" : "Closed") + '</span><div><b>' + (r.open ? "Learners can take the test now" : "Learners cannot see the test yet") + '</b><small>About 10 minutes: they listen and speak, read aloud and type.</small></div><div class="sp"></div>' + abtn(r.open ? "x" : "check", r.open ? "Close the test" : "Open the test", 'id="plOpen"', r.open ? "" : "pri") + '</div>' +
+    '<div class="kpis"><div class="kp live"><i>' + S.users + '</i><b>' + tested.length + ' of ' + rows.length + '</b><span>Tested</span></div><div class="kp quiet"><i>' + S.clock + '</i><b>' + wait + '</b><span>Waiting</span></div><div class="kp"><i>' + S.chart + '</i><b>' + (top ? LVN[top] : "&ndash;") + '</b><span>Most common start</span></div></div>' +
+    '<div class="pl-how"><div><b>1</b><span>Open the test. Learners see a <em>Placement test</em> button on their lessons page.</span></div><div><b>2</b><span>Each learner takes it once. Their four skills appear here.</span></div><div><b>3</b><span>Tap <em>Use this level</em> to start them there. You can always change the level.</span></div></div>' +
+    (rows.length ? '<div class="lscroll" style="max-height:none"><table class="kt pl-t"><thead><tr><th>LEARNER</th><th>SPEAKING</th><th>READING</th><th>LISTENING</th><th>WRITING</th><th>STARTS AT</th><th></th></tr></thead><tbody>' + body + '</tbody></table></div>' : '<p class="lead">Register your learners first.</p>') +
+    '<p class="pl-note">Scoring is strict on purpose: a level only counts when the learner passes it, spelling and accents in the typed part must be exact, and the start level never goes more than one above their weakest skill.</p>';
+  $("plOpen").onclick = async () => { try { await api("/api/schools/placement/open", { method: "POST", body: { open: !r.open } }); toast(r.open ? "Test closed" : "Test opened"); renderPlacement(); } catch (e) { toast(e.message || "Failed"); } };
+  document.querySelectorAll("[data-apply]").forEach(b => b.onclick = async () => { const id = b.dataset.apply, sel = document.querySelector('.pl-sel[data-id="' + id + '"]'); try { await api("/api/schools/placement/apply", { method: "POST", body: { id, level: sel.value } }); toast("Level set"); renderPlacement(); } catch (e) { toast(e.message || "Failed"); } });
+  document.querySelectorAll("[data-reset]").forEach(b => b.onclick = async () => { if (!confirm("Let this learner take the test again? Their result will be cleared.")) return; try { await api("/api/schools/placement/reset", { method: "POST", body: { id: b.dataset.reset } }); toast("They can retake it"); renderPlacement(); } catch (e) { toast(e.message || "Failed"); } });
 }
 
 function wireStudents() {
@@ -607,6 +678,7 @@ function render() {
   if (tab === "home") renderHome();
   else if (tab === "dashboard") renderResults().then(() => { if (tab === "dashboard" && !document.querySelector(".ph")) $("body").insertAdjacentHTML("afterbegin", ph("chart", "Dashboard", "How your learners are using and doing in their lessons.", abtn("down", "Results CSV", 'id="csvTop"'))), document.getElementById("csvTop") && document.getElementById("csvRes") && (document.getElementById("csvTop").onclick = () => document.getElementById("csvRes").click()); });
   else if (tab === "students") renderStudents();
+  else if (tab === "placement") renderPlacement();
   else if (tab === "keys") renderKeys();
   else if (tab === "settings") renderSettings(); else renderBilling();
 }
@@ -618,16 +690,24 @@ const I = {
  key: '<svg viewBox="0 0 48 48"><circle cx="16" cy="30" r="8"/><path d="M22 24l18-18M32 14l6 6M27 19l4 4"/></svg>',
  card: '<svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="5"/><path d="M5 20h38M11 30h8"/></svg>',
  gear: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6.5"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M38.1 9.9l-4.2 4.2M14.1 33.9l-4.2 4.2"/></svg>',
+ clip: '<svg viewBox="0 0 48 48"><path d="M17 8h14l2 4h6v30H9V12h6zM17 27l5 5 10-11"/></svg>',
  arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 };
 function renderHome() {
-
   const sc = data.school.name || "your school";
-  const offer = (cls, icon, title, tag, text) => '<div class="offer2 ' + cls + '"><div class="oi">' + I[icon] + '</div><div><h3>' + title + '</h3><span class="tag ' + (tag.y ? "y" : "") + '">' + tag.t + '</span><p>' + text + '</p></div></div>';
-  const q = (cls, icon, t, d, to) => '<button class="qcard ' + cls + '" data-go="' + to + '"><span class="qi">' + I[icon] + '<b>' + t + '</b><span>' + d + '</span></span><span class="ar">' + I.arrow + '</span></button>';
+  const seg = (cls, icon, title, tag, text) => '<div class="lseg ' + cls + '"><div class="oi">' + I[icon] + '</div><div><h3>' + title + '</h3> <span class="tag">' + tag + '</span><p>' + text + '</p></div></div>';
+  const t = (cls, icon, title, desc, to, isNew) => '<button class="gt ' + cls + '" data-go="' + to + '">' + (isNew ? '<span class="new">NEW</span>' : '') + I[icon].replace("<svg ", '<svg class="ic" ') + '<b>' + title + '</b><span>' + desc + '</span><span class="go">' + I.arrow + '</span></button>';
   $("body").innerHTML = '<div class="welcome"><span class="pill2">SCHOOL ADMIN</span><div class="lvh" id="lvh"><button type="button" id="lvhb" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="M3 20h4v-6H3zM10 20h4V9h-4zM17 20h4V4h-4z"/></svg>Levels hub</button><div class="lm"><a href="/schools/home.html">All levels <small>hub</small></a><hr><a href="/schools/home.html?level=a0">A0 <small>Les Petits</small></a><a href="/schools/home.html?level=a1">A1 <small>25 lessons</small></a><a href="/schools/home.html?level=a2">A2 <small>25 lessons</small></a><a href="/schools/home.html?level=b1">B1</a><a href="/schools/home.html?level=b2">B2</a></div></div><h1>Bienvenue,<span>' + E(sc) + '!</span></h1><p>Manage your school\'s French programme and learner access.</p></div>' +
-    '<div class="offers">' + offer("", "book", "Lessons 1 – 10", { t: "Free" }, "All learners have access to the first 10 lessons.") + offer("gold", "lock", "Lessons 11 – 25", { t: "GH₵30 per student", y: 1 }, "Unlock the next 15 lessons (Lessons 11 – 25) with a one-time payment.") + offer("", "layers", "Lessons 26 – 50", { t: "GH₵50 per student", y: 1 }, "After completing Lesson 25, unlock the next 25 lessons (Lessons 26 – 50).") + '</div>' +
-    '<div class="qa"><h2>Quick Actions</h2><div class="qgrid">' + q("", "users", "Learners", "Register and manage student accounts", "students") + q("gold", "key", "Access Keys", "Generate, replace or cancel learner keys", "keys") + q("", "card", "Payments", "Make a payment to unlock the next batch of lessons", "billing") + q("lime", "gear", "Settings", "Update your school information", "settings") + '</div></div>';
+    '<div class="lpanel gl"><div class="gl-h"><h2>Your lessons</h2><span>25 lessons per level</span></div><div class="lstrip">' +
+      seg("", "book", "Lessons 1 – 10", "Free", "All learners have access to the first 10 lessons.") +
+      seg("gold", "lock", "Lessons 11 – 25", "GH₵30 per student", "Unlock the next 15 lessons (Lessons 11 – 25) with a one-time payment.") +
+      seg("gold", "layers", "Lessons 26 – 50", "GH₵50 per student", "After completing Lesson 25, unlock the next 25 lessons (Lessons 26 – 50).") + '</div></div>' +
+    '<div class="gl"><div class="gl-h"><h2>Quick actions</h2></div><div class="gtiles">' +
+      t("", "users", "Learners", "Register and manage student accounts", "students") +
+      t("hot", "clip", "Placement test", "See where each learner should start", "placement", 1) +
+      t("", "key", "Access Keys", "Generate, replace or cancel learner keys", "keys") +
+      t("", "card", "Payments", "Make a payment to unlock the next batch of lessons", "billing") +
+      t("", "gear", "Settings", "Update your school information", "settings") + '</div></div>';
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
   const lh = $("lvh"), lb = $("lvhb");
   if (lh && lb) { lb.onclick = e => { e.stopPropagation(); lh.classList.toggle("open"); }; document.addEventListener("click", () => lh.classList.remove("open")); }

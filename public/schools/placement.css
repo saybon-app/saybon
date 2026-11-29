@@ -1,0 +1,24 @@
+/* placement test: same painted background and frosted glass as the writing lesson, plus the little listening orb */
+.pt .card{min-height:min(560px,100%);justify-content:space-between}
+.orb{position:relative;width:clamp(96px,19vh,160px);aspect-ratio:1;border-radius:50%;margin:clamp(6px,2vh,22px) auto;background:radial-gradient(circle at 36% 30%,#fffbe0,#ffd24a 46%,#f1a41c);box-shadow:0 0 0 6px rgba(255,255,255,.14),0 0 38px rgba(255,200,60,.55),0 14px 30px rgba(0,0,0,.35);transition:transform .15s}
+.orb::before,.orb::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid rgba(255,226,140,.55);opacity:0}
+.orb.talk{animation:bob 1.2s ease-in-out infinite}
+.orb.talk::before{animation:ring 1.4s ease-out infinite}.orb.talk::after{animation:ring 1.4s ease-out .7s infinite}
+.orb.rec{background:radial-gradient(circle at 36% 30%,#d9fff0,#4fe39a 46%,#16a964);box-shadow:0 0 0 6px rgba(255,255,255,.14),0 0 44px rgba(80,230,150,.7),0 14px 30px rgba(0,0,0,.35)}
+.orb.rec::before{border-color:rgba(124,230,160,.7);animation:ring 1.1s ease-out infinite}
+.orb.good{background:radial-gradient(circle at 36% 30%,#e8ffe8,#7ce6a0 46%,#2fbf6b)}
+.orb.soft{background:radial-gradient(circle at 36% 30%,#fff0e6,#ffb487 46%,#ec7d46)}
+@keyframes bob{50%{transform:scale(1.06)}}
+@keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.pt .hint{margin:4px 0 0;font:700 clamp(.9rem,1.9vh + .3rem,1.25rem) "Baloo 2";color:#e9e1ff;text-align:center;min-height:1.6em}
+.pt .note{max-width:34rem;margin:6px auto 0;text-align:center;font:600 clamp(.85rem,1.9vh + .2rem,1.05rem)/1.4 Manrope,sans-serif;color:rgba(255,255,255,.86)}
+.pt .read{font:800 clamp(1.5rem,4.6vh + .4rem,3rem)/1.25 "Baloo 2";text-align:center;max-width:900px;margin:clamp(6px,2vh,20px) auto;text-shadow:0 3px 0 rgba(60,30,140,.6)}
+.pt .read.long{font-size:clamp(1.25rem,3.4vh + .3rem,2.2rem)}
+.pt .ask{font:800 clamp(1.2rem,3vh + .4rem,2rem)/1.3 "Baloo 2";text-align:center;margin:6px auto 0;max-width:780px}
+.pt .gap{display:inline-block;min-width:3.2em;border-bottom:4px solid #ffe28c;margin:0 .15em}
+.pt .sub{font:700 clamp(.9rem,1.8vh + .3rem,1.15rem) "Baloo 2";color:#ffe28c;text-align:center;margin-top:2px}
+.pt .skip{background:none;border:0;color:rgba(255,255,255,.72);font:700 .95rem "Baloo 2";text-decoration:underline;cursor:pointer;padding:8px}
+.pt .row{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.pt .big{font:800 clamp(1.7rem,4.2vh + .6rem,2.8rem)/1.1 "Baloo 2";text-align:center;margin:10px 0 0;text-shadow:0 3px 0 rgba(60,30,140,.6)}
+.pt .lvbadge{display:inline-block;margin:12px 0;padding:10px 30px;border-radius:999px;background:linear-gradient(180deg,#ffd24a,#f3a91f);color:#26134f;font:800 clamp(2rem,5vh + .6rem,3.4rem) "Baloo 2";box-shadow:0 5px 0 #b87413,0 12px 26px rgba(0,0,0,.35)}
+@media(max-width:600px){.pt .card{min-height:0}}

@@ -104,6 +104,7 @@ module.exports = function (app, ctx) {
         var s = await db.collection("schools").doc(me.school).collection("students").doc(me.student).get();
         if (!s.exists || s.data().status !== "active") return res.status(403).json({ error: "key switched off", code: "revoked" });
         out.name = s.data().name; out.className = s.data().className || ""; out.level = s.data().level || "a0"; out.access = accessOf(s.data());
+        out.placement = { open: !!sd.data().placementOpen, taken: !!s.data().placement };
       }
       res.json(out);
     } catch (e) { console.error("schools me", e); res.status(500).json({ error: "failed" }); }
@@ -293,6 +294,85 @@ module.exports = function (app, ctx) {
       tot.weekly = Object.keys(weeks).sort().slice(-10).map(function (w) { return { week: w, attempts: weeks[w].n, avg: Math.round(weeks[w].sum / weeks[w].n) }; });
       res.json({ students: rows, totals: tot });
     } catch (e) { console.error("schools progress get", e); res.status(500).json({ error: "failed" }); }
+  });
+
+
+  // ---- placement test: a short check of speaking, reading, listening and writing, so a school knows where each learner should start ----
+  var SKILLS = ["speaking", "reading", "listening", "writing"];
+  function startFromPasses(p, sk) {   // strict: the mean number of levels passed, but never more than one above the weakest skill (a skill that could not be tested, e.g. no microphone, is left out)
+    var v = SKILLS.filter(function (k) { return sk[k] != null; }).map(function (k) { return Math.max(0, Math.min(5, parseInt(p && p[k], 10) || 0)); });
+    if (!v.length) v = [0];
+    var mean = Math.floor(v.reduce(function (a, b) { return a + b; }, 0) / v.length), weakest = Math.min.apply(null, v);
+    return LEVELS[Math.max(0, Math.min(4, mean, weakest + 1))];
+  }
+  app.get("/api/schools/placement", async function (req, res) {
+    var me = await who(req, res); if (!me) return;
+    try {
+      if (me.role === "student") {
+        var sd = await db.collection("schools").doc(me.school).get(), st = await db.collection("schools").doc(me.school).collection("students").doc(me.student).get();
+        if (!sd.exists || !st.exists) return res.status(404).json({ error: "not found" });
+        var pl = st.data().placement || null;
+        return res.json({ open: !!sd.data().placementOpen, taken: !!pl, level: pl ? pl.level : null });
+      }
+      var sc = await schoolOf(req, res, me, true); if (!sc) return;
+      var snap = await sc.ref.collection("students").get(), rows = [];
+      snap.forEach(function (d) { var x = d.data(); if (x.status !== "active") return; rows.push({ id: d.id, name: x.name, className: x.className || "", level: x.level || "a0", placement: x.placement || null }); });
+      rows.sort(function (a, b) { return (a.className + a.name).localeCompare(b.className + b.name); });
+      res.json({ open: !!sc.data.placementOpen, students: rows });
+    } catch (e) { console.error("placement get", e); res.status(500).json({ error: "failed" }); }
+  });
+  app.post("/api/schools/placement", json, async function (req, res) {
+    var me = await who(req, res); if (!me) return;
+    if (me.role !== "student") return res.status(403).json({ error: "learners only" });
+    try {
+      var sref = db.collection("schools").doc(me.school), sd = await sref.get();
+      if (!sd.exists || sd.data().disabled) return res.status(403).json({ error: "school not active", code: "disabled" });
+      if (!sd.data().placementOpen) return res.status(403).json({ error: "the placement test is not open", code: "closed" });
+      var stRef = sref.collection("students").doc(me.student), st = await stRef.get();
+      if (!st.exists || st.data().status !== "active") return res.status(403).json({ error: "key switched off" });
+      if (st.data().placement) return res.status(409).json({ error: "already taken", code: "taken" });
+      var b = req.body || {}, pass = {}, sk = {}, det = [];
+      SKILLS.forEach(function (k) {
+        pass[k] = Math.max(0, Math.min(5, parseInt(b.passes && b.passes[k], 10) || 0));
+        var v = b.skills && b.skills[k]; sk[k] = (v == null || v === "") ? null : Math.max(0, Math.min(100, Math.round(+v) || 0));
+      });
+      (Array.isArray(b.detail) ? b.detail : []).slice(0, 40).forEach(function (d) {
+        det.push({ part: String(d.part || "").slice(0, 12), lv: lvl(d.lv), ok: d.ok ? 1 : 0, score: Math.max(0, Math.min(100, Math.round(+d.score || 0))), said: String(d.said || "").slice(0, 120) });
+      });
+      var pl = { at: new Date().toISOString(), level: startFromPasses(pass, sk), passes: pass, skills: sk, detail: det, applied: false };
+      await stRef.update({ placement: pl });
+      res.json({ ok: true, level: pl.level });
+    } catch (e) { console.error("placement post", e); res.status(500).json({ error: "failed" }); }
+  });
+  app.post("/api/schools/placement/open", json, async function (req, res) {
+    var me = await who(req, res); if (!me) return;
+    var sc = await schoolOf(req, res, me, true); if (!sc) return;
+    try {
+      var open = !!(req.body && req.body.open);
+      await sc.ref.update({ placementOpen: open });
+      await log(sc.id, me.role === "saybon_admin" ? me.email : "school admin", "placement test", open ? "opened" : "closed");
+      res.json({ ok: true, open: open });
+    } catch (e) { console.error("placement open", e); res.status(500).json({ error: "failed" }); }
+  });
+  app.post("/api/schools/placement/reset", json, async function (req, res) {   // lets a learner take it again
+    var me = await who(req, res); if (!me) return;
+    try {
+      var x = await loadStudent(req, res, me); if (!x) return;
+      await x.ref.update({ placement: admin.firestore.FieldValue.delete() });
+      await log(x.sc.id, me.role === "saybon_admin" ? me.email : "school admin", "placement reset", x.s.name);
+      res.json({ ok: true });
+    } catch (e) { console.error("placement reset", e); res.status(500).json({ error: "failed" }); }
+  });
+  app.post("/api/schools/placement/apply", json, async function (req, res) {   // one tap: start this learner at the level the test found
+    var me = await who(req, res); if (!me) return;
+    try {
+      var x = await loadStudent(req, res, me); if (!x) return;
+      var pl = x.s.placement; if (!pl) return res.status(400).json({ error: "no placement yet" });
+      var lv = req.body && req.body.level ? lvl(req.body.level) : pl.level;
+      await x.ref.update({ level: lv, "placement.applied": true });
+      await log(x.sc.id, me.role === "saybon_admin" ? me.email : "school admin", "placement applied", x.s.name + " -> " + lv);
+      res.json({ ok: true, level: lv });
+    } catch (e) { console.error("placement apply", e); res.status(500).json({ error: "failed" }); }
   });
 
   // the school administrator updates their own billing email

@@ -28,7 +28,7 @@ window.fetch = function (u) {
   return r;
 };
 // the real engines label the lesson with where it comes from ("Les Petits · Lesson 8"); inside a school it is this school lesson
-const RE = /(Les Petits|Tout Public|A0)\s*\u00b7\s*Lesson\s*\d+/i, LAB = LV.toUpperCase() + " \u00b7 Lesson " + N;
+const RE = /(Les Petits|Tout Public|A0|A1|A2|B1|B2)\s*\u00b7\s*Lesson\s*\d+/i, LAB = LV.toUpperCase() + " \u00b7 Lesson " + N;
 const RE2 = /Le\u00e7on\s*\d+/i, LAB2 = "Le\u00e7on " + N;
 function fixText(n) { let v = n.nodeValue, t = v; if (RE.test(t)) t = t.replace(RE, LAB); if (RE2.test(t)) t = t.replace(RE2, LAB2); if (t !== v) n.nodeValue = t; }
 function relabel(root) {
