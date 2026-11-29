@@ -20,9 +20,14 @@ html,body{height:100%;margin:0;overflow:hidden;background:#0a0a0b;font-family:va
 .glass button{width:100%;margin-top:14px;padding:16px;border:0;border-radius:16px;background:#fff;color:#0d1f17;font:700 16px var(--sans);cursor:pointer;transition:background .2s,transform .2s}
 .glass button:hover{background:#e9f5ee;transform:translateY(-1px)}.glass button:disabled{opacity:.65}
 .err{min-height:20px;margin-top:14px;font-size:13.5px;color:#ffc3b8;font-weight:500}
+.corner{position:fixed;top:16px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;z-index:20;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);transition:background .15s,transform .12s;text-decoration:none}
+.corner:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}.corner svg{width:22px;height:22px}
+.corner.back{left:16px}.corner.dash{right:16px}
 </style>
 </head><body>
 <div class="bg"></div><div class="shade"></div>
+<a class="corner back" href="/" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+<a class="corner dash" href="/dashboard/" aria-label="SayBon dashboard" title="SayBon dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg></a>
 <div class="wrap">
   <form class="glass" id="f" autocomplete="off">
     <h1 id="ttl">Enter your passkey</h1>
@@ -33,6 +38,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#0a0a0b;font-family:va
   </form>
 </div>
 <script type="module">
+if (history.length > 1) document.querySelector(".corner.back").addEventListener("click", e => { e.preventDefault(); history.back(); });
 import { whoAmI, redeem } from "/schools/schools-session.js";
 const $ = id => document.getElementById(id);
 const go = r => location.replace(r === "school_admin" ? "/schools/admin.html" : "/schools/home.html");
