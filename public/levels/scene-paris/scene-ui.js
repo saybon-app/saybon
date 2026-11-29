@@ -1,3 +1,15 @@
+/*SBPOLITE: a praise clip waits for the teacher to finish, and the teacher waits for a praise clip, so the two never talk over each other*/
+(function(){if(window.__sbPolite)return;var act=new Set(),FB=/\/audio\/feedback\//,SKIP=/bg_music|jazz|music|\/assets\/audio\/bg/i,P=HTMLMediaElement.prototype.play;
+ function live(e){return e&&!e.paused&&!e.ended;}
+ function isFb(e){return FB.test(e.currentSrc||e.src||"");}
+ function talking(ex){var b=false;act.forEach(function(e){if(e===ex||!live(e)||isFb(e)||e.muted||e.volume===0)return;var s=e.currentSrc||e.src||"";if(SKIP.test(s))return;if(e.__tts||!e.loop)b=true;});try{if(window.speechSynthesis&&speechSynthesis.speaking)b=true;}catch(x){}return b;}
+ function praising(ex){var f=null;act.forEach(function(e){if(e!==ex&&live(e)&&isFb(e))f=e;});return f;}
+ HTMLMediaElement.prototype.play=function(){var a=this,args=arguments,s=a.currentSrc||a.src||"";
+  if(!a.__sbp){a.__sbp=1;var d=function(){act.delete(a);};a.addEventListener("ended",d);a.addEventListener("pause",d);a.addEventListener("error",d);}
+  if(!isFb(a)&&!SKIP.test(s)&&!a.loop){var f=praising(a);if(f){return new Promise(function(res,rej){var go=function(){act.add(a);P.apply(a,args).then(res,rej);},t=setTimeout(go,4000);f.addEventListener("ended",function(){clearTimeout(t);go();},{once:true});});}}
+  act.add(a);return P.apply(a,args);};
+ window.__sbPolite=function(cb){var t0=Date.now();(function go(){if(talking(null)&&Date.now()-t0<15000)setTimeout(go,120);else cb();})();};
+})();
 /*AF*/(function(){try{var st=document.createElement('style');st.textContent='.pc-hint{display:inline-block!important;margin:10px auto 0!important;padding:9px 18px!important;border-radius:999px!important;background:rgba(255,214,140,.95)!important;color:#3a2410!important;font:700 15px/1.2 Poppins,Manrope,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;opacity:1!important;box-shadow:0 4px 14px rgba(0,0,0,.25)!important;animation:afPulse 1.4s ease-in-out infinite}@keyframes afPulse{50%{transform:scale(1.06)}}';document.head.appendChild(st);}catch(e){}})();
 /* SayBon - Lesson 1 on the Paris scene: one frosted glass card.
    Intro: a calm teacher button (microphone icon) pulses while the intro plays, then the card's content slides out left.
@@ -537,7 +549,7 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}catc
  function band(t){t=t.toLowerCase();if(/^bravo/.test(t))return"wow";if(/^tr[eè]s bien/.test(t))return"good";if(/^bon effort/.test(t))return"try";if(/^encore une fois/.test(t))return"try";if(/rien entendu/.test(t))return"none";return""}
  function play(b){
   var n=CLIPS[b],k=1+Math.floor(Math.random()*n);if(n>1&&k===last[b])k=k%n+1;last[b]=k;
-  try{var a=new Audio("/audio/feedback/"+(b.charAt(0)==="k"?"kids-"+b:style()+"-"+b)+"-"+k+".mp3");a.volume=1;var p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
+  try{var a=new Audio("/audio/feedback/"+(b.charAt(0)==="k"?"kids-"+b:style()+"-"+b)+"-"+k+".mp3");a.volume=1;(window.__sbPolite||function(f){f()})(function(){var p=a.play();if(p&&p.catch)p.catch(function(){})})}catch(e){}
  }
  function fix(fb){
   if(!fb||fb.__sb)return;

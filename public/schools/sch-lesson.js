@@ -7,6 +7,19 @@ import { api, auth } from "/schools/schools-session.js";
 import { SCHOOLS_API } from "/schools/schools-config.js";
 import { createPad } from "/schools/writing-pad.js";
 
+/*SBPOLITE: a praise clip waits for the teacher to finish, and the teacher waits for a praise clip, so the two never talk over each other*/
+(function(){if(window.__sbPolite)return;var act=new Set(),FB=/\/audio\/feedback\//,SKIP=/bg_music|jazz|music|\/assets\/audio\/bg/i,P=HTMLMediaElement.prototype.play;
+ function live(e){return e&&!e.paused&&!e.ended;}
+ function isFb(e){return FB.test(e.currentSrc||e.src||"");}
+ function talking(ex){var b=false;act.forEach(function(e){if(e===ex||!live(e)||isFb(e)||e.muted||e.volume===0)return;var s=e.currentSrc||e.src||"";if(SKIP.test(s))return;if(e.__tts||!e.loop)b=true;});try{if(window.speechSynthesis&&speechSynthesis.speaking)b=true;}catch(x){}return b;}
+ function praising(ex){var f=null;act.forEach(function(e){if(e!==ex&&live(e)&&isFb(e))f=e;});return f;}
+ HTMLMediaElement.prototype.play=function(){var a=this,args=arguments,s=a.currentSrc||a.src||"";
+  if(!a.__sbp){a.__sbp=1;var d=function(){act.delete(a);};a.addEventListener("ended",d);a.addEventListener("pause",d);a.addEventListener("error",d);}
+  if(!isFb(a)&&!SKIP.test(s)&&!a.loop){var f=praising(a);if(f){return new Promise(function(res,rej){var go=function(){act.add(a);P.apply(a,args).then(res,rej);},t=setTimeout(go,4000);f.addEventListener("ended",function(){clearTimeout(t);go();},{once:true});});}}
+  act.add(a);return P.apply(a,args);};
+ window.__sbPolite=function(cb){var t0=Date.now();(function go(){if(talking(null)&&Date.now()-t0<15000)setTimeout(go,120);else cb();})();};
+})();
+
 export const LEVEL = (location.pathname.match(/\/schools\/(a0|a1|a2|b1|b2)\//) || [])[1] || "a0";
 export const N = parseInt((location.pathname.match(/lesson(\d+)\.html/) || [])[1] || "1", 10);
 const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -104,7 +117,7 @@ function playText(text) {
   if (u.indexOf(SILENT) === 0) return speak(text);
   return new Promise(res => { const a = new Audio(u); cur = a; a.onended = () => res(); a.onerror = () => res(); a.play().catch(() => res()); });
 }
-function cheer(k) { try { new Audio("/audio/feedback/kids-" + (k || "k3") + "-" + (1 + Math.floor(Math.random() * 4)) + ".mp3").play().catch(() => {}); } catch (e) {} }
+function cheer(k) { try { const a = new Audio("/audio/feedback/kids-" + (k || "k3") + "-" + (1 + Math.floor(Math.random() * 4)) + ".mp3"); (window.__sbPolite || (f => f()))(() => a.play().catch(() => {})); } catch (e) {} }
 
 // ------------------------------------------------------------------ school lesson -> the parts the Les Petits engine plays
 const ID = () => ({ a0: 1000, a1: 2000, a2: 3000, b1: 4000, b2: 5000 }[LEVEL] || 1000) + N;
