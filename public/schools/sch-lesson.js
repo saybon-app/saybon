@@ -3,7 +3,7 @@
 // This file only (1) turns a school lesson into the parts that engine understands, (2) draws the few parts Les Petits
 // does not have (read the text, break it, build it, write it) inside the same card, and (3) saves the result.
 import { schoolsReady } from "/schools/schools-guard.js";
-import { api } from "/schools/schools-session.js";
+import { api, auth } from "/schools/schools-session.js";
 import { SCHOOLS_API } from "/schools/schools-config.js";
 import { createPad } from "/schools/writing-pad.js";
 
@@ -39,15 +39,46 @@ export function urlFor(text) {
   if (manifest.has(id)) return "/schools/audio/" + id + ".mp3";
   return SILENT + encodeURIComponent(text);
 }
+// The same French neural voice the DELF placement uses (Azure Denise), asked for from the server and kept in memory,
+// so a line is fetched once. The browser's own voice is only the last resort (no connection, or the server says no).
+const neural = new Map(); let neuralEl = null;
+const NEURAL_LEVEL = { a0: "a1", a1: "a1", a2: "a2", b1: "b1", b2: "b2" }[LEVEL] || "a1";
+function neuralUrl(text) {
+  if (neural.has(text)) return neural.get(text);
+  const p = (async () => {
+    const u = auth.currentUser; if (!u) throw new Error("not signed in");
+    const tok = await u.getIdToken();
+    const c = new AbortController(), tm = setTimeout(() => c.abort(), 7000);
+    try {
+      const r = await fetch(SCHOOLS_API + "/api/delf/tts", { method: "POST", signal: c.signal, headers: { "Authorization": "Bearer " + tok, "Content-Type": "application/json" }, body: JSON.stringify({ text: text, level: NEURAL_LEVEL, voice: "f" }) });
+      if (!r.ok) throw new Error("tts " + r.status);
+      const b = await r.blob(); if (!b || b.size < 1000) throw new Error("empty");
+      return URL.createObjectURL(b);
+    } finally { clearTimeout(tm); }
+  })();
+  neural.set(text, p); p.catch(() => neural.delete(text));
+  if (neural.size > 120) neural.delete(neural.keys().next().value);
+  return p;
+}
+export function prefetchVoice(text) { try { if (text && !manifest.has(clipId(text)) && !petits[norm(text)]) neuralUrl(text).catch(() => {}); } catch (e) {} }
+function speakBrowser(text, fin) {
+  try {
+    const u = new SpeechSynthesisUtterance(text); u.lang = "fr-FR"; u.rate = 0.85;
+    const vs = speechSynthesis.getVoices(), v = vs.find(v => /^fr/i.test(v.lang) && /(natural|neural|online|google|denise|amelie|thomas|audrey)/i.test(v.name)) || vs.find(v => /^fr/i.test(v.lang));
+    if (v) u.voice = v;
+    u.onend = fin; u.onerror = fin; speechSynthesis.cancel(); speechSynthesis.speak(u);
+    setTimeout(fin, Math.max(1800, text.length * 150));
+  } catch (e) { fin(); }
+}
 function speak(text) {
   return new Promise(res => {
     let done = false; const fin = () => { if (!done) { done = true; res(); } };
-    try {
-      const u = new SpeechSynthesisUtterance(text); u.lang = "fr-FR"; u.rate = 0.85;
-      const v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)); if (v) u.voice = v;
-      u.onend = fin; u.onerror = fin; speechSynthesis.cancel(); speechSynthesis.speak(u);
-      setTimeout(fin, Math.max(1800, text.length * 150));
-    } catch (e) { fin(); }
+    neuralUrl(text).then(url => {
+      if (done) return;
+      const el = new Audio(url); neuralEl = el;
+      el.onended = fin; el.onerror = () => speakBrowser(text, fin);
+      el.play().catch(() => speakBrowser(text, fin));
+    }).catch(() => speakBrowser(text, fin));
   });
 }
 function installVoice() {
@@ -62,12 +93,12 @@ function installVoice() {
     return play.apply(this, arguments);
   };
   HTMLMediaElement.prototype.pause = function () {
-    if (this.__tts) { this.__tts = false; try { speechSynthesis.cancel(); } catch (e) {} }
+    if (this.__tts) { this.__tts = false; try { speechSynthesis.cancel(); if (neuralEl) neuralEl.pause(); } catch (e) {} }
     return pause.apply(this, arguments);
   };
 }
 let cur = null;
-export function stopAudio() { try { if (cur) { cur.pause(); cur = null; } speechSynthesis.cancel(); } catch (e) {} }
+export function stopAudio() { try { if (cur) { cur.pause(); cur = null; } if (neuralEl) neuralEl.pause(); speechSynthesis.cancel(); } catch (e) {} }
 function playText(text) {
   stopAudio(); const u = urlFor(text);
   if (u.indexOf(SILENT) === 0) return speak(text);
@@ -106,6 +137,9 @@ export async function buildAssets() {
   if (L.bld && L.bld.length) add("break", {}, [{ type: "text", content: " ", _sch: 1 }]);
   (L.bld || []).forEach((b, k) => add("build", { k: k }, [{ type: "text", content: " ", _sch: 1 }]));
   (L.wr || []).forEach((w, k) => add("write", { k: k }, [{ type: "text", content: " ", _sch: 1 }]));
+  // warm up the teacher's voice for the first lines, so there is no wait when they are pressed
+  if (!hasIntro) prefetchVoice(introText(L));
+  L.say.slice(0, 5).forEach(it => prefetchVoice(it.fr));
   return A;
 }
 export function introText(L) { return "Bonjour ! Aujourd'hui : " + L.title + ". Écoute, puis répète !"; }
