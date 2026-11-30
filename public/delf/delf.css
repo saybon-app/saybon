@@ -329,31 +329,32 @@ section.df-hero{position:relative;height:100vh;height:100dvh;min-height:420px;ma
 .df-shade{position:absolute;inset:0;pointer-events:none;background:rgba(8,10,16,.38)}
 .df-card2{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(72vw,118dvh);container-type:inline-size;box-sizing:border-box;padding:4.2cqw 4.6cqw 4.4cqw;border-radius:3.2cqw;text-align:center;color:#fff;
   background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);box-shadow:0 3cqw 7cqw rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15)}
-.df-brand{font:700 7.4cqw/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.1em;margin-right:-.1em;color:#fff}
-.df-card2 .df-title{margin:1.6cqw auto 0;padding-top:1.6cqw;max-width:62%;border-top:1px solid rgba(255,255,255,.5);font:600 2.1cqw/1.2 "Manrope",sans-serif;font-style:normal;letter-spacing:.34em;margin-right:auto;text-transform:uppercase;color:rgba(255,255,255,.85)}
-.df-card2 .df-subtitle{margin:2.2cqw auto 0;max-width:68%;font:500 2.7cqw/1.45 "Cormorant Garamond",Georgia,serif;font-style:normal;color:rgba(255,255,255,.92)}
+.df-brand{font:700 7.4cqw/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.1em;margin-right:-.1em;color:#f6b4ac}
+.df-card2 .df-title{margin:1.6cqw auto 0;padding-top:1.6cqw;max-width:62%;border-top:1px solid rgba(255,255,255,.5);font:600 2.1cqw/1.2 "Manrope",sans-serif;font-style:normal;letter-spacing:.34em;margin-right:auto;text-transform:uppercase;color:#fff}
+.df-card2 .df-subtitle{margin:2.6cqw auto 0;max-width:none;font:400 2.15cqw/1.4 "Quicksand","Nunito",sans-serif;font-style:normal;letter-spacing:.09em;color:#f6b4ac}
 .df-facts{list-style:none;margin:2.8cqw 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw}
 .df-facts li{display:flex;flex-direction:column;align-items:center;gap:.5cqw;padding:2cqw 1cqw 1.8cqw;border-radius:1.8cqw;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
 .df-facts svg{width:3.4cqw;height:3.4cqw;color:#fff;margin-bottom:.3cqw}
 .df-facts b{font:700 4.8cqw/1 "Cormorant Garamond",Georgia,serif;color:#fff}
 .df-facts span{font:600 1.4cqw/1.3 "Manrope",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82)}
-.df-info-btn{display:flex;align-items:center;justify-content:center;margin:3cqw auto 0;width:7cqw;height:7cqw;padding:0;border:0;border-radius:50%;cursor:pointer;background:#fff !important;color:#1c1c1e;box-shadow:0 1cqw 2.4cqw rgba(0,0,0,.35);transition:transform .25s ease,box-shadow .25s ease;position:static;transform:none;animation:none}
-.df-info-btn:hover{transform:scale(1.06);box-shadow:0 1.2cqw 2.8cqw rgba(0,0,0,.45)}
-.df-info-btn svg{width:58%;height:58%}
-.df-info-btn .df-i-close{display:none}
-.df-info-btn.is-open .df-i-open{display:none}.df-info-btn.is-open .df-i-close{display:block}
+.df-info-btn{display:flex;flex-direction:column;align-items:center;gap:1.2cqw;margin:3.6cqw auto 0;padding:.8cqw 2cqw;border:0;border-radius:0;background:none !important;box-shadow:none;width:auto;height:auto;cursor:pointer;color:#f6b4ac;font:500 2.3cqw/1 "Quicksand","Nunito",sans-serif;letter-spacing:.1em;position:static;transform:none;animation:none;transition:filter .25s ease}
+.df-info-btn span{border-bottom:1px solid transparent;padding-bottom:.5cqw;transition:border-color .25s ease}
+.df-info-btn svg{width:3.4cqw;height:3.4cqw;flex:0 0 auto}
+.df-info-btn:hover{filter:brightness(1.12)}
+.df-info-btn:hover span{border-bottom-color:currentColor}
 .df-stage .df-corner-icon{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:14px;width:42px;height:42px;box-shadow:0 6px 18px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 @media (max-aspect-ratio:1/1){
   .df-bg-d{display:none}.df-bg-m{display:block}.df-bg{animation-duration:90s}
   .df-card2{width:min(92vw,56dvh);padding:7cqw 6cqw 7cqw;border-radius:6cqw}
   .df-brand{font-size:14cqw}
   .df-card2 .df-title{max-width:none;font-size:3.6cqw;margin-top:3.4cqw;padding-top:3cqw;letter-spacing:.26em;margin-right:0}
-  .df-card2 .df-subtitle{max-width:none;font-size:4.9cqw;margin-top:4.4cqw}
+  .df-card2 .df-subtitle{max-width:none;font-size:4.4cqw;margin-top:4.6cqw}
   .df-facts{grid-template-columns:1fr 1fr;gap:3cqw;margin-top:5.5cqw}
   .df-facts li{padding:4cqw 2cqw 3.6cqw;border-radius:4cqw;gap:1cqw}
   .df-facts svg{width:7cqw;height:7cqw}
   .df-facts b{font-size:10cqw}
   .df-facts span{font-size:2.7cqw}
-  .df-info-btn{width:15cqw;height:15cqw;margin-top:6cqw;padding:0}
+  .df-info-btn{margin-top:7cqw;gap:2.4cqw;font-size:4.4cqw}
+  .df-info-btn svg{width:8cqw;height:8cqw}
 }
 @media (prefers-reduced-motion:reduce){.df-pill{transition:none}.df-bg{animation:none}}
