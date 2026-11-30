@@ -117,3 +117,13 @@ body::before{content:"";position:fixed;inset:-6%;z-index:0;background:url(/asset
 @media (max-aspect-ratio:1/1){body::before{background-image:url(/assets/placement-v3/g-bg-m.webp)}}
 @keyframes bgPan{0%{transform:translate3d(-3%,-1.5%,0) scale(1.04)}100%{transform:translate3d(3%,1.5%,0) scale(1.1)}}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
+/* question mic: same mic, smooth zoom in/out, no glow */
+.avatar{width:90px;height:108px}
+.avatar::before,.avatar::after{display:none!important}
+.avatar .oimg{filter:none!important;transform-origin:50% 60%}
+.avatar.talk .oimg,.avatar.rec .oimg{animation:micBounce 1.5s ease-in-out infinite}
+@keyframes micBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+#card .ig-mic.on img{animation:micBounceC 1.5s ease-in-out infinite}
+@keyframes micBounceC{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.14)}}
+@media (max-height:700px){.avatar{width:72px;height:88px}}
+.avatar{margin:6px 0 12px}

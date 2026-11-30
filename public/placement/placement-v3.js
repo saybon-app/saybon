@@ -130,7 +130,7 @@ async function ask(){
   st.cur.shown=opts;
   var h='<div class="kick">Question '+(st.n+1)+'</div><div class="body"><h1>'+esc(it.q).replace(/« /g,'«\u00A0').replace(/ »/g,'\u00A0»')+'</h1>'+(it.h?'<p class="hint">'+esc(it.h)+'</p>':'')+(it.p?'<div class="passage">'+esc(it.p)+'</div>':'')+(it.d?'<div class="passage dlg">'+esc(it.d).replace(/\n/g,'<br>')+'</div>':'');
   if(it.img)h+='<div class="qgrid"><img class="pic" src="'+imgUrl(it)+'" alt=""><div>';
-  if(it.say)h+='<div class="avatar" id="av" role="button" aria-label="Play"><img class="oimg" alt="" src="/assets/placement-v3/mic.webp"></div><p class="hint spk" id="spk">Listen…</p><button class="snd" id="slow" type="button"><i>▶</i> Listen slower</button>';
+  if(it.say)h+='<div class="avatar" id="av" role="button" aria-label="Play"><img class="oimg" alt="" src="/assets/placement-v3/g-mic.webp"></div><p class="hint spk" id="spk">Listen…</p><button class="snd" id="slow" type="button"><i>▶</i> Listen slower</button>';
   h+='<div class="opts">'+opts.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o.t)+'</button>'}).join("")+'<button class="opt idk" data-i="-1">I don\'t know</button></div>'+(it.img?'</div></div></div>':'</div>');
   $("card").innerHTML=h; $("card").classList.toggle("wide",!!it.img);
   if(it.say){
@@ -185,7 +185,7 @@ function curveP(raw,lv){var L=LENP[lv]||LENP[1];raw=+raw||0;if(raw<8)return{v:0,
 function askSpeak(it){
   st.cur.shown=[];
   var h='<div class="kick">Question '+(st.n+1)+'</div><div class="body"><h1>'+esc(it.q)+'</h1>'+
-   '<div class="avatar" id="av" role="button" aria-label="Play"><img class="oimg" alt="" src="/assets/placement-v3/mic.webp"></div>'+
+   '<div class="avatar" id="av" role="button" aria-label="Play"><img class="oimg" alt="" src="/assets/placement-v3/g-mic.webp"></div>'+
    '<p class="hint spk" id="spk">&nbsp;</p>'+
    '<button class="snd" id="snd" style="display:none"><i>▶</i> Tap to hear me</button>'+'<button class="snd" id="slow2" type="button"><i>▶</i> Listen slower</button>'+
    '<div class="opts"><button class="opt idk" data-i="-1">I can\'t speak now</button></div></div>';
