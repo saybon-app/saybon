@@ -190,3 +190,57 @@ body:has(.card:not(.intro))::after{content:"";position:fixed;inset:0;z-index:0;b
 #teacher{background:linear-gradient(rgba(4,10,14,.6),rgba(4,10,14,.7)),#14201c var(--office-img,none) center/cover no-repeat}
 .btn{font-family:Quicksand,sans-serif;font-weight:700;background:linear-gradient(180deg,#f1c565,#d9962c);color:#2a1a08;border:0}
 .fill{background:linear-gradient(90deg,#e0a13a,#f3c75a)}
+/* bigger, more legible */
+.card:not(.intro){width:min(760px,100%);max-height:calc(100dvh - 76px);padding:clamp(22px,4.6vh,52px) clamp(24px,5vw,64px)}
+.card:not(.intro) .body{gap:clamp(14px,3.2vh,34px)}
+.card:not(.intro) .kick{font-size:clamp(13px,2vh,16px)}
+.card:not(.intro) h1{font-size:clamp(24px,4.9vh,42px)}
+.card:not(.intro) .hint,.card:not(.intro) .hint.spk{font-size:clamp(16px,2.7vh,22px);color:#58524a}
+.card:not(.intro) .passage{font-size:clamp(16px,2.6vh,20px)}
+.card:not(.intro) .opt{width:min(420px,100%);padding:clamp(10px,1.9vh,16px) 26px;font-size:clamp(16px,2.6vh,21px)}
+.card:not(.intro) .opt.idk{min-width:190px;padding:clamp(8px,1.4vh,11px) 24px;font-size:clamp(14px,2.1vh,17px)}
+.opt .mslash{width:22px;height:22px}
+.card:not(.intro) .snd{padding:clamp(13px,2.2vh,18px) 42px;font-size:clamp(17px,2.8vh,22px);border-radius:20px}
+.card:not(.intro) .avatar{width:clamp(96px,16vh,140px);height:clamp(96px,16vh,140px)}
+.top{width:min(760px,100%)}
+@media (max-width:760px){.card:not(.intro){padding:20px 20px}.card:not(.intro) .opt{width:min(360px,100%)}}
+@media (max-height:780px){
+ .card:not(.intro){padding:16px 28px;max-height:calc(100dvh - 64px)}
+ .card:not(.intro) .body{gap:10px}
+ .card:not(.intro) .kick{margin-bottom:4px}
+ .card:not(.intro) h1{font-size:clamp(20px,3.6vh,26px)}
+ .card:not(.intro) .avatar{width:74px;height:74px}
+ .card:not(.intro) .opts{gap:8px}
+ .card:not(.intro) .opt{padding:8px 22px;font-size:16px}
+ .card:not(.intro) .opt.idk{padding:6px 20px;font-size:14px}
+ .card:not(.intro) .snd{padding:10px 34px;font-size:16px}
+ .card:not(.intro) .hint,.card:not(.intro) .hint.spk{font-size:15px}
+ .top{margin-bottom:0}
+}
+@media (max-height:680px){
+ .card:not(.intro){padding:12px 24px}
+ .card:not(.intro) .body{gap:7px}
+ .card:not(.intro) h1{font-size:19px}
+ .card:not(.intro) .avatar{width:60px;height:60px}
+ .card:not(.intro) .opts{gap:6px}
+ .card:not(.intro) .opt{padding:6px 20px;font-size:15px}
+ .card:not(.intro) .snd{padding:8px 28px;font-size:15px}
+ .card:not(.intro) .hint,.card:not(.intro) .hint.spk{font-size:13px}
+ .card:not(.intro) .kick{font-size:11px;margin-bottom:0}
+}
+/* tighter caps so tall questions never overflow */
+@media (min-height:781px){
+ .card:not(.intro) .body{gap:clamp(12px,2.4vh,24px)}
+ .card:not(.intro) h1{font-size:clamp(24px,3.8vh,36px)}
+ .card:not(.intro) .avatar{width:clamp(90px,12vh,118px);height:clamp(90px,12vh,118px)}
+ .card:not(.intro) .opt{padding:clamp(10px,1.6vh,14px) 26px;font-size:clamp(16px,2.3vh,20px)}
+ .card:not(.intro) .opts{gap:clamp(9px,1.5vh,14px)}
+ .card:not(.intro) .snd{padding:clamp(12px,1.9vh,16px) 38px;font-size:clamp(17px,2.4vh,20px)}
+}
+@media (max-width:760px) and (min-height:781px){
+ .card:not(.intro){padding:20px 20px}
+ .card:not(.intro) h1{font-size:25px}
+ .card:not(.intro) .body{gap:13px}
+ .card:not(.intro) .avatar{width:84px;height:84px}
+ .card:not(.intro) .opt{padding:10px 22px;font-size:17px}
+}
