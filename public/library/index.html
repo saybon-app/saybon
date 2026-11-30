@@ -535,7 +535,7 @@ window.addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = in
 <style>
 /* phone: the whole arch picture fits the screen; everything is laid out inside it */
 @media(max-width:760px){
- body:not(.mine){--fw:min(54vw,236px);--sw:min(100vw,calc(100dvh / 1.497));--sh:calc(var(--sw) * 1.497);--st:0px}
+ body:not(.mine){--fw:min(54vw,236px,calc((100dvh - var(--sh) * .335 - 5dvh) / 4));--sw:min(100vw,calc(100dvh / 1.497));--sh:calc(var(--sw) * 1.497);--st:0px}
  body:not(.mine) .bg{background:none;overflow:hidden}
  body:not(.mine) .bg::before{content:"";position:absolute;left:-4%;right:-4%;top:calc(var(--st) + var(--sh) * .8);bottom:-4%;background:url(/library/arch-m.webp) center bottom/100% calc((100dvh - var(--sh)) * 11) no-repeat;filter:blur(7px)}
  body:not(.mine) .bg::after{content:"";position:absolute;left:50%;top:var(--st);width:var(--sw);height:var(--sh);transform:translateX(-50%);background:url(/library/arch-m.webp) center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%)}
@@ -543,12 +543,12 @@ window.addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = in
  body:not(.mine) .hd{height:calc(var(--sh) * .105);max-width:none;width:auto}
  body:not(.mine) .tools{width:calc(var(--sw) * .64);margin:calc(var(--sh) * .02) 0 0}
  body:not(.mine) .tools.active{width:calc(var(--sw) * .76)}
- body:not(.mine) .band{position:absolute;left:0;right:0;top:calc(var(--st) + var(--sh) * .335);height:auto;bottom:auto;flex:none;--fw:min(54vw,236px);transition:transform .7s var(--ease)}
+ body:not(.mine) .band{position:absolute;left:0;right:0;top:calc(var(--st) + var(--sh) * .335);height:auto;bottom:auto;flex:none;--fw:min(54vw,236px,calc((100dvh - var(--sh) * .335 - 5dvh) / 4));transition:transform .7s var(--ease)}
  .app:has(.tools.active) .band{transform:translateY(calc(var(--sh) * .075))}
- body:not(.mine) .shelf{display:grid;grid-template-columns:var(--fw);justify-content:center;gap:calc(var(--fw) * .2);padding:0 0 8vh;-webkit-mask-image:none;mask-image:none;overflow:visible;height:auto;flex:none}
+ body:not(.mine) .shelf{display:grid;grid-template-columns:var(--fw);justify-content:center;gap:calc(var(--fw) * .14);padding:0 0 6vh;-webkit-mask-image:none;mask-image:none;overflow:visible;height:auto;flex:none}
  body:not(.mine) .fz{--R:calc(var(--fw) * .86);width:var(--fw);height:calc(var(--fw) * .86)}
  html:has(body:not(.mine)),body:not(.mine){height:auto;overflow-y:auto;overflow-x:hidden}
- body:not(.mine) .app{height:auto;min-height:max(100dvh,calc(var(--sh) * .335 + var(--n,6) * (var(--fw) * .86 + var(--fw) * .2) + 14vh));overflow:visible}
+ body:not(.mine) .app{height:auto;min-height:max(100dvh,calc(var(--sh) * .335 + var(--n,6) * (var(--fw) * 1) + 10vh));overflow:visible}
  body.fopen:not(.mine){overflow:hidden}
 }
 </style>
