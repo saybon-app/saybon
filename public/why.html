@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Why Learn French? | SayBon</title>
-<link rel="stylesheet" href="/css/why-v4.css?v=9">
+<link rel="stylesheet" href="/css/why-v4.css?v=10">
 </head>
 <body class="wy">
 <button class="wy-home" id="whyHomeBtn" aria-label="Back Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
@@ -27,7 +27,7 @@ cards.forEach(function(c, n){
     try { sessionStorage.setItem("saybon_reason", c.dataset.reason); } catch(e){}
     var shell=document.getElementById("shell");shell.classList.add("busy");
     var g=document.querySelector(".wy-grid").getBoundingClientRect(), r=c.getBoundingClientRect();
-    var dx=(g.left+g.width/2)-(r.left+r.width/2), dy=g.top-r.top, T="translate("+dx+"px,"+dy+"px)";
+    var dx=(g.left+g.width/2)-(r.left+r.width/2), dy=g.top-r.top+g.width*.07, T="translate("+dx+"px,"+dy+"px)";
     cards.forEach(function(o, i){ if(o !== c){ o.style.transitionDelay = (i * 60) + "ms"; o.classList.add("away"); } });
     c.classList.add("picked");
     var glide=c.animate([{transform:"translate(0,0)"},{transform:T}],{duration:1300,easing:"cubic-bezier(.45,0,.2,1)",fill:"forwards"});

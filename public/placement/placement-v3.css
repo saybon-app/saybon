@@ -281,3 +281,15 @@ body:has(.card.intro) .ig-nav{display:grid}
 .t-ring{display:none}
 .t-circ{width:100%;aspect-ratio:auto;border:0;border-radius:0;overflow:visible;background:none;box-shadow:none}
 .t-circ img{width:100%;margin:0;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+
+/* v28: bigger intro card; smaller, shorter answer pills */
+.ig{width:min(88vw,calc((100dvh - 56px)*1.502))}
+@media (max-aspect-ratio:1/1){.ig{width:min(95vw,calc((100dvh - 56px)*.669))}}
+.card:not(.intro) .opts:not(.dlgopts){width:78%;margin:0 auto;justify-items:center}
+.card:not(.intro) .opts:not(.dlgopts) .opt{width:100%;font-size:2.6cqw;padding:1.3cqw 2cqw}
+.card:not(.intro) .opts:not(.dlgopts) .opt.idk{width:auto;font-size:2.3cqw;padding:1.1cqw 3cqw}
+@media (max-aspect-ratio:1/1),(max-width:760px){
+ .card:not(.intro) .opts:not(.dlgopts){width:66%;gap:2.4cqw}
+ .card:not(.intro) .opts:not(.dlgopts) .opt{font-size:4cqw;padding:2.2cqw 3cqw}
+ .card:not(.intro) .opts:not(.dlgopts) .opt.idk{font-size:3.5cqw;padding:1.8cqw 5cqw;min-width:0}
+}

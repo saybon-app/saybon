@@ -42,3 +42,7 @@ body.wy::before{content:"";position:fixed;inset:0;z-index:0;background:url(/asse
 .wy-shell.leaving{transition:opacity .7s ease;opacity:0}
 .wy-shell.busy .wc{pointer-events:none}
 .wc.picked,.wc.picked.pulse{animation:none;transition:none!important;will-change:transform;position:relative;z-index:2}
+
+/* pills narrower than the header */
+.wy-grid{width:78%}
+@media (max-aspect-ratio:1/1){.wy-grid{width:80%}}
