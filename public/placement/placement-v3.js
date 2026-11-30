@@ -93,6 +93,7 @@ function update(L,res){
 
 /* ---- screens ---- */
 function setFill(){ $("fill").style.width=Math.min(94,(st.n/12)*100)+"%"; }
+var goBusy=false;
 function intro(){
   var MIC='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="10.5" y="2.5" width="11" height="17" rx="5.5" fill="currentColor" stroke="none"/><path d="M11.6 7.2h8.8M11 10.4h10M11 13.6h10M11.6 16.6h8.8" stroke="rgba(40,14,0,.55)" stroke-width="1.15"/><path d="M6.6 14v1.2a9.4 9.4 0 0 0 18.8 0V14"/><path d="M16 24.6v3.4M11.2 28.4h9.6"/></svg>',VU="/assets/audio/placement/intro-eryn.mp3?v=3",BU="/assets/audio/lesson-jazz.mp3",bed=null,fadeT=null,voice=$("qAud"),started=false;
   var WV=function(c){return '<b class="wv '+c+'"><i></i><i></i><i></i><i></i><i></i></b>'};
@@ -112,11 +113,11 @@ function intro(){
   mic.onclick=function(){if(!started||voice.ended){say();return}if(voice.paused){var q=voice.play();if(q&&q.catch)q.catch(function(){});if(bed)try{bed.play()}catch(e){}}else voice.pause()};
   fetch(VU,{method:"HEAD"}).then(function(r){var ct=(r.headers.get("content-type")||"").toLowerCase();if(!(r.ok&&ct.indexOf("audio")===0))return;say()}).catch(function(){});
   $("go").onclick=function(){
-    stopAll();$("card").classList.remove("intro");
+    if(goBusy)return;goBusy=true;stopAll();var cEl=$("card");try{var a=$("qAud");a.muted=true;a.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";a.play().then(function(){a.pause();a.muted=false}).catch(function(){a.muted=false})}catch(e){}cEl.classList.add("out");setTimeout(function(){
     // unlock audio on this tap (mobile browsers)
-    try{var a=$("qAud");a.muted=true;a.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";a.play().then(function(){a.pause();a.muted=false}).catch(function(){a.muted=false})}catch(e){}
     st=fresh(); $("scoreN").textContent="0";
     if(canRecord()){navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){s.getTracks().forEach(function(t){t.stop()});ask()},function(){speechOff=true;ask()})}else ask();
+  },380);
   };
   $("introSkip").onclick=function(){$("go").onclick()};
 }
@@ -125,6 +126,7 @@ async function ask(){
   var it=await nextItem();
   if(!it){return finish()}
   st.cur=it; st.seen[it.id]=1;
+  var cc=$("card");if(cc.classList.contains("intro")){cc.classList.remove("intro","out");cc.innerHTML=""}
   if(it.speak)return askSpeak(it);
   var opts=shuffle(it.o.map(function(t,i){return{t:t,ok:i===it.c}}));
   st.cur.shown=opts;
