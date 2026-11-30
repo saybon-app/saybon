@@ -342,7 +342,7 @@ function peek(b, k){ const t = tone(b.title || ""); return '<div class="fz-cv p'
 let FB = {};
 function folder(lv, arr, idx){
   const nm = LVN[lv] || "Other"; FB[lv] = arr;
-  return '<div class="fz" data-lv="'+esc(lv)+'" style="animation-delay:'+(0.45+idx*0.12)+'s"><button class="fz-btn" type="button" aria-expanded="false" aria-label="'+esc((lv||"")+" "+nm+", "+arr.length+" books")+'"><span class="fz-back"></span>'+arr.slice(0,3).map(peek).join("")+'<span class="fz-tab">'+esc(lv||"-")+'</span><span class="fz-front"><span class="fz-nm">'+esc(nm)+'</span><span class="fz-ct">'+arr.length+(arr.length === 1 ? " book" : " books")+'</span><span class="fz-go">'+CHEV+'</span></span></button></div>';
+  return '<div class="fz'+(arr.length?'':' soon')+'" data-lv="'+esc(lv)+'" style="animation-delay:'+(0.45+idx*0.12)+'s"><button class="fz-btn" type="button" aria-expanded="false" aria-label="'+esc((lv||"")+" "+nm+", "+arr.length+" books")+'"><span class="fz-back"></span>'+arr.slice(0,3).map(peek).join("")+'<span class="fz-tab">'+esc(lv||"-")+'</span><span class="fz-front"><span class="fz-nm">'+esc(nm)+'</span><span class="fz-ct">'+(arr.length ? arr.length+(arr.length === 1 ? " book" : " books") : "Coming soon")+'</span><span class="fz-go">'+CHEV+'</span></span></button></div>';
 }
 const mob = () => matchMedia("(max-width:760px)").matches;
 function closeFolders(){
@@ -416,7 +416,9 @@ function render(){
   } else {
     const g = {}; list.forEach(b => { (g[b.level || ""] = g[b.level || ""] || []).push(b); });
     const keys = Object.keys(g).sort((a, b) => (LV.indexOf(a) < 0 ? 99 : LV.indexOf(a)) - (LV.indexOf(b) < 0 ? 99 : LV.indexOf(b)));
-    $("band").style.setProperty("--n", keys.length);
+    if (!st.lv && !st.gn && !st.fm && !q) ["C1","C2"].forEach(k => { if (!g[k]) { g[k] = []; keys.push(k); } });
+    keys.sort((a, b) => (LV.indexOf(a) < 0 ? 99 : LV.indexOf(a)) - (LV.indexOf(b) < 0 ? 99 : LV.indexOf(b)));
+    $("band").style.setProperty("--n", keys.length); document.documentElement.style.setProperty("--n", keys.length);
     rail.innerHTML = keys.map((k, i) => folder(k, g[k], i)).join("");
     if (keys.length === 1 && !mob()) setTimeout(() => { const f = rail.querySelector(".fz"); if (f) openFolder(f); }, 1100);
   }
@@ -465,7 +467,7 @@ window.addEventListener("pageshow", ev => { if (ev.persisted) { $("app").classLi
 document.addEventListener("pointerdown", e => { lastPT = e.pointerType || "mouse"; dn = { x: e.clientX, y: e.clientY }; }, true);
 $("rail").addEventListener("click", e => {
   const f = e.target.closest(".fz-btn"); if (!f) return;
-  const fz = f.parentNode; if (fz.classList.contains("open")) closeFolders(); else openFolder(fz);
+  const fz = f.parentNode; if (fz.classList.contains("soon")) return; if (fz.classList.contains("open")) closeFolders(); else openFolder(fz);
 });
 $("tray").addEventListener("click", e => {
   if (e.target.closest(".tray-x")) { closeFolders(); return; }
@@ -528,22 +530,12 @@ window.addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = in
 .fz-ct,.fz-tab{font-family:Fredoka,Nunito,sans-serif!important;font-weight:600}
 .fz-ct{letter-spacing:.1em}
 .tray-h b{font-size:23px}
-/* phone: one folder per row, stacked and evenly spaced */
-@media(max-width:760px){
- body:not(.mine) .band{--fw:min(88vw,400px);--H:clamp(98px,14dvh,124px)}
- body:not(.mine) .shelf{grid-template-columns:var(--fw);gap:calc(var(--H)*.2);justify-content:center}
- body:not(.mine) .fz{--R:calc(var(--H)*1.5);width:var(--fw);height:var(--H)}
- .fz-cv{width:calc(var(--H)*.54);bottom:36%}
- .fz-cv.p0{left:52%}.fz-cv.p1{left:66%}.fz-cv.p2{left:80%}
- .fz-front{top:42%;padding:calc(var(--R)*.05) calc(var(--R)*.1)}
- .fz-nm{padding-right:34%;font-size:calc(var(--R)*.15)}
-}
 </style>
 
 <style>
 /* phone: the whole arch picture fits the screen; everything is laid out inside it */
 @media(max-width:760px){
- body:not(.mine){--sw:min(100vw,calc(100dvh / 1.497));--sh:calc(var(--sw) * 1.497);--st:0px}
+ body:not(.mine){--fw:min(54vw,236px);--sw:min(100vw,calc(100dvh / 1.497));--sh:calc(var(--sw) * 1.497);--st:0px}
  body:not(.mine) .bg{background:none;overflow:hidden}
  body:not(.mine) .bg::before{content:"";position:absolute;left:-4%;right:-4%;top:calc(var(--st) + var(--sh) * .8);bottom:-4%;background:url(/library/arch-m.webp) center bottom/100% calc((100dvh - var(--sh)) * 11) no-repeat;filter:blur(7px)}
  body:not(.mine) .bg::after{content:"";position:absolute;left:50%;top:var(--st);width:var(--sw);height:var(--sh);transform:translateX(-50%);background:url(/library/arch-m.webp) center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 88%,transparent 100%)}
@@ -551,9 +543,13 @@ window.addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = in
  body:not(.mine) .hd{height:calc(var(--sh) * .105);max-width:none;width:auto}
  body:not(.mine) .tools{width:calc(var(--sw) * .64);margin:calc(var(--sh) * .02) 0 0}
  body:not(.mine) .tools.active{width:calc(var(--sw) * .76)}
- body:not(.mine) .band{position:absolute;left:0;right:0;top:calc(var(--st) + var(--sh) * .335);height:calc(var(--sh) * .5);bottom:auto;flex:none;--fw:calc(var(--sw) * .66);--H:calc(var(--sh) * .105);transition:transform .7s var(--ease)}
+ body:not(.mine) .band{position:absolute;left:0;right:0;top:calc(var(--st) + var(--sh) * .335);height:auto;bottom:auto;flex:none;--fw:min(54vw,236px);transition:transform .7s var(--ease)}
  .app:has(.tools.active) .band{transform:translateY(calc(var(--sh) * .075))}
- body:not(.mine) .shelf{grid-template-columns:var(--fw);gap:calc(var(--sh) * .032);padding:0 0 4vh;-webkit-mask-image:none;mask-image:none;overflow:visible}
+ body:not(.mine) .shelf{display:grid;grid-template-columns:var(--fw);justify-content:center;gap:calc(var(--fw) * .2);padding:0 0 8vh;-webkit-mask-image:none;mask-image:none;overflow:visible;height:auto;flex:none}
+ body:not(.mine) .fz{--R:calc(var(--fw) * .86);width:var(--fw);height:calc(var(--fw) * .86)}
+ html:has(body:not(.mine)),body:not(.mine){height:auto;overflow-y:auto;overflow-x:hidden}
+ body:not(.mine) .app{height:auto;min-height:max(100dvh,calc(var(--sh) * .335 + var(--n,6) * (var(--fw) * .86 + var(--fw) * .2) + 14vh));overflow:visible}
+ body.fopen:not(.mine){overflow:hidden}
 }
 </style>
 <style>
@@ -563,5 +559,5 @@ window.addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = in
 @media(max-width:760px){.tr .nl:nth-child(3){right:calc(clamp(14px,2.4vw,32px) + 50px)}}
 </style>
 <script>document.getElementById("hbk").addEventListener("click",function(){if(history.length>1&&document.referrer)history.back();else location.href="/dashboard/"})</script>
-<style>.fz-nm{padding-right:calc(var(--R)*.3)}.tr .nl{color:#fff;background:rgba(40,28,14,.3)}</style></body>
+<style>.fz-nm{padding-right:calc(var(--R)*.4)}.tr .nl{color:#fff;background:rgba(40,28,14,.3)}</style><style>.fz.soon .fz-ct{letter-spacing:.06em}.fz.soon .fz-btn{cursor:default}.fz.soon .fz-go{opacity:.35}</style></body>
 </html>
