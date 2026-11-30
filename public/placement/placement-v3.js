@@ -188,7 +188,7 @@ function askSpeak(it){
    '<div class="avatar" id="av" role="button" aria-label="Play"><img class="oimg" alt="" src="/assets/placement-v3/g-mic.webp"></div>'+
    '<p class="hint spk" id="spk">&nbsp;</p>'+
    '<button class="snd" id="snd" style="display:none"><i>▶</i> Tap to hear me</button>'+'<button class="snd" id="slow2" type="button"><i>▶</i> Listen slower</button>'+
-   '<div class="opts"><button class="opt idk" data-i="-1">I can\'t speak now</button></div></div>';
+   '<div class="opts"><button class="opt idk" data-i="-1"><svg class="mslash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 11.5 5.3M19 11a7 7 0 0 1-.6 2.8M12 18v3M8.5 21h7M3 3l18 18"/></svg>I can\'t speak now</button></div></div>';
   $("card").innerHTML=h; $("card").classList.remove("wide");
   var a=$("qAud"),av=$("av"),msg=$("spk"),snd=$("snd"),tries=0,gone=false,stopRec=null;
   function say(t){msg.textContent=t}
