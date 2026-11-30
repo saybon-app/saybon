@@ -151,6 +151,15 @@ body{padding:clamp(10px,2.4vh,24px) clamp(8px,4.6vw,84px)}
 .bar2{height:8px;background:rgba(255,255,255,.12);margin:8px 4px 2px}.bar2 i{background:linear-gradient(90deg,#f6d98c,#e8b94e)}
 @media (max-width:899px){body{padding:8px}.panel{inset:8px;border-radius:22px}.ttl{display:block}}
 @media (max-width:640px){.bar{flex-wrap:wrap;row-gap:2px}.ttl{display:block!important;order:3;flex:1 0 100%;padding-top:2px}.ttl small{font-size:10px}.ttl b{font-size:21px}}
+/* v2: centred title, wider book, translucent panel, working FR/EN */
+#lang[hidden]{display:none!important}
+.panel{background:linear-gradient(180deg,rgba(24,11,5,.42),rgba(30,14,6,.36));-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+@media (min-width:900px){
+.bar{position:relative}
+.ttl{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);flex:none;width:max-content;max-width:calc(100% - 860px);pointer-events:none}
+.ttl b{font-size:clamp(20px,2.2vw,32px)}
+.bar .spacer{display:block;flex:1}
+}
 </style>
 </head>
 <body>
@@ -216,7 +225,7 @@ function layout(){
   let pw, ph;
   if (compact && !two) { pw = Math.min(Math.floor(w - 28), 520); ph = Math.min(h, Math.round(pw * 1.55)); }
   else if (compact) { pw = Math.floor((w - 20) / 2); ph = Math.min(h, Math.round(pw * 2.6)); }
-  else { ph = Math.min(h, 780); pw = ph * 0.8; const maxW = (w - 130) / 2; if (pw > maxW) { pw = maxW; ph = pw / 0.8; } }
+  else { ph = Math.min(h, 780); pw = ph * 0.98; const maxW = (w - 400) / 2; if (pw > maxW) { pw = maxW; ph = Math.max(pw / 0.98, 0); if (ph > h) ph = h; } }
   fs = compact ? (two ? Math.max(11, Math.min(14, pw * 0.068)) * fsM : Math.max(15, Math.min(21, pw * 0.046)) * fsS) : Math.max(16, Math.min(23, pw * 0.038)) * fsD;
   fs = Math.round(fs * 10) / 10;
   PW = Math.floor(pw); PH = Math.floor(ph);
