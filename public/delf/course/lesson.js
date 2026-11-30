@@ -109,14 +109,16 @@ function show() {
       (b.tip ? '<div class="cs-tip"><b>Tip.</b> ' + esc(b.tip) + '</div>' : "") + '</div><button class="cs-btn" id="nx">Continue</button>';
   } else if (b.type === "vocab") {
     h += '<div class="cs-card"><div class="cs-h">' + esc(b.title) + '</div>' + b.items.map(x => '<div class="cs-voc"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>').join("") + (b.note ? '<p class="cs-note">' + esc(b.note) + '</p>' : "") + '</div><button class="cs-btn" id="nx">Continue</button>';
-  } else if (b.type === "listen") { h += listenHtml(b); }
+  } else if (b.type === "listen" || b.type === "read") { h += listenHtml(b); }
+  else if (b.type === "write" || b.type === "speak") { h += writeHtml(b); }
   else if (b.type === "recap") {
     h += '<div class="cs-card"><div class="cs-h">' + esc(b.title) + '</div><ul class="cs-ul">' + b.points.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul></div><button class="cs-btn" id="fin">Finish lesson</button>';
   }
   root.innerHTML = h;
   const nx = document.getElementById("nx"); if (nx) nx.onclick = next;
   const fin = document.getElementById("fin"); if (fin) fin.onclick = finish;
-  if (b.type === "listen") bindListen(b);
+  if (b.type === "listen" || b.type === "read") bindListen(b);
+  if (b.type === "write" || b.type === "speak") bindWrite(b);
   startTeacher(b);
 }
 
@@ -124,8 +126,8 @@ function show() {
 function transcript(b) { return '<div class="cs-tr">' + b.lines.map(l => '<b>' + (l.v === "F" ? "Woman" : l.v === "H" ? "Man" : "Announcer") + '</b>' + esc(l.t)).join("") + '</div>'; }
 function listenHtml(b) {
   const chk = S.checked[b.id];
-  let h = '<div class="cs-card"><div class="cs-h">' + esc(b.title) + '</div><p class="cs-p">' + esc(b.instr) + '</p>' +
-    '<div class="cs-play"><button class="cs-pb" id="pb" disabled>▶</button><div class="cs-wave"><i id="pw"></i></div><span class="cs-pst" id="ps">Preparing audio...</span></div>' +
+  let h = '<div class="cs-card">' + (b.tag ? '<p class="cs-tag">' + esc(b.tag) + '</p>' : "") + '<div class="cs-h">' + esc(b.title) + '</div><p class="cs-p">' + esc(b.instr) + '</p>' +
+    (b.type === "read" ? (b.docs || []).map(d => '<div class="cs-doc"><div class="dh">' + esc(d.title || "") + '</div>' + esc(d.body) + '</div>').join("") : '<div class="cs-play"><button class="cs-pb" id="pb" disabled>▶</button><div class="cs-wave"><i id="pw"></i></div><span class="cs-pst" id="ps">Preparing audio...</span></div>') +
     (b.transcript === "before" ? transcript(b) : "") + (b.transcript === "after" && chk ? transcript(b) : "");
   b.questions.forEach((q, qi) => {
     const a = S.answers[b.id + q.id], r = chk && chk.res[q.id];
@@ -144,13 +146,35 @@ function bindListen(b) {
   root.querySelectorAll(".cs-fill").forEach(f => f.oninput = () => { S.answers[b.id + f.dataset.q] = f.value; ready(b); });
   const ck = document.getElementById("ck"); if (ck) { ready(b); ck.onclick = () => check(b); }
   const nx = document.getElementById("nx"); if (nx) nx.onclick = next;
-  setupAudio(b);
+  if (b.type === "listen") setupAudio(b);
 }
 function ready(b) { const ck = document.getElementById("ck"); if (!ck) return; ck.disabled = !b.questions.every(q => { const a = S.answers[b.id + q.id]; return q.type === "fill" ? String(a || "").trim() : a != null; }); }
 function check(b) {
   const res = {}; let got = 0;
   b.questions.forEach(q => { const a = S.answers[b.id + q.id]; const ok = q.type === "fill" ? q.accepted.some(x => nf(x) === nf(a)) : a === q.ans; res[q.id] = { ok }; if (ok) got++; });
   S.checked[b.id] = { res, got }; const keepAudio = S.audio[b.id]; show();
+}
+
+/* ---- write / speak blocks: the student answers, then sees the model answer and why it works ---- */
+function writeHtml(b) {
+  const chk = S.checked[b.id], a = S.answers[b.id] || "";
+  let h = '<div class="cs-card">' + (b.tag ? '<p class="cs-tag">' + esc(b.tag) + '</p>' : "") + '<div class="cs-h">' + esc(b.title) + '</div><p class="cs-p">' + esc(b.instr) + '</p>' +
+    (b.docs || []).map(d => '<div class="cs-doc"><div class="dh">' + esc(d.title || "") + '</div>' + esc(d.body) + '</div>').join("") +
+    (b.prompt ? '<div class="cs-q">' + esc(b.prompt) + '</div>' : "");
+  h += '<textarea class="cs-ta" id="wta" rows="' + (b.rows || 5) + '" placeholder="' + (b.type === "speak" ? "Say your answer out loud first. Then type what you said." : "Écrivez ici…") + '"' + (chk ? " disabled" : "") + '>' + esc(a) + '</textarea>';
+  if (chk) {
+    h += '<div class="cs-ex"><b>Model answer.</b> ' + esc(b.model).replace(/\n/g, "<br>") + '</div>' +
+      (b.why ? '<ul class="cs-ul">' + b.why.map(p => '<li>' + esc(p) + '</li>').join("") + '</ul>' : "") +
+      (b.check ? '<div class="cs-tip"><b>Check your answer.</b> ' + b.check.map(esc).join(" · ") + '</div>' : "") +
+      '<button class="cs-btn" id="nx">Continue</button>';
+  } else h += '<button class="cs-btn" id="wsh" disabled>Show the model answer</button>';
+  return h + '</div>';
+}
+function bindWrite(b) {
+  const chk = S.checked[b.id], ta = document.getElementById("wta"), bt = document.getElementById("wsh");
+  if (ta && !chk) ta.oninput = () => { S.answers[b.id] = ta.value; bt.disabled = ta.value.trim().length < (b.min || 3); };
+  if (bt) { bt.disabled = !(S.answers[b.id] || "").trim(); bt.onclick = () => { S.checked[b.id] = { shown: true }; show(); }; }
+  const nx = document.getElementById("nx"); if (nx) nx.onclick = next;
 }
 
 /* ---- audio: fetched ahead and played from a blob so it also works on iPhone ---- */
