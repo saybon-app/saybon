@@ -346,3 +346,46 @@ body{
 .df-content .df-card:first-of-type{padding-top:48px}
 .df-content .df-card:first-of-type::before{font-style:normal}
 @media (max-width:560px){.df-facts{grid-template-columns:1fr 1fr}.df-facts li:nth-child(3){border-left:0}.df-facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}.df-actions .df-cta-main,.df-actions .df-info-btn{width:100%}}
+
+/* ===== Landing v3: cream card, maroon + gold (matches approved design) ===== */
+.df-corner-icon{background:#f7ecdc;border:1px solid rgba(255,255,255,.5);border-radius:14px;width:42px;height:42px;color:#6b0f2a;box-shadow:0 6px 18px rgba(0,0,0,.28);backdrop-filter:none;-webkit-backdrop-filter:none}
+.df-corner-icon svg{width:20px;height:20px}
+.df-hero{
+  max-width:1000px;margin:clamp(64px,12vh,120px) auto 0;
+  padding:clamp(26px,4.4vw,52px) clamp(22px,5vw,64px) clamp(26px,4vw,46px);
+  background:#fbf1e2 !important;background-color:#fbf1e2 !important;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  border:1px solid rgba(212,175,106,.55);border-radius:30px;
+  box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.5);
+  text-align:center;color:#6b0f2a;
+}
+.df-head{display:flex;align-items:center;gap:clamp(18px,3.4vw,44px);margin-bottom:clamp(18px,2.6vw,28px)}
+.df-brand{flex:0 0 auto;font:700 clamp(1.7rem,3.6vw,2.6rem)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.3em;margin-right:-.3em;color:#6b0f2a;padding-right:clamp(18px,3.4vw,44px);border-right:1.5px solid #d4af6a;align-self:stretch;display:flex;align-items:center}
+.df-hero .df-title{flex:1;margin:0;max-width:none;font:700 clamp(1.05rem,2.3vw,1.85rem)/1.15 "Cormorant Garamond",Georgia,serif;font-style:normal;text-transform:uppercase;letter-spacing:.22em;color:#6b0f2a;text-align:center;padding-bottom:clamp(14px,2vw,22px);border-bottom:1.5px solid #d4af6a;white-space:nowrap}
+.df-hero .df-subtitle{font:500 clamp(1.05rem,2.1vw,1.55rem)/1.5 "Cormorant Garamond",Georgia,serif;color:#6b0f2a;max-width:720px;margin:0 auto clamp(18px,2.6vw,30px)}
+.df-facts{max-width:none;margin:0 0 clamp(20px,3vw,34px);border:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between}
+.df-facts li{border-left:1.5px solid #d4af6a;padding:6px clamp(10px,2.4vw,30px);align-items:center;text-align:center}
+.df-facts li:first-child{border-left:0;padding-left:0}
+.df-facts li:last-child{padding-right:0}
+.df-facts b{font:700 clamp(2rem,4.8vw,3.6rem)/1 "Cormorant Garamond",Georgia,serif;color:#6b0f2a}
+.df-facts span{font:500 clamp(.7rem,1.35vw,1rem) "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#4a1220;font-weight:600}
+.df-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(14px,2.6vw,36px);align-items:center}
+.df-cta-main,.df-hero .df-info-btn{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,26px);border-radius:999px;cursor:pointer;white-space:nowrap;font-family:"Cormorant Garamond",Georgia,serif;transition:transform .2s ease,box-shadow .2s ease}
+.df-cta-main{background:linear-gradient(180deg,#7d1230,#5e0b22);color:#fff;border:0;padding:clamp(14px,2vw,24px) 20px;font-size:clamp(1.05rem,2.1vw,1.6rem);font-weight:700;box-shadow:0 10px 22px rgba(94,11,34,.35)}
+.df-cta-main:hover{transform:translateY(-1px)}
+.df-hero .df-info-btn{background:transparent;color:#6b0f2a;border:1.5px solid #6b0f2a;padding:clamp(13px,1.9vw,22px) 18px;font-size:clamp(.8rem,1.5vw,1.1rem);font-weight:600;font-family:"Manrope",sans-serif;box-shadow:none}
+.df-hero .df-info-btn:hover{background:rgba(107,15,42,.07)}
+.df-cta-main svg,.df-info-btn svg{width:1.3em;height:1.3em;flex:0 0 auto;transition:transform .35s ease}
+.df-info-btn.is-open svg{transform:rotate(180deg)}
+@media (max-width:640px){
+  .df-hero{padding:24px 18px 22px;border-radius:24px}
+  .df-head{flex-direction:column;gap:10px;margin-bottom:16px}
+  .df-brand{border-right:0;padding-right:0;margin-right:0;padding-bottom:10px;border-bottom:1.5px solid #d4af6a;align-self:stretch;justify-content:center;letter-spacing:.28em;font-size:1.9rem}
+  .df-hero .df-title{border-bottom:0;padding-bottom:0;white-space:normal;letter-spacing:.2em;font-size:1.05rem}
+  .df-facts{grid-template-columns:1fr 1fr;gap:12px 0}
+  .df-facts li,.df-facts li:first-child,.df-facts li:last-child{padding:4px 8px;border-left:1.5px solid #d4af6a}
+  .df-facts li:nth-child(odd){border-left:0}
+  .df-facts li:nth-child(n+3){border-top:0}
+  .df-actions{grid-template-columns:1fr}
+  .df-hero .df-info-btn{font-size:.9rem;padding:14px 12px}
+}
