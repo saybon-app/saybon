@@ -158,89 +158,81 @@ body::before{content:"";position:fixed;inset:-6%;z-index:0;background:url(/asset
 /* a single ring at a time */
 #card .ig-mic.on::after{display:none!important}
 #card .ig-mic.on::before{animation-duration:3.2s!important}
-/* ---------- office question screens: white gold-rimmed card, slim rounded type ---------- */
+/* ---------- question screens: ONE fixed frame, everything scales inside it ---------- */
 body{font-family:Quicksand,Montserrat,system-ui,sans-serif}
 button{font-family:inherit}
-:root{--ink:#24211c;--mut2:#6f685d;--gold:#d9a22c}
+:root{--ink:#24211c;--mut2:#5f584d;--gold:#d9a22c;--cw:min(900px,94vw,calc((100dvh - 100px)*1.111))}
 body:has(.card:not(.intro))::before{background-image:var(--office,url(/assets/placement-v3/g-bg-d.webp))}
 body:has(.card:not(.intro))::after{content:"";position:fixed;inset:0;z-index:0;background:rgba(4,10,14,.52);pointer-events:none}
-.app{justify-content:flex-start}
-.card:not(.intro){flex:0 1 auto;margin:auto 0;width:min(560px,100%);max-height:calc(100dvh - 92px);padding:clamp(22px,4.4vh,44px) clamp(22px,4vw,48px);background:#fff;border:3px solid var(--gold);border-radius:34px;box-shadow:0 24px 54px rgba(0,0,0,.45);color:var(--ink)}
-.card:not(.intro) .body{gap:clamp(14px,2.8vh,28px)}
-.card:not(.intro) .kick{font:700 12px Quicksand;letter-spacing:.3em;color:var(--ink);margin-bottom:clamp(10px,2.2vh,22px)}
-.card:not(.intro) .kick::before,.card:not(.intro) .kick::after{width:clamp(26px,7vw,64px);height:1.5px;background:linear-gradient(90deg,transparent,var(--gold))}
+.app{justify-content:center}
+.top{width:var(--cw);flex:none;margin-bottom:12px}
+.app:has(.card.intro) .top{display:none}
+.card:not(.intro){flex:none;margin:0;width:var(--cw);aspect-ratio:10/9;max-height:none;container-type:inline-size;padding:5.5cqw 7cqw;display:flex;flex-direction:column;justify-content:center;align-items:stretch;background:#fff;border:3px solid var(--gold);border-radius:5cqw;box-shadow:0 24px 54px rgba(0,0,0,.45);color:var(--ink);overflow:hidden}
+.card:not(.intro).wide{width:var(--cw)}
+.card:not(.intro) .body{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;gap:0}
+.card:not(.intro) .kick{font:700 1.9cqw Quicksand;letter-spacing:.3em;color:var(--ink);margin:0;display:flex;align-items:center;gap:1.6cqw;justify-content:center}
+.card:not(.intro) .kick::before,.card:not(.intro) .kick::after{content:"";width:8cqw;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold))}
 .card:not(.intro) .kick::after{transform:scaleX(-1)}
-.card:not(.intro) h1{font:600 clamp(21px,3.7vh,30px)/1.3 Quicksand,sans-serif;color:var(--ink)}
-.card:not(.intro) .hint,.card:not(.intro) .hint.spk{font:500 clamp(14px,2.2vh,17px) Quicksand;color:var(--mut2)}
-.card:not(.intro) .passage{font:500 15px/1.6 Quicksand;border-left:3px solid var(--gold);background:#faf6ec;color:var(--ink)}
-.card:not(.intro) .opts{justify-items:center;gap:clamp(10px,1.9vh,16px)}
-.card:not(.intro) .opt{width:min(300px,100%);padding:clamp(9px,1.5vh,12px) 22px;border:1.5px solid rgba(36,33,28,.6);border-radius:999px;background:#fff;color:var(--ink);font:600 clamp(14px,2vh,16px) Quicksand;letter-spacing:.01em}
+.card:not(.intro) h1{font:600 4.6cqw/1.25 Quicksand,sans-serif;color:var(--ink)}
+.card:not(.intro) .hint,.card:not(.intro) .hint.spk{font:500 2.5cqw Quicksand;color:var(--mut2);min-height:1.2em}
+.card:not(.intro) .passage{font:500 2.5cqw/1.5 Quicksand;border-left:3px solid var(--gold);background:#faf6ec;color:var(--ink);padding:1.6cqw 2.4cqw;max-width:100%}
+.card:not(.intro) .pic{max-height:20cqw;width:auto;max-width:100%;border-radius:2cqw}
+.card:not(.intro) .qgrid{display:flex;flex-direction:column;align-items:center;gap:2cqw;width:100%}
+.card:not(.intro) .opts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:1.8cqw 2.4cqw;justify-items:stretch}
+.card:not(.intro) .opt{width:100%;padding:1.5cqw 2.4cqw;border:1.5px solid rgba(36,33,28,.6);border-radius:999px;background:#fff;color:var(--ink);font:600 2.5cqw Quicksand;letter-spacing:.01em}
 @media (hover:hover){.card:not(.intro) .opt:hover{border-color:var(--gold);background:#fffaf0}}
-.card:not(.intro) .opt.idk{width:auto;min-width:150px;padding:7px 20px;font-size:13px;font-weight:600;color:var(--mut2);border:1.5px solid rgba(36,33,28,.35);background:transparent;display:flex;align-items:center;justify-content:center;gap:8px}
-.opt .mslash{width:18px;height:18px;flex:none}
+.card:not(.intro) .opt.idk{grid-column:1/-1;justify-self:center;width:auto;min-width:22cqw;padding:1.1cqw 3cqw;font-size:2.1cqw;color:var(--mut2);border:1.5px solid rgba(36,33,28,.35);background:transparent;display:flex;align-items:center;justify-content:center;gap:1cqw}
+.opt .mslash{width:2.4cqw;height:2.4cqw;flex:none}
 .card:not(.intro) .opt.good{border-color:var(--good);background:#e8f6ee;color:#17613a}
 .card:not(.intro) .opt.bad{border-color:var(--bad);background:#fdebe6;color:#8f2a15}
-/* listen slower inside a glass pane */
-.card:not(.intro) .snd{padding:12px 32px;border-radius:18px;font:700 clamp(14px,2.2vh,17px) Quicksand;color:var(--ink);border:1px solid rgba(217,162,44,.6);background:linear-gradient(135deg,rgba(217,162,44,.22),rgba(255,255,255,.7));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 18px rgba(120,90,20,.15)}
-.card:not(.intro) .snd i{font-size:13px;color:#b9821a;margin-right:4px}
-/* mic: exactly like the intro (pale disc, thin gold ring) */
-.card:not(.intro) .avatar{display:flex;align-items:center;justify-content:center;width:clamp(84px,13vh,108px);height:clamp(84px,13vh,108px);margin:2px 0;border-radius:50%;border:3px solid #f0c04a;background:#fcecc4;box-shadow:none}
+.card:not(.intro) .snd{padding:1.7cqw 6cqw;border-radius:2.4cqw;font:700 2.7cqw Quicksand;color:var(--ink);border:1px solid rgba(217,162,44,.6);background:linear-gradient(135deg,rgba(217,162,44,.22),rgba(255,255,255,.7));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 18px rgba(120,90,20,.15)}
+.card:not(.intro) .snd i{font-size:2cqw;color:#b9821a;margin-right:.6cqw}
+.card:not(.intro) .avatar{display:flex;align-items:center;justify-content:center;width:15cqw;height:15cqw;margin:0;border-radius:50%;border:3px solid #f0c04a;background:#fcecc4;box-shadow:none}
 .card:not(.intro) .avatar .oimg{width:auto;height:62%;filter:none!important}
-/* teacher on the office photo */
 #teacher{background:linear-gradient(rgba(4,10,14,.6),rgba(4,10,14,.7)),#14201c var(--office-img,none) center/cover no-repeat}
 .btn{font-family:Quicksand,sans-serif;font-weight:700;background:linear-gradient(180deg,#f1c565,#d9962c);color:#2a1a08;border:0}
 .fill{background:linear-gradient(90deg,#e0a13a,#f3c75a)}
-/* bigger, more legible */
-.card:not(.intro){width:min(760px,100%);max-height:calc(100dvh - 76px);padding:clamp(22px,4.6vh,52px) clamp(24px,5vw,64px)}
-.card:not(.intro) .body{gap:clamp(14px,3.2vh,34px)}
-.card:not(.intro) .kick{font-size:clamp(13px,2vh,16px)}
-.card:not(.intro) h1{font-size:clamp(24px,4.9vh,42px)}
-.card:not(.intro) .hint,.card:not(.intro) .hint.spk{font-size:clamp(16px,2.7vh,22px);color:#58524a}
-.card:not(.intro) .passage{font-size:clamp(16px,2.6vh,20px)}
-.card:not(.intro) .opt{width:min(420px,100%);padding:clamp(10px,1.9vh,16px) 26px;font-size:clamp(16px,2.6vh,21px)}
-.card:not(.intro) .opt.idk{min-width:190px;padding:clamp(8px,1.4vh,11px) 24px;font-size:clamp(14px,2.1vh,17px)}
-.opt .mslash{width:22px;height:22px}
-.card:not(.intro) .snd{padding:clamp(13px,2.2vh,18px) 42px;font-size:clamp(17px,2.8vh,22px);border-radius:20px}
-.card:not(.intro) .avatar{width:clamp(96px,16vh,140px);height:clamp(96px,16vh,140px)}
-.top{width:min(760px,100%)}
-@media (max-width:760px){.card:not(.intro){padding:20px 20px}.card:not(.intro) .opt{width:min(360px,100%)}}
-@media (max-height:780px){
- .card:not(.intro){padding:16px 28px;max-height:calc(100dvh - 64px)}
- .card:not(.intro) .body{gap:10px}
- .card:not(.intro) .kick{margin-bottom:4px}
- .card:not(.intro) h1{font-size:clamp(20px,3.6vh,26px)}
- .card:not(.intro) .avatar{width:74px;height:74px}
- .card:not(.intro) .opts{gap:8px}
- .card:not(.intro) .opt{padding:8px 22px;font-size:16px}
- .card:not(.intro) .opt.idk{padding:6px 20px;font-size:14px}
- .card:not(.intro) .snd{padding:10px 34px;font-size:16px}
- .card:not(.intro) .hint,.card:not(.intro) .hint.spk{font-size:15px}
- .top{margin-bottom:0}
+/* phones: the same frame, taller, one column of answers, larger relative type */
+@media (max-aspect-ratio:1/1),(max-width:760px){
+ :root{--cw:min(94vw,calc((100dvh - 96px)*.645))}
+ .card:not(.intro){aspect-ratio:1/1.55;padding:7cqw 6cqw}
+ .card:not(.intro) .kick{font-size:3.4cqw}
+ .card:not(.intro) h1{font-size:6.8cqw}
+ .card:not(.intro) .hint,.card:not(.intro) .hint.spk{font-size:4.2cqw}
+ .card:not(.intro) .passage{font-size:4.2cqw}
+ .card:not(.intro) .pic{max-height:30cqw}
+ .card:not(.intro) .avatar{width:23cqw;height:23cqw}
+ .card:not(.intro) .snd{font-size:4.8cqw;padding:2.8cqw 9cqw;border-radius:4.4cqw}
+ .card:not(.intro) .snd i{font-size:3.6cqw}
+ .card:not(.intro) .opts{grid-template-columns:1fr;gap:2.8cqw}
+ .card:not(.intro) .opt{font-size:4.6cqw;padding:2.6cqw 4cqw}
+ .card:not(.intro) .opt.idk{font-size:3.8cqw;padding:2cqw 6cqw;min-width:36cqw}
+ .opt .mslash{width:4.4cqw;height:4.4cqw}
 }
-@media (max-height:680px){
- .card:not(.intro){padding:12px 24px}
- .card:not(.intro) .body{gap:7px}
- .card:not(.intro) h1{font-size:19px}
- .card:not(.intro) .avatar{width:60px;height:60px}
- .card:not(.intro) .opts{gap:6px}
- .card:not(.intro) .opt{padding:6px 20px;font-size:15px}
- .card:not(.intro) .snd{padding:8px 28px;font-size:15px}
- .card:not(.intro) .hint,.card:not(.intro) .hint.spk{font-size:13px}
- .card:not(.intro) .kick{font-size:11px;margin-bottom:0}
+/* larger type inside the same frame */
+.card:not(.intro) .kick{font-size:2.3cqw}
+.card:not(.intro) h1{font-size:5.8cqw}
+.card:not(.intro) .hint,.card:not(.intro) .hint.spk{font-size:3.1cqw}
+.card:not(.intro) .passage{font-size:3.1cqw}
+.card:not(.intro) .pic{max-height:24cqw}
+.card:not(.intro) .avatar{width:18cqw;height:18cqw}
+.card:not(.intro) .snd{font-size:3.3cqw;padding:2cqw 7cqw}
+.card:not(.intro) .snd i{font-size:2.6cqw}
+.card:not(.intro) .opt{font-size:3.2cqw;padding:1.9cqw 2.6cqw}
+.card:not(.intro) .opt.idk{font-size:2.7cqw;padding:1.4cqw 3.4cqw;min-width:26cqw}
+.opt .mslash{width:3cqw;height:3cqw}
+@media (max-aspect-ratio:1/1),(max-width:760px){
+ .card:not(.intro) .kick{font-size:3.8cqw}
+ .card:not(.intro) h1{font-size:7.6cqw}
+ .card:not(.intro) .hint,.card:not(.intro) .hint.spk{font-size:4.6cqw}
+ .card:not(.intro) .passage{font-size:4.6cqw}
+ .card:not(.intro) .avatar{width:25cqw;height:25cqw}
+ .card:not(.intro) .snd{font-size:5.2cqw;padding:3cqw 10cqw}
+ .card:not(.intro) .snd i{font-size:4cqw}
+ .card:not(.intro) .opt{font-size:5cqw;padding:2.8cqw 4cqw}
+ .card:not(.intro) .opt.idk{font-size:4.2cqw;padding:2.2cqw 7cqw;min-width:38cqw}
+ .opt .mslash{width:4.8cqw;height:4.8cqw}
 }
-/* tighter caps so tall questions never overflow */
-@media (min-height:781px){
- .card:not(.intro) .body{gap:clamp(12px,2.4vh,24px)}
- .card:not(.intro) h1{font-size:clamp(24px,3.8vh,36px)}
- .card:not(.intro) .avatar{width:clamp(90px,12vh,118px);height:clamp(90px,12vh,118px)}
- .card:not(.intro) .opt{padding:clamp(10px,1.6vh,14px) 26px;font-size:clamp(16px,2.3vh,20px)}
- .card:not(.intro) .opts{gap:clamp(9px,1.5vh,14px)}
- .card:not(.intro) .snd{padding:clamp(12px,1.9vh,16px) 38px;font-size:clamp(17px,2.4vh,20px)}
-}
-@media (max-width:760px) and (min-height:781px){
- .card:not(.intro){padding:20px 20px}
- .card:not(.intro) h1{font-size:25px}
- .card:not(.intro) .body{gap:13px}
- .card:not(.intro) .avatar{width:84px;height:84px}
- .card:not(.intro) .opt{padding:10px 22px;font-size:17px}
-}
+:root{--cw:min(940px,94vw,calc((100dvh - 100px)*1.25))}
+.card:not(.intro){aspect-ratio:10/8}
+@media (max-aspect-ratio:1/1),(max-width:760px){:root{--cw:min(94vw,calc((100dvh - 96px)*.645))}.card:not(.intro){aspect-ratio:1/1.55}}
