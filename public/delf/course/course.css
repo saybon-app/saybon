@@ -63,6 +63,42 @@ body{font-family:"Manrope",-apple-system,sans-serif;background:linear-gradient(1
 @media (prefers-reduced-motion:reduce){.cs-bounce{animation:none}}
 .cs-vid{width:100%;max-height:200px;border-radius:14px;object-fit:cover;}
 .cs-subs{min-height:3.4em;margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.38);font-size:.98rem;line-height:1.5;color:#fff;display:flex;align-items:center;justify-content:center;}
-.cs-sub-line.dim{opacity:.6;}.cs-sub-line i{color:#e8c98a;font-style:italic;}
+.cs-sub-line.dim{opacity:.6;}.cs-sub-line i{color:#f6b4ac;font-style:normal;}
 .cs-ctl{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
 .cs-chip{font-family:inherit;font-size:.74rem;font-weight:700;color:#e8c98a;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,106,.35);border-radius:99px;padding:7px 13px;cursor:pointer;}
+
+/* ===== Frosted look (matches DELF entry, placement and mocks) ===== */
+:root{--cs-berry:#f6b4ac;--cs-gray:#c6c6cb;--cs-line:rgba(255,255,255,.26)}
+body{background:transparent;font-family:"Manrope",-apple-system,sans-serif}
+.cs-corner{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.cs-wrap{max-width:640px}
+.cs-eyebrow{font:600 .74rem "Quicksand",sans-serif;letter-spacing:.3em;color:var(--cs-berry)}
+.cs-title{font:700 clamp(2rem,6vw,2.8rem)/1.1 "Cormorant Garamond",Georgia,serif;font-style:normal;margin-bottom:10px}
+.cs-sub{font:400 .98rem/1.65 "Quicksand","Manrope",sans-serif;color:var(--cs-gray)}
+.cs-card{background:rgba(26,28,34,.50);border:1px solid var(--cs-line);border-radius:24px;padding:22px 20px;box-shadow:0 20px 44px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.18)}
+.cs-h{font:700 1.4rem "Cormorant Garamond",Georgia,serif;font-style:normal;color:#fff}
+.cs-p,.cs-ul li{color:#fff}.cs-ul li:before{background:var(--cs-berry)}
+.cs-note,.cs-skf,.cs-pst,.cs-voc span,.cs-msg{color:var(--cs-gray);font-family:"Quicksand",sans-serif}
+.cs-tip{background:rgba(246,180,172,.10);border:1px solid rgba(246,180,172,.4);color:#fff}.cs-tip b{color:var(--cs-berry)}
+.cs-btn{background:#fff;color:#1d1d20;border-radius:999px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:filter .2s ease}
+.cs-btn:hover:not(:disabled){filter:brightness(.94)}
+.cs-btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45);box-shadow:none}
+.cs-btn.ghost:hover:not(:disabled){background:rgba(255,255,255,.12);filter:none}
+.cs-prog i{background:rgba(255,255,255,.18)}.cs-prog i.on{background:var(--cs-berry)}
+.cs-play{background:rgba(255,255,255,.07);border:1px solid var(--cs-line)}
+.cs-pb{background:#fff;color:#1d1d20}.cs-wave i{background:var(--cs-berry)}
+.cs-opt{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.2);border-radius:14px;transition:background-color .2s ease,border-color .2s ease}
+.cs-opt:hover{border-color:rgba(255,255,255,.5)}
+.cs-opt.sel{border-color:var(--cs-berry);background:rgba(246,180,172,.14)}
+.cs-opt.ok{border-color:#8fdcb4;background:rgba(143,220,180,.15)}.cs-opt.bad{border-color:#f3a1a1;background:rgba(243,161,161,.14)}
+.cs-fill{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.24);border-radius:14px}
+.cs-ex{border-left-color:var(--cs-berry);color:var(--cs-gray)}.cs-score{color:var(--cs-berry)}.cs-tr b{color:var(--cs-berry)}
+/* journey */
+.cs-cont{background:rgba(26,28,34,.62);border:1px solid rgba(246,180,172,.6)}
+.cs-skn{font:700 1.15rem "Cormorant Garamond",Georgia,serif}
+.cs-t{border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:var(--cs-gray);border-radius:14px;transition:background-color .2s ease,border-color .2s ease}
+.cs-t.open{border-color:var(--cs-berry);background:rgba(246,180,172,.16);color:#fff;box-shadow:none}
+.cs-t.done{border-color:rgba(143,220,180,.6);background:rgba(143,220,180,.14);color:#8fdcb4}
+.cs-rem{background:rgba(246,180,172,.10);border:1px solid rgba(246,180,172,.4);color:#fff}
+.cs-toast{background:rgba(26,28,34,.92);border:1px solid var(--cs-line);color:#fff}
+.cs-teach{background:rgba(26,28,34,.5);border:1px solid var(--cs-line)}

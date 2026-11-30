@@ -70,7 +70,7 @@ function next() { clearInterval(S.timer); stopAudio(); S.sec++; window.__mkBusy 
 function qHtml(q, ex) {
   const k = q.id; let h = '<div class="mk-q">' + esc(q.q) + "</div>";
   if (q.type === "fill") return h + '<input class="mk-fill" data-q="' + k + '" value="' + esc(S.answers[k] || "") + '" autocomplete="off" placeholder="Votre réponse">';
-  q.opts.forEach((o, i) => { const sel = S.answers[k] === i; const lab = typeof o === "object" ? '<span class="em">' + esc(o.e) + "</span><span>" + esc(o.t) + "</span>" : "<span>" + esc(o) + "</span>"; h += '<div class="mk-opt ' + (sel ? "sel" : "") + '" data-q="' + k + '" data-i="' + i + '">' + lab + "</div>"; });
+  q.opts.forEach((o, i) => { const sel = S.answers[k] === i; const lab = typeof o === "object" ? '<span class="em">' + esc(o.e) + "</span><span>" + esc(o.t) + "</span>" : "<span>" + esc(o) + "</span>"; h += '<div class="mk-opt ' + (sel ? "sel" : "") + '" data-q="' + k + '" data-i="' + i + '"><span class="mk-letter">' + "ABCDEFGH"[i] + "</span>" + lab + "</div>"; });
   return h;
 }
 function docHtml(d) { return '<div class="mk-doc"><div class="dh">' + esc(d.title) + "</div>" + esc(d.body) + "</div>"; }
@@ -311,7 +311,7 @@ function results(saved) {
     d.innerHTML = h;
   };
   const meters = g => (g.criteria || []).map(c => '<p class="mk-small">' + esc(c.l) + " — " + g.scores[c.k] + " / " + c.max + '</p><div class="mk-meter"><i style="width:' + Math.round(g.scores[c.k] / c.max * 100) + '%"></i></div>').join("");
-  const fb = g => (g.strengths ? "<p><b>Strengths.</b> " + esc(g.strengths) + "</p>" : "") + (g.improvements ? "<p><b>To improve.</b> " + esc(g.improvements) + "</p>" : "") + (g.correction ? "<p class='mk-small'>Correction: <i>" + esc(g.correction) + "</i></p>" : "");
+  const fb = g => (g.strengths ? "<p><b>Strengths.</b> " + esc(g.strengths) + "</p>" : "") + (g.improvements ? "<p><b>To improve.</b> " + esc(g.improvements) + "</p>" : "") + (g.correction ? "<p class='mk-small'>Correction: " + esc(g.correction) + "</p>" : "");
   root.querySelectorAll(".tabs button").forEach(b => b.onclick = () => tab(b.dataset.tab)); tab(ONLY === "pe" ? "wr" : ONLY === "po" ? "sp" : (m.scheme === "c2" ? "wr" : "rv")); if (S.final.only) decorateOnly(saved); window.scrollTo(0, 0);
 }
 if ("speechSynthesis" in window) { try { speechSynthesis.getVoices(); } catch (e) { } }
