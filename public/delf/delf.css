@@ -331,17 +331,14 @@ section.df-hero{position:relative;height:100vh;height:100dvh;min-height:420px;ma
   background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.38);box-shadow:0 3cqw 7cqw rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15)}
 .df-brand{font:700 7.4cqw/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.1em;margin-right:-.1em;color:#f6b4ac}
 .df-card2 .df-title{margin:1.6cqw auto 0;padding-top:1.6cqw;max-width:62%;border-top:1px solid rgba(255,255,255,.5);font:600 2.1cqw/1.2 "Manrope",sans-serif;font-style:normal;letter-spacing:.34em;margin-right:auto;text-transform:uppercase;color:#fff}
-.df-card2 .df-subtitle{margin:2.6cqw auto 0;max-width:none;font:400 2.15cqw/1.4 "Quicksand","Nunito",sans-serif;font-style:normal;letter-spacing:.09em;color:#d8b563}
+.df-card2 .df-subtitle{margin:2.6cqw auto 0;max-width:none;font:400 2.15cqw/1.4 "Quicksand","Nunito",sans-serif;font-style:normal;letter-spacing:.09em;color:#c6c6cb}
 .df-facts{list-style:none;margin:2.8cqw 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw}
 .df-facts li{display:flex;flex-direction:column;align-items:center;gap:.5cqw;padding:2cqw 1cqw 1.8cqw;border-radius:1.8cqw;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
 .df-facts svg{width:3.4cqw;height:3.4cqw;color:#fff;margin-bottom:.3cqw}
 .df-facts b{font:700 4.8cqw/1 "Cormorant Garamond",Georgia,serif;color:#fff}
 .df-facts span{font:600 1.4cqw/1.3 "Manrope",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82)}
-.df-info-btn{display:flex;flex-direction:column;align-items:center;gap:1.2cqw;margin:3.6cqw auto 0;padding:.8cqw 2cqw;border:0;border-radius:0;background:none !important;box-shadow:none;width:auto;height:auto;cursor:pointer;color:#c6c6cb;font:500 2.3cqw/1 "Quicksand","Nunito",sans-serif;letter-spacing:.1em;position:static;transform:none;animation:none;transition:filter .25s ease}
-.df-info-btn span{padding-bottom:.7cqw;background:linear-gradient(currentColor,currentColor) left bottom/0 1px no-repeat;transition:background-size .35s ease}
-.df-info-btn svg{width:3.4cqw;height:3.4cqw;flex:0 0 auto}
-.df-info-btn:hover{filter:brightness(1.12)}
-.df-info-btn:hover span,.df-info-btn:focus-visible span{background-size:100% 1px}
+.df-info-btn{display:flex;align-items:center;justify-content:center;margin:3.6cqw auto 0;padding:1.5cqw 4.4cqw;border:1.5px solid #c6c6cb;border-radius:999px;background:transparent !important;box-shadow:none;width:auto;height:auto;cursor:pointer;color:#c6c6cb;font:500 2.2cqw/1 "Quicksand","Nunito",sans-serif;letter-spacing:.08em;position:static;transform:none;animation:none;transition:background-color .3s ease,border-color .3s ease,color .3s ease}
+.df-info-btn:hover,.df-info-btn:focus-visible{background:rgba(255,255,255,.12) !important;border-color:#fff;color:#fff;outline:none}
 .df-stage .df-corner-icon{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:14px;width:42px;height:42px;box-shadow:0 6px 18px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 @media (max-aspect-ratio:1/1){
   .df-bg-d{display:none}.df-bg-m{display:block}.df-bg{animation-duration:90s}
@@ -354,7 +351,6 @@ section.df-hero{position:relative;height:100vh;height:100dvh;min-height:420px;ma
   .df-facts svg{width:7cqw;height:7cqw}
   .df-facts b{font-size:10cqw}
   .df-facts span{font-size:2.7cqw}
-  .df-info-btn{margin-top:7cqw;gap:2.4cqw;font-size:4.4cqw}
-  .df-info-btn svg{width:8cqw;height:8cqw}
+  .df-info-btn{margin-top:7cqw;padding:3.4cqw 9cqw;font-size:4.4cqw}
 }
 @media (prefers-reduced-motion:reduce){.df-pill{transition:none}.df-bg{animation:none}}

@@ -7,7 +7,7 @@
     content.classList.toggle("df-open", isOpen);
     heroBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
     heroBtn.classList.toggle("is-open", isOpen);
-    if(label) label.textContent = isOpen ? "Close" : "Discover how it works";
+    if(label) label.textContent = isOpen ? "Close" : "Learn more and register";
     if(isOpen){
       setTimeout(function(){ content.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
     }else{
