@@ -231,66 +231,87 @@ body{
 .df-dashboard-btn:hover{background:rgba(255,255,255,.1);}
 
 
-/* ===== The explainer opens as one single document (paper), not separate cards ===== */
-.df-content{max-width:760px;padding:0 14px}
-.df-content.df-open{max-height:14000px;padding:34px 14px 80px}
+/* ===== The explainer opens as one single, editorial document ===== */
+.df-content{max-width:920px;padding:0 14px;counter-reset:dfsec;
+  --paper:#fbf5e6;--ink:#241c12;--ink2:#52452f;--gold:#a8741c;--gold2:#c99a3a;--rule:rgba(120,88,36,.3)}
+.df-content.df-open{max-height:16000px;padding:34px 14px 80px;filter:drop-shadow(0 26px 40px rgba(0,0,0,.55))}
 .df-content .df-seam{display:none}
-.df-content::before{content:none}
-.df-content.df-open{
-  position:relative;
-}
-.df-content .df-doc-sheet{display:none}
-.df-content{
-  --paper:#fbf6e9;--ink:#2e261b;--ink2:#5a4d3b;--gold:#a8741c;--rule:rgba(120,88,36,.28);
-}
-.df-content.df-open > .df-card,
-.df-content.df-open > .df-cta-btn{position:relative}
-/* the sheet: first card gets the top of the paper, last section the bottom */
 .df-content .df-card{
+  position:relative;counter-increment:dfsec;
   background:var(--paper);
-  backdrop-filter:none;-webkit-backdrop-filter:none;
-  border:0;border-radius:0;margin:0;
-  padding:30px clamp(22px,5vw,52px) 26px;
-  box-shadow:none;
-  background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 120px),repeating-linear-gradient(0deg,rgba(120,88,36,.025) 0 1px,transparent 1px 3px);
-  border-top:1px solid var(--rule);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 140px),repeating-linear-gradient(0deg,rgba(120,88,36,.022) 0 1px,transparent 1px 3px);
+  backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:0;margin:0;box-shadow:none;
+  padding:42px clamp(24px,6vw,76px) 38px;border-top:1px solid var(--rule);
 }
-.df-content .df-card:first-of-type{
-  border-top:0;border-radius:6px 6px 0 0;padding-top:104px;
-  box-shadow:0 3px 0 #d9b56a inset;
-}
+/* masthead */
+.df-content .df-card:first-of-type{border-top:0;border-radius:8px 8px 0 0;padding-top:118px;box-shadow:inset 0 5px 0 #d4a53f}
 .df-content .df-card:first-of-type::before{
-  content:"SayBon · DELF Preparation Guide";display:block;text-align:center;
-  font:700 .68rem "Manrope",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
-  margin-bottom:22px;padding-bottom:14px;border-bottom:2px double var(--rule);
+  content:"The SayBon Guide to the DELF";display:block;text-align:center;
+  font:italic 700 clamp(1.7rem,4.2vw,2.6rem)/1.1 "Cormorant Garamond",serif;color:var(--ink);letter-spacing:.01em;
+  margin-bottom:30px;padding-bottom:22px;border-bottom:3px double var(--rule);
 }
-.df-content .df-card:last-of-type{border-radius:0 0 6px 6px;padding-bottom:30px}
+
+/* section numbering */
 .df-content .df-card h2{
   font-family:"Cormorant Garamond",serif;font-style:normal;font-weight:700;
-  font-size:1.65rem;color:var(--ink);margin-bottom:14px;letter-spacing:.005em;
+  font-size:clamp(1.85rem,3.6vw,2.5rem);line-height:1.1;color:var(--ink);margin:0 0 20px;letter-spacing:-.005em;
+  position:relative;padding-top:22px;
 }
-.df-content .df-card p{color:var(--ink2);font-size:.97rem;line-height:1.8}
-.df-content .df-card p strong{color:#7a4f0e}
-.df-content .df-track{border-top:1px solid var(--rule)}
-.df-content .df-track:first-of-type{border-top:0}
-.df-content .df-track h3,.df-content .df-skill h3,.df-content .df-flow-step h3{color:var(--ink)}
-.df-content .df-track h3 span{color:#8a7a62}
-.df-content .df-track p,.df-content .df-skill p,.df-content .df-flow-step p,.df-content .df-pricing-note{color:var(--ink2)}
-.df-content .df-skill-icon{background:rgba(168,116,28,.1);border-color:rgba(168,116,28,.45);color:var(--gold)}
-.df-content .df-flow-num{background:linear-gradient(180deg,#d9b56a,#b98a2e);color:#fff;box-shadow:none}
-.df-content .df-pricing-table{border:1px solid var(--rule);border-radius:4px;background:rgba(255,255,255,.5)}
-.df-content .df-pricing-row{border-bottom:1px solid rgba(120,88,36,.16)}
-.df-content .df-pricing-row span:first-child{color:var(--ink)}
-.df-content .df-pricing-row span:last-child{color:#7a4f0e}
-.df-content .df-pricing-head{background:rgba(168,116,28,.12)}
-.df-content .df-pricing-head span{color:#7a4f0e!important}
-.df-content .df-why-list li{color:var(--ink2)}
+.df-content .df-card h2::before{
+  content:"§ " counter(dfsec,decimal-leading-zero);position:absolute;top:0;left:0;
+  font:800 .68rem "Manrope",sans-serif;letter-spacing:.26em;color:var(--gold);
+}
+.df-content .df-card h2::after{content:"";display:block;width:54px;height:3px;background:var(--gold2);margin-top:14px;border-radius:2px}
+.df-content .df-card p{color:var(--ink2);font-size:1.02rem;line-height:1.85;max-width:62ch}
+.df-content .df-card p strong{color:#7a4f0e;font-weight:800}
+/* drop cap on the opening paragraph */
+.df-content .df-card:first-of-type p:first-of-type::first-letter{
+  float:left;font:700 4.4rem/.82 "Cormorant Garamond",serif;color:var(--gold);padding:8px 12px 0 0;
+}
+.df-content .df-card:first-of-type p:first-of-type{font-size:1.14rem;color:var(--ink)}
+/* skills: one row of four with gold medallions */
+.df-content .df-skills-grid{grid-template-columns:repeat(4,1fr);gap:26px;margin-top:10px}
+.df-content .df-skill{text-align:left;padding-top:18px;border-top:2px solid var(--gold2)}
+.df-content .df-skill-icon{margin:0 0 12px;background:#fff;border:1.5px solid var(--gold2);color:var(--gold);box-shadow:0 4px 12px rgba(120,88,36,.18)}
+.df-content .df-skill h3{font:700 1.35rem "Cormorant Garamond",serif;color:var(--ink);margin-bottom:6px}
+.df-content .df-skill p{color:var(--ink2);font-size:.88rem;line-height:1.6;max-width:none}
+/* tracks: three columns */
+.df-content .df-card:has(.df-track){display:grid;grid-template-columns:repeat(3,1fr);column-gap:30px}
+.df-content .df-card:has(.df-track) > h2,.df-content .df-card:has(.df-track) > p{grid-column:1/-1}
+.df-content .df-track{border:0;border-top:2px solid var(--gold2);padding:16px 0 0;margin-top:14px;background:none}
+.df-content .df-track:first-of-type{border-top:2px solid var(--gold2);padding-top:16px}
+.df-content .df-track h3{font:700 1.45rem/1.15 "Cormorant Garamond",serif;color:var(--ink);margin-bottom:6px}
+.df-content .df-track h3 span{display:block;font:600 .72rem "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-style:normal;margin-top:4px}
+.df-content .df-track p{color:var(--ink2);font-size:.9rem;line-height:1.65}
+/* steps: big outlined numerals, two columns */
+.df-content .df-flow-steps{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}
+.df-content .df-flow-step{display:block;position:relative;padding-left:70px}
+.df-content .df-flow-num{position:absolute;left:0;top:-6px;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;
+  font:700 3.4rem/1 "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1.4px var(--gold2)}
+.df-content .df-flow-step h3{font:700 1.3rem "Cormorant Garamond",serif;color:var(--ink);margin-bottom:4px}
+.df-content .df-flow-step p{color:var(--ink2);font-size:.9rem;line-height:1.65}
+/* pricing: a ledger */
+.df-content .df-pricing-note{color:var(--ink2);font-size:.95rem}
+.df-content .df-pricing-table{border:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);border-radius:0;background:none;max-width:560px}
+.df-content .df-pricing-row{padding:12px 4px;border-bottom:1px dotted rgba(80,60,30,.4);align-items:baseline}
+.df-content .df-pricing-row:last-child{border-bottom:0}
+.df-content .df-pricing-row span:first-child{font:600 1.05rem "Cormorant Garamond",serif;color:var(--ink)}
+.df-content .df-pricing-row span:last-child{font:700 1.5rem "Cormorant Garamond",serif;color:#7a4f0e}
+.df-content .df-pricing-head{background:none;padding-bottom:8px}
+.df-content .df-pricing-head span,.df-content .df-pricing-head span:first-child,.df-content .df-pricing-head span:last-child{font:800 .66rem "Manrope",sans-serif!important;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)!important}
+/* why list: two columns with check marks */
+.df-content .df-why-list{display:grid;grid-template-columns:1fr 1fr;gap:16px 34px}
+.df-content .df-why-list li{color:var(--ink2);font-size:.95rem;line-height:1.6;padding-left:30px}
+.df-content .df-why-list li::before{content:"\2713";font-weight:800;color:var(--gold);font-size:1.05rem;top:-1px}
 .df-content .df-why-list li strong{color:var(--ink)}
-.df-content .df-why-list li::before{color:var(--gold)}
-.df-content .df-cta-btn{
-  margin-top:0;border-radius:0 0 6px 6px;background:linear-gradient(180deg,#2a2013,#1b140a);color:#f3dca0;
-  box-shadow:0 22px 40px rgba(0,0,0,.45);padding:20px;
+/* closing */
+.df-content .df-card:last-of-type{border-radius:0}
+.df-content .df-cta-btn{margin:0;border-radius:0 0 8px 8px;background:linear-gradient(180deg,#2a2013,#17110a);color:#f3dca0;box-shadow:none;padding:24px;font:700 1.35rem "Cormorant Garamond",serif;letter-spacing:.04em}
+@media (max-width:760px){
+  .df-content .df-skills-grid{grid-template-columns:1fr 1fr}
+  .df-content .df-card:has(.df-track){grid-template-columns:1fr}
+  .df-content .df-flow-steps{grid-template-columns:1fr}
+  .df-content .df-why-list{grid-template-columns:1fr}
+  .df-content .df-card{padding:34px 22px 30px}
+  .df-content .df-card:first-of-type{padding-top:100px}
 }
-.df-content .df-card:last-of-type{box-shadow:none}
-.df-content.df-open{filter:drop-shadow(0 22px 34px rgba(0,0,0,.5))}
-@media (max-width:480px){.df-content .df-card{padding:26px 20px 22px}.df-content .df-card:first-of-type{padding-top:92px}}
