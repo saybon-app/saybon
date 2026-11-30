@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/start-v3.css?v=9" />
+<link rel="stylesheet" href="/css/start-v3.css?v=11" />
 <link rel="preload" as="image" href="/assets/placement-v3/s-bg-d.webp">
 <script type="module" src="/js/usage-track.js"></script>
 </head>
@@ -31,11 +31,15 @@ var dest = { findLevel: "/placement/", startScratch: "/auth/login.html" };
 paths.forEach(function(card){
   card.addEventListener("click", function(){
     if(busy) return; busy = true;
-    card.classList.add("picked");
+    var g=document.querySelector(".sv-paths").getBoundingClientRect(), r=card.getBoundingClientRect();
+    var dx=(g.left+g.width/2)-(r.left+r.width/2), dy=g.top-r.top;
+    card.style.setProperty("--dx",dx+"px"); card.style.setProperty("--dy",dy+"px");
     paths.forEach(function(o){ if(o !== card) o.classList.add("away"); });
-    document.getElementById("shell").classList.add("leaving");
+    card.classList.add("picked");
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ card.style.transform="translate("+dx+"px,"+dy+"px)"; }); });
+    setTimeout(function(){ card.classList.add("pulse"); }, 1150);
     try { if(card.id === "startScratch"){ localStorage.setItem("saybon_start_scratch","1"); } else { localStorage.removeItem("saybon_start_scratch"); } } catch(e){}
-    setTimeout(function(){ window.location.href = dest[card.id]; }, 900);
+    setTimeout(function(){ window.location.href = dest[card.id]; }, 3200);
   });
 });
 </script>
