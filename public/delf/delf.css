@@ -323,27 +323,36 @@ body{
 .df-content .df-card:first-of-type::before{font-style:normal}
 .df-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 section.df-hero{position:relative;height:100vh;height:100dvh;min-height:420px;margin:0 !important;padding:0 !important;overflow:hidden;background:#16315f !important;background-color:#16315f !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
-.df-bg{position:absolute;top:0;left:-4%;width:108%;height:100%;object-fit:cover;display:block;pointer-events:none;animation:dfBgPan 70s ease-in-out infinite alternate}
+.df-bg{position:absolute;top:0;left:-4%;width:108%;height:100%;object-fit:cover;display:block;pointer-events:none;filter:saturate(.45) brightness(.72);animation:dfBgPan 70s ease-in-out infinite alternate}
 .df-bg-m{display:none}
 @keyframes dfBgPan{from{transform:translateX(-3.4%)}to{transform:translateX(3.4%)}}
-.df-card2{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:min(71vw,128dvh);container-type:inline-size}
-.df-card2 img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
-.df-card2 .df-card-m,.df-ext{display:none}
-.df-pill{position:absolute;left:50%;transform:translateX(-50%);border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;white-space:nowrap;transition:transform .35s ease,filter .35s ease}
-.df-pill:hover{filter:brightness(1.12)}
-.df-pill:active{transform:translateX(-50%) scale(.98)}
-.df-info-btn{background-image:linear-gradient(180deg,#1b3d85,#0c2152) !important;width:56%;height:8.8%;top:82.6%;border-radius:999px;font-size:2.15cqw;letter-spacing:.01em;gap:1.8cqw;padding:0 3%;box-shadow:0 1.1cqw 2.4cqw rgba(8,22,60,.38),inset 0 1px 0 rgba(255,255,255,.16);animation:dfPulse 3.2s ease-in-out infinite}
-.df-info-btn:hover{animation-play-state:paused}
-.df-info-btn.is-open{animation:none}
-.df-info-btn .df-hand{width:2.5em;height:1.63em;color:#fff;flex:0 0 auto;animation:dfPoint 1.5s ease-in-out infinite}
-@keyframes dfPoint{0%,100%{transform:translateX(0)}50%{transform:translateX(-.55em)}}
-@keyframes dfPulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.025)}}
-.df-stage .df-corner-icon{background:rgba(255,255,255,.72);border:1px solid rgba(212,175,106,.7);color:#0e2252;border-radius:14px;width:42px;height:42px;box-shadow:0 6px 18px rgba(6,18,48,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.df-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,9,12,.52),rgba(14,9,12,.66))}
+.df-card2{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(72vw,118dvh);container-type:inline-size;box-sizing:border-box;padding:4.2cqw 4.6cqw 4.4cqw;border-radius:3.2cqw;text-align:center;color:#f4ebe0;
+  background:linear-gradient(160deg,rgba(46,26,32,.80),rgba(26,16,20,.86));border:1px solid rgba(255,240,230,.14);box-shadow:0 3cqw 7cqw rgba(0,0,0,.55),inset 0 1px 0 rgba(255,240,230,.10);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.df-brand{font:700 7.4cqw/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.1em;margin-right:-.1em;color:#f4ebe0}
+.df-card2 .df-title{margin:1.6cqw auto 0;padding-top:1.6cqw;max-width:62%;border-top:1px solid rgba(217,96,122,.7);font:600 2.1cqw/1.2 "Manrope",sans-serif;font-style:normal;letter-spacing:.34em;margin-right:auto;text-transform:uppercase;color:#e8a0ae}
+.df-card2 .df-subtitle{margin:2.2cqw auto 0;max-width:68%;font:500 2.7cqw/1.45 "Cormorant Garamond",Georgia,serif;font-style:normal;color:rgba(244,235,224,.86)}
+.df-facts{list-style:none;margin:2.8cqw 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw}
+.df-facts li{display:flex;flex-direction:column;align-items:center;gap:.5cqw;padding:2cqw 1cqw 1.8cqw;border-radius:1.8cqw;background:rgba(255,240,230,.06);border:1px solid rgba(255,240,230,.12)}
+.df-facts svg{width:3.4cqw;height:3.4cqw;color:#e8a0ae;margin-bottom:.3cqw}
+.df-facts b{font:700 4.8cqw/1 "Cormorant Garamond",Georgia,serif;color:#f4ebe0}
+.df-facts span{font:600 1.4cqw/1.3 "Manrope",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,235,224,.72)}
+.df-info-btn{display:flex;align-items:center;justify-content:center;gap:1.6cqw;margin:3cqw auto 0;padding:1.7cqw 4cqw;border:0;border-radius:999px;cursor:pointer;background:linear-gradient(180deg,#9c1f40,#741229) !important;color:#fff;font:700 2.5cqw "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;box-shadow:0 1.2cqw 2.6cqw rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.16);transition:filter .25s ease;position:static;transform:none;width:auto;height:auto;animation:none}
+.df-info-btn:hover{filter:brightness(1.12)}
+.df-info-btn:active{filter:brightness(.95)}
+.df-info-btn .df-arrow{width:1.3em;height:1.3em;flex:0 0 auto}
+.df-stage .df-corner-icon{background:rgba(24,15,18,.6);border:1px solid rgba(255,240,230,.2);color:#f4ebe0;border-radius:14px;width:42px;height:42px;box-shadow:0 6px 18px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 @media (max-aspect-ratio:1/1){
-  .df-bg-d,.df-card2 .df-card-d{display:none}.df-bg-m{display:block}.df-card2 .df-card-m{display:block}
-  .df-bg{animation-duration:90s}
-  .df-card2{width:min(94vw,58dvh);transform:translate(-50%,-50%)}
-  .df-ext{display:block;position:relative;margin:-1px 0 0 5.2%;width:88.6%;height:21cqw;border-radius:0 0 7cqw 7cqw;background:linear-gradient(90deg,#dcd6d8,#e8e3e1 50%,#d3d7e4);box-shadow:0 3cqw 6cqw rgba(8,22,60,.25)}
-  .df-info-btn{width:78%;height:11.5cqw;top:auto;bottom:4.2cqw;font-size:3.7cqw;gap:2.2cqw;left:50%}
+  .df-bg-d{display:none}.df-bg-m{display:block}.df-bg{animation-duration:90s}
+  .df-card2{width:min(92vw,56dvh);padding:7cqw 6cqw 7cqw;border-radius:6cqw}
+  .df-brand{font-size:14cqw}
+  .df-card2 .df-title{max-width:none;font-size:3.6cqw;margin-top:3.4cqw;padding-top:3cqw;letter-spacing:.26em;margin-right:0}
+  .df-card2 .df-subtitle{max-width:none;font-size:4.9cqw;margin-top:4.4cqw}
+  .df-facts{grid-template-columns:1fr 1fr;gap:3cqw;margin-top:5.5cqw}
+  .df-facts li{padding:4cqw 2cqw 3.6cqw;border-radius:4cqw;gap:1cqw}
+  .df-facts svg{width:7cqw;height:7cqw}
+  .df-facts b{font-size:10cqw}
+  .df-facts span{font-size:2.7cqw}
+  .df-info-btn{width:100%;margin-top:6cqw;padding:4cqw 3cqw;font-size:4.8cqw;gap:2.4cqw}
 }
-@media (prefers-reduced-motion:reduce){.df-pill{transition:none}.df-info-btn,.df-info-btn .df-hand{animation:none}}
+@media (prefers-reduced-motion:reduce){.df-pill{transition:none}.df-bg{animation:none}}
