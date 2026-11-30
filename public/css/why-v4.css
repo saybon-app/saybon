@@ -1,0 +1,31 @@
+/* Why do you want to learn French? — built from the supplied baked assets */
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body.wy{background:#0e3a2c;overflow:hidden;display:grid;place-items:center}
+body.wy::before{content:"";position:fixed;inset:0;z-index:0;background:url(/assets/placement-v3/w-bg-d.webp) center/cover no-repeat;transform-origin:center;animation:wyPan 38s ease-in-out infinite alternate}
+@keyframes wyPan{from{transform:scale(1.08) translateX(-1.2%)}to{transform:scale(1.08) translateX(1.2%)}}
+.wy-home{position:fixed;top:16px;left:16px;z-index:5;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(10px)}
+.wy-home svg{width:19px;height:19px}
+.wy-shell{--G:min(1400px,92vw,calc((100dvh - 56px) * 1.9));position:relative;z-index:1;width:var(--G);display:flex;flex-direction:column;align-items:center;gap:calc(var(--G) * .045);animation:wyIn .9s cubic-bezier(.2,.8,.2,1) both}
+.wy-shell.leaving{transition:opacity .7s;opacity:0}
+@keyframes wyIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.wy-title{display:block;width:84%}
+.wy-title img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.35))}
+.wy-grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--G) * .03) calc(var(--G) * .035)}
+.wc{display:block;border:0;padding:0;background:none;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.wc img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+@media (hover:hover){.wc:hover{transform:translateY(-5px) scale(1.02)}}
+.wc:active{transform:scale(.98)}
+.wc.picked{animation:wyPick .5s ease both}
+@keyframes wyPick{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1.04)}}
+.wc.away{opacity:0;transform:translateY(100px) rotate(4deg)}
+.wy-grid{opacity:0;transform:translateY(10px);transition:.7s .25s}
+.wy-shell.ready .wy-grid{opacity:1;transform:none}
+
+@media (max-aspect-ratio:1/1){
+  body.wy::before{background-image:url(/assets/placement-v3/w-bg-m.webp)}
+  .wy-shell{--G:min(94vw,520px,calc((100dvh - 64px) / 1.78));gap:calc(var(--G) * .06)}
+  .wy-title{width:92%}
+  .wy-grid{grid-template-columns:1fr;gap:calc(var(--G) * .05);width:100%}
+  .wy-home{top:12px;left:12px}
+}
