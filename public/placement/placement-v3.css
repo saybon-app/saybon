@@ -275,3 +275,9 @@ body:has(.card.intro) .ig-nav{display:grid}
 .ig-go{width:30%}
 .iskip{font-size:2.1cqw}
 @media (max-aspect-ratio:1/1){.ig{width:min(64vw,calc((100dvh - 170px)*.669))}.ig-go{width:50%}.iskip{font-size:3.9cqw}}
+
+/* teacher: new picture (its own gold ring, filled inside) */
+.t-stage{width:min(88vw,clamp(280px,64vh,560px));aspect-ratio:auto}
+.t-ring{display:none}
+.t-circ{width:100%;aspect-ratio:auto;border:0;border-radius:0;overflow:visible;background:none;box-shadow:none}
+.t-circ img{width:100%;margin:0;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}

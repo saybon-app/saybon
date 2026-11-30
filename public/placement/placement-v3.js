@@ -308,7 +308,7 @@ function answer(i,btn,force){
 async function teacher(){
   st.teacherShown++;
   var T=$("teacher"),act=$("tAct"),aud=$("tAud"),stage=$("tStage"),shown=false,timers=[];
-  stage.innerHTML='<div class="t-ring"></div><div class="t-ring r2"></div><div class="t-circ"><img alt="" src="/assets/placement-v3/teacher.webp"></div>';
+  stage.innerHTML='<div class="t-ring"></div><div class="t-ring r2"></div><div class="t-circ"><img alt="" src="/assets/placement-v3/teacher2.webp"></div>';
   act.classList.remove("on");T.classList.add("on");stage.classList.add("talk");
   function reveal(){if(shown)return;shown=true;timers.forEach(clearTimeout);stage.classList.remove("talk");act.classList.add("on")}
   var take=window.PT_TEACHER||"a";
