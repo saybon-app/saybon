@@ -1,0 +1,50 @@
+/* Login: supplied baked gateway scene; the buttons sit on its card */
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{overflow:hidden;background:#7a5a3a;font-family:Nunito,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:-4%;background:url(/assets/placement-v3/login-d.webp) center/cover no-repeat;filter:blur(16px) saturate(1.05)}
+@media (max-aspect-ratio:1/1){body::before{background-image:url(/assets/placement-v3/login-m.webp)}}
+/* the scene: covers a wide screen, fits a phone */
+.lg{position:absolute;left:50%;top:50%;width:max(100vw,calc(100dvh * 1.7766));aspect-ratio:1672/941;transform:translate(-50%,-50%);container-type:inline-size;animation:lgIn .9s cubic-bezier(.22,.61,.36,1) both}
+@keyframes lgIn{from{opacity:0}to{opacity:1}}
+.lg-bg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.lg picture{display:contents}
+/* desktop positions (scene 1672 x 941) */
+.lg-pill{position:absolute;left:42.1%;width:20.8%;height:7.55%;border-radius:999px;cursor:pointer;color:#0f3d2b;border:.2cqw solid #e0a82a;background:linear-gradient(180deg,#fffaf0,#f7e6c4);box-shadow:0 .5cqw 1cqw rgba(120,80,10,.22),inset 0 .12cqw 0 rgba(255,255,255,.9);display:grid;place-items:center;transition:transform .25s ease,opacity .35s ease,box-shadow .25s}
+.lg-pill svg{width:3.3cqw;height:3.3cqw}
+.lg-pill.g{top:48.35%;animation:lgUp .8s cubic-bezier(.22,.61,.36,1) .5s backwards}
+.lg-pill.m{top:58.1%;animation:lgUp .8s cubic-bezier(.22,.61,.36,1) .7s backwards}
+.lg-pill.m svg{width:2.7cqw;height:2.7cqw}
+@media (hover:hover){.lg-pill:hover{transform:translateY(-.3cqw);box-shadow:0 .8cqw 1.3cqw rgba(120,80,10,.28),inset 0 .12cqw 0 rgba(255,255,255,.9)}}
+.lg-pill:active{transform:scale(.985)}
+.lg-home{position:absolute;left:50.1%;top:74.2%;width:4.67%;aspect-ratio:1;border-radius:50%;border:.25cqw solid #e0a82a;background:radial-gradient(circle at 50% 30%,#1c5a40,#0c3626);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 .4cqw .9cqw rgba(0,0,0,.35);transition:transform .25s;animation:lgUp .8s cubic-bezier(.22,.61,.36,1) .9s backwards}
+.lg-home svg{width:52%;height:52%}
+@media (hover:hover){.lg-home:hover{transform:translateY(-.25cqw) scale(1.04)}}
+@keyframes lgUp{from{opacity:0;transform:translateY(1.2cqw)}to{opacity:1;transform:none}}
+/* email form replaces the two buttons */
+.email-divider{display:none!important}
+.lg-form{position:absolute;left:42.1%;top:45.8%;width:20.8%;display:flex!important;flex-direction:column;gap:.4cqw;opacity:0;pointer-events:none;transform:translateY(.8cqw);transition:opacity .35s ease,transform .35s ease}
+.lg.mail .lg-form{opacity:1;pointer-events:auto;transform:none}
+.lg.mail .lg-pill{opacity:0;pointer-events:none}
+.lg-form input{width:100%;height:2.6cqw;padding:0 1.4cqw;border-radius:999px;border:.18cqw solid #e0a82a;background:linear-gradient(180deg,#fffaf0,#f9ebcf);color:#14382a;font:700 1.1cqw Nunito,sans-serif;outline:0}
+.lg-form input::placeholder{color:#8a7a5a;font-weight:600}
+.lg-form input:focus{box-shadow:0 0 0 .22cqw rgba(224,168,42,.5)}
+.lg-go{height:2.6cqw;border:0;border-radius:999px;background:linear-gradient(180deg,#1c5a40,#0c3626);color:#fff;font:800 1.15cqw Nunito,sans-serif;cursor:pointer;box-shadow:0 .3cqw .7cqw rgba(0,0,0,.25)}
+.lg-err{min-height:1.2cqw;font:700 .9cqw/1.2 Nunito,sans-serif;color:#b3261e;text-align:center}
+.lg-tog{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.2cqw .6cqw;font:700 .95cqw Nunito,sans-serif;color:#6b5a38;text-align:center}
+.lg-tog button{background:none;border:0;padding:0;font:800 .95cqw Nunito,sans-serif;color:#0f3d2b;text-decoration:underline;cursor:pointer}
+.lg-tog .lg-other{color:#8a5a14;margin-left:.4cqw}
+/* phone / portrait: scene 1087 x 1447, fitted so the card is never cropped */
+@media (max-aspect-ratio:1/1){
+ .lg{width:min(calc(100dvh * .7512),145vw);aspect-ratio:1087/1447;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 2%,#000 98%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 2%,#000 98%,transparent 100%)}
+ .lg-pill{left:25.1%;width:49.9%;height:7.2%;border-width:.5cqw}
+ .lg-pill.g{top:61.2%}.lg-pill.m{top:70.5%}
+ .lg-pill svg{width:8.6cqw;height:8.6cqw}.lg-pill.m svg{width:7.6cqw;height:7.6cqw}
+ .lg-home{left:44.8%;top:85.7%;width:10.3%;border-width:.7cqw}
+ .lg-form{left:21%;width:58%;top:57.6%;gap:1.2cqw}
+ .lg-form input{height:6.4cqw;padding:0 3.6cqw;font-size:3cqw;border-width:.45cqw}
+ .lg-go{height:6.4cqw;font-size:3.2cqw}
+ .lg-err{min-height:2.4cqw;font-size:2.3cqw}
+ .lg-tog{font-size:2.5cqw;gap:.4cqw 1.2cqw}.lg-tog button{font-size:2.5cqw}.lg-tog .lg-other{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.lg,.lg-pill,.lg-home{animation:none}}
