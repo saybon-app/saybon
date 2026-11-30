@@ -127,3 +127,13 @@ body::before{content:"";position:fixed;inset:-6%;z-index:0;background:url(/asset
 @keyframes micBounceC{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.14)}}
 @media (max-height:700px){.avatar{width:72px;height:88px}}
 .avatar{margin:6px 0 12px}
+/* slow, always-on pulse; no ripples */
+.ig-mic::before,.ig-mic::after,#card .pc-teach.on::before,#card .pc-teach.on::after{display:none!important;animation:none!important}
+#card .ig-mic img{height:62%;animation:micSlowC 4.2s ease-in-out infinite!important}
+@keyframes micSlowC{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.1)}}
+.avatar{width:76px;height:92px}
+.avatar .oimg{animation:micSlow 4.2s ease-in-out infinite!important}
+@keyframes micSlow{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.ig-go{width:36%}
+@media (max-aspect-ratio:1/1){.ig-go{width:58%}}
+@media (max-height:700px){.avatar{width:64px;height:78px}}
