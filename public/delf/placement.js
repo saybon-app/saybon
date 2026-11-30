@@ -39,10 +39,10 @@ function buildAccentKeyboard(targetInput){
     key.style.padding = "6px 11px";
     key.style.borderRadius = "7px";
     key.style.cursor = "pointer";
-    key.style.background = "rgba(212,175,106,.12)";
-    key.style.color = "#d4af6a";
+    key.style.background = "rgba(255,255,255,.10)";
+    key.style.color = "#fff";
     key.style.fontSize = "15px";
-    key.style.border = "1px solid rgba(212,175,106,.25)";
+    key.style.border = "1px solid rgba(255,255,255,.26)";
     key.onclick = function(){
       var start = targetInput.selectionStart;
       var end = targetInput.selectionEnd;
@@ -87,31 +87,53 @@ function render(html){
   root.innerHTML = html;
 }
 
+// ---------------- SHARED UI HELPERS ----------------
+
+var LEVEL_SUB = { a1: "Beginner", a2: "Elementary", b1: "Intermediate", b2: "Upper Intermediate", c1: "Advanced", c2: "Mastery" };
+var SKILLS = [["listening", "Listening"], ["reading", "Reading"], ["writing", "Writing"], ["speaking", "Speaking"]];
+var LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+function stepper(active, lvl, withBar){
+  var idx = 0;
+  SKILLS.forEach(function(sk, i){ if(sk[0] === active) idx = i; });
+  var steps = SKILLS.map(function(sk, i){
+    return '<span class="pl-step' + (i < idx ? " is-done" : "") + (i === idx ? " is-on" : "") + '"><b>' + (i < idx ? "&#10003;" : (i + 1)) + '</b><em>' + sk[1] + '</em></span>';
+  }).join('<i class="pl-step-line"></i>');
+  return '<div class="pl-top"><div class="pl-steps">' + steps + '<span class="pl-lvl">Level ' + lvl.label + '</span></div>' +
+    (withBar ? '<div class="pl-bar"><i id="plBar"></i></div>' : '') + '</div>';
+}
+
 // ---------------- LEVEL PICKER ----------------
 
-function renderLevelPicker(){
-  var toutPublic = LEVEL_ORDER.map(function(id){
-    var lvl = LEVELS[id];
-    return '<button class="pl-level-btn" onclick="startLevel(\'' + id + '\')">' +
-      '<div><h3>' + lvl.label + '</h3><p>' + (lvl.hasContent ? "Ready" : "Content coming soon") + '</p></div>' +
-      '<span class="pl-arrow">→</span></button>';
-  }).join("");
+function tileFor(id, big){
+  var lvl = LEVELS[id];
+  var code = big ? id.toUpperCase() : lvl.label.replace("DELF ", "");
+  var sub = big ? LEVEL_SUB[id] : lvl.group;
+  return '<button class="pl-tile' + (lvl.hasContent ? "" : " is-soon") + '" onclick="startLevel(\'' + id + '\')">' +
+    '<span class="pl-tile-code">' + code + '</span>' +
+    '<span class="pl-tile-sub">' + sub + '</span>' +
+    '<span class="pl-tile-state">' + (lvl.hasContent ? "Start" : "Coming soon") + '</span></button>';
+}
 
-  var kids = ["prim", "junior"].map(function(id){
-    var lvl = LEVELS[id];
-    return '<button class="pl-level-btn" onclick="startLevel(\'' + id + '\')">' +
-      '<div><h3>' + lvl.label + '</h3><p>' + (lvl.hasContent ? "Ready" : "Content coming soon") + '</p></div>' +
-      '<span class="pl-arrow">→</span></button>';
-  }).join("");
+function renderLevelPicker(){
+  var toutPublic = LEVEL_ORDER.map(function(id){ return tileFor(id, true); }).join("");
+  var kids = ["prim", "junior"].map(function(id){ return tileFor(id, false); }).join("");
 
   render(
+    '<header class="pl-hero">' +
     '<p class="pl-eyebrow">DELF Placement</p>' +
-    '<h1 class="pl-title">Choose the level you\'d like to test into</h1>' +
-    '<p class="pl-subtitle">Pick whichever level feels right to you. We\'ll score you honestly and share what we find - the choice of what to do with it is always yours.</p>' +
-    '<div class="pl-group-label">Tout Public</div>' +
-    '<div class="pl-level-grid">' + toutPublic + '</div>' +
-    '<div class="pl-group-label">DELF Prim &amp; Junior</div>' +
-    '<div class="pl-level-grid">' + kids + '</div>'
+    '<h1 class="pl-title">Where should we start you?</h1>' +
+    '<p class="pl-subtitle">Pick the level that feels right. We score you honestly and share what we find, and what you do with it is always your choice.</p>' +
+    '</header>' +
+    '<ul class="pl-how">' +
+    '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5M3 17.500l9 5 9-5"/></svg><b>Four skills</b><span>Listening, reading, writing and speaking.</span></li>' +
+    '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h4v-4h4v-4h4V6h4"/></svg><b>Climb at 70%</b><span>Score 70% to try the next level up.</span></li>' +
+    '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.500" width="16" height="17" rx="2.500"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><b>Saved for you</b><span>Your result becomes your dashboard baseline.</span></li>' +
+    '</ul>' +
+    '<p class="pl-group-label">Tout Public</p>' +
+    '<div class="pl-tiles">' + toutPublic + '</div>' +
+    '<p class="pl-group-label">DELF Prim &amp; Junior</p>' +
+    '<div class="pl-tiles pl-tiles-2">' + kids + '</div>'
   );
 }
 
@@ -177,9 +199,9 @@ function questionBlock(item, n, skill){
   var answers = skill === "listening" ? state.listeningAnswers : state.readingAnswers;
   var opts = item.options.map(function(opt, oi){
     var sel = "";
-    return '<button class="pl-option' + sel + '" data-skill="' + skill + '" data-gi="' + item.gi + '" data-oi="' + oi + '" onclick="' + (skill === "listening" ? "selectListening" : "selectReading") + '(' + item.gi + ',' + oi + ')">' + esc(opt) + '</button>';
+    return '<button class="pl-option' + sel + '" data-skill="' + skill + '" data-gi="' + item.gi + '" data-oi="' + oi + '" onclick="' + (skill === "listening" ? "selectListening" : "selectReading") + '(' + item.gi + ',' + oi + ')"><span class="pl-letter">' + LETTERS[oi] + '</span><span class="pl-opt-text">' + esc(opt) + '</span></button>';
   }).join("");
-  return '<div class="pl-qblock"><p class="pl-question">' + n + '. ' + esc(item.q) + '</p><div class="pl-options" data-qgi="' + item.gi + '">' + opts + '</div></div>';
+  return '<div class="pl-qblock"><p class="pl-question"><span class="pl-qn">' + n + '</span><span>' + esc(item.q) + '</span></p><div class="pl-options" data-qgi="' + item.gi + '">' + opts + '</div></div>';
 }
 
 function allDone(skill){
@@ -206,11 +228,11 @@ function markSelected(skill, gi, oi){
   var cont = document.getElementById("plContinue");
   if(cont) cont.disabled = !allDone(skill);
   var left = document.getElementById("plLeft");
-  if(left){
-    var c = 0;
-    for(var k = 0; k < flat.length; k++){ if(answers[k] !== undefined) c++; }
-    left.textContent = c + " of " + flat.length + " answered";
-  }
+  var c = 0;
+  for(var k = 0; k < flat.length; k++){ if(answers[k] !== undefined) c++; }
+  if(left){ left.textContent = c + " of " + flat.length + " answered"; }
+  var bar = document.getElementById("plBar");
+  if(bar){ bar.style.width = (flat.length ? (c / flat.length * 100) : 0) + "%"; }
 }
 
 // ---------------- LISTENING ----------------
@@ -240,7 +262,7 @@ function renderListening(){
   }).join("");
 
   render(
-    '<div class="pl-progress-row"><span class="pl-progress-label">Listening</span><span class="pl-progress-level">Level ' + lvl.label + '</span></div>' +
+    stepper('listening', lvl, true) +
     '<div class="pl-card">' +
     '<span class="pl-skill-pill">Listen &amp; Answer</span>' +
     '<p class="pl-hint">Listen to each document, then answer its questions. You may listen twice.</p>' +
@@ -372,7 +394,7 @@ function renderReading(){
   }).join("");
 
   render(
-    '<div class="pl-progress-row"><span class="pl-progress-label">Reading</span><span class="pl-progress-level">Level ' + lvl.label + '</span></div>' +
+    stepper('reading', lvl, true) +
     '<div class="pl-card">' +
     '<span class="pl-skill-pill">Read &amp; Answer</span>' +
     html +
@@ -395,16 +417,21 @@ function renderWriting(){
   var lvl = LEVELS[state.currentLevelId];
 
   render(
-    '<div class="pl-progress-row"><span class="pl-progress-label">Writing</span><span class="pl-progress-level">Level ' + lvl.label + '</span></div>' +
+    stepper('writing', lvl, false) +
     '<div class="pl-card">' +
     '<span class="pl-skill-pill">Written Response</span>' +
-    '<p class="pl-question">' + lvl.writing.prompt + '</p>' +
+    '<div class="pl-task"><span>Your task</span><p class="pl-question">' + lvl.writing.prompt + '</p></div>' +
     '<textarea class="pl-textarea" id="plWritingInput" placeholder="Écrivez votre réponse ici...">' + state.writingText + '</textarea>' +
+    '<p class="pl-wc" id="plWc"></p>' +
     '<div class="pl-accent-row" id="plAccentRow"></div>' +
     '<div class="pl-btn-row"><button class="pl-btn pl-btn-primary" onclick="submitWriting()">Continue to Speaking</button></div>' +
     '</div>'
   );
 
+  var wcEl = document.getElementById("plWc");
+  var wcInput = document.getElementById("plWritingInput");
+  function updateWc(){ var t = wcInput.value.trim(); var n = t ? t.split(/\s+/).length : 0; wcEl.textContent = n + (n === 1 ? " word" : " words"); }
+  wcInput.addEventListener("input", updateWc); updateWc();
   var accentTarget = document.getElementById("plWritingInput");
   var accentRow = document.getElementById("plAccentRow");
   accentRow.appendChild(buildAccentKeyboard(accentTarget));
@@ -425,10 +452,10 @@ function renderSpeaking(){
   var lvl = LEVELS[state.currentLevelId];
 
   render(
-    '<div class="pl-progress-row"><span class="pl-progress-label">Speaking</span><span class="pl-progress-level">Level ' + lvl.label + '</span></div>' +
+    stepper('speaking', lvl, false) +
     '<div class="pl-card">' +
     '<span class="pl-skill-pill">Spoken Response</span>' +
-    '<p class="pl-question">' + lvl.speaking.prompt + '</p>' +
+    '<div class="pl-task"><span>Your task</span><p class="pl-question">' + lvl.speaking.prompt + '</p></div>' +
     '<canvas id="plWaveCanvas" class="pl-wave-canvas" width="280" height="56" style="display:none;"></canvas>' +
     '<div class="pl-record-row">' +
     '<button class="pl-record-btn" id="plRecordBtn" onclick="toggleRecording()">● Record</button>' +
@@ -614,13 +641,29 @@ function finishLevel(){
     buttons = '<div class="pl-btn-row"><button class="pl-btn pl-btn-primary" onclick="finalizeResult()">Go to My Dashboard</button></div>';
   }
 
+  var ladder = LEVEL_ORDER.map(function(id){
+    var cls = "pl-rung";
+    if(state.clearedLevels.indexOf(id) >= 0) cls += " is-cleared";
+    if(id === state.currentLevelId) cls += " is-current";
+    return '<span class="' + cls + '">' + id.toUpperCase() + '</span>';
+  }).join('<i class="pl-rung-line"></i>');
+
   render(
-    '<div class="pl-card">' +
-    '<div class="pl-result-score">' + pctDisplay + '%</div>' +
+    '<div class="pl-card pl-result">' +
+    '<p class="pl-eyebrow">Your result &middot; Level ' + lvl.label + '</p>' +
+    '<div class="pl-ring" style="--p:' + pctDisplay + '"><span>' + pctDisplay + '<small>%</small></span></div>' +
+    '<p class="pl-result-tag ' + (passed ? "is-pass" : "is-near") + '">' + (passed ? "Level cleared" : "Just under 70%") + '</p>' +
     '<p class="pl-result-msg">' + msg + '</p>' +
+    '<div class="pl-ladder">' + ladder + '</div>' +
+    '<div class="pl-stats">' +
+    '<div><b>' + result.listening.correct + '/' + result.listening.total + '</b><span>Listening</span></div>' +
+    '<div><b>' + result.reading.correct + '/' + result.reading.total + '</b><span>Reading</span></div>' +
+    '<div><b>Saved</b><span>Writing &amp; speaking</span></div>' +
+    '</div>' +
     buttons +
     '</div>'
   );
+
 }
 
 function finalizeResult(){
