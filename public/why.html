@@ -7,18 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/why-v3.css?v=1">
-<link rel="preload" as="image" href="/assets/placement-v3/why-bg-d.webp" media="(min-aspect-ratio:1/1)">
+<link rel="stylesheet" href="/css/why-v3.css?v=2">
 </head>
 <body class="wy">
 <button class="wy-home" id="whyHomeBtn" aria-label="Back Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
 <main class="wy-shell" id="shell">
-  <p class="wy-sub">Tell us what's most important to you, so we can personalise your learning experience.</p>
   <h1 class="wy-bar">
     <svg class="s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>
-    <i class="d"></i>
-    <span class="t"><span class="w">Why</span> do you want to learn French?</span>
-    <i class="d"></i>
+    <span class="t"><span class="full"><span class="w">Why</span> do you want to learn French?</span><span class="typ" id="typ" aria-hidden="true"><span class="w" id="tw"></span><span id="tr"></span><i class="cur"></i></span></span>
     <span class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></svg></span>
   </h1>
   <div class="wy-grid">
@@ -29,6 +25,9 @@
   </div>
 </main>
 <script>
+(function(){var full="Why do you want to learn French?",i=0,tw=document.getElementById("tw"),tr=document.getElementById("tr"),shell=document.getElementById("shell");
+function step(){if(i<full.length){var c=full.charAt(i++);if(i<=3)tw.textContent+=c;else tr.textContent+=c;setTimeout(step,38)}else{shell.classList.add("ready");setTimeout(function(){var k=document.querySelector(".cur");if(k)k.style.opacity=0},900)}}
+setTimeout(step,350)})();
 document.getElementById("whyHomeBtn").addEventListener("click", function(){ if(window.stopAppBgMusic){ window.stopAppBgMusic(); } window.location.href = "/"; });
 var cards = [].slice.call(document.querySelectorAll(".wc")), busy = false;
 cards.forEach(function(c, n){

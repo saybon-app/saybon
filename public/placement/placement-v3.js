@@ -98,7 +98,7 @@ function intro(){
   var WV=function(c){return '<b class="wv '+c+'"><i></i><i></i><i></i><i></i><i></i></b>'};
   var CLIP='<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M8.5 10h1M12 10h4M8.5 14h1M12 14h4M8.5 18h1M12 18h4"/></svg>',CLOCK='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>',ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
   $("card").classList.add("intro");
-  $("card").innerHTML='<div class="body intro3"><div class="kick">Placement</div><div class="orbw">'+WV("l")+'<button type="button" class="pc-teach" id="introMic" aria-label="Play the welcome"><img alt="" src="/assets/placement-v3/pt-orb.webp"></button>'+WV("r")+'</div><div class="pc-hint" id="introHint">&nbsp;</div><div class="ilv"><span>A0</span><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div><div class="imeta"><span>'+CLIP+'20 questions</span><i></i><span>'+CLOCK+'About 10 minutes</span></div></div><button class="btn" id="go">Begin '+ARW+'</button><button type="button" class="iskip" id="introSkip">Skip for now</button>';
+  $("card").innerHTML='<div class="body intro3"><div class="kick">Placement</div><div class="orbw"><button type="button" class="pc-teach" id="introMic" aria-label="Play the welcome"><img alt="" src="/assets/placement-v3/mic.webp"></button></div><div class="pc-hint" id="introHint">&nbsp;</div><div class="ilv"><span>A0</span><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div><div class="imeta"><span>'+CLIP+'20 questions</span><i></i><span>'+CLOCK+'About 10 minutes</span></div></div><button class="btn" id="go">Begin '+ARW+'</button><button type="button" class="iskip" id="introSkip">Skip for now</button>';
   var mic=$("introMic"),hint=$("introHint");
   function fade(el,to,ms,done){clearInterval(fadeT);if(!el)return;var from=el.volume,n=Math.max(1,Math.round(ms/50)),i=0;fadeT=setInterval(function(){i++;try{el.volume=Math.max(0,Math.min(1,from+(to-from)*i/n))}catch(e){}if(i>=n){clearInterval(fadeT);if(done)done()}},50)}
   function bedStart(){try{if(!bed){bed=new Audio(BU);bed.loop=true;bed.volume=0}bed.currentTime=Math.max(bed.currentTime,22);var p=bed.play();if(p&&p.catch)p.catch(function(){});fade(bed,0.09,1800)}catch(e){}}
@@ -130,7 +130,7 @@ async function ask(){
   st.cur.shown=opts;
   var h='<div class="kick">Question '+(st.n+1)+'</div><div class="body"><h1>'+esc(it.q).replace(/« /g,'«\u00A0').replace(/ »/g,'\u00A0»')+'</h1>'+(it.h?'<p class="hint">'+esc(it.h)+'</p>':'')+(it.p?'<div class="passage">'+esc(it.p)+'</div>':'')+(it.d?'<div class="passage dlg">'+esc(it.d).replace(/\n/g,'<br>')+'</div>':'');
   if(it.img)h+='<div class="qgrid"><img class="pic" src="'+imgUrl(it)+'" alt=""><div>';
-  if(it.say)h+='<div class="avatar" id="av" role="button" aria-label="Play"><b class="wv l"><i></i><i></i><i></i><i></i><i></i></b><img class="oimg" alt="" src="/assets/placement-v3/pt-orb.webp"><b class="wv r"><i></i><i></i><i></i><i></i><i></i></b></div><p class="hint spk" id="spk">Listen…</p><button class="snd" id="slow" type="button"><i>▶</i> Listen slower</button>';
+  if(it.say)h+='<div class="avatar" id="av" role="button" aria-label="Play"><img class="oimg" alt="" src="/assets/placement-v3/mic.webp"></div><p class="hint spk" id="spk">Listen…</p><button class="snd" id="slow" type="button"><i>▶</i> Listen slower</button>';
   h+='<div class="opts">'+opts.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o.t)+'</button>'}).join("")+'<button class="opt idk" data-i="-1">I don\'t know</button></div>'+(it.img?'</div></div></div>':'</div>');
   $("card").innerHTML=h; $("card").classList.toggle("wide",!!it.img);
   if(it.say){
@@ -185,7 +185,7 @@ function curveP(raw,lv){var L=LENP[lv]||LENP[1];raw=+raw||0;if(raw<8)return{v:0,
 function askSpeak(it){
   st.cur.shown=[];
   var h='<div class="kick">Question '+(st.n+1)+'</div><div class="body"><h1>'+esc(it.q)+'</h1>'+
-   '<div class="avatar" id="av" role="button" aria-label="Play"><b class="wv l"><i></i><i></i><i></i><i></i><i></i></b><img class="oimg" alt="" src="/assets/placement-v3/pt-orb.webp"><b class="wv r"><i></i><i></i><i></i><i></i><i></i></b></div>'+
+   '<div class="avatar" id="av" role="button" aria-label="Play"><img class="oimg" alt="" src="/assets/placement-v3/mic.webp"></div>'+
    '<p class="hint spk" id="spk">&nbsp;</p>'+
    '<button class="snd" id="snd" style="display:none"><i>▶</i> Tap to hear me</button>'+'<button class="snd" id="slow2" type="button"><i>▶</i> Listen slower</button>'+
    '<div class="opts"><button class="opt idk" data-i="-1">I can\'t speak now</button></div></div>';
@@ -297,32 +297,20 @@ function answer(i,btn,force){
   },FEEDBACK_MS);
 }
 
-/* ---- the teacher: one picture, floating gently; her words appear one line at a time ---- */
+/* ---- the teacher: one picture in a circle that floats gently; no captions ---- */
 async function teacher(){
   st.teacherShown++;
-  var T=$("teacher"),txt=$("tTxt"),act=$("tAct"),aud=$("tAud"),stage=$("tStage");
-  stage.innerHTML='<img alt="" src="/assets/placement-v3/teacher.webp">';
-  var lines=TEACHER_TEXT.match(/[^.!?]+[.!?]+/g)||[TEACHER_TEXT];lines=lines.map(function(l){return l.trim()});
-  txt.innerHTML="";act.classList.remove("on");T.classList.add("on");
-  var timers=[],shown=false;
-  function line(n){txt.innerHTML='<span>'+esc(lines[n])+'</span>'}
-  function clear(){timers.forEach(clearTimeout);timers=[]}
-  function reveal(){if(shown)return;shown=true;clear();line(lines.length-1);act.classList.add("on")}
-  function startShow(dur){
-    var total=(dur&&isFinite(dur)?dur:lines.join(" ").split(" ").length*0.33)*1000;
-    var w=lines.map(function(l){return l.length+14}),sum=w.reduce(function(a,b){return a+b},0),t=0;
-    lines.forEach(function(l,i){timers.push(setTimeout(function(){if(!shown)line(i)},t));t+=total*w[i]/sum});
-    timers.push(setTimeout(reveal,total+400));
-  }
+  var T=$("teacher"),act=$("tAct"),aud=$("tAud"),stage=$("tStage"),shown=false,timers=[];
+  stage.innerHTML='<div class="t-ring"></div><div class="t-ring r2"></div><div class="t-circ"><img alt="" src="/assets/placement-v3/teacher.webp"></div>';
+  act.classList.remove("on");T.classList.add("on");stage.classList.add("talk");
+  function reveal(){if(shown)return;shown=true;timers.forEach(clearTimeout);stage.classList.remove("talk");act.classList.add("on")}
   var take=window.PT_TEACHER||"a";
   aud.src="/assets/audio/placement/teacher_"+take+".mp3";
-  aud.onended=reveal;aud.onerror=function(){line(0);startShow(0)};
-  var p=aud.play();
-  if(p&&p.then){p.then(function(){if(aud.readyState>=1)startShow(aud.duration);else aud.onloadedmetadata=function(){startShow(aud.duration)}}).catch(function(){startShow(0)})}
-  else startShow(0);
+  aud.onended=reveal;aud.onerror=function(){timers.push(setTimeout(reveal,2500))};
+  var p=aud.play();if(p&&p.catch)p.catch(function(){timers.push(setTimeout(reveal,2500))});
   timers.push(setTimeout(reveal,45000));
-  $("tShow").onclick=function(){T.classList.remove("on");clear();aud.pause();finish()};
-  $("tKeep").onclick=function(){T.classList.remove("on");clear();aud.pause();st.wrong=0;ask()};
+  $("tShow").onclick=function(){T.classList.remove("on");timers.forEach(clearTimeout);aud.pause();finish()};
+  $("tKeep").onclick=function(){T.classList.remove("on");timers.forEach(clearTimeout);aud.pause();st.wrong=0;ask()};
 }
 
 function finish(){

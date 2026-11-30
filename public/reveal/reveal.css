@@ -1,31 +1,32 @@
-/* your level: a golden trophy, the level on its ribbon, two big buttons */
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{font-family:Montserrat,system-ui,sans-serif;color:#fff;background:#14185a url(/assets/placement-v3/tr-bg-d.webp) center/cover no-repeat;overflow:hidden;display:grid;place-items:center}
-.rv{width:min(1100px,94vw);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2vh,22px);animation:rvIn .9s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rvIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
-.rv-trophy{container-type:inline-size;position:relative;width:min(72vh,92vw,640px);aspect-ratio:640/560;animation:rvFloat 4.2s ease-in-out infinite}
-@keyframes rvFloat{50%{transform:translateY(-10px)}}
-.rv-glow{position:absolute;left:50%;top:52%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,40,.38),rgba(255,140,30,.12) 55%,transparent 72%);animation:rvGlow 3.2s ease-in-out infinite;pointer-events:none}
+body{font-family:Montserrat,system-ui,sans-serif;color:#f6ecd9;overflow:hidden;display:grid;place-items:center;background:radial-gradient(70% 80% at 28% 50%,#3a2518 0%,#1b1410 70%)}
+.rv{width:min(920px,92vw);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(20px,4vw,56px);animation:rvIn .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rvIn{from{opacity:0;transform:translateY(20px)}}
+.rv-trophy{container-type:inline-size;position:relative;width:min(52vh,40vw,420px);aspect-ratio:640/560;animation:rvFloat 4.2s ease-in-out infinite}
+@keyframes rvFloat{50%{transform:translateY(-8px)}}
+.rv-glow{position:absolute;left:50%;top:52%;width:110%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,40,.3),rgba(255,140,30,0));animation:rvGlow 4s ease-in-out infinite}
 @keyframes rvGlow{50%{opacity:.6;transform:translate(-50%,-50%) scale(1.06)}}
 .rv-img{position:relative;display:block;width:100%;height:100%;object-fit:contain}
-.rv-level{position:absolute;left:50%;top:71.6%;transform:translate(-50%,-50%);font:800 12.6cqw/1 Montserrat;color:#fff3d6;letter-spacing:.01em;text-shadow:0 .6cqw 0 rgba(120,10,30,.55),0 0 2cqw rgba(255,210,120,.5);white-space:nowrap;max-width:24cqw;text-align:center}
+.rv-level{position:absolute;left:50%;top:71.6%;transform:translate(-50%,-50%);font:800 12.6cqw/1 Montserrat;color:#fff3d6;letter-spacing:.01em;text-shadow:0 .6cqw 0 rgba(120,10,30,.55)}
 .rv-level.long{font-size:5.4cqw;max-width:26cqw;white-space:normal;line-height:1.05}
 .sp{position:absolute;width:2.2cqw;aspect-ratio:1;background:#fff6c8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:rvSp 3s ease-in-out infinite}
 .sp.s1{left:16%;top:34%}.sp.s2{left:82%;top:26%;animation-delay:.8s;width:3cqw}.sp.s3{left:74%;top:60%;animation-delay:1.5s}.sp.s4{left:26%;top:60%;animation-delay:2.2s;width:1.8cqw}
 @keyframes rvSp{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
-.rv-friendly{min-height:1.4em;font:700 clamp(.85rem,2.2vh,1.25rem) Montserrat;letter-spacing:.32em;text-transform:uppercase;color:#ffd978;text-shadow:0 2px 10px rgba(0,0,0,.4)}
-.rv-btns{display:flex;gap:clamp(14px,2vw,32px);justify-content:center;width:100%;margin-top:clamp(2px,1.6vh,18px)}
-.rv-btn{display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.6vw,22px);flex:1 1 0;max-width:600px;height:clamp(62px,12.6vh,120px);border-radius:999px;cursor:pointer;font:800 clamp(1.25rem,3.8vh,2.4rem) Montserrat;transition:transform .15s,box-shadow .2s;border:0}
-.rv-btn:hover{transform:translateY(-3px)}.rv-btn:active{transform:translateY(2px)}
-.rv-btn.gold{background:linear-gradient(180deg,#ffd75a 0%,#f5a81c 100%);color:#1c2150;box-shadow:0 6px 0 #b87a08,0 18px 36px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,238,170,.75)}
-.rv-btn.gold .pl{width:clamp(38px,6.6vh,66px);aspect-ratio:1;border-radius:50%;background:#a3112b;color:#fff;display:grid;place-items:center;box-shadow:0 3px 8px rgba(80,0,10,.5)}
-.rv-btn.gold .pl svg{width:56%;height:56%;margin-left:6%}
-.rv-btn.dark{background:linear-gradient(180deg,#6d1a45,#4a1034);color:#fff3da;box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 0 0 2.5px #e3a63a;font-weight:700}
-.rv-btn.dark svg{width:clamp(30px,5.4vh,54px);height:auto;color:#f1b94a}
-@media (max-aspect-ratio:1/1),(max-width:760px){
-  body{background-image:url(/assets/placement-v3/tr-bg-m.webp)}
-  .rv-trophy{width:min(50vh,92vw,460px)}
-  .rv-btns{flex-direction:column;align-items:center;gap:clamp(12px,2vh,20px)}
-  .rv-btn{width:min(92%,520px);flex:none;height:clamp(60px,9vh,96px);font-size:clamp(1.15rem,3vh,1.7rem)}
+.rv-side{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,1.6vh,14px)}
+.rv-kick{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#e9b44c}
+.rv-friendly{font:800 clamp(1.6rem,5vh,2.6rem)/1.1 Montserrat;color:#fff3d6;min-height:1.1em}
+.rv-line{font-size:clamp(.85rem,2vh,1rem);line-height:1.5;color:#bfae96;max-width:340px}
+.rv-btns{display:flex;flex-direction:column;gap:10px;margin-top:clamp(8px,2vh,18px);width:min(300px,100%)}
+.rv-btn{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;cursor:pointer;font:700 15px Montserrat,sans-serif;border:0;transition:transform .2s,filter .2s}
+.rv-btn svg{width:18px;height:18px}
+.rv-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.rv-btn.gold{background:linear-gradient(180deg,#f1c565,#d9962c);color:#2a1a08;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.rv-btn.ghost{background:transparent;color:#f6ecd9;border:1.5px solid rgba(246,236,217,.3)}
+.rv-btn.ghost:hover{border-color:#e9b44c;color:#e9b44c}
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .rv{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
+  .rv-trophy{width:min(38vh,78vw,320px)}
+  .rv-side{align-items:center}
+  .rv-btns{width:min(320px,100%)}
 }
