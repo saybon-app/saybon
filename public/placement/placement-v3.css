@@ -263,3 +263,15 @@ body:has(.card:not(.intro))::after{content:"";position:fixed;inset:0;z-index:0;b
 .ig-nav svg{width:18px;height:18px}
 .ig-home{left:16px}.ig-back{right:16px}
 body:has(.card.intro) .ig-nav{display:grid}
+
+/* intro -> question hand-off: fade the intro, never show an empty frame */
+.card.out{opacity:0;transition:opacity .35s ease;pointer-events:none}
+.card:not(.intro):empty{opacity:0}
+.card:not(.intro):not(:empty){animation:cardIn .5s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* intro: smaller still, smaller Begin and Skip */
+.ig{width:min(54vw,calc((100dvh - 150px)*1.502))}
+.ig-go{width:30%}
+.iskip{font-size:2.1cqw}
+@media (max-aspect-ratio:1/1){.ig{width:min(64vw,calc((100dvh - 170px)*.669))}.ig-go{width:50%}.iskip{font-size:3.9cqw}}
