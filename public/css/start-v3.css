@@ -39,5 +39,5 @@ body.sv::before{content:"";position:fixed;inset:0;background:linear-gradient(180
 @media (max-aspect-ratio:1/1){.sv-card{width:min(80vw,52dvh);transform:translateY(-8dvh);gap:clamp(36px,10dvh,76px)}.sv-title{width:72%}}
 
 /* back + home pair */
-.sv-back{left:16px}
-.sv-home:not(.sv-back){left:64px}
+.sv-back{left:auto;right:16px}
+.sv-home:not(.sv-back){left:16px}
