@@ -9,7 +9,7 @@ const back = level ? "/delf/journey.html?l=" + level : "/delf/";
 document.getElementById("csBack").onclick = () => { location.href = back; };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const nf = s => String(s || "").toLowerCase().replace(/:/g, "h").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\b(euros?|centimes?)\b|€/g, " ").replace(/[^a-z0-9]+/g, "");
-const S = { lesson: null, i: 0, user: null, answers: {}, checked: {}, audio: {}, spoken: {}, nAudio: {}, narr: null, bed: null, bedOk: true, narrOn: false, cur: -1 };
+const S = { lesson: null, i: 0, user: null, answers: {}, checked: {}, audio: {}, spoken: {}, after: {}, nAudio: {}, narr: null, bed: null, bedOk: true, narrOn: false, cur: -1 };
 const MUSIC = "/assets/audio/lesson-jazz.mp3";
 const SILENT = "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAALAAABOAALCwxMTY2Ozs7QEBERElJTk5OU1NYWF1dYmJiZ2dsbHFxcXZ2e3uAgISEhImJjo6Tk5iYmJ2doqKnp6esrLGxtra7u7vAwMTEycnOzs7T09jY3d3d4uLn5+zs8fHx9vb7+///AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDAAAAAAAAAATgj9zrGgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//MUxAAAAANIAAAAAExBTUUzLjEwMExB//MUxAsAAANIAAAAAE1FMy4xMDBVVUxB//MUxBYAAANIAAAAAE1FMy4xMDBVVUxB//MUxCEAAANIAAAAAE1FMy4xMDBVVUxB//MUxCwAAANIAAAAAE1FMy4xMDBVVUxB//MUxDcAAANIAAAAAE1FMy4xMDBVVUxB//MUxEIAAANIAAAAAE1FMy4xMDBVVUxB//MUxE0AAANIAAAAAE1FMy4xMDBVVUxB//MUxFgAAANIAAAAAE1FMy4xMDBVVUxB//MUxGMAAANIAAAAAE1FMy4xMDBVVUxB//MUxG4AAANIAAAAAE1FMy4xMDBVVUxB//MUxHkAAANIAAAAAE1FMy4xMDBVVUxB//MUxIQAAANIAAAAAE1FMy4xMDBVVUxB//MUxI8AAANIAAAAAE1FMy4xMDBVVUxB//MUxJoAAANIAAAAAE1FMy4xMDBVVUxB//MUxKUAAANIAAAAAE1FMy4xMDBVVUxB//MUxLAAAANIAAAAAE1FMy4xMDBVVUxB//MUxLsAAANIAAAAAE1FMy4xMDBVVUxB//MUxMYAAANIAAAAAE1FMy4xMDBVVUxB//MUxNEAAANIAAAAAE1FMy4xMDBVVUxB//MUxNwAAANIAAAAAE1FMy4xMDBVVUxB//MUxOcAAANIAAAAAE1FMy4xMDBVVVVV//MUxPIAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV//MUxPQAAANIAAAAAFVVVVVVVVVVVVVV";
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { } return null; }
@@ -61,7 +61,7 @@ function intro() {
   };
 }
 function teacherHtml(b) {
-  if (!b.say) return "";
+  if (!b.say && !S.after[b.id]) return "";
   const slot = b.video ? '<video class="cs-vid" src="' + esc(b.video) + '" muted loop autoplay playsinline></video>' : '<div class="cs-bounce">' + (ICON[skill] || ICON.co) + '</div>';
   return '<div class="cs-teach"><div class="cs-slot">' + slot + '</div><div class="cs-subs" id="subs"></div><div class="cs-ctl"><button class="cs-chip" id="rp">↻ Replay</button><button class="cs-chip" id="vt">Voice: ' + (S.voice ? "on" : "off") + '</button><button class="cs-chip" id="mt"' + (S.bedOk ? "" : ' style="display:none"') + '>Music: ' + (S.music ? "on" : "off") + '</button></div></div>';
 }
@@ -75,8 +75,9 @@ function narrAudio(text) {
 }
 function startTeacher(b, replay) {
   setMusic(b);
-  const subs = document.getElementById("subs"); if (!subs || !b.say) return;
-  const showAll = () => { subs.innerHTML = '<span class="cs-sub-line">' + subHtml(b.say) + '</span>'; };
+  const say = S.after[b.id] || b.say, skey = S.i + (S.after[b.id] ? "a" : "");
+  const subs = document.getElementById("subs"); if (!subs || !say) return;
+  const showAll = () => { subs.innerHTML = '<span class="cs-sub-line">' + subHtml(say) + '</span>'; };
   const bind = () => {
     const rp = document.getElementById("rp"), vt = document.getElementById("vt"), mt = document.getElementById("mt");
     if (rp) rp.onclick = () => startTeacher(b, true);
@@ -85,12 +86,12 @@ function startTeacher(b, replay) {
   };
   bind();
   if (!S.voice) { showAll(); return; }
-  if (S.spoken[S.i] && !replay) { showAll(); return; }
-  S.spoken[S.i] = true;
-  const idx = S.i, sents = sentences(b.say), total = b.say.length;
+  if (S.spoken[skey] && !replay) { showAll(); return; }
+  S.spoken[skey] = true;
+  const idx = S.i, sents = sentences(say), total = say.length;
   subs.innerHTML = '<span class="cs-sub-line dim">Your teacher is getting ready...</span>';
   try { S.narr.pause(); } catch (e) { }
-  narrAudio(b.say).then(url => {
+  narrAudio(say).then(url => {
     if (S.i !== idx) return;
     const a = S.narr; a.src = url; S.cur = -1;
     a.ontimeupdate = () => { if (!a.duration) return; const f = a.currentTime / a.duration; let acc = 0; for (let k = 0; k < sents.length; k++) { acc += sents[k].length / total; if (f <= acc || k === sents.length - 1) { if (S.cur !== k) { S.cur = k; const el = document.getElementById("subs"); if (el) el.innerHTML = '<span class="cs-sub-line">' + subHtml(sents[k]) + '</span>'; } break; } } };
@@ -152,7 +153,12 @@ function ready(b) { const ck = document.getElementById("ck"); if (!ck) return; c
 function check(b) {
   const res = {}; let got = 0;
   b.questions.forEach(q => { const a = S.answers[b.id + q.id]; const ok = q.type === "fill" ? q.accepted.some(x => nf(x) === nf(a)) : a === q.ans; res[q.id] = { ok }; if (ok) got++; });
-  S.checked[b.id] = { res, got }; const keepAudio = S.audio[b.id]; show();
+  S.checked[b.id] = { res, got };
+  const wq = b.questions.find(q => !res[q.id].ok), rq = wq || b.questions[0];
+  const optT = (q, i) => q.type === "fill" ? (q.accepted && q.accepted[0]) : q.opts[i];
+  const tpl = wq ? b.sayWrong : b.sayRight;
+  if (tpl) S.after[b.id] = tpl.replace(/\{pick\}/g, wq ? String(optT(wq, S.answers[b.id + wq.id]) || "nothing") : "").replace(/\{ans\}/g, String(optT(rq, rq.ans) || ""));
+  show();
 }
 
 /* ---- write / speak blocks: the student answers, then sees the model answer and why it works ---- */
@@ -173,7 +179,7 @@ function writeHtml(b) {
 function bindWrite(b) {
   const chk = S.checked[b.id], ta = document.getElementById("wta"), bt = document.getElementById("wsh");
   if (ta && !chk) ta.oninput = () => { S.answers[b.id] = ta.value; bt.disabled = ta.value.trim().length < (b.min || 3); };
-  if (bt) { bt.disabled = !(S.answers[b.id] || "").trim(); bt.onclick = () => { S.checked[b.id] = { shown: true }; show(); }; }
+  if (bt) { bt.disabled = !(S.answers[b.id] || "").trim(); bt.onclick = () => { S.checked[b.id] = { shown: true }; if (b.sayAfter) S.after[b.id] = b.sayAfter; show(); }; }
   const nx = document.getElementById("nx"); if (nx) nx.onclick = next;
 }
 
