@@ -4,7 +4,7 @@
 
   function toggle(){
     var isOpen = content.classList.toggle("df-open");
-    var lb = heroBtn.querySelector("span"); if(lb) lb.textContent = isOpen ? "Show less" : "Learn everything about this service"; else heroBtn.textContent = isOpen ? "Show less" : "Learn everything about this service";
+    heroBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
     heroBtn.classList.toggle("is-open", isOpen);
     if(isOpen){
       setTimeout(function(){
