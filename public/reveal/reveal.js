@@ -28,3 +28,10 @@ document.getElementById("backHome").onclick = () => {
   if (window.stopAppBgMusic) { window.stopAppBgMusic(); }
   window.location.href = "/";
 };
+
+// curtains open, then the content rises
+(function(){
+  var b=document.body;
+  setTimeout(function(){ b.classList.add("open"); }, 700);
+  setTimeout(function(){ b.classList.add("show"); }, 1700);
+})();
