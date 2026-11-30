@@ -5,7 +5,8 @@ body{overflow:hidden;background:#7a5a3a;font-family:Nunito,system-ui,sans-serif}
 body::before{content:"";position:fixed;inset:-4%;background:url(/assets/placement-v3/login-d.webp) center/cover no-repeat;filter:blur(16px) saturate(1.05)}
 @media (max-aspect-ratio:1/1){body::before{background-image:url(/assets/placement-v3/login-m.webp)}}
 /* the scene: covers a wide screen, fits a phone */
-.lg{position:absolute;left:50%;top:50%;width:max(100vw,calc(100dvh * 1.7766));aspect-ratio:1672/941;transform:translate(-50%,-50%);container-type:inline-size;animation:lgIn .9s cubic-bezier(.22,.61,.36,1) both}
+.lg{position:absolute;left:50%;top:50%;width:max(100vw,calc(100dvh * 1.7766));aspect-ratio:1672/941;transform:translate(-50%,-50%);container-type:inline-size;animation:lgIn .9s cubic-bezier(.22,.61,.36,1) both,lgPan 16s ease-in-out infinite alternate}
+@keyframes lgPan{from{transform:translate(-50%,-50%) scale(1.07) translateX(-2.4%)}to{transform:translate(-50%,-50%) scale(1.07) translateX(2.4%)}}
 @keyframes lgIn{from{opacity:0}to{opacity:1}}
 .lg-bg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .lg picture{display:contents}
