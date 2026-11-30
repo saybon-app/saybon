@@ -155,3 +155,6 @@ body::before{content:"";position:fixed;inset:-6%;z-index:0;background:url(/asset
 #card .ig-mic::before,#card .ig-mic::after{box-sizing:border-box!important;inset:0!important;left:0!important;top:0!important;transform-origin:50% 50%}
 #card .ig-mic{left:49.9%;top:32.35%;width:17.36%}
 @media (max-aspect-ratio:1/1){#card .ig-mic{left:49.7%;top:25.84%;width:23.1%}}
+/* a single ring at a time */
+#card .ig-mic.on::after{display:none!important}
+#card .ig-mic.on::before{animation-duration:3.2s!important}
