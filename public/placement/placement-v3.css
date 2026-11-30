@@ -236,3 +236,30 @@ body:has(.card:not(.intro))::after{content:"";position:fixed;inset:0;z-index:0;b
 :root{--cw:min(940px,94vw,calc((100dvh - 100px)*1.25))}
 .card:not(.intro){aspect-ratio:10/8}
 @media (max-aspect-ratio:1/1),(max-width:760px){:root{--cw:min(94vw,calc((100dvh - 96px)*.645))}.card:not(.intro){aspect-ratio:1/1.55}}
+/* dialogue questions: chat bubbles */
+.card:not(.intro) .opts.dlgopts{display:flex;flex-direction:column;align-items:stretch;gap:1.4cqw}
+.card:not(.intro) .opt.bubble{display:flex;align-items:center;gap:1.8cqw;width:76%;text-align:left;border-radius:3.2cqw;padding:1.3cqw 2.4cqw;font-size:3.1cqw;font-weight:600;background:#faf6ec;border:1.5px solid rgba(217,162,44,.55);color:var(--ink)}
+.card:not(.intro) .opt.bubble.l{align-self:flex-start;border-bottom-left-radius:.8cqw}
+.card:not(.intro) .opt.bubble.r{align-self:flex-end;border-bottom-right-radius:.8cqw;background:#fff3d6}
+.opt.bubble .num{flex:none;width:4.2cqw;height:4.2cqw;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#fff;font:700 2.4cqw Quicksand}
+@media (hover:hover){.card:not(.intro) .opt.bubble:hover{border-color:var(--gold);background:#fffaf0;transform:translateY(-1px)}}
+.card:not(.intro) .opt.bubble.good{background:#e8f6ee;border-color:var(--good)}
+.card:not(.intro) .opt.bubble.bad{background:#fdebe6;border-color:var(--bad)}
+.card:not(.intro) .opts.dlgopts .opt.idk{align-self:center;margin-top:.6cqw}
+@media (max-aspect-ratio:1/1),(max-width:760px){
+ .card:not(.intro) .opts.dlgopts{gap:2.4cqw}
+ .card:not(.intro) .opt.bubble{width:88%;font-size:4.6cqw;padding:2.4cqw 3.4cqw;border-radius:5cqw;gap:3cqw}
+ .opt.bubble .num{width:6.4cqw;height:6.4cqw;font-size:3.6cqw}
+}
+.card:not(.intro) .opts.dlgopts{gap:2cqw}
+.card:not(.intro) .opt.bubble{font-size:3.7cqw;padding:1.9cqw 3cqw;width:80%;gap:2.2cqw;border-radius:4cqw}
+.opt.bubble .num{width:5cqw;height:5cqw;font-size:2.9cqw}
+@media (max-aspect-ratio:1/1),(max-width:760px){.card:not(.intro) .opt.bubble{font-size:5.2cqw;padding:3cqw 4cqw;width:90%}.opt.bubble .num{width:7.4cqw;height:7.4cqw;font-size:4.2cqw}}
+
+/* intro: smaller card set + home/back */
+.ig{width:min(62vw,calc((100dvh - 130px)*1.502))}
+@media (max-aspect-ratio:1/1){.ig{width:min(72vw,calc((100dvh - 150px)*.669))}}
+.ig-nav{display:none;position:fixed;top:16px;z-index:6;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}
+.ig-nav svg{width:18px;height:18px}
+.ig-home{left:16px}.ig-back{right:16px}
+body:has(.card.intro) .ig-nav{display:grid}

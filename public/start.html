@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/start-v3.css?v=11" />
+<link rel="stylesheet" href="/css/start-v3.css?v=12" />
 <link rel="preload" as="image" href="/assets/placement-v3/s-bg-d.webp">
 <script type="module" src="/js/usage-track.js"></script>
 </head>
@@ -31,17 +31,20 @@ var dest = { findLevel: "/placement/", startScratch: "/auth/login.html" };
 paths.forEach(function(card){
   card.addEventListener("click", function(){
     if(busy) return; busy = true;
+    var shell=document.getElementById("shell");shell.classList.add("busy");
     var g=document.querySelector(".sv-paths").getBoundingClientRect(), r=card.getBoundingClientRect();
-    var dx=(g.left+g.width/2)-(r.left+r.width/2), dy=g.top-r.top;
-    card.style.setProperty("--dx",dx+"px"); card.style.setProperty("--dy",dy+"px");
+    var dx=(g.left+g.width/2)-(r.left+r.width/2), dy=g.top-r.top, T="translate("+dx+"px,"+dy+"px)";
     paths.forEach(function(o){ if(o !== card) o.classList.add("away"); });
     card.classList.add("picked");
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ card.style.transform="translate("+dx+"px,"+dy+"px)"; }); });
-    setTimeout(function(){ card.classList.add("pulse"); }, 1150);
+    var glide=card.animate([{transform:"translate(0,0)"},{transform:T}],{duration:1300,easing:"cubic-bezier(.45,0,.2,1)",fill:"forwards"});
+    glide.onfinish=function(){
+      var b=card.animate([{transform:T+" scale(1)"},{transform:T+" scale(1.055)",offset:.35},{transform:T+" scale(.99)",offset:.7},{transform:T+" scale(1)"}],{duration:1200,easing:"ease-in-out",fill:"forwards"});
+      b.onfinish=function(){ shell.classList.add("leaving"); setTimeout(function(){ window.location.href = dest[card.id]; }, 750); };
+    };
     try { if(card.id === "startScratch"){ localStorage.setItem("saybon_start_scratch","1"); } else { localStorage.removeItem("saybon_start_scratch"); } } catch(e){}
-    setTimeout(function(){ window.location.href = dest[card.id]; }, 3200);
   });
 });
+window.addEventListener("pageshow",function(e){ if(e.persisted) location.reload(); });
 </script>
 </body>
 </html>

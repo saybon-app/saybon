@@ -324,6 +324,9 @@ function finish(){
   window.location.href="/loader.html";
 }
 $("home").onclick=function(){window.location.href="/start.html"};
+$("igHome").onclick=function(){window.location.href="/"};
+$("igBack").onclick=function(){window.location.href="/start.html"};
+window.addEventListener("pageshow",function(e){if(e.persisted)location.reload()});
 window.__pt={get:function(){return st},estimate:function(){return estimate()}};
 intro();
 })();

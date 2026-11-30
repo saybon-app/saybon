@@ -30,3 +30,15 @@ body.wy::before{content:"";position:fixed;inset:0;z-index:0;background:url(/asse
   .wy-grid{grid-template-columns:1fr;gap:calc(var(--G) * .09);width:100%;margin-top:calc(var(--G) * .04)}
   .wy-home{top:12px;left:12px}
 }
+
+/* smooth entrance: title, then pills one after another */
+.wy-shell{animation:none}
+.wy-grid{opacity:1!important;transform:none!important;transition:none!important}
+.wy-title{transition:none;animation:wyRise .9s cubic-bezier(.22,.61,.36,1) .15s backwards}
+.wc{animation:wyRise .9s cubic-bezier(.22,.61,.36,1) backwards}
+.wc.personal{animation-delay:.75s}.wc.school{animation-delay:1s}.wc.travel{animation-delay:1.25s}.wc.career{animation-delay:1.5s}
+@keyframes wyRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wy-shell.leaving .wy-title{opacity:1;transform:none}
+.wy-shell.leaving{transition:opacity .7s ease;opacity:0}
+.wy-shell.busy .wc{pointer-events:none}
+.wc.picked,.wc.picked.pulse{animation:none;transition:none!important;will-change:transform;position:relative;z-index:2}
