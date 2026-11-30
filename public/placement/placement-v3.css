@@ -151,3 +151,7 @@ body::before{content:"";position:fixed;inset:-6%;z-index:0;background:url(/asset
 @keyframes inRipple{0%{transform:scale(.4);opacity:1}70%{opacity:.55}100%{transform:scale(.98);opacity:0}}
 .avatar .oimg{animation:none!important}
 .avatar.talk .oimg,.avatar.rec .oimg{animation:micSlow 3.2s ease-in-out infinite!important}
+/* ring geometry: pseudo-elements need border-box; align to the baked circle exactly */
+#card .ig-mic::before,#card .ig-mic::after{box-sizing:border-box!important;inset:0!important;left:0!important;top:0!important;transform-origin:50% 50%}
+#card .ig-mic{left:49.9%;top:32.35%;width:17.36%}
+@media (max-aspect-ratio:1/1){#card .ig-mic{left:49.7%;top:25.84%;width:23.1%}}
