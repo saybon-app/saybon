@@ -316,76 +316,28 @@ body{
   .df-content .df-card:first-of-type{padding-top:100px}
 }
 
-/* ===== Landing: one glass card over the office background ===== */
-.df-stage{padding:0 16px 40px}
-.df-hero{
-  position:relative;max-width:820px;margin:clamp(70px,13vh,130px) auto 0;
-  padding:clamp(34px,6vw,60px) clamp(22px,6vw,64px) clamp(30px,5vw,46px);
-  background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03)) !important;
-  background-color:rgba(14,12,10,.50) !important;
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-  border:1px solid rgba(255,255,255,.16);border-radius:28px;
-  box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);
-  text-align:center;
-}
-.df-hero .df-eyebrow{font:700 .72rem "Manrope",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e3bf72;margin-bottom:22px}
-.df-hero .df-title{font:700 clamp(2.2rem,5.6vw,3.7rem)/1.06 "Cormorant Garamond",serif;font-style:normal;letter-spacing:-.005em;color:#fff;max-width:640px;margin:0 auto 18px}
-.df-hero .df-subtitle{font:400 1.04rem/1.7 "Manrope",sans-serif;color:rgba(255,255,255,.78);max-width:520px;margin:0 auto 30px}
-.df-facts{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 auto 34px;max-width:620px;
-  border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
-.df-facts li{padding:16px 6px;border-left:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:3px}
-.df-facts li:first-child{border-left:0}
-.df-facts b{font:700 1.55rem/1 "Cormorant Garamond",serif;color:#e3bf72}
-.df-facts span{font:600 .66rem "Manrope",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-.df-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.df-cta-main{background:linear-gradient(180deg,#ecd08e,#d4af6a);color:#1c1408;border:0;border-radius:999px;padding:16px 34px;font:800 .92rem "Manrope",sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 12px 28px rgba(212,175,106,.3);transition:transform .15s ease}
-.df-cta-main:active{transform:scale(.97)}
-.df-hero .df-info-btn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.32);box-shadow:none;font:700 .9rem "Manrope",sans-serif}
-.df-hero .df-info-btn:hover{background:rgba(255,255,255,.15)}
-.df-peek-band{padding-top:26px}
+/* ===== Landing v4: navy glass art + gold pill buttons ===== */
+.df-stage{padding:0}
+.df-peek-band{padding:26px 16px 40px}
 .df-content .df-card:first-of-type{padding-top:48px}
 .df-content .df-card:first-of-type::before{font-style:normal}
-@media (max-width:560px){.df-facts{grid-template-columns:1fr 1fr}.df-facts li:nth-child(3){border-left:0}.df-facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}.df-actions .df-cta-main,.df-actions .df-info-btn{width:100%}}
-
-/* ===== Landing v3: cream card, maroon + gold (matches approved design) ===== */
-.df-corner-icon{background:#f7ecdc;border:1px solid rgba(255,255,255,.5);border-radius:14px;width:42px;height:42px;color:#6b0f2a;box-shadow:0 6px 18px rgba(0,0,0,.28);backdrop-filter:none;-webkit-backdrop-filter:none}
-.df-corner-icon svg{width:20px;height:20px}
-.df-hero{
-  max-width:1000px;margin:clamp(64px,12vh,120px) auto 0;
-  padding:clamp(26px,4.4vw,52px) clamp(22px,5vw,64px) clamp(26px,4vw,46px);
-  background:#fbf1e2 !important;background-color:#fbf1e2 !important;
-  -webkit-backdrop-filter:none;backdrop-filter:none;
-  border:1px solid rgba(212,175,106,.55);border-radius:30px;
-  box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.5);
-  text-align:center;color:#6b0f2a;
+.df-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section.df-hero{position:relative;height:100vh;height:100dvh;min-height:420px;margin:0 !important;padding:0 !important;overflow:hidden;background:#10234c !important;background-color:#10234c !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.df-art{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,150dvh);height:max(66.667vw,100dvh);container-type:inline-size}
+.df-art-img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.df-art-m{display:none}
+.df-pill{position:absolute;left:50%;transform:translateX(-50%);border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:1.6cqw;background-color:transparent;background-repeat:no-repeat;background-size:100% 100%;color:#fff;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;white-space:nowrap;filter:drop-shadow(0 1.2cqw 1.6cqw rgba(6,18,48,.35));transition:transform .35s ease,filter .35s ease}
+.df-pill:hover{transform:translateX(-50%) translateY(-.4cqw);filter:drop-shadow(0 1.6cqw 2cqw rgba(6,18,48,.42)) brightness(1.08)}
+.df-pill:active{transform:translateX(-50%) scale(.98)}
+.df-pill svg{width:1.25em;height:1.25em;flex:0 0 auto;color:#e8c46a;transition:transform .35s ease}
+.df-pill-a{background-image:url(img/pill-a.webp);width:36%;aspect-ratio:5.44;top:68.8%;font-size:2.45cqw;letter-spacing:.01em;padding:0 3%}
+.df-pill-b{background-image:url(img/pill-b.webp);width:27%;aspect-ratio:4.69;top:79.4%;font-size:1.2cqw;letter-spacing:.03em;font-weight:600;gap:.9cqw;padding:0 4%}
+.df-pill-b.is-open svg{transform:rotate(180deg)}
+.df-stage .df-corner-icon{background:rgba(255,255,255,.72);border:1px solid rgba(212,175,106,.7);color:#0e2252;border-radius:14px;width:42px;height:42px;box-shadow:0 6px 18px rgba(6,18,48,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media (max-aspect-ratio:1/1){
+  .df-art{width:max(100vw,56.28dvh);height:max(177.7vw,100dvh)}
+  .df-art-d{display:none}.df-art-m{display:block}
+  .df-pill-a{width:68%;aspect-ratio:5.44;top:71.3%;font-size:4.6cqw}
+  .df-pill-b{width:70%;aspect-ratio:5.6;top:78.9%;font-size:3cqw;gap:1.8cqw}
 }
-.df-head{display:flex;align-items:center;gap:clamp(18px,3.4vw,44px);margin-bottom:clamp(18px,2.6vw,28px)}
-.df-brand{flex:0 0 auto;font:700 clamp(1.7rem,3.6vw,2.6rem)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.3em;margin-right:-.3em;color:#6b0f2a;padding-right:clamp(18px,3.4vw,44px);border-right:1.5px solid #d4af6a;align-self:stretch;display:flex;align-items:center}
-.df-hero .df-title{flex:1;margin:0;max-width:none;font:700 clamp(1.05rem,2.3vw,1.85rem)/1.15 "Cormorant Garamond",Georgia,serif;font-style:normal;text-transform:uppercase;letter-spacing:.22em;color:#6b0f2a;text-align:center;padding-bottom:clamp(14px,2vw,22px);border-bottom:1.5px solid #d4af6a;white-space:nowrap}
-.df-hero .df-subtitle{font:500 clamp(1.05rem,2.1vw,1.55rem)/1.5 "Cormorant Garamond",Georgia,serif;color:#6b0f2a;max-width:720px;margin:0 auto clamp(18px,2.6vw,30px)}
-.df-facts{max-width:none;margin:0 0 clamp(20px,3vw,34px);border:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between}
-.df-facts li{border-left:1.5px solid #d4af6a;padding:6px clamp(10px,2.4vw,30px);align-items:center;text-align:center}
-.df-facts li:first-child{border-left:0;padding-left:0}
-.df-facts li:last-child{padding-right:0}
-.df-facts b{font:700 clamp(2rem,4.8vw,3.6rem)/1 "Cormorant Garamond",Georgia,serif;color:#6b0f2a}
-.df-facts span{font:500 clamp(.7rem,1.35vw,1rem) "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:#4a1220;font-weight:600}
-.df-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(14px,2.6vw,36px);align-items:center}
-.df-cta-main,.df-hero .df-info-btn{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,26px);border-radius:999px;cursor:pointer;white-space:nowrap;font-family:"Cormorant Garamond",Georgia,serif;transition:transform .2s ease,box-shadow .2s ease}
-.df-cta-main{background:linear-gradient(180deg,#7d1230,#5e0b22);color:#fff;border:0;padding:clamp(14px,2vw,24px) 20px;font-size:clamp(1.05rem,2.1vw,1.6rem);font-weight:700;box-shadow:0 10px 22px rgba(94,11,34,.35)}
-.df-cta-main:hover{transform:translateY(-1px)}
-.df-hero .df-info-btn{background:transparent;color:#6b0f2a;border:1.5px solid #6b0f2a;padding:clamp(13px,1.9vw,22px) 18px;font-size:clamp(.8rem,1.5vw,1.1rem);font-weight:600;font-family:"Manrope",sans-serif;box-shadow:none}
-.df-hero .df-info-btn:hover{background:rgba(107,15,42,.07)}
-.df-cta-main svg,.df-info-btn svg{width:1.3em;height:1.3em;flex:0 0 auto;transition:transform .35s ease}
-.df-info-btn.is-open svg{transform:rotate(180deg)}
-@media (max-width:640px){
-  .df-hero{padding:24px 18px 22px;border-radius:24px}
-  .df-head{flex-direction:column;gap:10px;margin-bottom:16px}
-  .df-brand{border-right:0;padding-right:0;margin-right:0;padding-bottom:10px;border-bottom:1.5px solid #d4af6a;align-self:stretch;justify-content:center;letter-spacing:.28em;font-size:1.9rem}
-  .df-hero .df-title{border-bottom:0;padding-bottom:0;white-space:normal;letter-spacing:.2em;font-size:1.05rem}
-  .df-facts{grid-template-columns:1fr 1fr;gap:12px 0}
-  .df-facts li,.df-facts li:first-child,.df-facts li:last-child{padding:4px 8px;border-left:1.5px solid #d4af6a}
-  .df-facts li:nth-child(odd){border-left:0}
-  .df-facts li:nth-child(n+3){border-top:0}
-  .df-actions{grid-template-columns:1fr}
-  .df-hero .df-info-btn{font-size:.9rem;padding:14px 12px}
-}
+@media (prefers-reduced-motion:reduce){.df-pill{transition:none}}
