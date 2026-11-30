@@ -28,3 +28,8 @@ body.sv::before{content:"";position:fixed;inset:0;background:linear-gradient(180
 .sv-paths{gap:3%}
 .sv-home{z-index:5}
 @media (max-aspect-ratio:1/1){.sv-card{width:min(88vw,56dvh);gap:clamp(30px,8dvh,64px);transform:translateY(-4dvh)}.sv-title{width:94%}.sv-paths{gap:clamp(14px,3dvh,26px)}}
+/* calmer, smaller heading */
+.sv-title{width:70%}
+.sv-title img{filter:none}
+.sv-card{transform:translateY(-9dvh);gap:clamp(30px,9dvh,90px)}
+@media (max-aspect-ratio:1/1){.sv-title{width:80%}.sv-card{transform:translateY(-6dvh)}}
