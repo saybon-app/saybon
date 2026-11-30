@@ -137,3 +137,8 @@ body::before{content:"";position:fixed;inset:-6%;z-index:0;background:url(/asset
 .ig-go{width:36%}
 @media (max-aspect-ratio:1/1){.ig-go{width:58%}}
 @media (max-height:700px){.avatar{width:64px;height:78px}}
+/* subtle ripple living inside the circle */
+#card .ig-mic{overflow:hidden;border-radius:50%}
+#card .ig-mic::before,#card .ig-mic::after{display:block!important;content:"";position:absolute;left:0!important;top:0!important;width:100%!important;height:100%!important;margin:0!important;border-radius:50%;border:2px solid rgba(217,162,44,.55)!important;opacity:0;transform:scale(.38);animation:inRipple 4.2s ease-out infinite!important;pointer-events:none}
+#card .ig-mic::after{animation-delay:2.1s!important}
+@keyframes inRipple{0%{transform:scale(.38);opacity:.5}80%{opacity:.08}100%{transform:scale(.98);opacity:0}}
