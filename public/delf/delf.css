@@ -230,3 +230,67 @@ body{
 .df-dashboard-btn:active{transform:scale(.96);}
 .df-dashboard-btn:hover{background:rgba(255,255,255,.1);}
 
+
+/* ===== The explainer opens as one single document (paper), not separate cards ===== */
+.df-content{max-width:760px;padding:0 14px}
+.df-content.df-open{max-height:14000px;padding:34px 14px 80px}
+.df-content .df-seam{display:none}
+.df-content::before{content:none}
+.df-content.df-open{
+  position:relative;
+}
+.df-content .df-doc-sheet{display:none}
+.df-content{
+  --paper:#fbf6e9;--ink:#2e261b;--ink2:#5a4d3b;--gold:#a8741c;--rule:rgba(120,88,36,.28);
+}
+.df-content.df-open > .df-card,
+.df-content.df-open > .df-cta-btn{position:relative}
+/* the sheet: first card gets the top of the paper, last section the bottom */
+.df-content .df-card{
+  background:var(--paper);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  border:0;border-radius:0;margin:0;
+  padding:30px clamp(22px,5vw,52px) 26px;
+  box-shadow:none;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 120px),repeating-linear-gradient(0deg,rgba(120,88,36,.025) 0 1px,transparent 1px 3px);
+  border-top:1px solid var(--rule);
+}
+.df-content .df-card:first-of-type{
+  border-top:0;border-radius:6px 6px 0 0;padding-top:104px;
+  box-shadow:0 3px 0 #d9b56a inset;
+}
+.df-content .df-card:first-of-type::before{
+  content:"SayBon · DELF Preparation Guide";display:block;text-align:center;
+  font:700 .68rem "Manrope",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:22px;padding-bottom:14px;border-bottom:2px double var(--rule);
+}
+.df-content .df-card:last-of-type{border-radius:0 0 6px 6px;padding-bottom:30px}
+.df-content .df-card h2{
+  font-family:"Cormorant Garamond",serif;font-style:normal;font-weight:700;
+  font-size:1.65rem;color:var(--ink);margin-bottom:14px;letter-spacing:.005em;
+}
+.df-content .df-card p{color:var(--ink2);font-size:.97rem;line-height:1.8}
+.df-content .df-card p strong{color:#7a4f0e}
+.df-content .df-track{border-top:1px solid var(--rule)}
+.df-content .df-track:first-of-type{border-top:0}
+.df-content .df-track h3,.df-content .df-skill h3,.df-content .df-flow-step h3{color:var(--ink)}
+.df-content .df-track h3 span{color:#8a7a62}
+.df-content .df-track p,.df-content .df-skill p,.df-content .df-flow-step p,.df-content .df-pricing-note{color:var(--ink2)}
+.df-content .df-skill-icon{background:rgba(168,116,28,.1);border-color:rgba(168,116,28,.45);color:var(--gold)}
+.df-content .df-flow-num{background:linear-gradient(180deg,#d9b56a,#b98a2e);color:#fff;box-shadow:none}
+.df-content .df-pricing-table{border:1px solid var(--rule);border-radius:4px;background:rgba(255,255,255,.5)}
+.df-content .df-pricing-row{border-bottom:1px solid rgba(120,88,36,.16)}
+.df-content .df-pricing-row span:first-child{color:var(--ink)}
+.df-content .df-pricing-row span:last-child{color:#7a4f0e}
+.df-content .df-pricing-head{background:rgba(168,116,28,.12)}
+.df-content .df-pricing-head span{color:#7a4f0e!important}
+.df-content .df-why-list li{color:var(--ink2)}
+.df-content .df-why-list li strong{color:var(--ink)}
+.df-content .df-why-list li::before{color:var(--gold)}
+.df-content .df-cta-btn{
+  margin-top:0;border-radius:0 0 6px 6px;background:linear-gradient(180deg,#2a2013,#1b140a);color:#f3dca0;
+  box-shadow:0 22px 40px rgba(0,0,0,.45);padding:20px;
+}
+.df-content .df-card:last-of-type{box-shadow:none}
+.df-content.df-open{filter:drop-shadow(0 22px 34px rgba(0,0,0,.5))}
+@media (max-width:480px){.df-content .df-card{padding:26px 20px 22px}.df-content .df-card:first-of-type{padding-top:92px}}
