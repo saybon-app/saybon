@@ -109,3 +109,11 @@ h1{font-size:clamp(19px,3.2vh,28px);font-weight:700;line-height:1.3;color:var(--
 @media (max-aspect-ratio:1/1){#card .ig-mic{top:26%;width:22.8%}}
 #card .ig-mic img{position:absolute;left:50%;top:50%;width:auto;height:83%;max-width:none;transform:translate(-50%,-50%)}
 .ig .iskip{background:none;border:0;cursor:pointer;padding:0}
+/* smaller card + slowly panning background */
+.ig{width:min(76vw,calc((100dvh - 90px)*1.502))}
+@media (max-aspect-ratio:1/1){.ig{width:min(82vw,calc((100dvh - 90px)*.669))}}
+body{background:#0f4a34}
+body::before{content:"";position:fixed;inset:-6%;z-index:0;background:url(/assets/placement-v3/g-bg-d.webp) center/cover no-repeat;animation:bgPan 32s ease-in-out infinite alternate;will-change:transform}
+@media (max-aspect-ratio:1/1){body::before{background-image:url(/assets/placement-v3/g-bg-m.webp)}}
+@keyframes bgPan{0%{transform:translate3d(-3%,-1.5%,0) scale(1.04)}100%{transform:translate3d(3%,1.5%,0) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
