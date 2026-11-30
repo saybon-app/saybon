@@ -111,7 +111,6 @@ function intro(){
     var pr=voice.play();if(pr&&pr.catch)pr.catch(function(){started=false;hint.textContent="tap to listen"});}
   mic.onclick=function(){if(!started||voice.ended){say();return}if(voice.paused){var q=voice.play();if(q&&q.catch)q.catch(function(){});if(bed)try{bed.play()}catch(e){}}else voice.pause()};
   fetch(VU,{method:"HEAD"}).then(function(r){var ct=(r.headers.get("content-type")||"").toLowerCase();if(!(r.ok&&ct.indexOf("audio")===0))return;say()}).catch(function(){});
-  $("introSkip").onclick=function(){stopAll();try{localStorage.setItem("saybon_start_scratch","1")}catch(e){}window.location.href="/auth/login.html"};
   $("go").onclick=function(){
     stopAll();$("card").classList.remove("intro");
     // unlock audio on this tap (mobile browsers)
@@ -119,6 +118,7 @@ function intro(){
     st=fresh(); $("scoreN").textContent="0";
     if(canRecord()){navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){s.getTracks().forEach(function(t){t.stop()});ask()},function(){speechOff=true;ask()})}else ask();
   };
+  $("introSkip").onclick=function(){$("go").onclick()};
 }
 async function ask(){
   setFill();
@@ -131,6 +131,11 @@ async function ask(){
   var h='<div class="kick">Question '+(st.n+1)+'</div><div class="body"><h1>'+esc(it.q).replace(/« /g,'«\u00A0').replace(/ »/g,'\u00A0»')+'</h1>'+(it.h?'<p class="hint">'+esc(it.h)+'</p>':'')+(it.p?'<div class="passage">'+esc(it.p)+'</div>':'')+(it.d?'<div class="passage dlg">'+esc(it.d).replace(/\n/g,'<br>')+'</div>':'');
   if(it.img)h+='<div class="qgrid"><img class="pic" src="'+imgUrl(it)+'" alt=""><div>';
   if(it.say)h+='<div class="avatar" id="av" role="button" aria-label="Play"><img class="oimg" alt="" src="/assets/placement-v3/g-mic.webp"></div><p class="hint spk" id="spk">Listen…</p><button class="snd" id="slow" type="button"><i>▶</i> Listen slower</button>';
+  var dl=null;
+  if(it.d){var L=it.d.split("\n").map(function(x){return x.replace(/^\s*\d+\.\s*/,"").trim()}),ix=L.map(function(t){for(var j=0;j<opts.length;j++)if(opts[j].t.trim()===t)return j;return -1});if(ix.every(function(j){return j>=0}))dl=L.map(function(t,k){return {t:t,j:ix[k]}})}
+  if(dl){h=h.replace(/<div class="passage dlg">[\s\S]*?<\/div>/,"");
+    h+='<div class="opts dlgopts">'+dl.map(function(d,k){return '<button class="opt bubble '+(k%2?'r':'l')+'" data-i="'+d.j+'"><span class="num">'+(k+1)+'</span><span class="tx">'+esc(d.t)+'</span></button>'}).join("")+'<button class="opt idk" data-i="-1">I don\'t know</button></div></div>';
+  }else
   h+='<div class="opts">'+opts.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o.t)+'</button>'}).join("")+'<button class="opt idk" data-i="-1">I don\'t know</button></div>'+(it.img?'</div></div></div>':'</div>');
   $("card").innerHTML=h; $("card").classList.toggle("wide",!!it.img);
   if(it.say){
