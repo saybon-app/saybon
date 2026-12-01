@@ -144,11 +144,12 @@ module.exports = function (app, ctx) {
 
   // ---- multi-voice listening audio ----
   var cache = new Map(), CACHE_MAX = 200;
-  var RATE = { a1: "-18%", a2: "-12%", b1: "-6%", b2: "0%", c1: "0%" };
+  var RATE = { a1: "-18%", a2: "-12%", b1: "-6%", b2: "0%", c1: "0%", pa11: "-22%", pa1: "-18%", pa2: "-12%", ja1: "-18%", ja2: "-12%", jb1: "-6%", jb2: "0%", f0: "-22%" };
   var VOICE = { F: "fr-FR-DeniseNeural", H: "fr-FR-HenriNeural", N: "fr-FR-DeniseNeural" };
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function ssml(lines, level, plain) {
+  function ssml(lines, level, plain, slow) {
     var rate = RATE[level] || "-10%";
+    if (slow) rate = Math.max(-50, (parseInt(rate, 10) || 0) - (slow === 1 ? 18 : 34)) + "%";
     // the pause sits INSIDE each voice element: that is the form Azure accepts
     var body = lines.map(function (l) {
       var inner = plain ? esc(l.t) : '<prosody rate="' + rate + '">' + esc(l.t) + "</prosody>";
@@ -167,9 +168,10 @@ module.exports = function (app, ctx) {
       var level = String(req.body.level || "").toLowerCase();
       var key = process.env.AZURE_SPEECH_KEY, region = process.env.AZURE_SPEECH_REGION;
       if (!key || !region) return res.status(500).json({ error: "speech service is not configured" });
-      var ck = level + "|" + JSON.stringify(lines), hit = cache.get(ck);
+      var slow = Math.max(0, Math.min(2, parseInt(req.body.slow, 10) || 0));
+      var ck = level + "|" + slow + "|" + JSON.stringify(lines), hit = cache.get(ck);
       if (!hit) {
-        var r = null, variants = [ssml(lines, level, false), ssml(lines, level, true)];
+        var r = null, variants = [ssml(lines, level, false, slow), ssml(lines, level, true)];
         for (var i = 0; i < variants.length; i++) {
           r = await fetch("https://" + region + ".tts.speech.microsoft.com/cognitiveservices/v1", {
             method: "POST",
@@ -192,67 +194,42 @@ module.exports = function (app, ctx) {
   });
   // ---- English teacher voice for the lessons (French words in «guillemets» are spoken in French) ----
   var ncache = new Map();
-  // Directs the teacher's delivery: a tag in front of EACH sentence (Soniox tags only colour the words after them), plus short pauses.
-  function emote(text, mood) {
-    var t = String(text).replace(/[«»]/g, "").replace(/\s+/g, " ").trim();
-    var ss = t.match(/[^.?!]+[.?!]*/g) || [t];
-    var explain = false;
-    return ss.map(function (s, i) {
-      s = s.trim(); if (!s) return "";
-      if (/^Well done\.$/i.test(s)) s = "Well done!";
-      if (/^(But let us|So,? let us)/i.test(s)) explain = true;
-      var q = /\?$/.test(s), tag;
-      if (mood === "happy") tag = i === 0 ? "[excited] [warm]" : q ? "[curious] [warm]" : explain ? "[calm] [warm]" : "[warm] [happy]";
-      else tag = i === 0 ? "[warm] [reassuringly]" : q ? "[curious]" : "[calm] [warm]";
-      if (/^(I can see you chose|That is not the one)/i.test(s)) tag = "[reassuringly] [softly]";
-      if (/(Don't worry|perfectly fine)/i.test(s)) tag = "[reassuringly] [warm]";
-      return (i > 0 ? "[pause] " : "") + tag + " " + s;
-    }).join(" ");
+  // ElevenLabs teacher voice: Mira for Prim/Junior, Eryn for everyone else. Voice ids and the model are looked up once by name.
+  var elCache = null;
+  async function elSetup() {
+    if (elCache) return elCache;
+    var h = { "xi-api-key": process.env.ELEVENLABS_API_KEY };
+    var vs = (await (await fetch("https://api.elevenlabs.io/v1/voices", { headers: h })).json()).voices || [];
+    function pick(n) { var v = vs.find(function (x) { return String(x.name).toLowerCase().indexOf(n) === 0; }); return v && v.voice_id; }
+    var ms = (await (await fetch("https://api.elevenlabs.io/v1/models", { headers: h })).json()) || [];
+    ms = ms.filter(function (m) { return m.can_do_text_to_speech; });
+    var m = process.env.ELEVENLABS_MODEL ? { model_id: process.env.ELEVENLABS_MODEL } :
+      (ms.find(function (x) { return /v4/i.test(x.name + x.model_id); }) || ms.find(function (x) { return /v3/i.test(x.model_id); }) || ms.find(function (x) { return x.model_id === "eleven_multilingual_v2"; }) || ms[0]);
+    elCache = { eryn: pick("eryn"), mira: pick("mira"), model: m && m.model_id };
+    console.log("DELF narrate ElevenLabs model", elCache.model, "voices", !!elCache.eryn, !!elCache.mira);
+    return elCache;
   }
 
-  function nSsml(text, mode) {
-    var t = String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    var voice = mode === 2 ? "en-GB-SoniaNeural" : "en-US-AvaMultilingualNeural";
-    if (mode === 0) t = t.replace(/«\s*([^»]+?)\s*»/g, '<lang xml:lang="fr-FR">$1</lang>');
-    else t = t.replace(/[«»]/g, "");
-    return '<speak version="1.0" xml:lang="en-US" xmlns="http://www.w3.org/2001/10/synthesis"><voice name="' + voice + '"><prosody rate="-8%">' + t + "</prosody></voice></speak>";
-  }
   app.post("/api/delf/narrate", express.json({ limit: "8kb" }), async function (req, res) {
     try {
       var who = await auth(req, res); if (!who) return;
       var text = String((req.body && req.body.text) || "").trim();
       var mood = { happy: 1, calm: 1, excited: 1 }[req.body && req.body.mood] ? req.body.mood : "calm";
       if (!text || text.length > 1200) return res.status(400).json({ error: "text missing or too long" });
-      var key = process.env.AZURE_SPEECH_KEY, region = process.env.AZURE_SPEECH_REGION;
-      var ckey = mood + "|" + text, hit = ncache.get(ckey);
-      // Optional: Soniox teacher voice. Only used when DELF_NARRATE_VOICE is set on the server; any failure falls back to Azure below.
-      var sxVoice = process.env.DELF_NARRATE_VOICE || (process.env.SONIOX_API_KEY ? "Emma" : "");
-      if (!hit && sxVoice) {
-        try {
-          var Sx = require("@soniox/node").SonioxNodeClient, sx = new Sx();
-          var buf = await sx.tts.generate({ text: emote(text, mood), voice: sxVoice, language: "en", model: "tts-rt-v2", audio_format: "mp3" });
-          hit = Buffer.from(buf);
-          if (ncache.size >= 150) ncache.delete(ncache.keys().next().value);
-          ncache.set(ckey, hit);
-        } catch (e) { console.error("DELF narrate Soniox failed, using Azure", e && e.message); hit = null; }
-      }
-      if (!hit && (!key || !region)) return res.status(500).json({ error: "speech service is not configured" });
+      if (!process.env.ELEVENLABS_API_KEY) return res.status(500).json({ error: "speech service is not configured" });
+      var lv = String((req.body && req.body.level) || ""), vname = /^[pj]/.test(lv) ? "mira" : "eryn";
+      var ckey = vname + "|" + text, hit = ncache.get(ckey);
       if (!hit) {
-        var r = null;
-        for (var m = 0; m < 3; m++) {
-          r = await fetch("https://" + region + ".tts.speech.microsoft.com/cognitiveservices/v1", {
-            method: "POST",
-            headers: { "Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "saybon-delf-narrate" },
-            body: nSsml(text, m)
-          });
-          if (r.ok) break;
-          var msg = ""; try { msg = (await r.text()).slice(0, 300); } catch (e) {}
-          console.error("DELF narrate Azure error", r.status, "variant", m, msg);
-          if (r.status !== 400) break;
-        }
-        if (!r.ok) return res.status(502).json({ error: "speech synthesis failed (" + r.status + ")" });
+        var el = await elSetup();
+        if (!el[vname]) return res.status(500).json({ error: "voice " + vname + " not found in the ElevenLabs account" });
+        var r = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + el[vname] + "?output_format=mp3_44100_128", {
+          method: "POST",
+          headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ text: text.replace(/[«»]/g, "").replace(/\s+/g, " "), model_id: el.model, voice_settings: { stability: 0.5, similarity_boost: 0.75, style: mood === "happy" ? 0.4 : 0.2, use_speaker_boost: true } })
+        });
+        if (!r.ok) { var msg = ""; try { msg = (await r.text()).slice(0, 300); } catch (e) { } console.error("DELF narrate ElevenLabs error", r.status, msg); return res.status(502).json({ error: "speech synthesis failed (" + r.status + ")" }); }
         hit = Buffer.from(await r.arrayBuffer());
-        if (ncache.size >= 150) ncache.delete(ncache.keys().next().value);
+        if (ncache.size >= 300) ncache.delete(ncache.keys().next().value);
         ncache.set(ckey, hit);
       }
       res.set({ "Content-Type": "audio/mpeg", "Content-Length": hit.length, "Cache-Control": "private, max-age=86400" });

@@ -639,7 +639,7 @@ function finishLevel(){
   } else {
     msg = "You scored " + pctDisplay + "% at " + lvl.label + " - just under our 70% threshold to climb further. That's completely alright, and this gives us an honest picture of where to begin.";
     if(pctDisplay < 50 && state.clearedLevels.length === 0){
-      msg += " We recommend you start with our Foundations track (basic sentences, the present tense and a little past tense), then move up when you score well. If you still want to prepare for " + lvl.label + ", you can: it will need a lot of study and some time, and how quickly you get there depends on how regularly you work.";
+      msg += " To prepare for even " + lvl.label + ", you need a certain level of French already. From your placement result, we do not think you are there yet, and we want to be honest with you about that. We strongly recommend our Foundations track first. When you finish it, retake the placement test, and if you have reached the level, you move on to A1. You are free to continue anyway, but it will be very hard, and it will not be the best use of your time.";
     } else {
       msg += " We recommend preparing for the level just below. You are free to aim higher: it will need more study and time, and how fast you get there depends on how regularly you work.";
     }

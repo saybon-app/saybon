@@ -128,8 +128,9 @@ function adviceCard(st){
   var a = st.advice; if(!a || !st.attempts || !st.attempts.length) return "";
   var rec = LABEL[a.recommended] || String(a.recommended).toUpperCase();
   if(a.foundations){
-    return '<div class="dx-card dx-wide"><div class="dx-label">What we recommend</div><p class="dx-note" style="margin-top:0">Your placement shows you are still building the basics. We recommend starting with the <b>Foundations</b> track: basic sentences, the present tense and a little past tense, built like the mock exams but gentler, with a test at the end. When you score well, we will recommend moving up.</p>' +
-      '<p class="dx-note">You are free to prepare for a higher level, such as A2, at any time. It will need a lot of study and some time, and how quickly you get there depends on how regularly you work.</p>' +
+    return '<div class="dx-card dx-wide"><div class="dx-label">What we recommend</div><p class="dx-note" style="margin-top:0">To prepare for even A1, you need a certain level of French already. From your placement result, we do not think you are there yet, and we want to be honest with you about that.</p>' +
+      '<p class="dx-note">We strongly recommend our <b>Foundations</b> track first: basic sentences, the present tense and a little past tense, built like the mock exams but gentler. When you finish it, retake the placement test, and if you have reached the level, you move on to A1.</p>' +
+      '<p class="dx-note">You are free to continue to a higher level anyway, but it will be very hard, and it will not be the best use of your time.</p>' +
       '<button class="dx-btn" onclick="location.href=\'/delf/journey.html?l=f0\'">Open Foundations</button></div>';
   }
   return '<div class="dx-card dx-wide"><div class="dx-label">What we recommend</div><p class="dx-note" style="margin-top:0">We recommend preparing for <b>DELF ' + esc(rec) + '</b>. You are free to choose a higher level. It will need more study and more time, and how quickly you get there depends on how regularly you work.</p></div>';

@@ -17,7 +17,7 @@ function adviceHtml() {
   if (level === "f0") return '<div class="cs-card cs-rem">These are your preparatory lessons: basic sentences, the present tense and a little past tense. They are built like the mock exams, but gentler. When you finish, take the Foundations test at the bottom. A good mark means you are ready for DELF A1.</div>';
   if (!advice || ORDER.indexOf(level) < 0) return "";
   const rec = advice.recommended; if (!rec) return "";
-  if (advice.foundations && level !== "f0") return '<div class="cs-card cs-rem">Your placement shows that ' + lbl(level) + ' is well above where you are today, and we recommend you start with the <b>Foundations</b> track first. You can still prepare for ' + lbl(level) + ' if you wish: it will need a lot of study and some time, and how quickly you get there depends on how regularly you work.<button class="cs-btn ghost" onclick="location.href=\'/delf/journey.html?l=f0\'">Open Foundations</button></div>';
+  if (advice.foundations && level !== "f0") return '<div class="cs-card cs-rem">To prepare for even A1, you need a certain level of French already. From your placement result, we do not think you are there yet, and we want to be honest with you about that. We strongly recommend the <b>Foundations</b> track first. When you finish it, retake the placement test, and if you have reached the level, you move on to A1. You are free to continue with ' + lbl(level) + ' anyway, but it will be very hard, and it will not be the best use of your time.<button class="cs-btn ghost" onclick="location.href=\'/delf/journey.html?l=f0\'">Open Foundations</button></div>';
   if (ORDER.indexOf(level) > ORDER.indexOf(rec)) return '<div class="cs-card cs-rem">Your placement result recommends <b>' + lbl(rec) + '</b>. You are welcome to prepare for ' + lbl(level) + ', but you will need to study a lot, it will take time, and how quickly you get there depends on how regularly you work.</div>';
   return "";
 }
@@ -71,6 +71,7 @@ function draw() {
   F.forEach(s => { if (s.score != null) h += '<p class="cs-note">' + titleOf(s) + ': ' + s.score + ' / 100 (' + (s.passed ? "pass" : "below the pass mark") + ')</p>'; });
   if (level !== "f0" && F.every(s => s.status === "done") && F.some(s => !s.passed)) h += '<p class="cs-note">A score under the pass mark means more practice will help. We strongly recommend the extra mock exams below, but the choice is yours.</p>';
   if (level === "f0" && F.every(s => s.status === "done")) h += '<p class="cs-note">' + (F[0].passed ? "Well done. Your mark is good, so we recommend moving on to DELF A1." : "Keep going. Repeat the lessons you found hard, then try the test again when you feel ready.") + '</p><button class="cs-btn" onclick="location.href=\'/delf/tout-public/\'">Go to DELF A1</button>';
+  if (level === "f0" && F.every(s => s.status === "done")) h += '<button class="cs-btn ghost" onclick="location.href=\'/delf/placement.html\'">Retake the placement test</button>';
   else if (F.every(s => s.status === "done")) h += '<button class="cs-btn ghost" onclick="location.href=\'/delf/mocks.html?t=' + (level.charAt(0) === "p" ? "pr" : level.charAt(0) === "j" ? "jr" : "tp") + '&l=' + level + '\'">More practice mock exams</button>';
   h += '</div>';
   root.innerHTML = h;

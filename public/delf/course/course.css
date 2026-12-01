@@ -123,3 +123,26 @@ body{background:transparent;font-family:"Manrope",-apple-system,sans-serif}
 .cs-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;min-height:46vh;}
 .cs-skip{display:block;margin:14px auto 0;}
 .cs-subs[hidden]{display:none}
+.cs-aims{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.cs-aim{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:.82rem;opacity:.6;transition:all .9s ease;}
+.cs-aim.on{opacity:1;border-color:#f6b4ac;background:rgba(246,180,172,.16);}
+.cs-sn{cursor:pointer;border-radius:6px;padding:1px 2px;transition:background .6s ease;}
+.cs-sn:hover{background:rgba(255,255,255,.1);}
+.cs-sn.ok{background:rgba(124,197,142,.25);}.cs-sn.bad{background:rgba(228,139,122,.22);}.cs-sn.hint{background:rgba(246,180,172,.2);}
+
+/* welcome card: centred frosted card, spaced title, rule, big microphone, skip pill (same look as Les Petits) */
+.cs-wel{position:relative;max-width:520px;margin:6vh auto 0;padding:30px 26px 64px;text-align:center;border-radius:28px;border:1px solid rgba(255,255,255,.32);background:rgba(20,22,28,.46);-webkit-backdrop-filter:blur(20px) saturate(1.1);backdrop-filter:blur(20px) saturate(1.1);display:flex;flex-direction:column;align-items:center;}
+.cs-wel .cs-eyebrow{margin:0 0 10px;color:#f6b4ac}
+.cs-wtitle{font:700 clamp(1.7rem,6vw,2.3rem)/1.15 "Cormorant Garamond",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:0;font-style:normal}
+.cs-rule{display:block;width:58px;height:2px;background:#f6b4ac;border-radius:2px;margin:12px auto 14px}
+.cs-wsub{font:600 .78rem "Quicksand",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#f6b4ac;margin:0 0 8px}
+.cs-whint{font:600 .84rem "Quicksand",sans-serif;color:rgba(255,255,255,.85);margin:0}
+.cs-whint2{font:500 .66rem "Quicksand",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:2px 0 18px}
+.cs-wel .cs-mic.big{width:128px;height:128px;margin:6px auto 6px}
+.cs-wel .cs-mic.big svg{width:50%;height:50%}
+.cs-mic .ring2{position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(246,180,172,.28);opacity:.6;transition:opacity .6s ease}
+.cs-mic.speaking .ring2{animation:csglow 2.4s ease-in-out infinite}
+.cs-lt{width:auto;padding:11px 22px;margin-top:16px}
+.cs-skip{position:absolute;right:18px;bottom:16px;margin:0;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font:700 .68rem "Quicksand",sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .5s ease}
+.cs-skip:hover{background:rgba(255,255,255,.16)}
+.cs-lt{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;font:700 .76rem "Quicksand",sans-serif!important;letter-spacing:.14em;text-transform:uppercase}

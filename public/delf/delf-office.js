@@ -18,6 +18,10 @@
   };
   var e=M[location.pathname]; if(!e) return;
   var src=P+e+".webp";
+  /* Prim and Junior (and their pages) get the children's paintings; everything else keeps the office pictures. */
+  var q=new URLSearchParams(location.search),lv=(q.get("l")||(q.get("id")||"").split("-")[0]||"").toLowerCase(),ln=parseInt((q.get("id")||"").split("-")[2],10)||1;
+  var kid=/^\/delf\/les-petits\//.test(location.pathname)||/^(pa11|pa1|pa2|ja1|ja2|jb1|jb2)$/.test(lv);
+  if(kid){var SEQ=[7,5,8,3,4,2,9,1,6];var off=({pa11:0,pa1:2,pa2:4,ja1:1,ja2:3,jb1:5,jb2:7})[lv]||0;if(/^\/delf\/les-petits\/prim/.test(location.pathname))off=0;else if(/^\/delf\/les-petits\/junior/.test(location.pathname))off=1;src="/levels/scene-petits/img/p"+SEQ[(ln-1+off)%9]+".webp";}
   var s=document.createElement("style");
   s.textContent="html body{background:#0b0b0d!important}"+
     ".dfo-bg{position:fixed;top:0;bottom:0;left:-7%;right:-7%;z-index:-2;pointer-events:none;background:#0b0b0d url("+src+") center/cover no-repeat;animation:dfoPan 80s ease-in-out infinite alternate;will-change:transform}"+
