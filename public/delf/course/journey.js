@@ -49,14 +49,11 @@ function titleOf(s) {
 
 function draw() {
   const main = steps.filter(s => s.kind !== "remedial" && !s.hidden), doneN = main.filter(s => s.status === "done").length, nx = nextStep();
-  let h = '<p class="cs-eyebrow">' + (FAMILY[level] || (level.charAt(0) === "p" ? "DELF Prim" : "DELF Junior")) + '</p><h1 class="cs-title">' + (NAMES[level] || level.toUpperCase()) + ' journey</h1>' + adviceHtml() + '<p class="cs-sub">Learn each skill, test it, then sit the final exam practice. One step opens the next. ' + doneN + ' of ' + main.length + ' steps done.</p>';
-  if (nx) h += '<div class="cs-card cs-cont"><div class="cs-eyebrow" style="text-align:left;margin-bottom:4px">' + (nx.kind === "remedial" ? "Recommended next" : "Your next step") + '</div><div class="cs-h" style="margin-bottom:2px">' + esc(titleOf(nx)) + '</div><div class="cs-note" style="margin:0">' + (nx.skill ? SK[nx.skill][0] : "Both full mocks come after all four skills") + '</div><button class="cs-btn" id="go">' + (has(nx) ? "Continue" : "Being prepared") + '</button></div>';
-  else h += '<div class="cs-card cs-cont"><div class="cs-h">Journey complete</div><p class="cs-p">You have finished every step for this level.</p></div>';
+  let h = '<p class="cs-eyebrow">' + (FAMILY[level] || (level.charAt(0) === "p" ? "DELF Prim" : "DELF Junior")) + '</p><h1 class="cs-title">' + (NAMES[level] || level.toUpperCase()) + ' journey</h1>' + adviceHtml();
   Object.keys(SK).forEach(sk => {
     const L = steps.filter(s => s.skill === sk && s.kind === "lesson"), M = steps.filter(s => s.skill === sk && s.kind === "skillmock")[0], R = steps.filter(s => s.skill === sk && s.kind === "remedial" && !s.hidden);
     h += '<div class="cs-card cs-sk"><div class="cs-skh"><span class="cs-skn">' + SK[sk][0] + '</span><span class="cs-skf">' + SK[sk][1] + '</span></div><div class="cs-tiles">' +
-      L.map(s => tile(s, s.n)).join("") + tile(M, "Mock") + '</div>';
-    if (M.score != null) h += '<p class="cs-note">Mock score: ' + M.score + ' / 25 (' + M.pct + '%). Pass mark 50%.</p>';
+      L.map(s => tile(s, s.n)).join("") + '</div>';
     if (R.length) {
       const resolved = R.every(r => r.status === "done") || (M.status === "done" && nextAfter(sk));
       h += '<div class="cs-rem">You scored ' + M.pct + '%, under the 50% pass mark. We strongly recommend these two extra lessons. They go slowly and explain more. The choice is yours.' +
@@ -65,6 +62,10 @@ function draw() {
     }
     h += '</div>';
   });
+  const MK = steps.filter(s => s.kind === "skillmock");
+  h += '<div class="cs-card cs-sk"><div class="cs-skh"><span class="cs-skn">Mock exams</span><span class="cs-skf">One paper at a time</span></div><div class="cs-tiles">' + MK.map(s => tile(s, SK[s.skill][0])).join("") + '</div>';
+  MK.forEach(s => { if (s.score != null) h += '<p class="cs-note">' + SK[s.skill][0] + ': ' + s.score + ' / 25 (' + s.pct + '%). Pass mark 50%.</p>'; });
+  h += '</div>';
   const F = steps.filter(s => s.kind === "full");
   h += '<div class="cs-card cs-sk"><div class="cs-skh"><span class="cs-skn">' + (level === "f0" ? "Foundations test" : "Full mock exams") + '</span><span class="cs-skf">' + (level === "f0" ? "Are you ready for A1?" : "All four papers") + '</span></div><div class="cs-tiles">' + F.map((s, i) => tile(s, level === "f0" ? "Test" : "Mock " + (i + 1))).join("") + '</div>';
   F.forEach(s => { if (s.score != null) h += '<p class="cs-note">' + titleOf(s) + ': ' + s.score + ' / 100 (' + (s.passed ? "pass" : "below the pass mark") + ')</p>'; });
@@ -73,7 +74,6 @@ function draw() {
   else if (F.every(s => s.status === "done")) h += '<button class="cs-btn ghost" onclick="location.href=\'/delf/mocks.html?t=' + (level.charAt(0) === "p" ? "pr" : level.charAt(0) === "j" ? "jr" : "tp") + '&l=' + level + '\'">More practice mock exams</button>';
   h += '</div>';
   root.innerHTML = h;
-  const g = document.getElementById("go"); if (g) g.onclick = () => go(nx);
   root.querySelectorAll(".cs-t").forEach(b => b.onclick = () => go(steps.filter(s => s.id === b.dataset.id)[0]));
   root.querySelectorAll("[data-skip]").forEach(b => b.onclick = async () => { b.disabled = true; try { const r = await api("/api/delf/journey/skip-remedial", { method: "POST", body: JSON.stringify({ level, skill: b.dataset.skip }) }); if (r.ok) return load(); } catch (e) { } b.disabled = false; toast("Could not save. Try again."); });
 }

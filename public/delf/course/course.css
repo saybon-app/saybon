@@ -108,3 +108,18 @@ body{background:transparent;font-family:"Manrope",-apple-system,sans-serif}
 .cs-doc .dh{font:700 .7rem "Quicksand",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7a4a48;margin-bottom:8px}
 .cs-ta{width:100%;margin-top:10px;padding:14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#fff;font:500 1rem/1.6 "Manrope",sans-serif;resize:vertical}
 .cs-ta:focus{outline:none;border-color:var(--cs-berry)}
+
+/* teacher microphone: gentle glow while speaking, nothing bounces */
+.cs-mic{position:relative;width:64px;height:64px;color:#f6b4ac;margin:0 auto;display:flex;align-items:center;justify-content:center;}
+.cs-mic svg{width:60%;height:60%;position:relative;z-index:1;}
+.cs-mic .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(246,180,172,.5);background:rgba(246,180,172,.08);opacity:.55;transition:opacity .6s ease;}
+.cs-mic.speaking .ring{animation:csglow 2.4s ease-in-out infinite;}
+.cs-mic.big{width:104px;height:104px;}
+@keyframes csglow{0%,100%{opacity:.45;box-shadow:0 0 0 0 rgba(246,180,172,0)}50%{opacity:1;box-shadow:0 0 26px 6px rgba(246,180,172,.28)}}
+@media (prefers-reduced-motion:reduce){.cs-mic.speaking .ring{animation:none;opacity:1}}
+.cs-teach.quiet{padding:8px 12px;background:transparent;border-color:transparent;}
+.cs-teach.quiet .cs-slot{min-height:0;}
+.cs-teach.quiet .cs-mic{width:44px;height:44px;}
+.cs-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;min-height:46vh;}
+.cs-skip{display:block;margin:14px auto 0;}
+.cs-subs[hidden]{display:none}
