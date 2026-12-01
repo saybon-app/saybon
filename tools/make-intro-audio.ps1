@@ -65,4 +65,5 @@ while ($i -lt $todo.Count) {
   }
 }
 Write-Host "Recorded $done clips this time."
+& powershell -ExecutionPolicy Bypass -File "C:\SayBon\tools\refresh-ready.ps1"
 explorer.exe /select,"$root\eryn"

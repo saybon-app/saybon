@@ -39,6 +39,8 @@ async function start(user) {
   let data; try { const r = await fetch("/delf/course/data/" + level + "-" + skill + ".json?v=2"); if (!r.ok) throw 0; data = await r.json(); } catch (e) { return fail("This lesson is being prepared and will be ready soon."); }
   S.lesson = (data.lessons || []).filter(x => x.id === id)[0];
   if (!S.lesson) return fail("This lesson is being prepared and will be ready soon.");
+  try { const rr = await fetch("/delf/course/audio/ready.json?t=" + Date.now()); const rj = rr.ok ? await rr.json() : {}; S.ready = new Set(rj[VOICE_DIR] || []); } catch (e) { S.ready = new Set(); }
+  try { const kk = await (await fetch("/delf/course/audio/lesson-keys.json?v=1")).json(); const need = kk[id] || []; if (need.some(k => !S.ready.has(k))) return fail("This lesson is still being recorded. It will open as soon as your teacher's voice is ready."); } catch (e) { return fail("This lesson is still being recorded. It will open as soon as your teacher's voice is ready."); }
   S.tip = ""; S.lesson.blocks = S.lesson.blocks.filter(x => { if (x.type === "teach" && /x$/.test(x.id || "")) { S.tip = x.say || ""; return false; } return true; });
   S.data = data; S.done = st.status === "done"; intro();
 }
@@ -109,7 +111,7 @@ function narrAudio(text) {                                   // every teacher li
 /* Several versions of the same reaction, so it never sounds the same twice. The question-specific teaching stays in the middle. */
 const R_OPEN = ["Ah, yes! That's the one.", "Mm-hm, that's right. Nicely done.", "Well done, that's the right answer.", "Oh, lovely, you got it.", "Yes, exactly. That's it.", "Good, that's correct."];
 const W_OPEN = ["Hmm, not quite, and that's perfectly fine. This is exactly why we practise.", "Ah, not this one. Don't worry, let's look at it together.", "Mm, that's not it, and that's okay. That's how we learn.", "Hmm, not quite. Don't worry, it happens to everyone.", "That's not it, and that's fine. Let's see what happened.", "Not this one. Let's work out why, together."];
-function reactSegs(tpl, ok, ans, ex) {
+function reactSegs(tpl, ok, ans, ex, noOpen) {
   const ss = sentences(tpl); let open = false, hadAns = false; const ex2 = [];
   ss.forEach((x, i) => {
     if (i === 0 && /^(Yes|Not quite)\.$/.test(x)) { open = true; return; }
@@ -118,21 +120,23 @@ function reactSegs(tpl, ok, ans, ex) {
     ex2.push(x);
   });
   const segs = [], pool = ok ? R_OPEN : W_OPEN;
-  if (open) segs.push(ex != null ? pool[ex % pool.length] : pool[Math.floor(Math.random() * pool.length)]);
+  const avail = ex != null ? pool : pool.filter(t => S.ready && S.ready.has(clipKey(t)));
+  if (open && !noOpen && avail.length) segs.push(ex != null ? avail[ex % avail.length] : avail[Math.floor(Math.random() * avail.length)]);
   if (!ok && hadAns && ans) segs.push("The right answer is " + ans + ".");
   if (ex2.length) segs.push(ex2.join(" ").replace(/\{ans\}/g, ans || ""));
   return segs.length ? segs : [tpl.replace(/\{ans\}/g, ans || "").replace(/\{pick\}/g, "")];
 }
 const FIXED = ["Yes, that's it. Well heard.", "That's okay. Look at what it says on the screen, and read it with me. Let's keep going.", "Not quite, and that's fine. Let me slow that down for you.", "Once more, even slower. Listen carefully.", "Yes, that's the sentence. Notice how it answers exactly what the question asked.", "Not that one, and that's fine. Look near the part that's glowing.", "It's this one. Read it slowly, and see how it matches the question. Then we'll go on.", "Lovely, you had that.", "That's okay. Now you know exactly what to add next time."];
-window.__enum = function (L) {                              // used by the recorder to list every line the teacher can say in a lesson
+window.__enum = function (L, forKeys) {                              // used by the recorder to list every line the teacher can say in a lesson
   S.lesson = L; const out = new Set(), add = t => { if (t && norm(t)) out.add(norm(t)); };
   const optT = (q, i) => q.type === "fill" ? (q.accepted && q.accepted[0]) : q.opts[i];
   L.blocks.forEach(b => {
+    if (forKeys && b.type === "teach" && /x$/.test(b.id || "")) return;
     if (b.type === "dive") { diveSteps(b).forEach(st => add(st.say)); return; }
     add(b.say); add(b.sayAfter);
     if (b.questions && b.questions.length) {
-      if (b.sayRight) reactSegs(b.sayRight, true, String(optT(b.questions[0], b.questions[0].ans) || ""), 0).forEach(add);
-      if (b.sayWrong) b.questions.forEach(q => reactSegs(b.sayWrong, false, String(optT(q, q.ans) || ""), 0).forEach(add));
+      if (b.sayRight) reactSegs(b.sayRight, true, String(optT(b.questions[0], b.questions[0].ans) || ""), 0, !!forKeys).forEach(add);
+      if (b.sayWrong) b.questions.forEach(q => reactSegs(b.sayWrong, false, String(optT(q, q.ans) || ""), 0, !!forKeys).forEach(add));
     }
   });
   return [...out];

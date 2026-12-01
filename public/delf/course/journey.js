@@ -25,7 +25,10 @@ function adviceHtml() {
 function toast(t) { const e = document.createElement("div"); e.className = "cs-toast"; e.textContent = t; document.body.appendChild(e); setTimeout(() => e.remove(), 2600); }
 async function api(path, opt) { const t = await user.getIdToken(); return fetch(API + path, Object.assign({ headers: { Authorization: "Bearer " + t, "Content-Type": "application/json" } }, opt || {})); }
 async function loadContent() { await Promise.all(Object.keys(SK).map(async sk => { try { const r = await fetch("/delf/course/data/" + level + "-" + sk + ".json?v=2"); if (r.ok) { const d = await r.json(); content[sk] = {}; (d.lessons || []).forEach(l => { content[sk][l.id] = l; }); } } catch (e) { } })); }
-const has = s => s.kind === "lesson" || s.kind === "remedial" ? !!(content[s.skill] && content[s.skill][s.id]) : true;
+let READY = null, KEYS = {};
+async function loadReady() { try { const r = await fetch("/delf/course/audio/ready.json?t=" + Date.now()); const j = r.ok ? await r.json() : {}; READY = new Set(j[level.charAt(0) === "p" || level.charAt(0) === "j" ? "mira" : "eryn"] || []); KEYS = await (await fetch("/delf/course/audio/lesson-keys.json?v=1")).json(); } catch (e) { READY = new Set(); } }
+const voiced = s => READY && (KEYS[s.id] || []).every(k => READY.has(k)) && (s.id in KEYS);
+const has = s => s.kind === "lesson" || s.kind === "remedial" ? !!(content[s.skill] && content[s.skill][s.id]) && voiced(s) : true;
 function hrefFor(s) {
   if (s.kind === "lesson" || s.kind === "remedial") return "/delf/lesson.html?id=" + s.id;
   if (s.kind === "skillmock") return "/delf/mock.html?id=" + s.mockId + "&only=" + s.skill + "&jl=" + level;
@@ -88,7 +91,7 @@ async function load() {
   }
   if (code === 403) { root.innerHTML = '<p class="cs-msg">This level is not unlocked yet.</p><button class="cs-btn" onclick="location.href=\'' + chooseUrl + '\'">Choose a level</button>'; return; }
   if (!st) { root.innerHTML = '<p class="cs-msg">We could not load your journey just now. Please refresh in a moment.</p>'; return; }
-  steps = st.steps; await loadContent();
+  steps = st.steps; await Promise.all([loadContent(), loadReady()]);
   try { const ar = await api("/api/delf/state"); if (ar.ok) { const sd = await ar.json(); advice = sd.advice || null; } } catch (e) { }
   draw();
 }
