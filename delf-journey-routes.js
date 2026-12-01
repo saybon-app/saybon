@@ -187,10 +187,22 @@ module.exports = function (app, ctx) {
     try {
       var who = await auth(req, res); if (!who) return;
       var text = String((req.body && req.body.text) || "").trim();
+      var mood = { happy: 1, calm: 1, excited: 1 }[req.body && req.body.mood] ? req.body.mood : "calm";
       if (!text || text.length > 1200) return res.status(400).json({ error: "text missing or too long" });
       var key = process.env.AZURE_SPEECH_KEY, region = process.env.AZURE_SPEECH_REGION;
-      if (!key || !region) return res.status(500).json({ error: "speech service is not configured" });
-      var hit = ncache.get(text);
+      var ckey = mood + "|" + text, hit = ncache.get(ckey);
+      // Optional: Soniox teacher voice. Only used when DELF_NARRATE_VOICE is set on the server; any failure falls back to Azure below.
+      var sxVoice = process.env.DELF_NARRATE_VOICE || (process.env.SONIOX_API_KEY ? "Harper" : "");
+      if (!hit && sxVoice) {
+        try {
+          var Sx = require("@soniox/node").SonioxNodeClient, sx = new Sx();
+          var buf = await sx.tts.generate({ text: "[" + mood + "] " + text.replace(/[«»]/g, ""), voice: sxVoice, language: "en", model: "tts-rt-v2", audio_format: "mp3" });
+          hit = Buffer.from(buf);
+          if (ncache.size >= 150) ncache.delete(ncache.keys().next().value);
+          ncache.set(ckey, hit);
+        } catch (e) { console.error("DELF narrate Soniox failed, using Azure", e && e.message); hit = null; }
+      }
+      if (!hit && (!key || !region)) return res.status(500).json({ error: "speech service is not configured" });
       if (!hit) {
         var r = null;
         for (var m = 0; m < 3; m++) {
@@ -207,7 +219,7 @@ module.exports = function (app, ctx) {
         if (!r.ok) return res.status(502).json({ error: "speech synthesis failed (" + r.status + ")" });
         hit = Buffer.from(await r.arrayBuffer());
         if (ncache.size >= 150) ncache.delete(ncache.keys().next().value);
-        ncache.set(text, hit);
+        ncache.set(ckey, hit);
       }
       res.set({ "Content-Type": "audio/mpeg", "Content-Length": hit.length, "Cache-Control": "private, max-age=86400" });
       res.send(hit);

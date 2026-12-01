@@ -56,9 +56,29 @@ function intro() {
     '<div class="cs-card" style="text-align:center"><div class="cs-bounce">' + (ICON[skill] || ICON.co) + '</div><p class="cs-p" style="margin-top:14px">Your teacher will explain each part with a voice and subtitles, and soft music will play in the background. Headphones are best.</p><p class="cs-note">You can switch the voice or the music off at any time.</p><button class="cs-btn" id="go">Start lesson</button></div>';
   document.getElementById("go").onclick = () => {
     try { S.narr = new Audio(); S.narr.src = SILENT; S.narr.play().catch(() => { }); } catch (e) { }
-    try { S.bed = new Audio(MUSIC); S.bed.loop = true; S.bed.volume = 0.12; S.bed.onerror = () => { S.bedOk = false; const m = document.getElementById("mt"); if (m) m.style.display = "none"; }; if (S.music) S.bed.play().catch(() => { }); } catch (e) { S.bedOk = false; }
-    show();
+    try { S.bed = new Audio(MUSIC); S.bed.loop = true; S.bed.volume = 0.04; S.bed.onerror = () => { S.bedOk = false; }; if (S.music) S.bed.play().catch(() => { }); } catch (e) { S.bedOk = false; }
+    if (!S.voice) { show(); return; }
+    welcome();
   };
+}
+/* spoken welcome: staged lines, no subtitles, music kept very low underneath, then the first block */
+function welcome() {
+  const L = S.lesson, what = { co: "hear a real recording from the exam", ce: "read a real text from the exam", pe: "see a real writing task from the exam", po: "get a real speaking task from the exam" }[skill] || "see a real question from the exam";
+  const lines = [
+    ["happy", "Hello, and welcome! Today's lesson is called " + (L.titleEn || L.title).replace(/[«»]/g, "") + "."],
+    ["happy", "In this lesson, you will " + what + ". You will answer it first, on your own. Then we will talk about it together."],
+    ["calm", "Don't worry about getting it wrong. That is how we learn, and I will explain everything. Ready? Let's begin."]
+  ];
+  root.innerHTML = '<p class="cs-eyebrow">' + esc(S.data.skillName) + '</p><h1 class="cs-title">' + esc(L.title) + '</h1><p class="cs-sub">' + esc(L.titleEn || "") + '</p><div class="cs-card" style="text-align:center"><div class="cs-bounce">' + (ICON[skill] || ICON.co) + '</div><p class="cs-note" style="margin-top:14px">Your teacher is speaking...</p><button class="cs-btn" id="sk">Skip</button></div>';
+  let done = false, k = 0; const go = () => { if (done) return; done = true; try { S.narr.pause(); } catch (e) { } S.narrOn = false; if (S.bed) S.bed.volume = 0.12; show(); };
+  document.getElementById("sk").onclick = go;
+  lines.forEach(l => narrAudio(l[1], l[0]).catch(() => { }));
+  const play = () => {
+    if (done) return; if (k >= lines.length) { setTimeout(go, 500); return; }
+    const l = lines[k++];
+    narrAudio(l[1], l[0]).then(url => { if (done) return; const a = S.narr; a.src = url; a.onended = () => setTimeout(play, 450); S.narrOn = true; a.play().catch(() => go()); }).catch(go);
+  };
+  play();
 }
 function teacherHtml(b) {
   if (!b.say && !S.after[b.id]) return "";
@@ -68,10 +88,11 @@ function teacherHtml(b) {
 const sentences = t => (t.match(/[^.?!]+[.?!]*\s*/g) || [t]).map(x => x.trim()).filter(Boolean);
 const subHtml = t => esc(t).replace(/«([^»]+)»/g, "<i>«$1»</i>");
 function setMusic(b) { if (!S.bed || !S.bedOk) return; if (b.type === "listen" || !S.music) { try { S.bed.pause(); } catch (e) { } } else { S.bed.volume = S.narrOn ? 0.06 : 0.12; S.bed.play().catch(() => { }); } }
-function narrAudio(text) {
-  if (S.nAudio[text]) return S.nAudio[text];
-  const p = (async () => { const r = await api("/api/delf/narrate", { method: "POST", body: JSON.stringify({ text }) }); if (!r.ok) throw new Error(r.status); return URL.createObjectURL(await r.blob()); })();
-  S.nAudio[text] = p; p.catch(() => { delete S.nAudio[text]; }); return p;
+function narrAudio(text, mood) {
+  mood = mood || "calm"; const ck = mood + "|" + text;
+  if (S.nAudio[ck]) return S.nAudio[ck];
+  const p = (async () => { const r = await api("/api/delf/narrate", { method: "POST", body: JSON.stringify({ text, mood }) }); if (!r.ok) throw new Error(r.status); return URL.createObjectURL(await r.blob()); })();
+  S.nAudio[ck] = p; p.catch(() => { delete S.nAudio[ck]; }); return p;
 }
 function startTeacher(b, replay) {
   setMusic(b);
@@ -91,14 +112,15 @@ function startTeacher(b, replay) {
   const idx = S.i, sents = sentences(say), total = say.length;
   subs.innerHTML = '<span class="cs-sub-line dim">Your teacher is getting ready...</span>';
   try { S.narr.pause(); } catch (e) { }
-  narrAudio(say).then(url => {
+  const mood = S.after[b.id] ? (S.checked[b.id] && S.checked[b.id].got < (b.questions || []).length ? "calm" : "happy") : "calm";
+  narrAudio(say, mood).then(url => {
     if (S.i !== idx) return;
     const a = S.narr; a.src = url; S.cur = -1;
     a.ontimeupdate = () => { if (!a.duration) return; const f = a.currentTime / a.duration; let acc = 0; for (let k = 0; k < sents.length; k++) { acc += sents[k].length / total; if (f <= acc || k === sents.length - 1) { if (S.cur !== k) { S.cur = k; const el = document.getElementById("subs"); if (el) el.innerHTML = '<span class="cs-sub-line">' + subHtml(sents[k]) + '</span>'; } break; } } };
     a.onended = () => { S.narrOn = false; setMusic(b); };
     a.play().then(() => { S.narrOn = true; setMusic(b); }).catch(() => { showAll(); });
   }).catch(() => { if (S.i === idx) showAll(); });
-  const nb = S.lesson.blocks[idx + 1]; if (nb && nb.say) narrAudio(nb.say).catch(() => { });
+  const nb = S.lesson.blocks[idx + 1]; if (nb && nb.say) narrAudio(nb.say, "calm").catch(() => { });
 }
 
 function show() {
