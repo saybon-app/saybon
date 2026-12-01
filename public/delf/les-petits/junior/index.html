@@ -1,38 +1,26 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
 <script src="/js/auth-gate.js"></script>
 <script type="module" src="/js/auth-guard.js"></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DELF Junior</title>
-
-  <link rel="stylesheet" href="/css/global.css" />
-  <link rel="stylesheet" href="/delf/delf.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DELF Junior</title>
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/delf/delf.css" />
 <script src="/delf/delf-office.js?v=3"></script>
 </head>
 <body>
-
-  <header class="page-header">
-    <h1>DELF Junior</h1>
-    <p>Select your level</p>
-  </header>
-
+  <header class="page-header"><h1>DELF Junior</h1><p>Select your level</p></header>
   <main class="delf-grid">
-    <button class="delf-tile" onclick="location.href='/delf/payment.html?exam=junior-a1'">A1</button>
-    <button class="delf-tile" onclick="location.href='/delf/payment.html?exam=junior-a2'">A2</button>
-    <button class="delf-tile" onclick="location.href='/delf/payment.html?exam=junior-b1'">B1</button>
+    <button class="delf-tile" onclick="location.href='/delf/journey.html?l=ja1'">A1</button>
+    <button class="delf-tile" onclick="location.href='/delf/journey.html?l=ja2'">A2</button>
+    <button class="delf-tile" onclick="location.href='/delf/journey.html?l=jb1'">B1</button>
+    <button class="delf-tile" onclick="location.href='/delf/journey.html?l=jb2'">B2</button>
   </main>
-
-  <button class="back-btn" onclick="location.href='/delf/les-petits/'">
-    ← Back
-  </button>
-
+  <p style="text-align:center;margin:14px 0"><a href="/delf/payment.html?exam=junior" style="color:inherit">Unlock DELF Junior</a></p>
+  <button class="back-btn" onclick="location.href='/delf/les-petits/'">← Back</button>
 </body>
 </html>
-
-
-
-

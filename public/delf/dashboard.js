@@ -124,6 +124,17 @@ function mocksCard(st){
   return '<div class="dx-card dx-wide"><div class="dx-label">Mock exams</div><p class="dx-mock-line">' + msg + '</p><div class="dx-mocks">' + cells + '</div></div>';
 }
 
+function adviceCard(st){
+  var a = st.advice; if(!a || !st.attempts || !st.attempts.length) return "";
+  var rec = LABEL[a.recommended] || String(a.recommended).toUpperCase();
+  if(a.foundations){
+    return '<div class="dx-card dx-wide"><div class="dx-label">What we recommend</div><p class="dx-note" style="margin-top:0">Your placement shows you are still building the basics. We recommend starting with the <b>Foundations</b> track: basic sentences, the present tense and a little past tense, built like the mock exams but gentler, with a test at the end. When you score well, we will recommend moving up.</p>' +
+      '<p class="dx-note">You are free to prepare for a higher level, such as A2, at any time. It will need a lot of study and some time, and how quickly you get there depends on how regularly you work.</p>' +
+      '<button class="dx-btn" onclick="location.href=\'/delf/journey.html?l=f0\'">Open Foundations</button></div>';
+  }
+  return '<div class="dx-card dx-wide"><div class="dx-label">What we recommend</div><p class="dx-note" style="margin-top:0">We recommend preparing for <b>DELF ' + esc(rec) + '</b>. You are free to choose a higher level. It will need more study and more time, and how quickly you get there depends on how regularly you work.</p></div>';
+}
+
 function ctaCard(st){
   if(st.state === "enrolled"){
     return '<div class="dx-card dx-wide dx-cta"><div><h3>Continue Your Preparation</h3><p>' +
@@ -152,7 +163,7 @@ function paint(user, st){
   }
   (st.mocks || []).slice().reverse().forEach(function(m, i){ pts.push({ v: Math.round(m.total || 0), label: "Mock " + (i + 1), kind: "mock" }); });
 
-  var out = profile(user) + '<div class="dx-grid">' + placementCard(st) + skillsCard(st) + ctaCard(st) +
+  var out = profile(user) + '<div class="dx-grid">' + placementCard(st) + skillsCard(st) + adviceCard(st) + ctaCard(st) +
     '<div class="dx-card dx-wide"><div class="dx-label">Your progress</div>' + chart(pts) + '</div>' + mocksCard(st) + '</div>';
   root.innerHTML = out;
   animateRings();

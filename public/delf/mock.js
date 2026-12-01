@@ -10,7 +10,7 @@ const SECS4 = [["co", "Listening", "Compréhension de l'oral"], ["ce", "Reading"
 const SECS_C2 = [["pe", "Written paper", "Compréhension et production écrites"], ["co", "Sound document", "Document sonore"], ["po", "Oral paper", "Compréhension et production orales"]];
 let SECS = SECS4;
 const ONLY = ["co", "ce", "pe", "po"].indexOf(qs.get("only")) >= 0 ? qs.get("only") : "";
-const JL = /^(a1|a2|b1|b2|c1)$/.test(qs.get("jl") || "") ? qs.get("jl") : "";
+const JL = /^(a1|a2|b1|b2|c1|pa11|pa1|pa2|ja1|ja2|jb1|jb2|f0)$/.test(qs.get("jl") || "") ? qs.get("jl") : "";
 const BACK = ONLY && JL ? "/delf/journey.html?l=" + JL : "/delf/mocks.html";
 window.__mkBack = BACK;
 const S = { mock: null, timed: true, sec: -1, answers: {}, plays: {}, pe: {}, po: {}, timer: null, left: 0, results: {} };
@@ -290,9 +290,9 @@ function insight(f, m) {
   const pc = r => Math.round(r.p * 100) + "%";
   let h = '<div class="mk-ex" style="text-align:left;margin-top:14px">';
   if (hi.k !== lo.k) h += "<b>Your strongest paper:</b> " + hi.n + " (" + pc(hi) + ").<br><b>Needs the most work:</b> " + lo.n + " (" + pc(lo) + ").<br>";
-  const jl = JL || (/^(a1|a2|b1|b2|c1)$/.test(m.level) ? m.level : "");
+  const jl = JL || (m.track === "tp" && /^(a1|a2|b1|b2|c1)$/.test(m.level) ? m.level : "");
   if (f.pass) h += "<br>Well done: you are at the pass mark for this level." + (lo.p < 0.5 && hi.k !== lo.k ? " Keep practising " + lo.n.toLowerCase() + " so the real exam feels easy." : "");
-  else h += "<br>You are under the pass mark. This is only practice, so use it: " + (jl && m.track === "tp" ? "go back to your journey and take the extra lessons for <b>" + lo.n.toLowerCase() + '</b>, then try another mock. <a href="/delf/journey.html?l=' + jl + '" style="color:inherit;text-decoration:underline">Open my journey</a>.' : "practise " + lo.n.toLowerCase() + " first, then try another mock.");
+  else h += "<br>You are under the pass mark. This is only practice, so use it: " + (jl ? "go back to your journey and take the extra lessons for <b>" + lo.n.toLowerCase() + '</b>, then try another mock. <a href="/delf/journey.html?l=' + jl + '" style="color:inherit;text-decoration:underline">Open my journey</a>.' : "practise " + lo.n.toLowerCase() + " first, then try another mock.");
   return h + "</div>";
 }
 function results(saved) {

@@ -69,7 +69,11 @@ module.exports = function mountDelfPlacement(app, deps) {
       attempts.forEach((a) => { if (a.passed && ORDER.indexOf(a.level) >= 0 && (top === null || ORDER.indexOf(a.level) > ORDER.indexOf(top))) top = a.level; });
       const target = top ? ORDER[Math.min(ORDER.indexOf(top) + 1, ORDER.length - 1)] : "a1";
       const state = granted.length ? "enrolled" : attempts.length ? "tested" : "new";
-      res.json({ state, attempts, highestCleared: top, targetExam: target, granted, mocks });
+      // Honest guidance: what we recommend, and whether the learner is far below (then the Foundations track is recommended first).
+      const best = attempts.reduce((m, a) => Math.max(m, a.pct || 0), 0);
+      const far = attempts.length > 0 && !top && best < 0.5;
+      const advice = attempts.length ? { recommended: target, foundations: far, best: Math.round(best * 100) } : null;
+      res.json({ state, attempts, highestCleared: top, targetExam: target, granted, mocks, advice });
     } catch (e) { console.error("delfState", e); res.status(500).json({ error: "could not load" }); }
   });
 };

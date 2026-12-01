@@ -3,7 +3,7 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/f
 const API = "https://saybonapp-server.onrender.com";
 const root = document.getElementById("root");
 const id = (new URLSearchParams(location.search).get("id") || "").toLowerCase();
-const m = /^(a1|a2|b1|b2|c1)-(co|ce|pe|po)-(\d|r\d)$/.exec(id);
+const m = /^(a1|a2|b1|b2|c1|pa11|pa1|pa2|ja1|ja2|jb1|jb2|f0)-(co|ce|pe|po)-(\d|r\d)$/.exec(id);
 const level = m && m[1], skill = m && m[2];
 const back = level ? "/delf/journey.html?l=" + level : "/delf/";
 document.getElementById("csBack").onclick = () => { location.href = back; };
@@ -29,14 +29,14 @@ async function start(user) {
   if (!m) return fail("This lesson link is not valid.", "/delf/");
   let state = null;
   for (let i = 0; i < 6 && !state; i++) {
-    try { const r = await api("/api/delf/journey?level=" + level); if (r.status === 403) return fail("This level is not unlocked yet.", "/delf/tout-public/"); if (r.ok) state = await r.json(); } catch (e) { }
+    try { const r = await api("/api/delf/journey?level=" + level); if (r.status === 403) return fail("This level is not unlocked yet.", level.charAt(0) === "p" ? "/delf/les-petits/prim/" : level.charAt(0) === "j" ? "/delf/les-petits/junior/" : "/delf/tout-public/"); if (r.ok) state = await r.json(); } catch (e) { }
     if (!state) await new Promise(r => setTimeout(r, 4000));
   }
   if (!state) return fail("We could not reach the server. Please try again in a moment.");
   const st = state.steps.filter(x => x.id === id)[0];
   if (!st) return fail("This lesson does not exist.");
   if (st.status === "locked") return fail("This lesson opens after you finish the step before it.");
-  let data; try { const r = await fetch("/delf/course/data/" + level + "-" + skill + ".json?v=1"); if (!r.ok) throw 0; data = await r.json(); } catch (e) { return fail("This lesson is being prepared and will be ready soon."); }
+  let data; try { const r = await fetch("/delf/course/data/" + level + "-" + skill + ".json?v=2"); if (!r.ok) throw 0; data = await r.json(); } catch (e) { return fail("This lesson is being prepared and will be ready soon."); }
   S.lesson = (data.lessons || []).filter(x => x.id === id)[0];
   if (!S.lesson) return fail("This lesson is being prepared and will be ready soon.");
   S.data = data; S.done = st.status === "done"; intro();
@@ -45,14 +45,14 @@ async function start(user) {
 function prog() { return '<div class="cs-prog">' + S.lesson.blocks.map((b, i) => '<i class="' + (i <= S.i ? "on" : "") + '"></i>').join("") + '</div>'; }
 function head() {
   const L = S.lesson, rem = L.remedial;
-  return '<p class="cs-eyebrow">' + esc(S.data.skillName) + (rem ? " · Extra lesson" : " · Lesson " + L.n + " of 4") + '</p><h1 class="cs-title">' + esc(L.title) + '</h1><p class="cs-sub">' + esc(L.titleEn || "") + '</p>' + prog();
+  return '<p class="cs-eyebrow">' + esc(S.data.skillName) + (rem ? " · Extra lesson" : " · Lesson " + L.n + " of " + (level === "f0" ? 2 : 4)) + '</p><h1 class="cs-title">' + (rem ? "Extra practice" : (level === "f0" ? "Foundations lesson " : "Exam prep lesson ") + L.n) + '</h1><p class="cs-sub">' + esc(L.titleEn || "") + '</p>' + prog();
 }
 function next() { S.i++; stopAudio(); if (S.narr) { try { S.narr.pause(); } catch (e) { } } S.narrOn = false; S.cur = -1; show(); window.scrollTo(0, 0); }
 
 /* ---- teacher voice, subtitles, jazz bed ---- */
 function intro() {
   const L = S.lesson;
-  root.innerHTML = '<p class="cs-eyebrow">' + esc(S.data.skillName) + (L.remedial ? " · Extra lesson" : " · Lesson " + L.n + " of 4") + '</p><h1 class="cs-title">' + esc(L.title) + '</h1><p class="cs-sub">' + esc(L.titleEn || "") + '</p>' +
+  root.innerHTML = '<p class="cs-eyebrow">' + esc(S.data.skillName) + (L.remedial ? " · Extra lesson" : " · Lesson " + L.n + " of 4") + '</p><h1 class="cs-title">' + (L.remedial ? "Extra practice" : (level === "f0" ? "Foundations lesson " : "Exam prep lesson ") + L.n) + '</h1><p class="cs-sub">Real exam questions, explained step by step</p>' +
     '<div class="cs-card" style="text-align:center"><div class="cs-bounce">' + (ICON[skill] || ICON.co) + '</div><p class="cs-p" style="margin-top:14px">Your teacher will explain each part with a voice and subtitles, and soft music will play in the background. Headphones are best.</p><p class="cs-note">You can switch the voice or the music off at any time.</p><button class="cs-btn" id="go">Start lesson</button></div>';
   document.getElementById("go").onclick = () => {
     try { S.narr = new Audio(); S.narr.src = SILENT; S.narr.play().catch(() => { }); } catch (e) { }
@@ -63,13 +63,17 @@ function intro() {
 }
 /* spoken welcome: staged lines, no subtitles, music kept very low underneath, then the first block */
 function welcome() {
-  const L = S.lesson, what = { co: "hear a real recording from the exam", ce: "read a real text from the exam", pe: "see a real writing task from the exam", po: "get a real speaking task from the exam" }[skill] || "see a real question from the exam";
-  const lines = [
-    ["happy", "Hello, and welcome! Today's lesson is called " + (L.titleEn || L.title).replace(/[«»]/g, "") + "."],
-    ["happy", "In this lesson, you will " + what + ". You will answer it first, on your own. Then we will talk about it together."],
-    ["calm", "Don't worry about getting it wrong. That is how we learn, and I will explain everything. Ready? Let's begin."]
+  const L = S.lesson, ord = ["first", "second", "third", "fourth"][(L.n || 1) - 1] || "next";
+  const act = { co: ["listening", "Open your ears and listen closely.", "Click play and listen to the audio as many times as you like. When you are ready, answer the question."], ce: ["reading", "Read carefully and look for the key words.", "Read the text as many times as you like. When you are ready, answer the question."], pe: ["writing", "Take your time and write in your own words.", "Read the task, then write your answer in the box. When you are done, we will look at a model together."], po: ["speaking", "Get ready to speak out loud.", "Read the task, then say your answer out loud. When you are done, we will listen to a model together."] }[skill] || ["exam", "", ""];
+  const lines = L.remedial ? [
+    ["happy", "Hello, and welcome to an extra practice lesson. We will go back over the parts that were hard, one step at a time."],
+    ["calm", act[2] + " Don't worry about being right or wrong. We will guide you through every step."]
+  ] : [
+    ["happy", "Hello, and welcome to your " + ord + (level === "f0" ? " Foundations lesson! Here we build the basics, step by step, so that exam practice feels easy." : " DELF exam prep lesson!")],
+    ["happy", "This lesson focuses on your " + act[0] + ". " + act[1] + " We will guide you through every step of the way."],
+    ["calm", act[2] + " Don't worry about being right or wrong. We will talk about it together after."]
   ];
-  root.innerHTML = '<p class="cs-eyebrow">' + esc(S.data.skillName) + '</p><h1 class="cs-title">' + esc(L.title) + '</h1><p class="cs-sub">' + esc(L.titleEn || "") + '</p><div class="cs-card" style="text-align:center"><div class="cs-bounce">' + (ICON[skill] || ICON.co) + '</div><p class="cs-note" style="margin-top:14px">Your teacher is speaking...</p><button class="cs-btn" id="sk">Skip</button></div>';
+  root.innerHTML = '<p class="cs-eyebrow">' + esc(S.data.skillName) + '</p><h1 class="cs-title">' + (L.remedial ? "Extra practice" : (level === "f0" ? "Foundations lesson " : "Exam prep lesson ") + (L.n || 1)) + '</h1><p class="cs-sub">DELF ' + esc(act[0]) + '</p><div class="cs-card" style="text-align:center"><div class="cs-bounce">' + (ICON[skill] || ICON.co) + '</div><p class="cs-note" style="margin-top:14px">Your teacher is speaking...</p><button class="cs-btn" id="sk">Skip</button></div>';
   let done = false, k = 0; const go = () => { if (done) return; done = true; try { S.narr.pause(); } catch (e) { } S.narrOn = false; if (S.bed) S.bed.volume = 0.12; show(); };
   document.getElementById("sk").onclick = go;
   lines.forEach(l => narrAudio(l[1], l[0]).catch(() => { }));

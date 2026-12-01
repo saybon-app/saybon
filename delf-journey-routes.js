@@ -9,13 +9,22 @@
 // two optional extra lessons, then the next skill. Finally full mock 1 and full mock 2. Only the next step is open.
 module.exports = function (app, ctx) {
   var admin = ctx.admin, db = ctx.db, express = ctx.express;
-  var LEVELS = ["a1", "a2", "b1", "b2", "c1"];
+  // Level keys: a1..c1 = Tout Public, pa11/pa1/pa2 = Prim, ja1/ja2/jb1/jb2 = Junior, f0 = Foundations (free preparatory track).
+  var LEVELS = ["a1", "a2", "b1", "b2", "c1", "pa11", "pa1", "pa2", "ja1", "ja2", "jb1", "jb2", "f0"];
+  var LESSONS_N = function (level) { return level === "f0" ? 2 : 4; };
+  var accessKey = function (level) { return level.charAt(0) === "p" ? "prim" : (level.charAt(0) === "j" ? "junior" : level); };
   var SKILLS = ["co", "ce", "pe", "po"];
   var PASS = 12.5;                                     // 50% of a 25-point paper
-  var SKILL_MOCK_N = { co: 1, ce: 2, pe: 3, po: 4 };   // tp-<level>-01..04 give the single-paper mocks
-  var FULL_N = [5, 6];                                 // tp-<level>-05 and -06 are the two full mocks
+  var SKILL_MOCK_N = { co: 1, ce: 2, pe: 3, po: 4 };   // <track>-<level>-01..04 give the single-paper mocks
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-  var mockId = function (level, n) { return "tp-" + level + "-" + pad(n); };
+  var mockId = function (level, n) {
+    if (level === "f0") return "tp-a1-" + pad(n);
+    if (level.charAt(0) === "p") return "pr-" + level.slice(1) + "-" + pad(n);
+    if (level.charAt(0) === "j") return "jr-" + level.slice(1) + "-" + pad(n);
+    return "tp-" + level + "-" + pad(n);
+  };
+  var skillMockId = function (level, sk) { return mockId(level, level === "f0" ? 7 : SKILL_MOCK_N[sk]); };   // Foundations checks use A1 mock 07, one paper each
+  var fullNs = function (level) { return level === "f0" ? [8] : [5, 6]; };         // Foundations ends with one final test (A1 mock 08)
 
   async function auth(req, res) {
     var h = req.headers.authorization || "";
@@ -23,7 +32,14 @@ module.exports = function (app, ctx) {
     try { return await admin.auth().verifyIdToken(h.slice(7)); } catch (e) { res.status(401).json({ error: "authentication failed" }); return null; }
   }
   async function owns(uid, level) {
-    try { var s = await db.collection("delfAccess").doc(uid).get(); var d = s.exists ? s.data() : {}; return !!(d[level] && d[level].granted); } catch (e) { return false; }
+    try {
+      var s = await db.collection("delfAccess").doc(uid).get(); var d = s.exists ? s.data() : {};
+      if (level === "f0") {                              // Foundations is free for anyone who has taken the placement or bought a level
+        if (Object.keys(d).some(function (k) { return d[k] && d[k].granted; })) return true;
+        var a = await db.collection("delfPlacements").doc(uid).collection("attempts").limit(1).get(); return !a.empty;
+      }
+      var k = accessKey(level); return !!(d[k] && d[k].granted);
+    } catch (e) { return false; }
   }
   async function loadProgress(uid, level) {
     var s = await db.collection("delfJourney").doc(uid).get(); var all = s.exists ? s.data() : {};
@@ -33,7 +49,7 @@ module.exports = function (app, ctx) {
     var o = {}; o[level] = p; await db.collection("delfJourney").doc(uid).set(o, { merge: true });
   }
   async function fullResults(uid, level) {
-    var ids = FULL_N.map(function (n) { return mockId(level, n); }), out = {};
+    var ids = fullNs(level).map(function (n) { return mockId(level, n); }), out = {};
     try {
       var snap = await db.collection("delfMockResults").doc(uid).collection("attempts").where("mockId", "in", ids).limit(40).get();
       snap.docs.forEach(function (d) { var x = d.data(); if (!out[x.mockId] || x.total > out[x.mockId].total) out[x.mockId] = { total: x.total, passed: !!x.passed }; });
@@ -46,16 +62,16 @@ module.exports = function (app, ctx) {
     var steps = [], prevOk = true;                    // prevOk: everything before is done (and any extra-lesson choice resolved)
     SKILLS.forEach(function (sk) {
       var lessonDone = true;
-      for (var n = 1; n <= 4; n++) {
+      for (var n = 1; n <= LESSONS_N(level); n++) {
         var id = level + "-" + sk + "-" + n, done = !!p.done[id];
         steps.push({ id: id, kind: "lesson", skill: sk, n: n, status: done ? "done" : (prevOk ? "open" : "locked") });
         if (done) { /* stays ok */ } else { prevOk = false; lessonDone = false; }
       }
       var mid = level + "-" + sk + "-mock", sm = p.skillMocks[sk], mdone = !!(sm && p.done[mid]);
-      steps.push({ id: mid, kind: "skillmock", skill: sk, mockId: mockId(level, SKILL_MOCK_N[sk]), status: mdone ? "done" : (prevOk ? "open" : "locked"),
+      steps.push({ id: mid, kind: "skillmock", skill: sk, mockId: skillMockId(level, sk), status: mdone ? "done" : (prevOk ? "open" : "locked"),
         score: sm ? sm.score : null, pct: sm ? Math.round(sm.score / 25 * 100) : null, passed: sm ? sm.score >= PASS : null });
       if (!mdone) prevOk = false;
-      var need = !!(sm && sm.score < PASS);
+      var need = level !== "f0" && !!(sm && sm.score < PASS);
       var r1 = level + "-" + sk + "-r1", r2 = level + "-" + sk + "-r2";
       var r1d = !!p.done[r1], r2d = !!p.done[r2], skipped = !!p.skipped[sk];
       steps.push({ id: r1, kind: "remedial", skill: sk, n: 1, hidden: !need, status: r1d ? "done" : (need && mdone ? "open" : "locked") });
@@ -64,7 +80,7 @@ module.exports = function (app, ctx) {
       if (need && !resolved) prevOk = false;           // the learner must choose: take the extra lessons or skip them
       steps[steps.length - 1].choice = need && mdone && !resolved ? true : undefined;
     });
-    FULL_N.forEach(function (n, i) {
+    fullNs(level).forEach(function (n, i) {
       var id = mockId(level, n), r = full[id], done = !!r;
       steps.push({ id: "full" + (i + 1), kind: "full", mockId: id, status: done ? "done" : (prevOk ? "open" : "locked"), score: r ? r.total : null, passed: r ? r.passed : null });
       if (!done) prevOk = false;
@@ -176,6 +192,24 @@ module.exports = function (app, ctx) {
   });
   // ---- English teacher voice for the lessons (French words in «guillemets» are spoken in French) ----
   var ncache = new Map();
+  // Directs the teacher's delivery: a tag in front of EACH sentence (Soniox tags only colour the words after them), plus short pauses.
+  function emote(text, mood) {
+    var t = String(text).replace(/[«»]/g, "").replace(/\s+/g, " ").trim();
+    var ss = t.match(/[^.?!]+[.?!]*/g) || [t];
+    var explain = false;
+    return ss.map(function (s, i) {
+      s = s.trim(); if (!s) return "";
+      if (/^Well done\.$/i.test(s)) s = "Well done!";
+      if (/^(But let us|So,? let us)/i.test(s)) explain = true;
+      var q = /\?$/.test(s), tag;
+      if (mood === "happy") tag = i === 0 ? "[excited] [warm]" : q ? "[curious] [warm]" : explain ? "[calm] [warm]" : "[warm] [happy]";
+      else tag = i === 0 ? "[warm] [reassuringly]" : q ? "[curious]" : "[calm] [warm]";
+      if (/^(I can see you chose|That is not the one)/i.test(s)) tag = "[reassuringly] [softly]";
+      if (/(Don't worry|perfectly fine)/i.test(s)) tag = "[reassuringly] [warm]";
+      return (i > 0 ? "[pause] " : "") + tag + " " + s;
+    }).join(" ");
+  }
+
   function nSsml(text, mode) {
     var t = String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     var voice = mode === 2 ? "en-GB-SoniaNeural" : "en-US-AvaMultilingualNeural";
@@ -192,11 +226,11 @@ module.exports = function (app, ctx) {
       var key = process.env.AZURE_SPEECH_KEY, region = process.env.AZURE_SPEECH_REGION;
       var ckey = mood + "|" + text, hit = ncache.get(ckey);
       // Optional: Soniox teacher voice. Only used when DELF_NARRATE_VOICE is set on the server; any failure falls back to Azure below.
-      var sxVoice = process.env.DELF_NARRATE_VOICE || (process.env.SONIOX_API_KEY ? "Harper" : "");
+      var sxVoice = process.env.DELF_NARRATE_VOICE || (process.env.SONIOX_API_KEY ? "Emma" : "");
       if (!hit && sxVoice) {
         try {
           var Sx = require("@soniox/node").SonioxNodeClient, sx = new Sx();
-          var buf = await sx.tts.generate({ text: "[" + mood + "] " + text.replace(/[«»]/g, ""), voice: sxVoice, language: "en", model: "tts-rt-v2", audio_format: "mp3" });
+          var buf = await sx.tts.generate({ text: emote(text, mood), voice: sxVoice, language: "en", model: "tts-rt-v2", audio_format: "mp3" });
           hit = Buffer.from(buf);
           if (ncache.size >= 150) ncache.delete(ncache.keys().next().value);
           ncache.set(ckey, hit);

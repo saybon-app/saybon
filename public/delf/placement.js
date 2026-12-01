@@ -638,6 +638,11 @@ function finishLevel(){
     buttons = '<div class="pl-btn-row"><button class="pl-btn pl-btn-primary" onclick="finalizeResult()">Go to My Dashboard</button></div>';
   } else {
     msg = "You scored " + pctDisplay + "% at " + lvl.label + " - just under our 70% threshold to climb further. That's completely alright, and this gives us an honest picture of where to begin.";
+    if(pctDisplay < 50 && state.clearedLevels.length === 0){
+      msg += " We recommend you start with our Foundations track (basic sentences, the present tense and a little past tense), then move up when you score well. If you still want to prepare for " + lvl.label + ", you can: it will need a lot of study and some time, and how quickly you get there depends on how regularly you work.";
+    } else {
+      msg += " We recommend preparing for the level just below. You are free to aim higher: it will need more study and time, and how fast you get there depends on how regularly you work.";
+    }
     buttons = '<div class="pl-btn-row"><button class="pl-btn pl-btn-primary" onclick="finalizeResult()">Go to My Dashboard</button></div>';
   }
 
