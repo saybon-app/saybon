@@ -1,3 +1,4 @@
+
 import { auth, db } from "/js/firebase-init.js";
 import { onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { getStorage, ref as storageRef, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
@@ -9,7 +10,7 @@ import {
 const ROOM_IDS = [
   "general",
   "lesson-a0","lesson-a1","lesson-a2","lesson-b1","lesson-b2","lesson-c1",
-  "delf-a1","delf-a2","delf-b1","delf-b2",
+  // DELF_HIDDEN (restore this line later): "delf-a1","delf-a2","delf-b1","delf-b2",
   "practice-partners","culture-corner",
   "translation-clients","translation-translators",
   "feedback","support"
@@ -696,5 +697,7 @@ function subscribeToRoom(roomId) {
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
   });
 }
+
+
 
 
