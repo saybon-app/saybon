@@ -40,7 +40,7 @@ body{opacity:0;animation:pageEnter .8s cubic-bezier(.22,1,.36,1) forwards}
  <div class="hb-chips" id="chips"></div>
  <main class="lesson-grid" id="grid"></main>
 </div>
-<script src="pro-data.js?v=3"></script>
+<script src="pro-data.js?v=4"></script>
 <script type="module">
 import { auth } from "/js/firebase-core.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -51,7 +51,8 @@ var LEVELS=[
  {k:"A2",name:"A2 - Elementary",key:"a2",base:"/levels/A2/",theme:"/levels/A2/"},
  {k:"B1",name:"B1 - Intermediate",key:"b1",base:"/levels/B1/",theme:"/levels/B1/"},
  {k:"B2",name:"B2 - Upper intermediate",key:"b2",base:"/levels/B2/",theme:"/levels/B2/"},
- {k:"C1",name:"C1 - Advanced",key:"c1",base:"/levels/C1/",theme:"/levels/C1/"}
+ {k:"C1",name:"C1 - Advanced",key:"c1",base:"/levels/C1/",theme:"/levels/C1/"},
+ {k:"C2",name:"C2 - Mastery",key:"c2",base:"/levels/C1/",theme:"/levels/C1/"}
 ];
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -66,21 +67,13 @@ var pr=window.proOf&&window.proOf(S.f),fd=window.proGroup&&window.proGroup(S.f);
 var NAME=S.f==="__other"?S.o:(pr?pr.name:(fd?fd.name:""));
 if(NAME)$("eb").textContent="French for Professionals · "+NAME;
 function PN(){try{var p=window.proOf&&window.proOf(S.f);return p?p.name:""}catch(e){return ""}}
-var G={"medical-professionals":"medical","legal-professionals":"legal","military-peacekeeping":"military","police-security":"police","immigration-customs-border":"border","banker":"banking","accountant":"banking","insurance-agent":"banking","freight-forwarder":"logistics","driver":"logistics","procurement":"logistics","hotel-receptionist":"hospitality","chef":"hospitality","tour-guide":"hospitality","flight-attendant":"hospitality","education-research":"education"};
+function group(){return window.proScenarioGroup?window.proScenarioGroup(S.f):"business"}
 var LOCK='<svg class="tp-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
 /* the lesson order for every level: r = regular lessons joined into one lesson, p = the field lesson */
-var P5=[{p:2},{p:1},{p:3},{p:4},{p:5}]; /* the five field lessons: interview, welcome, details, process, problem */
-var SEQ={
- A0:[{r:[1,2]},{r:[3,4]},{r:[5]},{r:[6]},{r:[7,8]}].concat(P5),
- A1:[{r:[1]},{r:[2]},{r:[5]},{r:[6]}].concat(P5),
- A2:[{r:[1]},{r:[2]},{r:[3]},{r:[4]},{r:[5]},{r:[6]},{r:[7]},{r:[8]}].concat(P5),
- B1:[{r:[1]}].concat(P5),
- B2:[{r:[1]}].concat(P5),
- C1:[{r:[1]}].concat(P5)
-};
-function seq(l){return SEQ[l.k]||[{p:1}]}
+var SEQ=window.PRO_CURRICULUM||{};
+function seq(l){return SEQ[l.k]||[]}
 function RET(){return encodeURIComponent("/professional/hub.html"+location.search)}
-function scenDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_done")||"{}");return !!d[(G[S.f]||"business")+"-"+l.k.toLowerCase()+(n>1?"-"+n:"")+"-"+S.pc]}catch(e){return false}}
+function scenDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_done")||"{}");return !!d[group()+"-"+l.k.toLowerCase()+(n>1?"-"+n:"")+"-"+S.pc]}catch(e){return false}}
 function isDone(l,e){
  if(e.p)return scenDone(l,e.p);
  var c=prog[l.key]||[];return e.r.every(function(n){return c.indexOf(n)>=0});
@@ -93,9 +86,9 @@ function unlocked(i){
  if(i>0&&!levelDone(i-1))return 0;
  var l=ps[i],s=seq(l),k=0;while(k<s.length&&isDone(l,s[k]))k++;return Math.min(s.length,k+1);
 }
-function url(l,e){
- if(e.p)return "scenario/lesson.html?g="+(G[S.f]||"business")+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(S.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(PN())+"&seq=1&hub=1&ret="+RET();
- return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+(G[S.f]||"business")+"&lv="+l.k.toLowerCase()+"&ret="+RET();
+function url(l,e,displayN){
+ if(e.p)return "scenario/lesson.html?g="+group()+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(S.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(PN())+"&lesson="+encodeURIComponent(nm(l,e)+" · Lesson "+displayN)+"&seq=1&hub=1&ret="+RET();
+ return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+group()+"&lv="+l.k.toLowerCase()+"&ret="+RET();
 }
 function themeFor(l){var id="th",href=l.theme+"theme.css?v=1",old=$(id);if(old&&old.getAttribute("href")===href)return;var k=document.createElement("link");k.id=id;k.rel="stylesheet";k.href=href;document.head.appendChild(k);if(old)k.onload=function(){old.remove()}}
 var RN={A0:{1:"Greetings",2:"My name",3:"How are you",4:"Enchanté and vous",5:"Please and thank you",6:"Reading practice",7:"Where you live",8:"Countries"}};
@@ -109,7 +102,7 @@ function draw(){
  var h="",s=seq(l);
  for(var n=1;n<=s.length;n++){h+=n<=m?'<button class="lesson unlocked" data-n="'+n+'"><span class="tp-num">'+n+'</span></button>':'<button class="lesson locked">'+LOCK+'<span class="tp-num">'+n+'</span></button>'}
  $("grid").innerHTML=h;
- $("grid").querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){location.href=url(l,seq(l)[+b.dataset.n-1])}});
+ $("grid").querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){location.href=url(l,seq(l)[+b.dataset.n-1],+b.dataset.n)}});
 }
 var qs="f="+encodeURIComponent(S.f)+"&o="+encodeURIComponent(S.f==="__other"?S.o:"")+"&lv="+S.lv+"&tg="+S.tg+"&pc="+encodeURIComponent(S.pc);
 $("bk").onclick=function(){location.href="/dashboard/"};

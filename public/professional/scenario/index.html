@@ -46,19 +46,19 @@ h2{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mi
 <p class="note">Lessons appear as soon as their audio is recorded. Your voice is used only to give you time to speak: it is not saved or sent anywhere. Progress is kept on this device.</p>
 </div>
 <script src="engine.js?v=1"></script>
-<script src="../pro-data.js?v=3"></script>
+<script src="../pro-data.js?v=4"></script>
 <script>
 (function(){
 var GROUPS=[["medical","Medical"],["legal","Legal"],["military","Military and Peacekeeping"],["police","Police and Security"],["border","Immigration, Customs and Border"],["banking","Banking and finance"],["logistics","Logistics and supply"],["hospitality","Hospitality and tourism"],["business","Business and consulting"],["education","Education and research"]];
 var PACES=[["relaxed","Relaxed"],["steady","Steady"],["intensive","Intensive"]];
 var LV=["a0","a1","a2","b1","b2","c1","c2"];
-var DIRECT={"medical-professionals":"medical","legal-professionals":"legal","military-peacekeeping":"military","police-security":"police","immigration-customs-border":"border","banker":"banking","accountant":"banking","insurance-agent":"banking","freight-forwarder":"logistics","driver":"logistics","procurement":"logistics","hotel-receptionist":"hospitality","chef":"hospitality","tour-guide":"hospitality","flight-attendant":"hospitality","education-research":"education"};
+
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function ls(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
 var q=new URLSearchParams(location.search),sel=ls("sbpro_sel")||{};
 var g=q.get("g"),pc=q.get("pc")||sel.pc||"steady";
-if(!g){var f=(sel.f||"").replace(/^__other$/,"");g=DIRECT[f]||"business"}
+if(!g){var f=(sel.f||"").replace(/^__other$/,"");g=(window.proScenarioGroup&&window.proScenarioGroup(f))||"business"}
 if(!PACES.some(function(p){return p[0]===pc}))pc="steady";
 var data=null,ready={},done=ls("sbpro_scen_done")||{};
 $("bk").onclick=function(){location.href="/professional/"};
@@ -67,7 +67,7 @@ function draw(){
  chips($("gs"),GROUPS,g,function(k){g=k;load()});chips($("ps"),PACES,pc,function(k){pc=k;draw()});
  var h="";
  LV.forEach(function(lv){
-  var L=data&&data.levels[lv],key=g+"-"+lv+"-"+pc,ok=!!ready[key],dn=!!done[key];
+  var L=data&&data.levels[lv],key=g+"-"+lv+"-"+pc,ok=!!L,dn=!!done[key];
   var t=L?esc(L.goal):"",small=ok?"":"Audio coming soon";
   var inner='<span class="lv">'+lv.toUpperCase()+'</span><span class="t">'+t+(small?'<small>'+small+'</small>':'')+'</span><span class="st '+(dn?"ok":"")+'">'+(dn?"Done":(ok?"Open":""))+'</span>';
   h+=ok?'<a class="row" href="lesson.html?g='+g+'&lv='+lv+'&pc='+pc+'">'+inner+'</a>':'<div class="row off">'+inner+'</div>';

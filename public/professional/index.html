@@ -287,7 +287,7 @@ h1 b{font-weight:700}
 <section id="learn" class="hide"></section>
 
 
-<script src="pro-data.js?v=2"></script>
+<script src="pro-data.js?v=4"></script>
 <script type="module">
 import { auth } from "/js/firebase-core.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -299,7 +299,8 @@ var LEVELS=[
  {k:"A2",name:"A2 · Elementary",sub:"Everyday situations",key:"a2",base:"/levels/A2/"},
  {k:"B1",name:"B1 · Intermediate",sub:"Handle most work situations",key:"b1",base:"/levels/B1/"},
  {k:"B2",name:"B2 · Upper intermediate",sub:"Discuss and negotiate with ease",key:"b2",base:"/levels/B2/"},
- {k:"C1",name:"C1 · Advanced",sub:"Fluent and precise",key:"c1",base:"/levels/C1/"}
+ {k:"C1",name:"C1 · Advanced",sub:"Fluent and precise",key:"c1",base:"/levels/C1/"},
+ {k:"C2",name:"C2 · Mastery",sub:"Nuanced and precise communication",key:"c2",base:"/levels/C1/"}
 ];
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null}
@@ -396,14 +397,18 @@ function renderPlan(){
 }
 async function save(){try{if(!user||!ready())return;var t=await user.getIdToken();fetch(API+"/api/professionalProfile",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:JSON.stringify({field:sel.f,other:sel.f==="__other"?(sel.other||"").trim().slice(0,60):"",level:sel.lv,target:sel.tg,pace:sel.pc}),keepalive:true}).catch(function(){})}catch(e){}}
 
-/* ---------- the hub: 25 lessons per level, same unlock rule as the level hubs ---------- */
-function mx(arr){return arr&&arr.length?Math.max.apply(null,arr):0}
+/* ---------- the lessons tab uses the same curated sequence as hub.html ---------- */
+function group(){return window.proScenarioGroup?window.proScenarioGroup(sel.f):"business"}
+var SEQ=window.PRO_CURRICULUM||{};
+function seq(l){return SEQ[l.k]||[]}
+function scenarioDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_done")||"{}");return !!d[group()+"-"+l.k.toLowerCase()+(n>1?"-"+n:"")+"-"+sel.pc]}catch(e){return false}}
+function itemDone(l,e){if(e.p)return scenarioDone(l,e.p);var c=progressMap[l.key]||[];return e.r.every(function(n){return c.indexOf(n)>=0})}
+function levelDone(i){var l=path()[i];return seq(l).every(function(e){return itemDone(l,e)})}
 function unlockedFor(i){
- if(sessionStorage.getItem("saybon_admin_unlocked")==="true")return 25;
- if(user&&String(user.email||"").toLowerCase()==="saybon.fr@gmail.com")return 100;
- var ps=path();
- if(i>0){var pv=progressMap[ps[i-1].key];if(!pv||new Set(pv).size<25)return 0}
- var cur=progressMap[ps[i].key];return cur?mx(cur)+1:1;
+ if(sessionStorage.getItem("saybon_admin_unlocked")==="true")return 99;
+ if(user&&String(user.email||"").toLowerCase()==="saybon.fr@gmail.com")return 99;
+ var ps=path();if(i>0&&!levelDone(i-1))return 0;
+ var items=seq(ps[i]),k=0;while(k<items.length&&itemDone(ps[i],items[k]))k++;return Math.min(items.length,k+1);
 }
 async function loadProgress(){
  if(!user||!ready())return;
@@ -412,20 +417,22 @@ async function loadProgress(){
  if(state.tab==="lessons")drawLessons();
 }
 var LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-function lessonUrl(l,n){
- if(n===1)return "lesson1.html?f="+encodeURIComponent(sel.f)+"&o="+encodeURIComponent(sel.f==="__other"?(sel.other||""):"")+"&lv="+l.k+"&pc="+encodeURIComponent(sel.pc);
- return l.base+"lesson"+n+".html";
+var PNM={1:"Welcome",2:"Interview",3:"Taking details",4:"Explaining a process",5:"Handling a problem"};
+function lessonUrl(l,e,n){
+ var ret=encodeURIComponent("/professional/hub.html?f="+encodeURIComponent(sel.f)+"&o="+encodeURIComponent(sel.f==="__other"?(sel.other||""):"")+"&lv="+sel.lv+"&tg="+sel.tg+"&pc="+encodeURIComponent(sel.pc));
+ if(e.p)return "scenario/lesson.html?g="+group()+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(sel.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(fieldName())+"&lesson="+encodeURIComponent((PNM[e.p]||"Professional scenario")+" ("+fieldName()+") · Lesson "+n)+"&seq=1&hub=1&ret="+ret;
+ return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+group()+"&lv="+l.k.toLowerCase()+"&ret="+ret;
 }
 function drawLessons(){
  var el=$("body");if(!el)return;var ps=path();if(!ps.length)return;
  if(state.hub==null||state.hub>=ps.length)state.hub=0;
- var l=ps[state.hub],m=unlockedFor(state.hub),h='<div class="panel">';
+ var l=ps[state.hub],items=seq(l),m=unlockedFor(state.hub),h='<div class="panel">';
  if(ps.length>1){h+='<div class="chips">'+ps.map(function(x,i){var lk=unlockedFor(i)===0;return'<button data-hub="'+i+'" class="'+(i===state.hub?"on ":"")+(lk?"lk":"")+'">'+(lk?LOCK:"")+x.k+'</button>'}).join("")+'</div>'}
  h+='<div class="grid">';
- for(var n=1;n<=25;n++){h+=n<=m?'<button class="les u" data-n="'+n+'">'+n+'</button>':'<div class="les l">'+LOCK+'</div>'}
- h+='</div><p class="note">'+(m===0?'Finish all 25 lessons of the previous level to open this one.':'Lesson 1 is open. Finish each lesson to unlock the next.')+' Your plan: '+esc(pace().name)+', '+esc(pace().days)+'.</p></div>';
+ for(var n=1;n<=items.length;n++){h+=n<=m?'<button class="les u" data-n="'+n+'">'+n+'</button>':'<div class="les l">'+LOCK+'<span>'+n+'</span></div>'}
+ h+='</div><p class="note">'+(m===0?'Complete the previous level to unlock this one.':'Your professional lessons follow the same curated sequence shown in your learning hub.')+' Your plan: '+esc(pace().name)+', '+esc(pace().days)+'.</p></div>';
  el.innerHTML=h;
- el.querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){location.href=lessonUrl(l,+b.dataset.n)}});
+ el.querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){var n=+b.dataset.n;location.href=lessonUrl(l,items[n-1],n)}});
  el.querySelectorAll("[data-hub]").forEach(function(b){b.onclick=function(){var i=+b.dataset.hub;if(unlockedFor(i)===0)return;state.hub=i;drawLessons()}});
 }
 function renderLearn(){
