@@ -33,8 +33,8 @@ function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;r
 function musicOff(){try{if(window.pauseAppBgMusicForRecording)window.pauseAppBgMusicForRecording();}catch(e){}}
 function musicOn(){try{if(window.resumeAppBgMusicAfterRecording)window.resumeAppBgMusicAfterRecording();}catch(e){}}
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function hLv(){var m=window.__psMeta||{};return esc(m.level||'A0')+' &middot; Lesson '+esc(m.lesson||1);}
-function hTt(){var m=window.__psMeta||{};if(m.title)return esc(m.title);var a=(window.__psTitle&&window.__psTitle())||'';return esc(a||('Le\u00e7on '+(m.lesson||1)));}
+function hLv(){var m=window.__psMeta||{},n=m.displayLesson||m.lesson||1;return esc(m.level||'A0')+' &middot; Lesson '+esc(n);}
+function hTt(){var m=window.__psMeta||{},n=m.displayLesson||m.lesson||1;if(m.title)return esc(m.title);var a=(window.__psTitle&&window.__psTitle())||'';return esc(a||('Le\u00e7on '+n));}
 /* Scoring gets stricter as levels go up. Beginners get a merciful curve. */
 var LEN={'A0':{g:.66,f:38,hi:79,mid:60},'Les Petits':{g:.6,f:42,hi:77,mid:58},'A1':{g:.77,f:28,hi:83,mid:65},'A2':{g:.86,f:17,hi:85,mid:68},'B1':{g:.93,f:5,hi:85,mid:70},'B2':{g:.98,f:0,hi:85,mid:70},'C1':{g:1,f:0,hi:85,mid:70}};
 function kids(){return (window.__psMeta||{}).level==='Les Petits';}
@@ -567,5 +567,3 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}catc
  new MutationObserver(function(ms){ms.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.classList&&n.classList.contains("pc-fb"))fix(n);else if(n.querySelectorAll)n.querySelectorAll(".pc-fb").forEach(fix)})})}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 /*SBFB-END*/
-
-

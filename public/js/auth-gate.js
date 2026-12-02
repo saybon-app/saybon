@@ -20,3 +20,19 @@
     }
   } catch (e) {}
 })();
+
+/* Calm background music under every lesson: loads /js/lesson-bed.js on lesson pages only. */
+(function () {
+  try {
+    var p = location.pathname;
+    var isLesson =
+      /^\/levels\/[^/]+\/(?:[^/]+\/)*lesson-?\d+\.html$/i.test(p) ||
+      /^\/schools\/[^/]+\/lesson-?\d+\.html$/i.test(p) ||
+      /^\/professional\/(?:lesson\d*|scenario\/lesson)\.html$/i.test(p);
+    if (isLesson && !window.LessonBed) {
+      var s = document.createElement("script");
+      s.src = "/js/lesson-bed.js?v=1"; s.async = true;
+      (document.head || document.documentElement).appendChild(s);
+    }
+  } catch (e) {}
+})();
