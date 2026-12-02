@@ -45,26 +45,35 @@ q.set("theme",th);history.replaceState(null,"",location.pathname+"?"+q.toString(
 var tl=document.createElement("link");tl.rel="stylesheet";tl.href=(LV==="A0"?"/levels/A0/tout-public/":"/levels/"+LV+"/")+"theme.css?v=1";document.head.appendChild(tl);
 document.body.classList.add("ps-on");
 var scene=null,PLAY='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="10.5" y="2.5" width="11" height="17" rx="5.5" fill="currentColor" stroke="none"/><path d="M11.6 7.2h8.8M11 10.4h10M11 13.6h10M11.6 16.6h8.8" stroke="rgba(40,14,0,.55)" stroke-width="1.15"/><path d="M6.6 14v1.2a9.4 9.4 0 0 0 18.8 0V14"/><path d="M16 24.6v3.4M11.2 28.4h9.6"/></svg>';
-var sc=document.createElement("script");sc.src="/levels/scene-paris/scene-paris.js?v=27";
+var au=null,orb=null,done=false;
+function begin(){
+ if(done)return;done=true;
+ try{if(au)au.pause()}catch(e){}
+ if(scene&&scene.destroy)scene.destroy();
+ document.body.classList.remove("ps-ready");
+ window.__LS_LEVEL=KEY;window.__LS_LESSON=1;
+ if(LV==="A0")window.__PRO_L1=1;
+ var m=document.createElement("script");m.type="module";m.src="/levels/lesson-engine-tp.js?v=67";document.body.appendChild(m);
+}
+/* A0 Lesson 1 already has its own two-minute introduction in steps.json.
+   Start the Professional player directly so its Skip button advances only
+   to the separate Part 1 dialogue step, never past that dialogue. */
+if(LV==="A0"){
+ window.__PRO_L1=1;
+ begin();
+ return;
+}
+var sc=document.createElement("script");sc.src="/levels/scene-paris/scene-paris.js?v=29";
 sc.onload=function(){try{scene=ParisScene.mount({mic:false,overlay:true,theme:th,start:Math.floor(Math.random()*3)})}catch(e){console.error(e)}};
 document.head.appendChild(sc);
 $("lsRoot").innerHTML='<button class="pro-orb pc-teach" id="orb" aria-label="Teacher" style="border:0;cursor:pointer;display:none">'+PLAY+'</button><audio id="au" preload="auto" src="audio/intro-'+LV+'-'+PC+'.mp3"></audio><button class="pro-skip" id="sk">Skip</button>';
-var au=$("au"),orb=$("orb"),done=false;
-function begin(){
- if(done)return;done=true;
- try{au.pause()}catch(e){}
- if(scene&&scene.destroy)scene.destroy();
- document.body.classList.remove("ps-ready");
- window.__LS_LEVEL=KEY;window.__LS_LESSON=1;if(LV==="A0")window.__PRO_L1=1;
- var m=document.createElement("script");m.type="module";m.src="/levels/lesson-engine-tp.js?v=65";document.body.appendChild(m);
-}
+au=$("au");orb=$("orb");
 au.onplay=function(){orb.style.display="";orb.classList.add("on")};
 au.onpause=function(){orb.classList.remove("on")};
 au.onended=begin;
-au.onerror=begin; /* no audio file yet: go straight into the lesson */
+au.onerror=begin;
 $("sk").onclick=begin;
 orb.onclick=function(){au.play().catch(function(){begin()})};
-/* try to start the teacher straight away; if the browser wants a tap first, show the orb */
 var p=au.play();
 if(p&&p.catch)p.catch(function(){orb.style.display="";});
 })();

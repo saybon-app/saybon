@@ -88,12 +88,21 @@ function proUrl(f){return '/assets/audio/professional/a0-l1/steps/'+f+'.mp3?v='+
 function proStart(ctx){
  RS.resolved=true;RS.pending=false;window.__psIntroUsed=1;
  whenUid(function(){
-  fetch('/assets/audio/professional/a0-l1/steps.json?t='+Date.now()).then(function(r){return r.json();}).then(function(j){
-   PRO.steps=j.steps||[];PRO.rev=j.rev||0;
-   if(!PRO.steps.length)throw 0;
-   var n=l1Read();if(n>0&&n<PRO.steps.length)RS.welcome=true;else n=0;
-   proShow(n,ctx);
-  }).catch(function(){try{console.warn('pro lesson: steps.json missing, using the standard lesson');}catch(e){}window.__PRO_L1=0;window.__psIntroUsed=0;window.__psUI(1,[{type:'text',text:' '}],ctx);});
+  /* A new visit always begins at the true introduction. A stale saved index
+     must never jump over the separate Part 1 dialogue. */
+  l1Write(0);rsWrite(0);RS.welcome=false;
+  fetch('/assets/audio/professional/a0-l1/steps.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('steps.json HTTP '+r.status);return r.json();}).then(function(j){
+   PRO.steps=Array.isArray(j.steps)?j.steps:[];PRO.rev=j.rev||0;
+   if(!PRO.steps.length)throw new Error('Professional lesson has no steps');
+   /* Verified order: Introduction (s001), Part 1 dialogue (s002), then breakdown. */
+   proShow(0,ctx);
+  }).catch(function(err){
+   console.error('Professional lesson assets could not load:',err);
+   var c=ensureCard(ctx.root),p=swap(c,'<div class="pc-top"><div class="pc-hn">Lesson unavailable</div></div><div class="pc-mid"><div class="pc-msg">The Professional lesson audio could not be loaded. Please check your connection and reload.</div></div><div class="pc-bot"><button type="button" class="pc-go pc-pro-reload">Reload lesson</button></div>');
+   p.classList.add('pc-pr');
+   var sk=c.querySelector('.pc-skip'),rb=c.querySelector('.pc-restart');if(sk)sk.style.display='none';if(rb)rb.style.display='none';
+   var retry=p.querySelector('.pc-pro-reload');if(retry)retry.onclick=function(){location.reload();};
+  });
  });
 }
 function proShow(i,ctx){
@@ -283,7 +292,7 @@ window.__psUI=function(partNum,blocks,ctx){
   media.addEventListener('play',function(){var h=p.querySelector('.pc-hint');if(h)h.remove();btn.classList.add('on');if(sc())sc().listen();musicOff();});
   media.addEventListener('pause',function(){if(!media.ended)btn.classList.remove('on');});
   media.addEventListener('ended',function(){if(ovr)window.__psSkipIntro=1;btn.classList.remove('on');if(sc())sc().calm();musicOn();more();});
-  media.addEventListener('error',function(){try{console.warn('intro audio error',media.src,media.error&&media.error.code);}catch(e){}musicOn();if(ovr)window.__psSkipIntro=1;if(sc())sc().calm();more();});
+  media.addEventListener('error',function(){try{console.warn('intro audio error',media.src,media.error&&media.error.code);}catch(e){}musicOn();if(sc())sc().calm();if(window.__PRO_L1&&PRO.cur){st.textContent='Audio unavailable. Please reload the lesson.';return;}if(ovr)window.__psSkipIntro=1;more();});
   var pp=media.play();
   if(pp&&pp.catch)pp.catch(function(){
    var hint=document.createElement('div');hint.className='pc-hint';hint.textContent='Tap to hear the teacher';p.appendChild(hint);
