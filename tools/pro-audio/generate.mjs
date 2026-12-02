@@ -66,6 +66,28 @@ async function pickVoice(want) {
   if (!v) die(`Voice "${want}" was not found in this ElevenLabs account. Set ELEVENLABS_VOICE to a voice name or voice id.`);
   return { id: v.voice_id, name: v.name };
 }
+
+/* The second speaker in the dialogues: a MALE voice (so A = Eryn and B = a man sound like two different people).
+   ELEVENLABS_VOICE_B can force any voice name or id. Otherwise: a known male voice found in the account, then any male voice in the account. */
+const MALE_PREFERENCE = ["Daniel", "Adam", "George", "Josh", "Antoni", "Liam", "Charlie", "Brian", "Callum", "Chris"];
+const MALE_PREMADE_IDS = { Daniel: "onwK4e9ZLuTAKqWW03F9", Adam: "pNInz6obpgDQGcFmaJgB", George: "JBFqnCBsd6RMkjVDRZzb", Josh: "TxGEqnHWrfWFTfGW9XjX" };
+async function pickMaleVoice(avoidId) {
+  const forced = process.env.ELEVENLABS_VOICE_B;
+  if (forced) return pickVoice(forced);
+  const r = await xi("/v1/voices");
+  const list = r.ok ? ((await r.json()).voices || []).filter((x) => x.voice_id !== avoidId) : [];
+  for (const n of MALE_PREFERENCE) {
+    const v = list.find((x) => x.name.toLowerCase() === n.toLowerCase()) || list.find((x) => x.name.toLowerCase().startsWith(n.toLowerCase()));
+    if (v) return { id: v.voice_id, name: v.name };
+  }
+  const anyMale = list.find((x) => String((x.labels || {}).gender || "").toLowerCase() === "male");
+  if (anyMale) return { id: anyMale.voice_id, name: anyMale.name };
+  for (const [n, id] of Object.entries(MALE_PREMADE_IDS)) {
+    const g = await xi("/v1/voices/" + id);
+    if (g.ok) return { id, name: n };
+  }
+  die("Could not find a male voice in this ElevenLabs account. Set ELEVENLABS_VOICE_B to a male voice name or id, then run again.");
+}
 async function tts(voiceId, text, model, settings) {
   for (let a = 1; a <= 4; a++) {
     const r = await xi(`/v1/text-to-speech/${voiceId}?output_format=mp3_44100_128`, {
@@ -124,9 +146,11 @@ const tagsOK = /v[3-9]/i.test(model.id) && String(process.env.ELEVENLABS_TAGS ||
 const settings = tagsOK ? { stability: Number(process.env.ELEVENLABS_STABILITY ?? 0.5) }
   : { stability: 0.45, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true };
 const voiceA = await pickVoice(process.env.ELEVENLABS_VOICE || "Eryn");
-const voiceB = process.env.ELEVENLABS_VOICE_B ? await pickVoice(process.env.ELEVENLABS_VOICE_B) : voiceA;
+const voiceB = await pickMaleVoice(voiceA.id);
+if (voiceB.id === voiceA.id) die("The two dialogue voices came out the same. Set ELEVENLABS_VOICE_B to a different (male) voice name or id.");
 console.log(`  Model: ${model.name} (${model.id})  ·  performance tags: ${tagsOK ? "ON" : "OFF (this model would read them aloud)"}`);
-console.log(`  Teacher voice: ${voiceA.name}  ·  second voice for dialogues: ${voiceB.name}\n`);
+console.log(`  Teacher voice (T, F and speaker A): ${voiceA.name}`);
+console.log(`  Second speaker in dialogues (B):   ${voiceB.name}\n`);
 
 fs.mkdirSync(CACHE, { recursive: true });
 const voiceFor = (x) => (x.who === "B" ? voiceB : voiceA);
@@ -175,3 +199,5 @@ if (!PREVIEW) fs.writeFileSync(path.join(outDir, "manifest.json"), JSON.stringif
   generated: new Date().toISOString(), sections, lines }, null, 1));
 const mins = (t / 60000).toFixed(1);
 console.log(`\n✔ Done. ${mins} minutes of audio -> ${path.relative(ROOT, outDir)}${path.sep}${PREVIEW ? "preview.mp3" : "lesson.mp3"}\n`);
+
+

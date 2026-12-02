@@ -1,7 +1,7 @@
 // Cuts the new A0 lesson 1 recording (lesson.mp3 + manifest.json) into the audio files the existing lesson already plays.
 // The lesson design is NOT changed: only these audio files are replaced.
 //   A0_TP_L1_intro.mp3        <- the introduction + the first listen-to-the-conversation
-//   A0_TP_L1_phrase1..5.mp3   <- teacher models each greeting; the lesson then opens the mic (Bonjour, Bonsoir, Salut, Au revoir, À bientôt)
+//   A0_TP_L1_phrase1..5.mp3   <- teacher models each greeting 3 times with learner pauses; the lesson then opens the mic (Bonjour, Bonsoir, Salut, Au revoir, À bientôt)
 //   A0_TP_L1_dialogue.mp3     <- "I say the greeting, you respond" (5 answer windows, written into scene-ui.js)
 // Pure Node, no ffmpeg. Cuts on MP3 frame boundaries. Run from the project root:  node tools/pro-audio/cut-a0-l1.mjs
 import fs from "fs"; import path from "path";
@@ -53,13 +53,17 @@ const p1 = sec("Part 1 - Greetings"); need(p1.length, "Part 1 - Greetings");
 const introEnd = p1[p1.length - 1].endMs + (p1[p1.length - 1].pauseAfterMs || 0);
 jobs.push({ file: "A0_TP_L1_intro.mp3", s: 0, e: introEnd });
 
-// phrases: section start .. end of the first spoken French model (the lesson then opens the mic)
+// phrases: section start .. end of the THIRD spoken French model (3 repetitions kept; the lesson then opens the mic)
 const PH = [[1, "1. Bonjour", "Bonjour"], [2, "3. Bonsoir", "Bonsoir"], [3, "2. Salut", "Salut"], [4, "4. Au revoir", "Au revoir"], [5, "5. À bientôt", "À bientôt"]];
 for (const [n, title, word] of PH) {
   const s = sec(title); need(s.length, title);
   const first = need(s.find((l) => l.learnerPause), title + " (a repeat line)");
   if (!first.text.replace(/[ !.]/g, "").toLowerCase().startsWith(word.replace(/ /g, "").toLowerCase())) die(`${title}: first repeat line is "${first.text}", expected "${word}"`);
-  jobs.push({ file: `A0_TP_L1_phrase${n}.mp3`, s: Math.max(0, s[0].startMs - 200), e: first.endMs + 250 });
+  // the script says each phrase 3 times (F*3+), with a learner pause after each one: keep ALL THREE repetitions in the file.
+  // The mic opens after the third, so the learner repeats aloud twice in the pauses and the third repeat is the recorded one.
+  const i0 = s.indexOf(first), block = s.slice(i0, i0 + 3);
+  if (block.length !== 3 || block.some((l) => !l.learnerPause || l.text !== first.text)) die(`${title}: expected "${first.text}" said 3 times in a row, each followed by a learner pause`);
+  jobs.push({ file: `A0_TP_L1_phrase${n}.mp3`, s: Math.max(0, s[0].startMs - 200), e: block[2].endMs + 250 });
 }
 
 // dialogue: "I say the greeting, you respond"
@@ -94,3 +98,5 @@ if (fs.existsSync(UI)) {
   else { fs.copyFileSync(UI, UI + ".bakL1W"); fs.writeFileSync(UI, s.replace(m[0], line)); console.log("  scene-ui.js: answer windows updated."); }
 }
 console.log("\nDone. Old audio kept in BACKUPS\\a0-l1-audio-before-new-recording");
+
+
