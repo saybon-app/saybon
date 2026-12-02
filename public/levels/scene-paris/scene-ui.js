@@ -165,7 +165,13 @@ function ensureCard(root){
  if(card&&root.contains(card))return card;
  root.innerHTML='<div class="pc"><div class="pc-h"><div class="pc-lv">'+hLv()+'</div><h2 class="pc-t">'+hTt()+'</h2><i class="pc-ln"></i></div><div class="pc-b"></div><button type="button" class="pc-skip" aria-label="Skip"><span>Skip</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></div>';
  card=root.firstChild;
- card.querySelector('.pc-skip').addEventListener('click',function(){advance();});
+ card.querySelector('.pc-skip').addEventListener('click',function(){
+  if(window.__PRO_L1&&PRO.cur&&PRO.cur.k==='listen'){
+   l1Show(PRO.i+1,ctx);
+   return;
+  }
+  advance();
+ });
  if(window.__PRO_L1){try{if(!document.getElementById('pc-restart-css')){var rcss=document.createElement('style');rcss.id='pc-restart-css';rcss.textContent='.pc-restart{position:absolute;left:14px;bottom:12px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:rgba(255,236,200,.75);font:600 .58rem/1 Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:5px 12px;z-index:3}.pc-restart svg{width:13px;height:13px}.pc-restart:hover{color:#ffe2a0}.pc.fin .pc-restart{display:none}';document.head.appendChild(rcss);}var rb=document.createElement('button');rb.type='button';rb.className='pc-restart';rb.setAttribute('aria-label','Restart the lesson from the beginning');rb.innerHTML=I.redo+'<span>Restart</span>';rb.addEventListener('click',function(){l1Write(0);rsWrite(0);if(cleanup)cleanup();window.__psIntroUsed=1;l1Show(0,PRO.ctx);});card.appendChild(rb);}catch(e){}}
   return card;
 }

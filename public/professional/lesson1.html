@@ -34,7 +34,9 @@ var pr=window.proOf&&window.proOf(F),fd=window.proGroup&&window.proGroup(F);
 var NAME=pr?pr.name:(fd?fd.name:(O||"your field"));
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-$("proBack").onclick=function(){location.href="/professional/"};
+var returnTo=q.get("ret")||"/professional/";
+if(returnTo.indexOf("/professional/hub.html")!==0)returnTo="/professional/";
+$("proBack").onclick=function(){location.href=returnTo};
 $("proDash").onclick=function(){location.href="/dashboard/"};
 /* a different background each time the page loads (never the same one twice in a row) */
 var last=-1;try{last=+localStorage.getItem("sbpro_bg")}catch(e){}
@@ -53,7 +55,7 @@ function begin(){
  document.body.classList.remove("ps-ready");
  window.__LS_LEVEL=KEY;window.__LS_LESSON=1;
  if(LV==="A0")window.__PRO_L1=1;
- var m=document.createElement("script");m.type="module";m.src="/levels/lesson-engine-tp.js?v=67";document.body.appendChild(m);
+ var m=document.createElement("script");m.type="module";m.src="/levels/lesson-engine-tp.js?v=68";document.body.appendChild(m);
 }
 /* A0 Lesson 1 already has its own two-minute introduction in steps.json.
    Start the Professional player directly so its Skip button advances only
