@@ -179,7 +179,11 @@ const parts = [], lines = [], sections = [];
 const add = (b) => { parts.push(b); t += msOf(b); };
 for (const it of work) {
   if (it.kind === "section") { if (silence) add(silence(800)); sections.push({ title: it.title, startMs: Math.round(t) }); continue; }
-  if (it.kind === "gap" || it.kind === "learner") { if (silence) add(silence(it.ms)); continue; }
+  if (it.kind === "gap" || it.kind === "learner") {
+    if (silence) add(silence(it.ms));
+    if (it.kind === "learner" && lines.length) lines[lines.length - 1].freePauseMs = (lines[lines.length - 1].freePauseMs || 0) + it.ms;   // long "speak freely" window after the previous line
+    continue;
+  }
   const clip = cleanMp3(fs.readFileSync(it.file));
   if (!silence) silence = silenceMaker(clip);
   const start = t; add(clip); const end = t;

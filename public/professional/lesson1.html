@@ -55,7 +55,7 @@ function begin(){
  try{au.pause()}catch(e){}
  if(scene&&scene.destroy)scene.destroy();
  document.body.classList.remove("ps-ready");
- window.__LS_LEVEL=KEY;window.__LS_LESSON=1;
+ window.__LS_LEVEL=KEY;window.__LS_LESSON=1;if(LV==="A0")window.__PRO_L1=1;
  var m=document.createElement("script");m.type="module";m.src="/levels/lesson-engine-tp.js?v=65";document.body.appendChild(m);
 }
 au.onplay=function(){orb.style.display="";orb.classList.add("on")};
