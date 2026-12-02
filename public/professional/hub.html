@@ -88,7 +88,6 @@ function unlocked(i){
 }
 function url(l,e,displayN){
  if(e.p)return "scenario/lesson.html?g="+group()+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(S.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(PN())+"&lesson="+encodeURIComponent(nm(l,e)+" · Lesson "+displayN)+"&seq=1&hub=1&ret="+RET();
- if(l.k==="A0"&&e.r[0]===1)return "/professional/a0-lesson1.html?lv=a0&g="+group()+"&display="+displayN+"&ret="+RET(); /* new A0 lesson 1, same for every field */
  return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+group()+"&lv="+l.k.toLowerCase()+"&display="+displayN+"&ret="+RET();
 }
 function themeFor(l){var id="th",href=l.theme+"theme.css?v=1",old=$(id);if(old&&old.getAttribute("href")===href)return;var k=document.createElement("link");k.id=id;k.rel="stylesheet";k.href=href;document.head.appendChild(k);if(old)k.onload=function(){old.remove()}}

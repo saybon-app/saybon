@@ -421,7 +421,6 @@ var PNM={1:"Welcome",2:"Interview",3:"Taking details",4:"Explaining a process",5
 function lessonUrl(l,e,n){
  var ret=encodeURIComponent("/professional/hub.html?f="+encodeURIComponent(sel.f)+"&o="+encodeURIComponent(sel.f==="__other"?(sel.other||""):"")+"&lv="+sel.lv+"&tg="+sel.tg+"&pc="+encodeURIComponent(sel.pc));
  if(e.p)return "scenario/lesson.html?g="+group()+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(sel.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(fieldName())+"&lesson="+encodeURIComponent((PNM[e.p]||"Professional scenario")+" ("+fieldName()+") · Lesson "+n)+"&seq=1&hub=1&ret="+ret;
- if(l.k==="A0"&&e.r[0]===1)return "/professional/a0-lesson1.html?lv=a0&g="+group()+"&display="+n+"&ret="+ret; /* new A0 lesson 1, same for every field */
  return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+group()+"&lv="+l.k.toLowerCase()+"&display="+n+"&ret="+ret;
 }
 function drawLessons(){
