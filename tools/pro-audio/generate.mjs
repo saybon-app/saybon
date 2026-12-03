@@ -89,14 +89,16 @@ async function pickMaleVoice(avoidId) {
   }
   die("Could not find a male voice in this ElevenLabs account. Set ELEVENLABS_VOICE_B to a male voice name or id, then run again.");
 }
-async function tts(voiceId, text, model, settings) {
+let langOK = true;   // language_code is sent on French lines so a lone word like "Comment" is not read as English
+async function tts(voiceId, text, model, settings, lang) {
   for (let a = 1; a <= 4; a++) {
     const r = await xi(`/v1/text-to-speech/${voiceId}?output_format=mp3_44100_128`, {
       method: "POST", headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
-      body: JSON.stringify({ text, model_id: model.id, voice_settings: settings }),
+      body: JSON.stringify(Object.assign({ text, model_id: model.id, voice_settings: settings }, lang && langOK ? { language_code: lang } : {})),
     });
     if (r.ok) return Buffer.from(await r.arrayBuffer());
     const msg = (await r.text()).slice(0, 300);
+    if (r.status === 400 && lang && langOK && /language/i.test(msg)) { langOK = false; console.log("  (this model does not take a language code; French words are sent as they are)"); continue; }
     if (r.status === 401) die("ElevenLabs says the API key is not valid (401).");
     if (r.status === 402 || /quota/i.test(msg)) die("ElevenLabs says the account is out of credits:\n  " + msg);
     if (r.status === 429 || r.status >= 500) { await sleep(1500 * a); continue; }
@@ -156,7 +158,9 @@ console.log(`  Second speaker in dialogues (B):   ${voiceB.name}\n`);
 fs.mkdirSync(CACHE, { recursive: true });
 const voiceFor = (x) => (x.who === "B" ? voiceB : voiceA);
 const textFor = (x) => (tagsOK ? x.text : stripTags(x.text));
-const keyOf = (x) => crypto.createHash("sha1").update([voiceFor(x).id, model.id, JSON.stringify(settings), textFor(x)].join("|")).digest("hex").slice(0, 24);
+const langFor = (x) => (x.who === "T" ? null : "fr");
+const shortFr = (x) => langFor(x) && stripTags(x.text).replace(/[^\p{L}\s'-]/gu, "").trim().split(/\s+/).length <= 2;
+const keyOf = (x) => crypto.createHash("sha1").update([voiceFor(x).id, model.id, JSON.stringify(settings), textFor(x)].concat(LESSON_ID !== "a0-l1" && shortFr(x) ? ["fr"] : []).join("|")).digest("hex").slice(0, 24);
 const jobs = new Map();
 says.forEach((x) => { x.file = path.join(CACHE, keyOf(x) + ".mp3"); if (!jobs.has(x.file)) jobs.set(x.file, x); });
 const todo = [...jobs.values()].filter((x) => !fs.existsSync(x.file));
@@ -165,7 +169,7 @@ let done = 0;
 async function worker() {
   while (todo.length) {
     const x = todo.shift();
-    const buf = await tts(voiceFor(x).id, textFor(x), model, settings);
+    const buf = await tts(voiceFor(x).id, textFor(x), model, settings, langFor(x));
     fs.writeFileSync(x.file, buf);
     console.log(`  [${++done}] ${x.who}  ${stripTags(x.text).slice(0, 70)}`);
   }
