@@ -400,7 +400,17 @@ function group(){return window.proScenarioGroup?window.proScenarioGroup(sel.f):"
 var SEQ=window.PRO_CURRICULUM||{};
 function seq(l){return SEQ[l.k]||[]}
 function scenarioDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_done")||"{}");return !!d[group()+"-"+l.k.toLowerCase()+(n>1?"-"+n:"")+"-"+sel.pc]}catch(e){return false}}
-function itemDone(l,e){if(e.p)return scenarioDone(l,e.p);var c=progressMap[l.key]||[];return e.r.every(function(n){return c.indexOf(n)>=0})}
+var proSeqDone=[];
+function loadProSeq(uid){
+ try{var a=JSON.parse(localStorage.getItem('sbpro_a0_curriculum_v2_'+(uid||'anon'))||'[]');proSeqDone=Array.isArray(a)?a.map(Number):[]}
+ catch(e){proSeqDone=[]}
+}
+loadProSeq('anon');
+function itemDone(l,e){
+ if(l.k==='A0'&&e.pro)return proSeqDone.indexOf(Number(e.pro))>=0;
+ if(e.p)return scenarioDone(l,e.p);
+ var c=progressMap[l.key]||[];return Array.isArray(e.r)&&e.r.every(function(n){return c.indexOf(n)>=0})
+}
 function levelDone(i){var l=path()[i];return seq(l).every(function(e){return itemDone(l,e)})}
 function unlockedFor(i){
  if(sessionStorage.getItem("saybon_admin_unlocked")==="true")return 99;
@@ -418,6 +428,9 @@ var LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 var PNM={1:"Welcome",2:"Interview",3:"Taking details",4:"Explaining a process",5:"Handling a problem"};
 function lessonUrl(l,e,n){
  var ret=encodeURIComponent("/professional/hub.html?f="+encodeURIComponent(sel.f)+"&o="+encodeURIComponent(sel.f==="__other"?(sel.other||""):"")+"&lv="+sel.lv+"&tg="+sel.tg+"&pc="+encodeURIComponent(sel.pc));
+ if(l.k==="A0"&&e.pro){
+  return "/professional/lesson"+Number(e.pro)+".html?f="+encodeURIComponent(sel.f)+"&o="+encodeURIComponent(sel.f==="__other"?(sel.other||""):"")+"&lv=A0&pc="+encodeURIComponent(sel.pc)+"&display="+n+"&ret="+ret;
+ }
  if(e.p)return "scenario/lesson.html?g="+group()+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(sel.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(fieldName())+"&lesson="+encodeURIComponent((PNM[e.p]||"Professional scenario")+" ("+fieldName()+") · Lesson "+n)+"&seq=1&hub=1&ret="+ret;
  return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+group()+"&lv="+l.k.toLowerCase()+"&display="+n+"&ret="+ret;
 }
@@ -502,7 +515,8 @@ function plays(f,el){
  step();
 }
 
-onAuthStateChanged(auth,function(u){user=u;var sv0=u?ls("sbpro_sel_"+u.uid):null;sel=sel0();if(sv0)for(var x in sv0)sel[x]=sv0[x];sel.started=!!sel.started;if(TABV){var uq=new URLSearchParams(location.search);if(uq.get("f")&&uq.get("lv")){sel.f=uq.get("f");sel.other=uq.get("o")||"";sel.lv=uq.get("lv");sel.tg=uq.get("tg")||sel.lv;sel.pc=uq.get("pc")||sel.pc||"steady";sel.started=true}}ls("sbpro_sel",Object.assign({uid:u?u.uid:""},sel));document.body.style.visibility="";closeDrops();updatePills();renderPlan();renderLearn();if(u&&ready()){save();if(sel.started)loadProgress()}else if(sel.started)drawLessons()});
+onAuthStateChanged(auth,function(u){user=u;loadProSeq(u?u.uid:"anon");var sv0=u?ls("sbpro_sel_"+u.uid):null;sel=sel0();if(sv0)for(var x in sv0)sel[x]=sv0[x];sel.started=!!sel.started;if(TABV){var uq=new URLSearchParams(location.search);if(uq.get("f")&&uq.get("lv")){sel.f=uq.get("f");sel.other=uq.get("o")||"";sel.lv=uq.get("lv");sel.tg=uq.get("tg")||sel.lv;sel.pc=uq.get("pc")||sel.pc||"steady";sel.started=true}}ls("sbpro_sel",Object.assign({uid:u?u.uid:""},sel));document.body.style.visibility="";closeDrops();updatePills();renderPlan();renderLearn();if(u&&ready()){save();if(sel.started)loadProgress()}else if(sel.started)drawLessons()});
 updatePills();renderPlan();renderLearn();
 </script>
 </body></html>
+
