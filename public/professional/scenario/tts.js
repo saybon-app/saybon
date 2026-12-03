@@ -27,7 +27,7 @@ function speak(text,role,pace,lang){
  return new Promise(function(res){
   if(!synth){res("err");return}
   api.spoke=false;var my=++token,parts=chunks(text),i=0,male=role==="c",v=lang==="en"?pickEn():pick(male);
-  var base=lang==="en"?0.82:(api.base||0.65);
+  var base=lang==="en"?0.98:(api.base||0.98);
   function next(){
    if(my!==token){res("ok");return}
    if(i>=parts.length){res("ok");return}
@@ -52,3 +52,4 @@ function resume(){try{synth.resume()}catch(e){}}
 function unlock(){try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;synth.speak(u)}catch(e){}}
 var api=window.SBTTS={spoke:false,speak:speak,stop:stop,pause:pause,resume:resume,unlock:unlock,ok:!!synth};
 })();
+

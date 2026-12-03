@@ -94,8 +94,9 @@ function proStart(ctx){
   fetch('/assets/audio/professional/'+(window.__PRO_ID||'a0-l1')+'/steps.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('steps.json HTTP '+r.status);return r.json();}).then(function(j){
    PRO.steps=Array.isArray(j.steps)?j.steps:[];PRO.rev=j.rev||0;
    if(!PRO.steps.length)throw new Error('Professional lesson has no steps');
-   /* Verified order: Introduction (s001), Part 1 dialogue (s002), then breakdown. */
-   var rn=l1Read(),rok=rn>0&&rn<PRO.steps.length;RS.welcome=rok&&PRO.steps[rn].k!=='listen';proShow(rok?rn:0,ctx);
+   /* Lessons 5 and 6 always start at the beginning; no resume/where-you-left-off prompt. */
+   var noResume=/^a0-l[56]$/.test(window.__PRO_ID||'');
+   var rn=noResume?0:l1Read(),rok=!noResume&&rn>0&&rn<PRO.steps.length;RS.welcome=false;proShow(rok?rn:0,ctx);
   }).catch(function(err){
    console.error('Professional lesson assets could not load:',err);
    var c=ensureCard(ctx.root),p=swap(c,'<div class="pc-top"><div class="pc-hn">Lesson unavailable</div></div><div class="pc-mid"><div class="pc-msg">The Professional lesson audio could not be loaded. Please check your connection and reload.</div></div><div class="pc-bot"><button type="button" class="pc-go pc-pro-reload">Reload lesson</button></div>');
@@ -215,9 +216,7 @@ function proRenderSelect(c,cfg,ctx){
  var kind=cfg.kind||'profession',profile=proPersonalRead(),P=window.SBPRO_PERSONAL||{countries:[],jobs:[],speak:function(){return Promise.resolve('err')}};
  var title=esc(cfg.cardTitle||cfg.h||'Personalise your answer'),intro=esc(cfg.instruction||'Choose an option to build your own French answer.'),uid='psel-'+PRO.i;
  var body='<div class="pc-top"><div class="pc-hn">'+title+'</div><div class="pc-hi">'+intro+'</div></div><div class="pc-mid"><div class="pc-dyn-wrap">';
- if(kind==='city'){
-  body+='<div class="pc-dyn-field"><label class="pc-dyn-label" for="'+uid+'-city">Your city or town</label><input class="pc-dyn-input" id="'+uid+'-city" type="text" maxlength="70" autocomplete="address-level2" placeholder="For example, Accra" value="'+esc(profile.city||'')+'"></div>';
- }else if(kind==='country'){
+ if(kind==='country'){
   body+='<div class="pc-dyn-field"><label class="pc-dyn-label" for="'+uid+'-country-search">Find your country</label><input class="pc-dyn-search" id="'+uid+'-country-search" type="search" placeholder="Search countries..." autocomplete="off"><div class="pc-dyn-select-wrap"><select class="pc-dyn-select" id="'+uid+'-country"><option value="">Choose your country</option>'+P.countries.map(function(x){return '<option value="'+esc(x.name)+'"'+(profile.country===x.name?' selected':'')+'>'+esc(x.name)+'</option>';}).join('')+'</select></div></div>'+
   '<div class="pc-dyn-field"><span class="pc-dyn-label">Choose the grammatical form you use</span><div class="pc-dyn-gender"><button type="button" data-gender="m" class="'+((profile.gender||'m')==='m'?'on':'')+'">Masculine</button><button type="button" data-gender="f" class="'+(profile.gender==='f'?'on':'')+'">Feminine</button></div></div>';
  }else{
@@ -231,15 +230,9 @@ function proRenderSelect(c,cfg,ctx){
  function render(lines){currentLines=lines||[];answer.innerHTML=currentLines.map(function(line){return '<div class="pc-dyn-line">'+esc(line)+'</div>';}).join('');var ok=currentLines.length>0;listen.disabled=!ok;next.disabled=!ok;ready=ok;}
  function speakCurrent(){if(!currentLines.length)return;status.textContent='Listening to your French answer...';proSpeakLines(currentLines,function(failed){status.textContent=failed?'French voice unavailable. Try the speaker again, or continue when ready.':'Très bien ! Practise your sentence, then continue.';});}
  listen.onclick=speakCurrent;
- next.onclick=function(){if(!ready)return;var nextProfile=proPersonalRead();if(kind==='city'){nextProfile.city=p.querySelector('#'+uid+'-city').value.trim();}if(kind==='country'){nextProfile.country=p.querySelector('#'+uid+'-country').value;nextProfile.gender=gender;}if(kind==='profession'){nextProfile.job=p.querySelector('#'+uid+'-job').value;}
+ next.onclick=function(){if(!ready)return;var nextProfile=proPersonalRead();if(kind==='country'){nextProfile.country=p.querySelector('#'+uid+'-country').value;nextProfile.gender=gender;}if(kind==='profession'){nextProfile.job=p.querySelector('#'+uid+'-job').value;}
  proPersonalWrite(nextProfile);if(cleanup)cleanup();proShow(PRO.i+1,ctx);};
- if(kind==='city'){
-  var cityInput=p.querySelector('#'+uid+'-city');
-  var use=document.createElement('button');use.type='button';use.className='pc-dyn-listen';use.textContent='Use this city';
-  p.querySelector('.pc-dyn-actions').insertBefore(use,listen);
-  use.onclick=function(){var city=cityInput.value.trim();if(!city){status.textContent='Please enter your city first.';return;}render(["J'habite à "+city+"."]);speakCurrent();};
-  if(cityInput.value.trim()){render(["J'habite à "+cityInput.value.trim()+"."]);speakCurrent();}
- }else if(kind==='country'){
+ if(kind==='country'){
   var countrySelect=p.querySelector('#'+uid+'-country'),countrySearch=p.querySelector('#'+uid+'-country-search');
   if(countrySearch)countrySearch.oninput=function(){var q=countrySearch.value.toLowerCase(),keep=countrySelect.value;[].slice.call(countrySelect.options).forEach(function(o,i){if(i===0)return;o.hidden=q&&o.text.toLowerCase().indexOf(q)<0;});if(keep&&countrySelect.value!==keep)countrySelect.value=keep;};
   var genderBtns=p.querySelectorAll('[data-gender]');
@@ -512,7 +505,7 @@ window.__psUI=function(partNum,blocks,ctx){
   }
  }
  raf=requestAnimationFrame(draw);
- function ready(){tplay=false;if(tl)tl.classList.remove('on');p.classList.remove('ph-listen');p.classList.add('ph-rec');if(!scoring)mic.disabled=false;spk.classList.remove('on');if(sc())sc().calm();st.textContent='';mic.classList.add('hint');if(AUTO&&!autoGo&&!blob&&!scoring){autoGo=true;st.innerHTML='<span class="pc-yt">Your turn!</span>';T(function(){autoGo=false;if(!recorder||recorder.state!=='recording')startRec();},650);}}
+ function ready(){tplay=false;if(tl)tl.classList.remove('on');p.classList.remove('ph-listen');p.classList.add('ph-rec');if(!scoring)mic.disabled=false;spk.classList.remove('on');if(sc())sc().calm();st.textContent='';mic.classList.add('hint');if(AUTO&&!autoGo&&!blob&&!scoring){autoGo=true;st.innerHTML='<span class="pc-yt">Your turn!</span>';T(function(){autoGo=false;if(!recorder||recorder.state!=='recording')startRec();},180);}}
  if(audioUrl){
   media=new Audio();media.preload='auto';if(window.__PRO_L1&&PRO.cur&&PRO.cur.r>0&&PRO.cur.r<1){media.defaultPlaybackRate=PRO.cur.r;media.playbackRate=PRO.cur.r;try{media.preservesPitch=true;media.webkitPreservesPitch=true;media.mozPreservesPitch=true;}catch(e){}}media.src=audioUrl;
   media.addEventListener('play',function(){tplay=true;spk.classList.add('on');if(tl)tl.classList.add('on');mic.classList.remove('hint');st.textContent='';var _h=p.querySelector('.pc-hint');if(_h)_h.remove();if(sc())sc().listen();musicOff();});
@@ -548,14 +541,20 @@ window.__psUI=function(partNum,blocks,ctx){
  };
  function startRec(){
   if(media&&tplay)media.pause();
-  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(s){
    if(dead){s.getTracks().forEach(function(t){t.stop();});return;}
    stream=s;var chunks=[];recorder=new MediaRecorder(s);
+   var vadDetected=false,vadStartedAt=0,vadLastVoiceAt=0,vadLoudFrames=0,vadActive=false;
    recorder.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
    recorder.onstop=function(){
-    mAn=null;musicOn();s.getTracks().forEach(function(t){t.stop();});
+    vadActive=false;mAn=null;musicOn();s.getTracks().forEach(function(t){t.stop();});
     mic.classList.remove('rec');mic.innerHTML=I.rec;lbl.textContent='Record again';if(sc())sc().micState('');
     if(dead)return;
+    if(PRORP&&!vadDetected){
+     p.classList.remove('is-rec');p.classList.add('scored');st.textContent='';
+     res.innerHTML='<div class="pc-fb"><div class="pc-msg">I couldn’t hear you<small>Your voice wasn’t detected. Check your microphone and try again.</small></div></div><div class="pc-acts"><button type="button" class="pc-rb pc-redo" aria-label="Try again">'+I.redo+'</button><button type="button" class="pc-go pc-next">Continue '+I.next+'</button></div>';
+     res.querySelector('.pc-redo').onclick=retry;res.querySelector('.pc-next').onclick=proNext;return;
+    }
     blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
     if(recUrl)try{URL.revokeObjectURL(recUrl);}catch(e){}
     recUrl=URL.createObjectURL(blob);recAudio=new Audio(recUrl);
@@ -566,10 +565,28 @@ window.__psUI=function(partNum,blocks,ctx){
     res.querySelector('.pc-sub').onclick=submit;
    };
    musicOff();
-   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();var ms=actx.createMediaStreamSource(s);mAn=actx.createAnalyser();mAn.fftSize=64;mData=new Uint8Array(mAn.frequencyBinCount);ms.connect(mAn);}catch(e){mAn=null;}
-   p.classList.remove('scored','has-rec');p.classList.add('is-rec');spoke=false;lastLoud=0;recT0=performance.now();recorder.start();mic.classList.remove('hint');mic.classList.add('rec');mic.innerHTML=I.stop;lbl.textContent='Stop';st.textContent='Recording...';res.innerHTML='';rep.disabled=true;
+   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();var ms=actx.createMediaStreamSource(s);mAn=actx.createAnalyser();mAn.fftSize=256;mData=new Uint8Array(mAn.frequencyBinCount);ms.connect(mAn);}catch(e){mAn=null;}
+   p.classList.remove('scored','has-rec');p.classList.add('is-rec');spoke=false;lastLoud=0;recT0=performance.now();recorder.start();mic.classList.remove('hint');mic.classList.add('rec');mic.innerHTML=I.stop;lbl.textContent='Listening';st.textContent='Listening for your answer...';res.innerHTML='';rep.disabled=true;
    if(sc())sc().micState('rec');
-   T(function(){if(recorder&&recorder.state==='recording')recorder.stop();},AUTO?(KID?8000:15000):(U()?25000:(lessonNo()>=2?14000:9000)));
+   if(PRORP){
+    vadStartedAt=performance.now();vadLastVoiceAt=0;vadLoudFrames=0;vadDetected=false;vadActive=true;
+    var vadData=new Uint8Array(mAn?mAn.fftSize:0);
+    function checkVoice(){
+     if(!vadActive||dead||!recorder||recorder.state!=='recording')return;
+     var now=performance.now(),rms=0;
+     if(mAn&&vadData.length){mAn.getByteTimeDomainData(vadData);var sum=0;for(var vi=0;vi<vadData.length;vi++){var z=(vadData[vi]-128)/128;sum+=z*z;}rms=Math.sqrt(sum/vadData.length);}
+     if(rms>0.018){vadLoudFrames++;if(vadLoudFrames>=2){vadDetected=true;vadLastVoiceAt=now;}}
+     else if(rms<0.012)vadLoudFrames=0;
+     if(vadDetected&&now-vadLastVoiceAt>=720&&now-vadStartedAt>=850){recorder.stop();return;}
+     if(!vadDetected&&now-vadStartedAt>=5000){recorder.stop();return;}
+     if(now-vadStartedAt>=15000){recorder.stop();return;}
+     T(checkVoice,60);
+    }
+    T(checkVoice,80);
+   }else{
+    st.textContent='Recording...';
+    T(function(){if(recorder&&recorder.state==='recording')recorder.stop();},KID?8000:(U()?25000:(lessonNo()>=2?14000:9000)));
+   }
   }).catch(function(){st.textContent='Microphone blocked';});
  }
  mic.onclick=function(){
@@ -583,7 +600,7 @@ window.__psUI=function(partNum,blocks,ctx){
   try{recAudio.currentTime=0;}catch(e){}
   rep.classList.add('on');var q3=recAudio.play();if(q3&&q3.catch)q3.catch(function(){});
  };
- function retry(){p.classList.remove('scored');res.innerHTML='';blob=null;rep.disabled=true;p.classList.remove('has-rec','is-rec');lbl.textContent='Record';st.textContent='';mic.classList.add('hint');if(AUTO&&!KID){st.innerHTML='<span class="pc-yt">Your turn!</span>';T(function(){if(!recorder||recorder.state!=='recording')startRec();},650);}}
+ function retry(){p.classList.remove('scored');res.innerHTML='';blob=null;rep.disabled=true;p.classList.remove('has-rec','is-rec');lbl.textContent='Record';st.textContent='';mic.classList.add('hint');if(AUTO&&!KID){st.innerHTML='<span class="pc-yt">Your turn!</span>';T(function(){if(!recorder||recorder.state!=='recording')startRec();},180);}}
  function kidsNext(){
   if(went)return;went=true;
   var mx2=(window.__psMax&&window.__psMax())||0;if(mx2&&partNum>=mx2)rsWrite(0);else if(partNum>rsRead())rsWrite(partNum);
@@ -597,7 +614,7 @@ window.__psUI=function(partNum,blocks,ctx){
    tries++;
    if(tries<2){
     res.innerHTML='<div class="pc-fb"><div class="pc-msg">Encore une fois !<small>Say it a little louder \u2014 I\u2019m listening</small></div></div>';
-    blob=null;autoGo=true;T(function(){autoGo=false;p.classList.remove('scored');res.innerHTML='';st.innerHTML='<span class="pc-yt">Your turn!</span>';startRec();},1900);
+    blob=null;autoGo=true;T(function(){autoGo=false;p.classList.remove('scored');res.innerHTML='';st.innerHTML='<span class="pc-yt">Your turn!</span>';startRec();},900);
     return;
    }
    res.innerHTML='<div class="pc-fb"><div class="pc-stars"><span>\u2605</span><span class="off">\u2605</span><span class="off">\u2605</span></div><div class="pc-msg">Bon effort !<small>Let\u2019s keep going \u2014 you\u2019ll get it</small></div></div>';
@@ -617,7 +634,7 @@ window.__psUI=function(partNum,blocks,ctx){
   if(!heard&&!noScore&&tries<1){
    tries++;
    res.innerHTML='<div class="pc-fb"><div class="pc-msg">Je n\u2019ai rien entendu<small>Speak up a little \u2014 try once more</small></div></div>';
-   blob=null;autoGo=true;T(function(){autoGo=false;p.classList.remove('scored');res.innerHTML='';st.innerHTML='<span class="pc-yt">Your turn!</span>';startRec();},1900);
+   blob=null;autoGo=true;T(function(){autoGo=false;p.classList.remove('scored');res.innerHTML='';st.innerHTML='<span class="pc-yt">Your turn!</span>';startRec();},900);
    return;
   }
   var msg=noScore?'On continue<small>Let\u2019s keep going</small>':!heard?'Bon effort !<small>Let\u2019s keep going</small>':(s>=cv2.hi?'Bravo !<small>Well done</small>':(s>=cv2.mid?'Tr\u00e8s bien !<small>Very good</small>':'Bon effort !<small>Good effort \u2014 on we go</small>'));
@@ -707,3 +724,4 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}catc
  new MutationObserver(function(ms){ms.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.classList&&n.classList.contains("pc-fb"))fix(n);else if(n.querySelectorAll)n.querySelectorAll(".pc-fb").forEach(fix)})})}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 /*SBFB-END*/
+

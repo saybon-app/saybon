@@ -1,4 +1,4 @@
-﻿# SayBon A0 Professional teacher-audio generator
+# SayBon A0 Professional teacher-audio generator
 # Windows PowerShell 5.1 compatible.
 # Only asks for the ElevenLabs API key. Eryn and Eleven v4 are fixed below.
 # The API key stays in memory and is never written to disk.
@@ -185,7 +185,7 @@ try {
     foreach ($line in $lines) {
         $folder = Join-Path $root ('public\assets\audio\professional\{0}\steps' -f $line.lesson)
         $destination = Join-Path $folder ($line.file + '.mp3')
-        if ((Test-Path -LiteralPath $destination) -and (Get-Item -LiteralPath $destination).Length -ge 1000) {
+        if ((Test-Path -LiteralPath $destination) -and (Get-Item -LiteralPath $destination).Length -ge 1000 -and -not [bool]$line.force) {
             continue
         }
         if (Test-Path -LiteralPath $destination) {
@@ -266,3 +266,4 @@ finally {
     $headers = $null
     $secureKey = $null
 }
+

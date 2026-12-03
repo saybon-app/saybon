@@ -173,16 +173,17 @@ function speak(text){
  text=String(text||'').trim();if(!text)return Promise.resolve('err');
  if(window.SBTTS&&window.SBTTS.speak)return window.SBTTS.speak(text,'f','steady','fr');
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return Promise.resolve('err');
- return new Promise(function(resolve){try{var u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=.78;u.onend=function(){resolve('ok')};u.onerror=function(){resolve('err')};window.speechSynthesis.cancel();window.speechSynthesis.speak(u)}catch(e){resolve('err')}});
+ return new Promise(function(resolve){try{var u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=.98;u.onend=function(){resolve('ok')};u.onerror=function(){resolve('err')};window.speechSynthesis.cancel();window.speechSynthesis.speak(u)}catch(e){resolve('err')}});
 }
 function resolve(template){
  var profile={};try{profile=JSON.parse(localStorage.getItem('saybon_a0_personal_v1_'+(window.lsCurrentUid||'anon'))||'{}')||{};}catch(e){}
  var c=countries.find(function(x){return x.name===profile.country;})||countries[0];
  var j=jobs.find(function(x){return x.name===profile.job;})||jobs[0];
- var gender=profile.gender==='f'?'f':'m',city=String(profile.city||'Accra').trim();
+ var gender=profile.gender==='f'?'f':'m',city='Accra';
  var from='Je viens '+c.from+'.',nat='Je suis '+(gender==='f'?c.f:c.m)+'.',job='Je suis '+(gender==='f'?j.f:j.m)+'.';
  var map={city_sentence:"J'habite à "+city+'.',origin_sentence:from,nationality_sentence:nat,profession_sentence:job};
  return String(template||'').replace(/\{\{(city_sentence|origin_sentence|nationality_sentence|profession_sentence)\}\}/g,function(_,k){return map[k]||'';});
 }
 window.SBPRO_PERSONAL={countries:countries,jobs:jobs,speak:speak,resolve:resolve};
 })();
+
