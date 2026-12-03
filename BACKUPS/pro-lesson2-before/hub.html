@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{var q=new URLSearchParams(location.search),s=JSON.parse(localStorage.getItem("sbpro_sel")||"null");if(!(q.get("f")&&q.get("lv"))&&!(s&&s.f&&s.lv)){document.documentElement.style.visibility="hidden";location.replace("/professional/")}}catch(e){}})()</script>
+
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Your lessons - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<style>
+body{opacity:0;animation:pageEnter .8s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes pageEnter{from{opacity:0;transform:translateY(18px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+.hb-chips{display:flex;gap:8px;justify-content:center;margin:-18px 0 22px;flex-wrap:wrap}
+.hb-chips button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:7px 16px;font:700 .78rem Manrope,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.hb-chips button.on{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.7)}
+.hb-chips button.lk{opacity:.5;cursor:default}
+.hb-chips svg{width:12px;height:12px}
+.hb-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.hb-links a{color:rgba(255,255,255,.78);font:700 .74rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px}
+</style>
+<script src="/levels/bg-slideshow.js?v=1"></script>
+</head>
+<body>
+<button class="tp-corner-icon tp-corner-back" id="bk" aria-label="Back">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+<button class="tp-corner-icon" id="rs" aria-label="Change field, level or pace" title="Change selection" style="right:64px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button>
+<button class="tp-corner-icon tp-corner-dash" id="ds" aria-label="Dashboard">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+</button>
+<div class="tp-stage">
+ <header class="page-header"><p class="tp-eyebrow" id="eb">French for Professionals</p><h1 id="h1">Your lessons</h1></header>
+ <div class="hb-chips" id="chips"></div>
+ <main class="lesson-grid" id="grid"></main>
+</div>
+<script src="pro-data.js?v=4"></script>
+<script type="module">
+import { auth } from "/js/firebase-core.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+var API="https://saybonapp-server.onrender.com";
+var LEVELS=[
+ {k:"A0",name:"A0 - Starter",key:"a0-tout-public",base:"/levels/A0/tout-public/",theme:"/levels/A0/tout-public/"},
+ {k:"A1",name:"A1 - Beginner",key:"a1",base:"/levels/A1/",theme:"/levels/A1/"},
+ {k:"A2",name:"A2 - Elementary",key:"a2",base:"/levels/A2/",theme:"/levels/A2/"},
+ {k:"B1",name:"B1 - Intermediate",key:"b1",base:"/levels/B1/",theme:"/levels/B1/"},
+ {k:"B2",name:"B2 - Upper intermediate",key:"b2",base:"/levels/B2/",theme:"/levels/B2/"},
+ {k:"C1",name:"C1 - Advanced",key:"c1",base:"/levels/C1/",theme:"/levels/C1/"},
+ {k:"C2",name:"C2 - Mastery",key:"c2",base:"/levels/C1/",theme:"/levels/C1/"}
+];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var q=new URLSearchParams(location.search),saved=null;
+try{saved=JSON.parse(localStorage.getItem("sbpro_sel")||"null")}catch(e){}
+var S={f:q.get("f")||(saved&&saved.f)||"",o:q.get("o")||(saved&&saved.other)||"",lv:q.get("lv")||(saved&&saved.lv)||"",tg:q.get("tg")||(saved&&saved.tg)||"",pc:q.get("pc")||(saved&&saved.pc)||"steady"};
+function idx(k){return LEVELS.findIndex(function(l){return l.k===k})}
+if(!S.f||idx(S.lv)<0){location.replace("/professional/")}
+if(idx(S.tg)<idx(S.lv))S.tg=S.lv;
+var ps=LEVELS.slice(idx(S.lv),idx(S.tg)+1),cur=0,user=null,prog={};
+var pr=window.proOf&&window.proOf(S.f),fd=window.proGroup&&window.proGroup(S.f);
+var NAME=S.f==="__other"?S.o:(pr?pr.name:(fd?fd.name:""));
+if(NAME)$("eb").textContent="French for Professionals · "+NAME;
+function PN(){try{var p=window.proOf&&window.proOf(S.f);return p?p.name:""}catch(e){return ""}}
+function group(){return window.proScenarioGroup?window.proScenarioGroup(S.f):"business"}
+var LOCK='<svg class="tp-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+/* the lesson order for every level: r = regular lessons joined into one lesson, p = the field lesson */
+var SEQ=window.PRO_CURRICULUM||{};
+function seq(l){return SEQ[l.k]||[]}
+function RET(){return encodeURIComponent("/professional/hub.html"+location.search)}
+function scenDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_done")||"{}");return !!d[group()+"-"+l.k.toLowerCase()+(n>1?"-"+n:"")+"-"+S.pc]}catch(e){return false}}
+function isDone(l,e){
+ if(e.p)return scenDone(l,e.p);
+ var c=prog[l.key]||[];return e.r.every(function(n){return c.indexOf(n)>=0});
+}
+function levelDone(i){var l=ps[i];return seq(l).every(function(e){return isDone(l,e)})}
+function unlocked(i){
+ if(/[?&]preview=1/.test(location.search))return 99;
+ if(sessionStorage.getItem("saybon_admin_unlocked")==="true")return 99;
+ if(user&&String(user.email||"").toLowerCase()==="saybon.fr@gmail.com")return 99;
+ if(i>0&&!levelDone(i-1))return 0;
+ var l=ps[i],s=seq(l),k=0;while(k<s.length&&isDone(l,s[k]))k++;return Math.min(s.length,k+1);
+}
+function url(l,e,displayN){
+ if(e.p)return "scenario/lesson.html?g="+group()+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(S.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(PN())+"&lesson="+encodeURIComponent(nm(l,e)+" · Lesson "+displayN)+"&seq=1&hub=1&ret="+RET();
+ /* A0 Lessons 1 + 2 are delivered as the dedicated Professional Lesson 1. */
+ if(l.k==="A0"&&e.r&&e.r.length===2&&e.r[0]===1&&e.r[1]===2){
+  return "/professional/lesson1.html?f="+encodeURIComponent(S.f)+"&o="+encodeURIComponent(S.f==="__other"?S.o:"")+"&lv=A0&pc="+encodeURIComponent(S.pc)+"&ret="+RET();
+ }
+ return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+group()+"&lv="+l.k.toLowerCase()+"&display="+displayN+"&ret="+RET();
+}
+function themeFor(l){var id="th",href=l.theme+"theme.css?v=1",old=$(id);if(old&&old.getAttribute("href")===href)return;var k=document.createElement("link");k.id=id;k.rel="stylesheet";k.href=href;document.head.appendChild(k);if(old)k.onload=function(){old.remove()}}
+var RN={A0:{1:"Greetings",2:"My name",3:"How are you",4:"Enchanté and vous",5:"Please and thank you",6:"Reading practice",7:"Where you live",8:"Countries"}};
+var PNM={1:"Welcome",2:"Interview",3:"Taking details",4:"Explaining a process",5:"Handling a problem"};
+function nm(l,e){if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[l.k]||{}),x=e.r.map(function(n){return a[n]}).filter(Boolean);return "Core "+(e.r.length>1?"lessons "+e.r.join(" + "):"lesson "+e.r[0])+(x.length?" - "+x.join(" / "):"")}
+function draw(){
+ var l=ps[cur],m=unlocked(cur);themeFor(l);
+ $("h1").textContent=l.name;
+ $("chips").innerHTML=ps.length>1?ps.map(function(x,i){var lk=unlocked(i)===0;return'<button data-i="'+i+'" class="'+(i===cur?"on ":"")+(lk?"lk":"")+'">'+(lk?LOCK:"")+x.k+'</button>'}).join(""):"";
+ $("chips").querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(unlocked(i)===0)return;cur=i;draw()}});
+ var h="",s=seq(l);
+ for(var n=1;n<=s.length;n++){h+=n<=m?'<button class="lesson unlocked" data-n="'+n+'"><span class="tp-num">'+n+'</span></button>':'<button class="lesson locked">'+LOCK+'<span class="tp-num">'+n+'</span></button>'}
+ $("grid").innerHTML=h;
+ $("grid").querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){location.href=url(l,seq(l)[+b.dataset.n-1],+b.dataset.n)}});
+}
+var qs="f="+encodeURIComponent(S.f)+"&o="+encodeURIComponent(S.f==="__other"?S.o:"")+"&lv="+S.lv+"&tg="+S.tg+"&pc="+encodeURIComponent(S.pc);
+$("bk").onclick=function(){location.href="/dashboard/"};
+$("ds").onclick=function(){location.href="/dashboard/"};
+$("rs").onclick=function(){location.href="/professional/?change=1"};
+themeFor(ps[cur]);
+onAuthStateChanged(auth,async function(u){
+ user=u;if(u&&saved&&saved.uid&&saved.uid!==u.uid){try{localStorage.removeItem("sbpro_sel")}catch(e){}location.replace("/professional/");return}
+ if(!u){draw();return}
+ var CK="sbpro_prog_"+u.uid;try{var c=JSON.parse(localStorage.getItem(CK)||"null");if(c)prog=c}catch(e){}
+ draw();
+ var before=JSON.stringify(prog);
+ await Promise.all(ps.map(async function(l){try{var ac=new AbortController(),t=setTimeout(function(){ac.abort()},12000);var r=await fetch(API+"/api/levelProgress?uid="+u.uid+"&level="+l.key,{signal:ac.signal});clearTimeout(t);var d=await r.json();prog[l.key]=(d.completedLessons||[]).map(Number)}catch(e){if(!prog[l.key])prog[l.key]=[]}}));
+ try{localStorage.setItem(CK,JSON.stringify(prog))}catch(e){}
+ if(JSON.stringify(prog)!==before)draw();
+});
+</script>
+</body>
+</html>
