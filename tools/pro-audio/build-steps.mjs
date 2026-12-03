@@ -4,10 +4,11 @@
 //   rec    : teacher says it, then the learner repeats it                  (the phrase card with Record / Replay)
 //   dlg    : one continuous track, microphone open in every learner turn   (the dialogue card with the dots)
 // Every card gets a heading taken from the script (Part 1 - Greetings, 1. Bonjour, ...). No text of the audio is ever shown.
-// Pure Node, no ffmpeg. Cuts on MP3 frame boundaries. Run from the project root:  node tools/pro-audio/build-steps.mjs
+// Pure Node, no ffmpeg. Cuts on MP3 frame boundaries. Run from the project root:  node tools/pro-audio/build-steps.mjs   (Lesson 2: add --lesson=a0-l2)
 import fs from "fs"; import path from "path";
 const ROOT = process.cwd();
-const SRC = path.join(ROOT, "public", "assets", "audio", "professional", "a0-l1");
+const LESSON_ID = ((process.argv.slice(2).find((a) => a.startsWith("--lesson=")) || "--lesson=a0-l1").split("=")[1] || "a0-l1").trim();   // a0-l1 (default) or a0-l2
+const SRC = path.join(ROOT, "public", "assets", "audio", "professional", LESSON_ID);
 const OUT = path.join(SRC, "steps");
 const die = (m) => { console.error("\nSTOP: " + m + "\n"); process.exit(1); };
 
@@ -49,24 +50,30 @@ function headingFor(title) {
   if (m) { partLabel = "Part " + m[1]; return `Part ${m[1]} · ${m[2]}`; }
   m = title.match(/^\d+\.\s*(.+)$/);
   const name = m ? m[1] : title;
-  if (/^introduction$/i.test(name)) return "Introduction";
+  if (/^(introduction|recap|well done)/i.test(name)) return name;
   return partLabel ? `${partLabel} · ${name}` : norm(name);
 }
 
 /* ---- segment every section into steps ---- */
 const isPause = (l) => l.learnerPause || (l.freePauseMs || 0) > 0;
 const pauseMs = (l) => (l.learnerPause ? l.pauseAfterMs : 0) + (l.freePauseMs || 0);
-const order = []; const seen = new Map();
-M.lines.forEach((l) => { if (!seen.has(l.section)) { seen.set(l.section, []); order.push(l.section); } seen.get(l.section).push(l); });
+/* sections in script order. Grouped by CONSECUTIVE lines, so two sections that share a title (e.g. "2. Breaking it down" in Part 2 and in Part 3) never merge */
+const groups = [];
+M.lines.forEach((l) => { const g = groups[groups.length - 1]; if (g && g.title === l.section) g.Ls.push(l); else groups.push({ title: l.section, Ls: [l] }); });
 const steps = []; const jobs = [];
-const LEAD = 120, TAIL = 250;
-for (const title of order) {
-  const Ls = seen.get(title), h = headingFor(title);
+const LEAD = 120, TAIL = 250, LONG_TALK = 14000, KEEP_TALK = 9000;
+for (const { title, Ls } of groups) {
+  const h = headingFor(title);
   let cursor = 0;
   while (cursor < Ls.length) {
     let p = cursor; while (p < Ls.length && !isPause(Ls[p])) p++;
     if (p >= Ls.length) { jobs.push({ k: "listen", h, s: Ls[cursor].startMs - LEAD, e: Ls[Ls.length - 1].endMs + TAIL }); break; }
     let q = p; while (q + 1 < Ls.length && isPause(Ls[q + 1])) q++;
+    /* a long stretch of teacher talk before an exercise becomes its own listen card, so the exercise card only replays its last instruction */
+    if (p > cursor && Ls[p - 1].endMs - Ls[cursor].startMs > LONG_TALK) {
+      let k = p - 1; while (k - 1 >= cursor && Ls[p - 1].endMs - Ls[k - 1].startMs <= KEEP_TALK) k--;
+      if (k > cursor) { jobs.push({ k: "listen", h, s: Ls[cursor].startMs - LEAD, e: Ls[k - 1].endMs + TAIL }); cursor = k; }
+    }
     const s = Ls[cursor].startMs - LEAD;
     if (q === p && Ls[p].learnerPause && !(Ls[p].freePauseMs > 0)) {
       jobs.push({ k: "rec", h, s, e: Ls[p].endMs + TAIL, t: Ls[p].text });
@@ -93,6 +100,8 @@ jobs.forEach((j, n) => {
   steps.push(st);
   console.log(`  ${name}  ${j.k.padEnd(6)} ${((c.t1 - c.t0)).toFixed(1).padStart(6)} s  ${j.h}${st.t ? "  -> " + st.t : ""}${st.w ? "  (" + st.w.length + " turns)" : ""}`);
 });
-fs.writeFileSync(path.join(SRC, "steps.json"), JSON.stringify({ lesson: "pro-a0-l1", rev, steps }));
+fs.writeFileSync(path.join(SRC, "steps.json"), JSON.stringify({ lesson: "pro-" + LESSON_ID, rev, steps }));
 const n = (k) => steps.filter((x) => x.k === k).length;
 console.log(`\nDone. ${steps.length} steps: ${n("listen")} listen, ${n("rec")} repeat, ${n("dlg")} speaking runs -> ${path.relative(ROOT, SRC)}${path.sep}steps.json`);
+
+

@@ -92,6 +92,10 @@ function url(l,e,displayN){
  if(l.k==="A0"&&e.r&&e.r.length===2&&e.r[0]===1&&e.r[1]===2){
   return "/professional/lesson1.html?f="+encodeURIComponent(S.f)+"&o="+encodeURIComponent(S.f==="__other"?S.o:"")+"&lv=A0&pc="+encodeURIComponent(S.pc)+"&ret="+RET();
  }
+ /* A0 Lessons 3 + 4 are delivered as the dedicated Professional Lesson 2. */
+ if(l.k==="A0"&&e.r&&e.r.length===2&&e.r[0]===3&&e.r[1]===4){
+  return "/professional/lesson2.html?f="+encodeURIComponent(S.f)+"&o="+encodeURIComponent(S.f==="__other"?S.o:"")+"&lv=A0&pc="+encodeURIComponent(S.pc)+"&ret="+RET();
+ }
  return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+group()+"&lv="+l.k.toLowerCase()+"&display="+displayN+"&ret="+RET();
 }
 function themeFor(l){var id="th",href=l.theme+"theme.css?v=1",old=$(id);if(old&&old.getAttribute("href")===href)return;var k=document.createElement("link");k.id=id;k.rel="stylesheet";k.href=href;document.head.appendChild(k);if(old)k.onload=function(){old.remove()}}

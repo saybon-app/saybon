@@ -34,7 +34,7 @@ function musicOff(){try{if(window.pauseAppBgMusicForRecording)window.pauseAppBgM
 function musicOn(){try{if(window.resumeAppBgMusicAfterRecording)window.resumeAppBgMusicAfterRecording();}catch(e){}}
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function hLv(){var m=window.__psMeta||{},n=m.displayLesson||m.lesson||1;return esc(m.level||'A0')+' &middot; Lesson '+esc(n);}
-function hTt(){var m=window.__psMeta||{},n=m.displayLesson||m.lesson||1;if(m.title)return esc(m.title);var a=(window.__psTitle&&window.__psTitle())||'';return esc(a||('Le\u00e7on '+n));}
+function hTt(){var m=window.__psMeta||{},n=m.displayLesson||m.lesson||1;if(window.__PRO_L1&&window.__PRO_TITLE)return esc(window.__PRO_TITLE);if(m.title)return esc(m.title);var a=(window.__psTitle&&window.__psTitle())||'';return esc(a||('Le\u00e7on '+n));}
 /* Scoring gets stricter as levels go up. Beginners get a merciful curve. */
 var LEN={'A0':{g:.66,f:38,hi:79,mid:60},'Les Petits':{g:.6,f:42,hi:77,mid:58},'A1':{g:.77,f:28,hi:83,mid:65},'A2':{g:.86,f:17,hi:85,mid:68},'B1':{g:.93,f:5,hi:85,mid:70},'B2':{g:.98,f:0,hi:85,mid:70},'C1':{g:1,f:0,hi:85,mid:70}};
 function kids(){return (window.__psMeta||{}).level==='Les Petits';}
@@ -84,14 +84,14 @@ var PN=[],FR=['un','deux','trois','quatre','cinq','six','sept','huit','neuf','di
 function phraseLabel(part){var i=PN.indexOf(part);if(i<0){PN.push(part);i=PN.length-1;}return 'Phrase '+(FR[i]||(i+1));}
 var L1={on:false};
 /*SBPRO*/var PRO={steps:null,rev:0,i:0,cur:null,started:false,ctx:null,skipBusy:false};
-function proUrl(f){return '/assets/audio/professional/a0-l1/steps/'+f+'.mp3?v='+PRO.rev;}
+/*SBPRO2*/function proUrl(f){return '/assets/audio/professional/'+(window.__PRO_ID||'a0-l1')+'/steps/'+f+'.mp3?v='+PRO.rev;}
 function proStart(ctx){
  RS.resolved=true;RS.pending=false;window.__psIntroUsed=1;
  whenUid(function(){
   /* A new visit always begins at the true introduction. A stale saved index
      must never jump over the separate Part 1 dialogue. */
   l1Write(0);rsWrite(0);RS.welcome=false;
-  fetch('/assets/audio/professional/a0-l1/steps.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('steps.json HTTP '+r.status);return r.json();}).then(function(j){
+  fetch('/assets/audio/professional/'+(window.__PRO_ID||'a0-l1')+'/steps.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('steps.json HTTP '+r.status);return r.json();}).then(function(j){
    PRO.steps=Array.isArray(j.steps)?j.steps:[];PRO.rev=j.rev||0;
    if(!PRO.steps.length)throw new Error('Professional lesson has no steps');
    /* Verified order: Introduction (s001), Part 1 dialogue (s002), then breakdown. */
@@ -132,7 +132,7 @@ function DW(){if(window.__PRO_L1&&PRO.cur)return PRO.cur.w||[];if(U())return U()
 function DD(){if(window.__PRO_L1&&PRO.cur)return PRO.cur.d||[];if(U())return U().dd;return lessonNo()===3?L3D:lessonNo()===2?L2D:L1D;}
 function dlgUrl(){if(window.__PRO_L1&&PRO.cur)return proUrl(PRO.cur.a);if(U())return '/assets/audio/lessons/'+U().dlg+'.mp3?v=3';return lessonNo()===3?'/assets/audio/A0_TP_L3_dialogue.mp3?v=1':lessonNo()===2?'/assets/audio/A0_TP_L2_dialogue.mp3?v=':'/assets/audio/A0_TP_L1_dialogue.mp3?v=n1';}
 function dlgIdx(){if(window.__PRO_L1)return PRO.i;if(U())return U().steps.length;return lessonNo()===3?3:lessonNo()===2?L2P.length:5;}
-function l1Key(){if(window.__PRO_L1)return 'psL1:pro:'+(window.lsCurrentUid||'anon')+':a0-1';return 'psL1:'+(window.lsCurrentUid||'anon')+':'+(U()?((window.__psMeta||{}).level||'')+'-':'')+((window.__psMeta||{}).lesson||'');}
+function l1Key(){if(window.__PRO_L1)return 'psL1:pro:'+(window.lsCurrentUid||'anon')+':'+String(window.__PRO_ID||'a0-l1').replace('-l','-');return 'psL1:'+(window.lsCurrentUid||'anon')+':'+(U()?((window.__psMeta||{}).level||'')+'-':'')+((window.__psMeta||{}).lesson||'');}
 function l1Read(){try{return +localStorage.getItem(l1Key())||0;}catch(e){return 0;}}
 function l1Write(n){try{if(n>0)localStorage.setItem(l1Key(),String(n));else localStorage.removeItem(l1Key());}catch(e){}}
 function lessonNo(){return (window.__psMeta||{}).lesson;}
@@ -153,9 +153,9 @@ function l1Show(i,ctx){if(window.__PRO_L1){proShow(i,ctx);return;}
 function l1Finish(ctx){
  if(cleanup)cleanup();
  l1Write(0);rsWrite(0);
- try{var uid=window.lsCurrentUid,LV=window.__psLevel||'a0-tout-public';if(uid)fetch(ctx.api+'/api/levelProgressComplete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid,level:LV,lesson:lessonNo()||1})}).catch(function(){});}catch(e){}
+ try{var uid=window.lsCurrentUid,LV=window.__psLevel||'a0-tout-public';if(uid)((window.__PRO_L1&&window.__PRO_DONE)||[lessonNo()||1]).forEach(function(ln){fetch(ctx.api+'/api/levelProgressComplete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid,level:LV,lesson:ln})}).catch(function(){});});}catch(e){}
  var c=ensureCard(ctx.root);c.classList.add('fin');
- var p=swap(c,'<div class="pc-top"><div class="pc-hn">Lesson complete</div></div><div class="pc-mid"><div class="pc-fin">Bravo !<small>'+(window.__PRO_L1?'You finished Greetings & Everyday Conversation':U()?'You finished '+U().fin:(lessonNo()===3?'You finished Comment \u00e7a va ?':lessonNo()===2?'You finished Je m\u2019appelle':'You finished Les salutations'))+' \u2014 well done</small></div></div><div class="pc-bot"><button type="button" class="pc-go pc-back">Back to lessons</button><button type="button" class="pc-redo-l" style="display:block;width:100%;max-width:300px;margin:10px auto 0;padding:14px 20px;border-radius:999px;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;border:1.5px solid rgba(255,214,140,.7);background:transparent;color:#ffd68c;">Redo lesson</button></div>');
+ var p=swap(c,'<div class="pc-top"><div class="pc-hn">Lesson complete</div></div><div class="pc-mid"><div class="pc-fin">Bravo !<small>'+(window.__PRO_L1?'You finished '+(window.__PRO_NAME||'Greetings & Everyday Conversation'):U()?'You finished '+U().fin:(lessonNo()===3?'You finished Comment \u00e7a va ?':lessonNo()===2?'You finished Je m\u2019appelle':'You finished Les salutations'))+' \u2014 well done</small></div></div><div class="pc-bot"><button type="button" class="pc-go pc-back">Back to lessons</button><button type="button" class="pc-redo-l" style="display:block;width:100%;max-width:300px;margin:10px auto 0;padding:14px 20px;border-radius:999px;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;border:1.5px solid rgba(255,214,140,.7);background:transparent;color:#ffd68c;">Redo lesson</button></div>');
  p.classList.add('pc-pr');
  window.__psAdv=function(){location.href='./';};
  p.querySelector('.pc-back').onclick=function(){location.href='./';};var rl=p.querySelector('.pc-redo-l');if(rl)rl.onclick=function(){rsWrite(0);l1Write(0);window.__psIntroUsed=1;l1Show(0,ctx);};
@@ -388,11 +388,11 @@ window.__psUI=function(partNum,blocks,ctx){
     }));
    }).then(function(rs){
     if(dead)return;
-    var vs=rs.map(function(r){return curve(Math.round(r.raw||0));}),heard=vs.filter(function(c){return c.heard;}).length,avg=Math.round(vs.reduce(function(t,c){return t+c.v;},0)/vs.length),cu=vs[0];
+    var fr=DD().map(function(d){return !!(window.__PRO_L1&&d[2]);}),vs=rs.map(function(r){return curve(Math.round(r.raw||0));}),heard=vs.filter(function(c){return c.heard;}).length,sv=vs.filter(function(c,i){return !fr[i];}),allFree=sv.length===0,avg=allFree?100:Math.round(sv.reduce(function(t,c){return t+c.v;},0)/sv.length),cu=(sv[0]||vs[0]);
     var msg=heard===0?'Je n’ai rien entendu<small>I didn’t hear you — try again, headphones help</small>':(avg>=cu.hi?'Bravo !<small>Well done — that’s a real conversation</small>':(avg>=cu.mid?'Très bien !<small>Very good — keep going, or try once more</small>':'Bon effort !<small>Good effort — try again, or move on</small>'));
-    var chips=vs.map(function(c,i){return '<span class="pc-chip">'+esc(DD()[i][1])+'<b>'+(c.heard?c.v+'%':'—')+'</b></span>';}).join('');
+    var chips=vs.map(function(c,i){return '<span class="pc-chip">'+esc(DD()[i][1])+'<b>'+(c.heard?(fr[i]?'\u2713':c.v+'%'):'—')+'</b></span>';}).join('');
     dSt.textContent='';dp.classList.remove('scoring');dp.classList.add('dscored');
-    dRes.innerHTML='<div class="pc-fb">'+(heard?'<div class="pc-sc" style="--p:'+avg+'"><b>'+avg+'<small>%</small></b></div>':'')+'<div class="pc-msg">'+msg+'</div></div><div class="pc-chips">'+chips+'</div>'+
+    dRes.innerHTML='<div class="pc-fb">'+(heard&&!allFree?'<div class="pc-sc" style="--p:'+avg+'"><b>'+avg+'<small>%</small></b></div>':'')+'<div class="pc-msg">'+msg+'</div></div><div class="pc-chips">'+chips+'</div>'+
      '<div class="pc-acts"><button type="button" class="pc-rb pc-tl" aria-label="Hear the teacher again">'+I.mic+'</button><button type="button" class="pc-rb pc-redo" aria-label="Try again">'+I.redo+'</button><button type="button" class="pc-go pc-next">Next '+I.next+'</button></div>';
     var dTl=dRes.querySelector('.pc-tl');
     dTl.onclick=function(){

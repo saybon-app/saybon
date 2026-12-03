@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SayBon · French for Professionals · A0 Lesson 1
-// Turns a0-l1.script.txt into one finished lesson MP3 with ElevenLabs.
+// Turns a0-l1.script.txt (or a0-l2.script.txt with --lesson=a0-l2) into one finished lesson MP3 with ElevenLabs.
 //   node tools/pro-audio/generate.mjs            full lesson -> public/assets/audio/professional/a0-l1/
 //   node tools/pro-audio/generate.mjs --preview  just the welcome intro -> tools/pro-audio/out/preview.mp3
 //   node tools/pro-audio/generate.mjs --dry      no API calls; shows lines, characters and length
@@ -12,10 +12,11 @@ import { fileURLToPath } from "node:url";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
-const SCRIPT = path.join(HERE, "a0-l1.script.txt");
+const LESSON_ID = ((process.argv.slice(2).find((a) => a.startsWith("--lesson=")) || "--lesson=a0-l1").split("=")[1] || "a0-l1").trim();   // a0-l1 (default) or a0-l2
+const SCRIPT = path.join(HERE, LESSON_ID + ".script.txt");
 const CACHE = path.join(HERE, "cache");
 const OUT_PREVIEW = path.join(HERE, "out");
-const OUT_PUBLIC = path.join(ROOT, "public", "assets", "audio", "professional", "a0-l1");
+const OUT_PUBLIC = path.join(ROOT, "public", "assets", "audio", "professional", LESSON_ID);
 const argv = new Set(process.argv.slice(2));
 const DRY = argv.has("--dry"), PREVIEW = argv.has("--preview");
 const KEY = process.env.ELEVENLABS_API_KEY;
@@ -136,7 +137,7 @@ if (PREVIEW) { const cut = items.findIndex((x) => x.kind === "section" && /part 
 const says = work.filter((x) => x.kind === "say");
 const uniq = new Set(says.map((x) => x.who + "|" + x.text));
 const chars = [...uniq].reduce((n, k) => n + stripTags(k.split("|").slice(1).join("|")).length, 0);
-console.log(`\nSayBon · French for Professionals · A0 Lesson 1`);
+console.log(`\nSayBon · French for Professionals · ${LESSON_ID}`);
 console.log(`  ${says.length} spoken lines, ${uniq.size} different clips, about ${chars.toLocaleString()} characters of ElevenLabs credit.`);
 if (DRY) { console.log("  (dry run, nothing was sent)\n"); process.exit(0); }
 if (!KEY) die('No ElevenLabs key found. In PowerShell, run this first (use your own key):\n  $env:ELEVENLABS_API_KEY = "paste-your-key-here"');
@@ -198,10 +199,12 @@ const outDir = PREVIEW ? OUT_PREVIEW : OUT_PUBLIC;
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, PREVIEW ? "preview.mp3" : "lesson.mp3"), mp3);
 if (!PREVIEW) fs.writeFileSync(path.join(outDir, "manifest.json"), JSON.stringify({
-  lesson: "pro-a0-l1", title: "Greetings & Everyday Conversation", course: "French for Professionals · A0",
+  lesson: "pro-" + LESSON_ID, title: ({ "a0-l1": "Greetings & Everyday Conversation", "a0-l2": "Formal Greetings & Professional Conversation" })[LESSON_ID] || LESSON_ID, course: "French for Professionals · A0",
   audio: "lesson.mp3", durationMs: Math.round(t), voice: voiceA.name, voiceB: voiceB.name, model: model.id, tags: tagsOK,
   generated: new Date().toISOString(), sections, lines }, null, 1));
 const mins = (t / 60000).toFixed(1);
 console.log(`\n✔ Done. ${mins} minutes of audio -> ${path.relative(ROOT, outDir)}${path.sep}${PREVIEW ? "preview.mp3" : "lesson.mp3"}\n`);
+
+
 
 
