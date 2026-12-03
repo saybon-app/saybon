@@ -83,7 +83,7 @@ function whenUid(cb){var n=0;(function w(){if(window.lsCurrentUid||n++>12)cb();e
 var PN=[],FR=['un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix'];
 function phraseLabel(part){var i=PN.indexOf(part);if(i<0){PN.push(part);i=PN.length-1;}return 'Phrase '+(FR[i]||(i+1));}
 var L1={on:false};
-/*SBPRO*/var PRO={steps:null,rev:0,i:0,cur:null,started:false,ctx:null,skipBusy:false};
+/*SBPRO*/var PRO={steps:null,rev:0,i:0,cur:null,started:false,ctx:null,skipBusy:false,session:null,sessionScores:[]};
 /*SBPRO2*/function proUrl(f){return '/assets/audio/professional/'+(window.__PRO_ID||'a0-l1')+'/steps/'+f+'.mp3?v='+PRO.rev;}
 function proStart(ctx){
  RS.resolved=true;RS.pending=false;window.__psIntroUsed=1;
@@ -106,11 +106,34 @@ function proStart(ctx){
   });
  });
 }
+function proResolvedText(step){
+ if(!step||step.k!=='say')return null;
+ return (window.SBPRO_PERSONAL&&window.SBPRO_PERSONAL.resolve)?window.SBPRO_PERSONAL.resolve(step.t||''):(step.t||'');
+}
+function proSessionBounds(i){
+ var step=PRO.steps&&PRO.steps[i];
+ if(!step||step.k!=='say')return {start:i,end:i,text:null};
+ var phrase=proResolvedText(step),a=i,b=i;
+ while(a>0&&PRO.steps[a-1]&&PRO.steps[a-1].k==='say'&&proResolvedText(PRO.steps[a-1])===phrase)a--;
+ while(b+1<PRO.steps.length&&PRO.steps[b+1]&&PRO.steps[b+1].k==='say'&&proResolvedText(PRO.steps[b+1])===phrase)b++;
+ return {start:a,end:b,text:phrase};
+}
+function proMoveAfterSession(bounds,ctx){
+ var next=(bounds?bounds.end:PRO.i)+1;
+ PRO.session=null;PRO.sessionScores=[];
+ if(next>=PRO.steps.length){l1Finish(ctx);return;}
+ l1Show(next,ctx);
+}
 function proShow(i,ctx){
  if(!PRO.steps)return;
  if(i>=PRO.steps.length){l1Finish(ctx);return;}
  if(i<0)i=0;
  var s=PRO.steps[i];PRO.i=i;PRO.cur=s;window.__psIntroUsed=1;l1Write(i);
+ if(s.k==='say'){
+  var bounds=proSessionBounds(i);
+  if(!PRO.session||PRO.session.start!==bounds.start||PRO.session.end!==bounds.end){PRO.session=bounds;PRO.sessionScores=[];}
+ }else{PRO.session=null;PRO.sessionScores=[];}
+ if(card){var globalSkip=card.querySelector('.pc-skip');if(globalSkip)globalSkip.style.display='';}
  if(s.k==='listen'){window.__psListen={url:proUrl(s.a),next:i+1};window.__psSkipIntro=0;window.__psUI(9000+i,[{type:'text',text:' '}],ctx);return;}
  if(s.k==='say'){var phrase=(window.SBPRO_PERSONAL&&window.SBPRO_PERSONAL.resolve)?window.SBPRO_PERSONAL.resolve(s.t||''):(s.t||'');window.__psUI(9000+i,[{type:'text',recordPrompt:true,expectedText:phrase,_l1:i,_proTts:{text:phrase,lang:'fr'}}],ctx);return;}
  if(s.k==='select'){window.__psUI(9000+i,[{type:'text',recordPrompt:true,expectedText:'',_l1:i,_proSelect:s}],ctx);return;}
@@ -161,10 +184,14 @@ function l1Finish(ctx){
   else{var uid=window.lsCurrentUid,LV=window.__psLevel||'a0-tout-public';if(uid)((window.__PRO_DONE)||[lessonNo()||1]).forEach(function(ln){fetch(ctx.api+'/api/levelProgressComplete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid,level:LV,lesson:ln})}).catch(function(){});});}
  }catch(e){}
  var c=ensureCard(ctx.root);c.classList.add('fin');
- var p=swap(c,'<div class="pc-top"><div class="pc-hn">Lesson complete</div></div><div class="pc-mid"><div class="pc-fin">Bravo !<small>'+(window.__PRO_L1?'You finished '+(window.__PRO_NAME||'Greetings & Everyday Conversation'):U()?'You finished '+U().fin:(lessonNo()===3?'You finished Comment \u00e7a va ?':lessonNo()===2?'You finished Je m\u2019appelle':'You finished Les salutations'))+' \u2014 well done</small></div></div><div class="pc-bot"><button type="button" class="pc-go pc-back">Back to lessons</button><button type="button" class="pc-redo-l" style="display:block;width:100%;max-width:300px;margin:10px auto 0;padding:14px 20px;border-radius:999px;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;border:1.5px solid rgba(255,214,140,.7);background:transparent;color:#ffd68c;">Redo lesson</button></div>');
+ var isPro56=!!(window.__PRO_L1&&/^a0-l[56]$/.test(window.__PRO_ID||''));
+ var finishTitle=isPro56?'More French lessons coming soon':'Lesson complete';
+ var finishCopy=isPro56?'You’ve reached the end of this lesson. More French adventures are coming soon!':(window.__PRO_L1?'You finished '+(window.__PRO_NAME||'Greetings & Everyday Conversation'):U()?'You finished '+U().fin:(lessonNo()===3?'You finished Comment \u00e7a va ?':lessonNo()===2?'You finished Je m\u2019appelle':'You finished Les salutations'))+' \u2014 well done';
+ var p=swap(c,'<div class="pc-top"><div class="pc-hn">'+finishTitle+'</div></div><div class="pc-mid"><div class="pc-fin">'+(isPro56?'Bravo !':'Bravo !')+'<small>'+finishCopy+'</small></div></div><div class="pc-bot"><button type="button" class="pc-go pc-finish-skip">Skip</button><button type="button" class="pc-redo-l" style="display:block;width:100%;max-width:300px;margin:10px auto 0;padding:14px 20px;border-radius:999px;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;border:1.5px solid rgba(255,214,140,.7);background:transparent;color:#ffd68c;">Retake</button></div>');
  p.classList.add('pc-pr');
  var backTo=window.__PRO_RETURN||'/professional/';window.__psAdv=function(){location.href=backTo;};
- p.querySelector('.pc-back').onclick=function(){location.href=backTo;};var rl=p.querySelector('.pc-redo-l');if(rl)rl.onclick=function(){rsWrite(0);l1Write(0);window.__psIntroUsed=1;l1Show(0,ctx);};
+ var fs=p.querySelector('.pc-finish-skip');if(fs)fs.onclick=function(){location.href=backTo;};var rl=p.querySelector('.pc-redo-l');if(rl)rl.onclick=function(){rsWrite(0);l1Write(0);PRO.session=null;PRO.sessionScores=[];window.__psIntroUsed=1;l1Show(0,ctx);};
+ if(card){var globalSkip=card.querySelector('.pc-skip');if(globalSkip)globalSkip.style.display='none';}
  if(sc())sc().cheer();
 }
 function ensureCard(root){
@@ -652,18 +679,37 @@ window.__psUI=function(partNum,blocks,ctx){
  }
  /*SBPRO5*/function proNext(){if(went)return;went=true;if(L1i>=0&&dlgK<0)l1Write(L1i+1);advance();}
  function proResult(d){
-  var ns=!!(d&&d.noScore),quiet=!!(d&&d.quiet),rawS=(quiet||ns)?0:pickScore(d||{}),noScore=ns||(rawS===null&&!quiet),cv2=curve(Math.round(rawS||0)),heard=!ns&&cv2.heard&&!noScore&&!quiet,s=cv2.v;
-  p.classList.add('scored');st.textContent='';
-  if(!heard&&!noScore&&tries<1){
-   tries++;
-   res.innerHTML='<div class="pc-fb"><div class="pc-msg">Je n\u2019ai rien entendu<small>Speak up a little \u2014 try once more</small></div></div>';
+  var ns=!!(d&&d.noScore),quiet=!!(d&&d.quiet),rawS=(quiet||ns)?null:pickScore(d||{});
+  var attemptCurve=curve(Math.round(rawS||0)),attemptHeard=!ns&&!quiet&&attemptCurve.heard;
+  if(!attemptHeard&&!ns&&tries<1){
+   tries++;res.innerHTML='<div class="pc-fb"><div class="pc-msg">Je n’ai rien entendu<small>Take your time — let’s try that repetition once more.</small></div></div>';
    blob=null;autoGo=true;T(function(){autoGo=false;p.classList.remove('scored');res.innerHTML='';st.innerHTML='<span class="pc-yt">Your turn!</span>';startRec();},900);
    return;
   }
-  var msg=noScore?'On continue<small>Let\u2019s keep going</small>':!heard?'Bon effort !<small>Let\u2019s keep going</small>':(s>=cv2.hi?'Bravo !<small>Well done</small>':(s>=cv2.mid?'Tr\u00e8s bien !<small>Very good</small>':'Bon effort !<small>Good effort \u2014 on we go</small>'));
-  res.innerHTML='<div class="pc-fb">'+(heard?'<div class="pc-sc" style="--p:'+s+'"><b>'+s+'<small>%</small></b></div>':'')+'<div class="pc-msg">'+msg+'</div></div>';
+  var idx=L1i>=0?L1i:PRO.i,bounds=PRO.session||proSessionBounds(idx);
+  if(!PRO.session||PRO.session.start!==bounds.start||PRO.session.end!==bounds.end){PRO.session=bounds;PRO.sessionScores=[];}
+  PRO.sessionScores.push({raw:rawS,noScore:ns,quiet:quiet});
+  /* Keep all original learner turns. Intermediate attempts in a repeated sentence drill are
+     assessed and retained silently; only the final attempt displays the session score. */
+  if(idx<bounds.end){
+   p.classList.remove('scored');st.textContent='';res.innerHTML='';
+   T(function(){proNext();},260);
+   return;
+  }
+  var usable=PRO.sessionScores.filter(function(x){return x.raw!==null&&!x.noScore&&!x.quiet;});
+  var noScore=usable.length===0,avgRaw=noScore?0:usable.reduce(function(a,x){return a+x.raw;},0)/usable.length;
+  var cv2=curve(Math.round(avgRaw)),heard=!noScore&&cv2.heard,s=cv2.v;
+  p.classList.add('scored');st.textContent='';
+  var msg=noScore?'Couldn’t score that<small>Your practice is complete, but the score could not be calculated.</small>':!heard?'Bon effort !<small>Good effort — keep practising.</small>':(s>=cv2.hi?'Bravo !<small>Excellent work across the drill!</small>':(s>=cv2.mid?'Très bien !<small>Very nice — you’re making progress.</small>':'Bon effort !<small>Good effort — keep going.</small>'));
+  res.innerHTML='<div class="pc-fb">'+(heard?'<div class="pc-sc" style="--p:'+s+'"><b>'+s+'<small>%</small></b></div>':'')+'<div class="pc-msg">'+msg+'</div><div class="pc-msg pc-session-note"><small>Drill complete</small></div></div>'+
+   '<div class="pc-acts"><button type="button" class="pc-rb pc-redo" aria-label="Retake this drill">'+I.redo+'<span>Retake</span></button><button type="button" class="pc-go pc-session-skip">Skip '+I.next+'</button></div>';
+  var globalSkip=card&&card.querySelector('.pc-skip');if(globalSkip)globalSkip.style.display='none';
+  var doneBounds={start:bounds.start,end:bounds.end};
+  res.querySelector('.pc-redo').onclick=function(){PRO.session=null;PRO.sessionScores=[];l1Show(doneBounds.start,ctx);};
+  res.querySelector('.pc-session-skip').onclick=function(){proMoveAfterSession(doneBounds,ctx);};
   if(heard&&s>=70&&sc())sc().cheer();
-  T(proNext,2600);
+  /* Give the learner time to see the result and choose Retake. Otherwise continue automatically. */
+  T(function(){proMoveAfterSession(doneBounds,ctx);},4800);
  }
  function submit(){
   if(!blob||scoring)return;
@@ -720,6 +766,7 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}catc
   ".pc-fb.sb3 .pc-sc small{font-size:.95rem;opacity:.8;margin-left:1px}"+
   ".pc-fb.sb3 .pc-msg{font:500 .72rem/1 Poppins,Manrope,system-ui,sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#ffe2a0;text-shadow:0 1px 8px rgba(0,0,0,.5);animation:sbfbIn .55s cubic-bezier(.2,.8,.2,1) both}"+
   ".pc-fb.sb3 .pc-msg small{display:none}"+
+  ".pc-res .pc-session-note{margin-top:5px;opacity:.82}.pc-res .pc-acts .pc-redo{display:inline-flex;align-items:center;gap:7px}.pc-res .pc-acts .pc-session-skip{display:inline-flex;align-items:center;gap:7px}"+
   ".pc-res:has(.pc-fb.sb3) .pc-chips{display:none}"+
   ".pc{position:relative}.pc:has(.pc-skip){padding-bottom:44px!important}"+
   ".pc .pc-skip{position:absolute!important;right:14px;bottom:12px;left:auto!important;margin:0!important;padding:5px 12px!important;font-size:.58rem!important;min-height:0!important;width:auto!important;z-index:30!important;pointer-events:auto!important;touch-action:manipulation}"+
