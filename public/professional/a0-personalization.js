@@ -175,15 +175,97 @@ function speak(text){
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return Promise.resolve('err');
  return new Promise(function(resolve){try{var u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=.98;u.onend=function(){resolve('ok')};u.onerror=function(){resolve('err')};window.speechSynthesis.cancel();window.speechSynthesis.speak(u)}catch(e){resolve('err')}});
 }
+/* Eryn (ElevenLabs) speaks every fixed phrase. The browser voice is used only for the one variable word the learner picks
+   (country name, nationality, profession). Frame clips: p090 "Je viens", p091 "Je suis", p092 "J'habite à Accra." */
+var FRAME={viens:'p090',suis:'p091',habite:'p092'},FRAME_TEXT={p090:'Je viens',p091:'Je suis',p092:"J'habite à Accra."};
+function readProfile(){var p={};try{p=JSON.parse(localStorage.getItem('saybon_a0_personal_v1_'+(window.lsCurrentUid||'anon'))||'{}')||{};}catch(e){}return p;}
+function pickCountry(p){return countries.find(function(x){return x.name===p.country;})||countries[0];}
+function pickJob(p){return jobs.find(function(x){return x.name===p.job;})||jobs[0];}
 function resolve(template){
- var profile={};try{profile=JSON.parse(localStorage.getItem('saybon_a0_personal_v1_'+(window.lsCurrentUid||'anon'))||'{}')||{};}catch(e){}
- var c=countries.find(function(x){return x.name===profile.country;})||countries[0];
- var j=jobs.find(function(x){return x.name===profile.job;})||jobs[0];
- var gender=profile.gender==='f'?'f':'m',city='Accra';
+ var profile=readProfile(),c=pickCountry(profile),j=pickJob(profile);
+ var gender=profile.gender==='f'?'f':'m';
  var from='Je viens '+c.from+'.',nat='Je suis '+(gender==='f'?c.f:c.m)+'.',job='Je suis '+(gender==='f'?j.f:j.m)+'.';
- var map={city_sentence:"J'habite à "+city+'.',origin_sentence:from,nationality_sentence:nat,profession_sentence:job};
+ var map={city_sentence:"J'habite à Accra.",origin_sentence:from,nationality_sentence:nat,profession_sentence:job};
  return String(template||'').replace(/\{\{(city_sentence|origin_sentence|nationality_sentence|profession_sentence)\}\}/g,function(_,k){return map[k]||'';});
 }
-window.SBPRO_PERSONAL={countries:countries,jobs:jobs,speak:speak,resolve:resolve};
+/* template -> list of parts. {f:'p0xx'} = Eryn frame clip, {t:'text'} = fixed phrase (Eryn clip looked up by text), {b:'word'} = browser voice */
+function segments(template){
+ var profile=readProfile(),c=pickCountry(profile),j=pickJob(profile),g=profile.gender==='f'?'f':'m',out=[];
+ String(template||'').split(/(\{\{(?:city_sentence|origin_sentence|nationality_sentence|profession_sentence)\}\})/).forEach(function(s){
+  var m=s.match(/^\{\{(\w+)\}\}$/);
+  if(m){
+   if(m[1]==='city_sentence')out.push({f:FRAME.habite});
+   else if(m[1]==='origin_sentence'){out.push({f:FRAME.viens});out.push({b:c.from});}
+   else if(m[1]==='nationality_sentence'){out.push({f:FRAME.suis});out.push({b:g==='f'?c.f:c.m});}
+   else if(m[1]==='profession_sentence'){out.push({f:FRAME.suis});out.push({b:g==='f'?j.f:j.m});}
+  }else{var t=s.trim();if(t)out.push({t:t});}
+ });
+ return out;
+}
+function selSegs(kind,item,gender){
+ if(!item)return [];
+ if(kind==='country')return [{f:FRAME.viens},{b:item.from},{f:FRAME.suis},{b:gender==='f'?item.f:item.m}];
+ return [{f:FRAME.suis},{b:gender==='f'?item.f:item.m}];
+}
+var lines=null,linesP=null,tok=0,cur=null;
+function loadLines(){
+ if(linesP)return linesP;
+ linesP=fetch('/assets/audio/professional/a0-teacher-voice-lines.json?v=eryn4',{cache:'no-store'}).then(function(r){return r.ok?r.json():{lines:[]};}).then(function(j){lines=(j&&j.lines)||[];}).catch(function(){lines=[];});
+ return linesP;
+}
+function clipFor(lesson,text){
+ for(var i=0;i<(lines||[]).length;i++){var l=lines[i];if(l.lesson===lesson&&/^p\d+$/.test(l.file)&&String(l.text).trim()===text)return l.file;}
+ return null;
+}
+function clipUrl(lesson,file){return '/assets/audio/professional/'+lesson+'/steps/'+file+'.mp3?v=eryn4';}
+function stop(){
+ tok++;
+ try{if(cur){cur.onended=cur.onerror=null;cur.pause();}}catch(e){}
+ cur=null;
+ try{if(window.SBTTS&&window.SBTTS.stop)window.SBTTS.stop();}catch(e){}
+}
+function playFile(url,rate,my){
+ return new Promise(function(res){
+  try{
+   var a=new Audio();cur=a;a.preload='auto';a.src=url;
+   a.defaultPlaybackRate=rate;a.playbackRate=rate;
+   try{a.preservesPitch=true;a.webkitPreservesPitch=true;a.mozPreservesPitch=true;}catch(e){}
+   a.onended=function(){res(true);};
+   a.onerror=function(){res(false);};
+   var p=a.play();if(p&&p.catch)p.catch(function(){res(false);});
+  }catch(e){res(false);}
+ });
+}
+function browserSay(text,rate){
+ if(!text||!window.SBTTS||!window.SBTTS.ok)return Promise.resolve('err');
+ window.SBTTS.base=Math.max(0.62,0.9*(rate||1));
+ return window.SBTTS.speak(String(text).replace(/[.!?]+$/,''),'f','steady','fr');
+}
+function play(segs,opt){
+ opt=opt||{};var my=++tok,rate=opt.rate||1,lesson=opt.lesson||window.__PRO_ID||'a0-l5';
+ try{if(window.SBTTS&&window.SBTTS.stop)window.SBTTS.stop();}catch(e){}
+ return loadLines().then(function(){
+  return new Promise(function(done){
+   var i=0,failed=false;
+   function next(){
+    if(my!==tok){done('ok');return;}
+    if(i>=segs.length){done(failed?'err':'ok');return;}
+    var s=segs[i++];
+    if(s.b){browserSay(s.b,rate).then(function(r){if(r==='err')failed=true;next();});return;}
+    var file=s.f||clipFor(lesson,s.t),fallbackText=s.t||FRAME_TEXT[s.f]||'';
+    if(!file){browserSay(fallbackText,rate).then(function(r){if(r==='err')failed=true;next();});return;}
+    playFile(clipUrl(lesson,file),rate,my).then(function(ok){
+     if(my!==tok){done('ok');return;}
+     if(ok){next();return;}
+     browserSay(fallbackText,rate).then(function(r){if(r==='err')failed=true;next();});
+    });
+   }
+   next();
+  });
+ });
+}
+window.SBPRO_PERSONAL={countries:countries,jobs:jobs,speak:speak,resolve:resolve,segments:segments,selSegs:selSegs,play:play,stop:stop};
 })();
+
+
 
