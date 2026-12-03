@@ -502,7 +502,7 @@ window.proScenarioGroup=function(id){
  return ({health:"medical",defence:"military"})[group]||group||"business";
 };
 window.PRO_CURRICULUM={
- A0:[{r:[1,2]},{r:[3,4]},{r:[5]},{r:[6]},{r:[7,8]},{p:2},{p:1},{p:3},{p:4},{p:5}],
+ A0:[{pro:1},{pro:2},{pro:3},{pro:4},{pro:5},{pro:6}],
  A1:[{r:[1]},{r:[2]},{r:[5]},{r:[6]},{p:2},{p:1},{p:3},{p:4},{p:5}],
  A2:[{r:[1]},{r:[2]},{r:[3]},{r:[4]},{r:[5]},{r:[6]},{r:[7]},{r:[8]},{p:2},{p:1},{p:3},{p:4},{p:5}],
  B1:[{r:[1]},{p:2},{p:1},{p:3},{p:4},{p:5}],

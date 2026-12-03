@@ -40,7 +40,7 @@ body{opacity:0;animation:pageEnter .8s cubic-bezier(.22,1,.36,1) forwards}
  <div class="hb-chips" id="chips"></div>
  <main class="lesson-grid" id="grid"></main>
 </div>
-<script src="pro-data.js?v=4"></script>
+<script src="pro-data.js?v=7"></script>
 <script type="module">
 import { auth } from "/js/firebase-core.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -62,7 +62,9 @@ var S={f:q.get("f")||(saved&&saved.f)||"",o:q.get("o")||(saved&&saved.other)||""
 function idx(k){return LEVELS.findIndex(function(l){return l.k===k})}
 if(!S.f||idx(S.lv)<0){location.replace("/professional/")}
 if(idx(S.tg)<idx(S.lv))S.tg=S.lv;
-var ps=LEVELS.slice(idx(S.lv),idx(S.tg)+1),cur=0,user=null,prog={};
+var ps=LEVELS.slice(idx(S.lv),idx(S.tg)+1),cur=0,user=null,prog={},proSeqDone=[];
+function proSeqKey(uid){return 'sbpro_a0_curriculum_v2_'+(uid||'anon')}
+function loadProSeq(uid){try{var a=JSON.parse(localStorage.getItem(proSeqKey(uid))||'[]');proSeqDone=Array.isArray(a)?a.map(Number):[]}catch(e){proSeqDone=[]}}
 var pr=window.proOf&&window.proOf(S.f),fd=window.proGroup&&window.proGroup(S.f);
 var NAME=S.f==="__other"?S.o:(pr?pr.name:(fd?fd.name:""));
 if(NAME)$("eb").textContent="French for Professionals · "+NAME;
@@ -75,6 +77,7 @@ function seq(l){return SEQ[l.k]||[]}
 function RET(){return encodeURIComponent("/professional/hub.html"+location.search)}
 function scenDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_done")||"{}");return !!d[group()+"-"+l.k.toLowerCase()+(n>1?"-"+n:"")+"-"+S.pc]}catch(e){return false}}
 function isDone(l,e){
+ if(l.k==='A0'&&e.pro)return proSeqDone.indexOf(Number(e.pro))>=0;
  if(e.p)return scenDone(l,e.p);
  var c=prog[l.key]||[];return e.r.every(function(n){return c.indexOf(n)>=0});
 }
@@ -87,6 +90,7 @@ function unlocked(i){
  var l=ps[i],s=seq(l),k=0;while(k<s.length&&isDone(l,s[k]))k++;return Math.min(s.length,k+1);
 }
 function url(l,e,displayN){
+ if(l.k==='A0'&&e.pro){return '/professional/lesson'+e.pro+'.html?f='+encodeURIComponent(S.f)+'&o='+encodeURIComponent(S.f==='__other'?S.o:'')+'&lv=A0&pc='+encodeURIComponent(S.pc)+'&display='+displayN+'&ret='+RET();}
  if(e.p)return "scenario/lesson.html?g="+group()+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(S.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(PN())+"&lesson="+encodeURIComponent(nm(l,e)+" · Lesson "+displayN)+"&seq=1&hub=1&ret="+RET();
  /* A0 Lessons 1 + 2 are delivered as the dedicated Professional Lesson 1. */
  if(l.k==="A0"&&e.r&&e.r.length===2&&e.r[0]===1&&e.r[1]===2){
@@ -99,16 +103,16 @@ function url(l,e,displayN){
  return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+group()+"&lv="+l.k.toLowerCase()+"&display="+displayN+"&ret="+RET();
 }
 function themeFor(l){var id="th",href=l.theme+"theme.css?v=1",old=$(id);if(old&&old.getAttribute("href")===href)return;var k=document.createElement("link");k.id=id;k.rel="stylesheet";k.href=href;document.head.appendChild(k);if(old)k.onload=function(){old.remove()}}
-var RN={A0:{1:"Greetings",2:"My name",3:"How are you",4:"Enchanté and vous",5:"Please and thank you",6:"Reading practice",7:"Where you live",8:"Countries"}};
+var RN={A0:{1:"Everyday greetings",2:"Formal greetings",3:"Everyday introductions",4:"Formal introductions",5:"Getting to know you · Everyday French",6:"Getting to know you · Formal French"}};
 var PNM={1:"Welcome",2:"Interview",3:"Taking details",4:"Explaining a process",5:"Handling a problem"};
-function nm(l,e){if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[l.k]||{}),x=e.r.map(function(n){return a[n]}).filter(Boolean);return "Core "+(e.r.length>1?"lessons "+e.r.join(" + "):"lesson "+e.r[0])+(x.length?" - "+x.join(" / "):"")}
+function nm(l,e){if(e.pro)return (RN[l.k]||{})[e.pro]||('Professional lesson '+e.pro);if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[l.k]||{}),x=e.r.map(function(n){return a[n]}).filter(Boolean);return "Core "+(e.r.length>1?"lessons "+e.r.join(" + "):"lesson "+e.r[0])+(x.length?" - "+x.join(" / "):"")}
 function draw(){
  var l=ps[cur],m=unlocked(cur);themeFor(l);
  $("h1").textContent=l.name;
  $("chips").innerHTML=ps.length>1?ps.map(function(x,i){var lk=unlocked(i)===0;return'<button data-i="'+i+'" class="'+(i===cur?"on ":"")+(lk?"lk":"")+'">'+(lk?LOCK:"")+x.k+'</button>'}).join(""):"";
  $("chips").querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(unlocked(i)===0)return;cur=i;draw()}});
  var h="",s=seq(l);
- for(var n=1;n<=s.length;n++){h+=n<=m?'<button class="lesson unlocked" data-n="'+n+'"><span class="tp-num">'+n+'</span></button>':'<button class="lesson locked">'+LOCK+'<span class="tp-num">'+n+'</span></button>'}
+ for(var n=1;n<=s.length;n++){var title=esc(nm(l,s[n-1]));h+=n<=m?'<button class="lesson unlocked" data-n="'+n+'" aria-label="'+title+'" title="'+title+'"><span class="tp-num">'+n+'</span></button>':'<button class="lesson locked" aria-label="Locked: '+title+'" title="Locked: '+title+'">'+LOCK+'<span class="tp-num">'+n+'</span></button>'}
  $("grid").innerHTML=h;
  $("grid").querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){location.href=url(l,seq(l)[+b.dataset.n-1],+b.dataset.n)}});
 }
@@ -119,11 +123,12 @@ $("rs").onclick=function(){location.href="/professional/?change=1"};
 themeFor(ps[cur]);
 onAuthStateChanged(auth,async function(u){
  user=u;if(u&&saved&&saved.uid&&saved.uid!==u.uid){try{localStorage.removeItem("sbpro_sel")}catch(e){}location.replace("/professional/");return}
+ loadProSeq(u?u.uid:"anon");
  if(!u){draw();return}
  var CK="sbpro_prog_"+u.uid;try{var c=JSON.parse(localStorage.getItem(CK)||"null");if(c)prog=c}catch(e){}
  draw();
  var before=JSON.stringify(prog);
- await Promise.all(ps.map(async function(l){try{var ac=new AbortController(),t=setTimeout(function(){ac.abort()},12000);var r=await fetch(API+"/api/levelProgress?uid="+u.uid+"&level="+l.key,{signal:ac.signal});clearTimeout(t);var d=await r.json();prog[l.key]=(d.completedLessons||[]).map(Number)}catch(e){if(!prog[l.key])prog[l.key]=[]}}));
+ await Promise.all(ps.filter(function(l){return l.k!=="A0"}).map(async function(l){try{var ac=new AbortController(),t=setTimeout(function(){ac.abort()},12000);var r=await fetch(API+"/api/levelProgress?uid="+u.uid+"&level="+l.key,{signal:ac.signal});clearTimeout(t);var d=await r.json();prog[l.key]=(d.completedLessons||[]).map(Number)}catch(e){if(!prog[l.key])prog[l.key]=[]}}));
  try{localStorage.setItem(CK,JSON.stringify(prog))}catch(e){}
  if(JSON.stringify(prog)!==before)draw();
 });

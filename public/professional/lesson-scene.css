@@ -15,3 +15,32 @@ body.pro-lesson .ps-fixed,body.pro-lesson .ps-walker,body.pro-lesson .ps-bfix{di
 /*pcteach*/ button.pro-orb.pc-teach{width:auto;height:auto;border-radius:0;background:none;box-shadow:none;animation:none;margin:0;padding:0;color:#f2b93b}
 button.pro-orb.pc-teach svg{width:92px;height:92px;color:#f2b93b}
 button.pro-orb.pc-teach.on{animation:none}
+
+/* A0 Professional personalisation cards — retain the existing Professional card shell. */
+.pc-dyn-wrap{width:100%;max-width:350px;margin:0 auto;display:flex;flex-direction:column;gap:11px;padding:4px 2px;max-height:340px;overflow:auto;text-align:left;scrollbar-width:thin}
+.pc-dyn-intro{font:500 .82rem/1.45 Manrope,system-ui,sans-serif;color:rgba(255,255,255,.82);text-align:center;margin:0 4px 2px}
+.pc-dyn-field{display:flex;flex-direction:column;gap:6px}
+.pc-dyn-label{font:700 .62rem/1.2 Manrope,system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,229,184,.92)}
+.pc-dyn-select,.pc-dyn-input{width:100%;box-sizing:border-box;appearance:none;-webkit-appearance:none;border:1px solid rgba(255,226,170,.48);border-radius:13px;padding:13px 42px 13px 14px;background:rgba(31,19,13,.76);color:#fff;font:600 .88rem Manrope,system-ui,sans-serif;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);}
+.pc-dyn-select:focus,.pc-dyn-input:focus{border-color:#f7c66c;box-shadow:0 0 0 3px rgba(247,198,108,.17)}
+.pc-dyn-select option{background:#302016;color:#fff}
+.pc-dyn-select-wrap{position:relative}
+.pc-dyn-select-wrap:after{content:'⌄';position:absolute;right:15px;top:50%;transform:translateY(-58%);color:#ffd78d;font-size:1.25rem;pointer-events:none}
+.pc-dyn-answer{border:1px solid rgba(255,224,167,.25);border-radius:15px;background:rgba(0,0,0,.19);padding:11px 13px;display:flex;flex-direction:column;gap:8px}
+.pc-dyn-answer:empty{display:none}
+.pc-dyn-line{font:600 1rem/1.35 Fraunces,Georgia,serif;color:#fff;text-align:center}
+.pc-dyn-actions{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.pc-dyn-listen{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,224,167,.42);background:rgba(255,255,255,.13);color:#fff;border-radius:999px;padding:10px 15px;font:700 .7rem Manrope,system-ui,sans-serif;cursor:pointer}
+.pc-dyn-listen:disabled,.pc-dyn-next:disabled{opacity:.4;cursor:default}
+.pc-dyn-next{min-width:130px}
+.pc-dyn-gender{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pc-dyn-gender button{border:1px solid rgba(255,224,167,.34);background:rgba(255,255,255,.1);color:#fff;border-radius:11px;padding:9px 8px;font:600 .72rem Manrope,system-ui,sans-serif;cursor:pointer}
+.pc-dyn-gender button.on{background:rgba(255,215,140,.22);border-color:#f4c36b;color:#ffe4ae}
+.pc-dyn-foot{font:500 .65rem/1.35 Manrope,system-ui,sans-serif;color:rgba(255,255,255,.62);text-align:center}
+@media(max-height:760px){.pc-dyn-wrap{max-height:300px;gap:8px}.pc-dyn-select,.pc-dyn-input{padding-top:10px;padding-bottom:10px}}
+
+/* Pronunciation step: keep the whole French expression visible while it is spoken. */
+.pc-fr-phrase{max-width:350px;margin:12px auto 9px;padding:12px 14px;border:1px solid rgba(255,224,167,.28);border-radius:15px;background:rgba(0,0,0,.16);color:#fff;text-align:center;font:600 1.08rem/1.45 Fraunces,Georgia,serif;overflow-wrap:anywhere}
+.pc-dyn-search{width:100%;box-sizing:border-box;border:1px solid rgba(255,226,170,.36);border-radius:12px;padding:10px 13px;background:rgba(31,19,13,.58);color:#fff;font:500 .82rem Manrope,system-ui,sans-serif;outline:none}
+.pc-dyn-search::placeholder{color:rgba(255,255,255,.54)}
+.pc-dyn-search:focus{border-color:#f7c66c;box-shadow:0 0 0 3px rgba(247,198,108,.15)}

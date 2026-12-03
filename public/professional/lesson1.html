@@ -5,8 +5,10 @@
 <link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script src="/js/auth-gate.js?v=3"></script>
+<script src="/js/auth-gate.js?v=4"></script>
 <script src="/js/lesson-bed.js?v=2"></script>
+<script src="/professional/scenario/tts.js?v=1"></script>
+<script src="/professional/a0-personalization.js?v=proa0r2"></script>
 <script type="module" src="/js/auth-guard.js"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -15,7 +17,7 @@
 <link rel="stylesheet" href="/css/global.css" />
 <link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
 <link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
-<link rel="stylesheet" href="lesson-scene.css?v=1" />
+<link rel="stylesheet" href="lesson-scene.css?v=pro-a0-r3" />
 </head>
 <body class="pro-lesson">
   <button class="tp-corner-icon tp-corner-back" id="proBack" aria-label="Back">
@@ -25,7 +27,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
   </button>
   <div id="lsRoot" class="ls-stage"></div>
-<script src="pro-data.js?v=3"></script>
+<script src="pro-data.js?v=7"></script>
 <script>
 (function(){
 var q=new URLSearchParams(location.search),F=q.get("f")||"",O=q.get("o")||"",LV=(q.get("lv")||"A0").toUpperCase(),PC=q.get("pc")||"steady";
@@ -37,7 +39,7 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var returnTo=q.get("ret")||"/professional/";
 if(returnTo.indexOf("/professional/hub.html")!==0)returnTo="/professional/";
-$("proBack").onclick=function(){location.href=returnTo};
+window.__PRO_RETURN=returnTo;$("proBack").onclick=function(){location.href=returnTo};
 $("proDash").onclick=function(){location.href="/dashboard/"};
 /* a different background each time the page loads (never the same one twice in a row) */
 var last=-1;try{last=+localStorage.getItem("sbpro_bg")}catch(e){}
@@ -55,8 +57,8 @@ function begin(){
  if(scene&&scene.destroy)scene.destroy();
  document.body.classList.remove("ps-ready");
  window.__LS_LEVEL=KEY;window.__LS_LESSON=1;
- if(LV==="A0"){window.__PRO_L1=1;window.__PRO_DONE=[1,2];}
- var m=document.createElement("script");m.type="module";m.src="/levels/lesson-engine-tp.js?v=pro-sr1";document.body.appendChild(m);
+ if(LV==="A0"){window.__PRO_L1=1;window.__PRO_ID="a0-l1";window.__PRO_DONE=[1,2];window.__PRO_SEQ_V2=true;window.__PRO_SEQ_INDEX=1;window.__PRO_NAME="Everyday Greetings & Conversation";window.__PRO_TITLE="Everyday Greetings";window.__PRO_RETURN=returnTo;}
+ var m=document.createElement("script");m.type="module";m.src="/levels/lesson-engine-tp.js?v=pro-a0-rebuild-2";document.body.appendChild(m);
 }
 /* A0 Lesson 1 already has its own two-minute introduction in steps.json.
    Start the Professional player directly so its Skip button advances only

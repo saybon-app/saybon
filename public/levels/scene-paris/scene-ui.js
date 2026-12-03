@@ -111,6 +111,8 @@ function proShow(i,ctx){
  if(i<0)i=0;
  var s=PRO.steps[i];PRO.i=i;PRO.cur=s;window.__psIntroUsed=1;l1Write(i);
  if(s.k==='listen'){window.__psListen={url:proUrl(s.a),next:i+1};window.__psSkipIntro=0;window.__psUI(9000+i,[{type:'text',text:' '}],ctx);return;}
+ if(s.k==='say'){var phrase=(window.SBPRO_PERSONAL&&window.SBPRO_PERSONAL.resolve)?window.SBPRO_PERSONAL.resolve(s.t||''):(s.t||'');window.__psUI(9000+i,[{type:'text',recordPrompt:true,expectedText:phrase,_l1:i,_proTts:{text:phrase,lang:'fr'}}],ctx);return;}
+ if(s.k==='select'){window.__psUI(9000+i,[{type:'text',recordPrompt:true,expectedText:'',_l1:i,_proSelect:s}],ctx);return;}
  if(s.k==='rec'){window.__psUI(9000+i,[{type:'text',recordPrompt:true,expectedText:s.t||'',_l1:i}],ctx);return;}
  window.__psUI(9000+i,[{type:'text',recordPrompt:true,expectedText:'',_l1:i,_dlgAll:true}],ctx);
 }
@@ -153,12 +155,15 @@ function l1Show(i,ctx){if(window.__PRO_L1){proShow(i,ctx);return;}
 function l1Finish(ctx){
  if(cleanup)cleanup();
  l1Write(0);rsWrite(0);
- try{var uid=window.lsCurrentUid,LV=window.__psLevel||'a0-tout-public';if(uid)((window.__PRO_L1&&window.__PRO_DONE)||[lessonNo()||1]).forEach(function(ln){fetch(ctx.api+'/api/levelProgressComplete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid,level:LV,lesson:ln})}).catch(function(){});});}catch(e){}
+ try{
+  if(window.__PRO_SEQ_V2){var sk='sbpro_a0_curriculum_v2_'+(window.lsCurrentUid||'anon'),arr=JSON.parse(localStorage.getItem(sk)||'[]'),n=Number(window.__PRO_SEQ_INDEX||0);if(n>0&&arr.indexOf(n)<0)arr.push(n);arr.sort(function(a,b){return a-b;});localStorage.setItem(sk,JSON.stringify(arr));}
+  else{var uid=window.lsCurrentUid,LV=window.__psLevel||'a0-tout-public';if(uid)((window.__PRO_DONE)||[lessonNo()||1]).forEach(function(ln){fetch(ctx.api+'/api/levelProgressComplete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid,level:LV,lesson:ln})}).catch(function(){});});}
+ }catch(e){}
  var c=ensureCard(ctx.root);c.classList.add('fin');
  var p=swap(c,'<div class="pc-top"><div class="pc-hn">Lesson complete</div></div><div class="pc-mid"><div class="pc-fin">Bravo !<small>'+(window.__PRO_L1?'You finished '+(window.__PRO_NAME||'Greetings & Everyday Conversation'):U()?'You finished '+U().fin:(lessonNo()===3?'You finished Comment \u00e7a va ?':lessonNo()===2?'You finished Je m\u2019appelle':'You finished Les salutations'))+' \u2014 well done</small></div></div><div class="pc-bot"><button type="button" class="pc-go pc-back">Back to lessons</button><button type="button" class="pc-redo-l" style="display:block;width:100%;max-width:300px;margin:10px auto 0;padding:14px 20px;border-radius:999px;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;border:1.5px solid rgba(255,214,140,.7);background:transparent;color:#ffd68c;">Redo lesson</button></div>');
  p.classList.add('pc-pr');
- window.__psAdv=function(){location.href='./';};
- p.querySelector('.pc-back').onclick=function(){location.href='./';};var rl=p.querySelector('.pc-redo-l');if(rl)rl.onclick=function(){rsWrite(0);l1Write(0);window.__psIntroUsed=1;l1Show(0,ctx);};
+ var backTo=window.__PRO_RETURN||'/professional/';window.__psAdv=function(){location.href=backTo;};
+ p.querySelector('.pc-back').onclick=function(){location.href=backTo;};var rl=p.querySelector('.pc-redo-l');if(rl)rl.onclick=function(){rsWrite(0);l1Write(0);window.__psIntroUsed=1;l1Show(0,ctx);};
  if(sc())sc().cheer();
 }
 function ensureCard(root){
@@ -194,19 +199,75 @@ function swap(c,html){
  void p.offsetWidth;p.classList.remove('in','first');
  return p;
 }
+function proPersonalKey(){return 'saybon_a0_personal_v1_'+(window.lsCurrentUid||'anon');}
+function proPersonalRead(){try{return JSON.parse(localStorage.getItem(proPersonalKey())||'{}')||{};}catch(e){return {};}}
+function proPersonalWrite(p){try{localStorage.setItem(proPersonalKey(),JSON.stringify(p||{}));}catch(e){}}
+function proSpeakLines(lines,done){
+ var api=window.SBPRO_PERSONAL&&window.SBPRO_PERSONAL.speak;if(!api){if(done)done(true);return;}
+ var i=0,failed=false;
+ function next(){
+  if(i>=lines.length){if(done)done(failed);return;}
+  Promise.resolve(api(lines[i++])).then(function(result){if(result==='err')failed=true;next();}).catch(function(){failed=true;next();});
+ }
+ next();
+}
+function proRenderSelect(c,cfg,ctx){
+ var kind=cfg.kind||'profession',profile=proPersonalRead(),P=window.SBPRO_PERSONAL||{countries:[],jobs:[],speak:function(){return Promise.resolve('err')}};
+ var title=esc(cfg.cardTitle||cfg.h||'Personalise your answer'),intro=esc(cfg.instruction||'Choose an option to build your own French answer.'),uid='psel-'+PRO.i;
+ var body='<div class="pc-top"><div class="pc-hn">'+title+'</div><div class="pc-hi">'+intro+'</div></div><div class="pc-mid"><div class="pc-dyn-wrap">';
+ if(kind==='city'){
+  body+='<div class="pc-dyn-field"><label class="pc-dyn-label" for="'+uid+'-city">Your city or town</label><input class="pc-dyn-input" id="'+uid+'-city" type="text" maxlength="70" autocomplete="address-level2" placeholder="For example, Accra" value="'+esc(profile.city||'')+'"></div>';
+ }else if(kind==='country'){
+  body+='<div class="pc-dyn-field"><label class="pc-dyn-label" for="'+uid+'-country-search">Find your country</label><input class="pc-dyn-search" id="'+uid+'-country-search" type="search" placeholder="Search countries..." autocomplete="off"><div class="pc-dyn-select-wrap"><select class="pc-dyn-select" id="'+uid+'-country"><option value="">Choose your country</option>'+P.countries.map(function(x){return '<option value="'+esc(x.name)+'"'+(profile.country===x.name?' selected':'')+'>'+esc(x.name)+'</option>';}).join('')+'</select></div></div>'+
+  '<div class="pc-dyn-field"><span class="pc-dyn-label">Choose the grammatical form you use</span><div class="pc-dyn-gender"><button type="button" data-gender="m" class="'+((profile.gender||'m')==='m'?'on':'')+'">Masculine</button><button type="button" data-gender="f" class="'+(profile.gender==='f'?'on':'')+'">Feminine</button></div></div>';
+ }else{
+  body+='<div class="pc-dyn-field"><label class="pc-dyn-label" for="'+uid+'-job-search">Find your profession</label><input class="pc-dyn-search" id="'+uid+'-job-search" type="search" placeholder="Search occupations..." autocomplete="off"><div class="pc-dyn-select-wrap"><select class="pc-dyn-select" id="'+uid+'-job"><option value="">Choose your profession</option>'+P.jobs.map(function(x){return '<option value="'+esc(x.name)+'"'+(profile.job===x.name?' selected':'')+'>'+esc(x.name)+'</option>';}).join('')+'</select></div></div>';
+  body+='<div class="pc-dyn-foot">Your selection can be changed later. The French sentence will use the grammatical form you selected earlier.</div>';
+ }
+ body+='<div class="pc-dyn-answer" id="'+uid+'-answer"></div><div class="pc-dyn-actions"><button type="button" class="pc-dyn-listen" id="'+uid+'-listen" disabled> <span>🔊</span> Listen again</button><button type="button" class="pc-go pc-dyn-next" id="'+uid+'-next" disabled>Continue</button></div><div class="pc-dyn-foot">Your French sentence will be spoken automatically after you make your selection.</div></div></div><div class="pc-bot"><div class="pc-st" id="'+uid+'-status"></div><div class="pc-res"></div></div>';
+ var p=swap(c,body);p.classList.add('pc-pr');
+ var answer=p.querySelector('#'+uid+'-answer'),listen=p.querySelector('#'+uid+'-listen'),next=p.querySelector('#'+uid+'-next'),status=p.querySelector('#'+uid+'-status');
+ var currentLines=[],ready=false,gender=profile.gender||'m';
+ function render(lines){currentLines=lines||[];answer.innerHTML=currentLines.map(function(line){return '<div class="pc-dyn-line">'+esc(line)+'</div>';}).join('');var ok=currentLines.length>0;listen.disabled=!ok;next.disabled=!ok;ready=ok;}
+ function speakCurrent(){if(!currentLines.length)return;status.textContent='Listening to your French answer...';proSpeakLines(currentLines,function(failed){status.textContent=failed?'French voice unavailable. Try the speaker again, or continue when ready.':'Très bien ! Practise your sentence, then continue.';});}
+ listen.onclick=speakCurrent;
+ next.onclick=function(){if(!ready)return;var nextProfile=proPersonalRead();if(kind==='city'){nextProfile.city=p.querySelector('#'+uid+'-city').value.trim();}if(kind==='country'){nextProfile.country=p.querySelector('#'+uid+'-country').value;nextProfile.gender=gender;}if(kind==='profession'){nextProfile.job=p.querySelector('#'+uid+'-job').value;}
+ proPersonalWrite(nextProfile);if(cleanup)cleanup();proShow(PRO.i+1,ctx);};
+ if(kind==='city'){
+  var cityInput=p.querySelector('#'+uid+'-city');
+  var use=document.createElement('button');use.type='button';use.className='pc-dyn-listen';use.textContent='Use this city';
+  p.querySelector('.pc-dyn-actions').insertBefore(use,listen);
+  use.onclick=function(){var city=cityInput.value.trim();if(!city){status.textContent='Please enter your city first.';return;}render(["J'habite à "+city+"."]);speakCurrent();};
+  if(cityInput.value.trim()){render(["J'habite à "+cityInput.value.trim()+"."]);speakCurrent();}
+ }else if(kind==='country'){
+  var countrySelect=p.querySelector('#'+uid+'-country'),countrySearch=p.querySelector('#'+uid+'-country-search');
+  if(countrySearch)countrySearch.oninput=function(){var q=countrySearch.value.toLowerCase(),keep=countrySelect.value;[].slice.call(countrySelect.options).forEach(function(o,i){if(i===0)return;o.hidden=q&&o.text.toLowerCase().indexOf(q)<0;});if(keep&&countrySelect.value!==keep)countrySelect.value=keep;};
+  var genderBtns=p.querySelectorAll('[data-gender]');
+  function chooseCountry(){var item=P.countries.find(function(x){return x.name===countrySelect.value;});if(!item){render([]);return;}var nat=gender==='f'?item.f:item.m;render(['Je viens '+item.from+'.','Je suis '+nat+'.']);speakCurrent();}
+  countrySelect.onchange=chooseCountry;genderBtns.forEach(function(b){b.onclick=function(){gender=b.getAttribute('data-gender');genderBtns.forEach(function(x){x.classList.toggle('on',x===b)});if(countrySelect.value)chooseCountry();};});
+  if(countrySelect.value){render((function(){var item=P.countries.find(function(x){return x.name===countrySelect.value;});return item?['Je viens '+item.from+'.','Je suis '+(gender==='f'?item.f:item.m)+'.']:[];})());speakCurrent();}
+ }else{
+  var jobSelect=p.querySelector('#'+uid+'-job'),jobSearch=p.querySelector('#'+uid+'-job-search');
+  if(jobSearch)jobSearch.oninput=function(){var q=jobSearch.value.toLowerCase(),keep=jobSelect.value;[].slice.call(jobSelect.options).forEach(function(o,i){if(i===0)return;o.hidden=q&&o.text.toLowerCase().indexOf(q)<0;});if(keep&&jobSelect.value!==keep)jobSelect.value=keep;};
+  function chooseJob(){var item=P.jobs.find(function(x){return x.name===jobSelect.value;});if(!item){render([]);return;}var form=gender==='f'?item.f:item.m;render(['Je suis '+form+'.']);speakCurrent();}
+  jobSelect.onchange=chooseJob;
+  if(jobSelect.value){var initial=P.jobs.find(function(x){return x.name===jobSelect.value;});if(initial){render(['Je suis '+(gender==='f'?initial.f:initial.m)+'.']);speakCurrent();}}
+ }
+}
 window.__psUI=function(partNum,blocks,ctx){
  var root=ctx.root,api=ctx.api;if(window.__PRO_L1)PRO.ctx=ctx;if(window.__PRO_L1&&partNum<9000){PRO.ctx=ctx;if(!PRO.started){PRO.started=true;proStart(ctx);}return true;}if(U()&&partNum<9000){blocks=[{type:'text',text:' '}];}
  if(cleanup)cleanup();
  window.__psAdv=null;
  var dead=false,timers=[],extra=[];
  function T(f,ms){var t=setTimeout(function(){if(!dead)f();},ms);timers.push(t);return t;}
- var video=null,audioUrl=null,pb=null,auto=false;
+ var video=null,audioUrl=null,pb=null,auto=false,sayCfg=null;
  blocks.forEach(function(b){
   if(!video&&b.type==='video'&&b.url)video=b.url;
   if(!audioUrl&&(b.type==='audio'||b.type==='teacher-audio')&&b.url)audioUrl=b.url;
   if(!pb&&b.recordPrompt)pb=b;
   if(b.transitionMode==='auto')auto=true;
  });
+ sayCfg=pb&&pb._proTts?pb._proTts:null;
  if(!RS.resolved){RS.resolved=true;RS.pending=true;whenUid(function(){
   if(isL1()){var n1=l1Read();RS.pending=false;if(n1>0&&n1<lastStep()){RS.welcome=true;l1Show(n1,ctx);}else window.__psUI(partNum,blocks,ctx);return;}
   var d=rsRead(),mx=(window.__psMax&&window.__psMax())||0;
@@ -226,9 +287,11 @@ window.__psUI=function(partNum,blocks,ctx){
   if(stream)stream.getTracks().forEach(function(t){t.stop();});
   if(recUrl)try{URL.revokeObjectURL(recUrl);}catch(e){}
   try{if(actx&&actx.state!=='closed')actx.close();}catch(e){}
+  try{if(window.SBTTS&&window.SBTTS.stop)window.SBTTS.stop();}catch(e){}
   if(sc()){sc().calm();sc().micState('');}
   cleanup=null;
  };
+ if(pb&&pb._proSelect){proRenderSelect(c,pb._proSelect,ctx);return true;}
 
  
  /* ---------- LES PETITS DRILL: one long teacher track, mic open from the start, wave only moves in the child's turns ---------- */
@@ -419,12 +482,12 @@ window.__psUI=function(partNum,blocks,ctx){
  var lbl0=L1i>=0?(window.__PRO_L1&&PRO.cur?esc(PRO.cur.h):'Phrase '+FR[L1i]):phraseLabel(partNum);
  /*SBPRO4*/var KID=kids(),AUTO=KID||!!window.__PRO_L1,PRORP=!!window.__PRO_L1;
  if(KID&&L1i<0&&KAUD[lessonNo()+'-'+partNum])audioUrl='/assets/audio/lp/lesson'+lessonNo()+'_part'+partNum+'.mp3?v=';
- if(L1i>=0){audioUrl=(window.__PRO_L1&&PRO.cur)?proUrl(PRO.cur.a):(U()&&dlgK<0)?('/assets/audio/lessons/'+U().steps[L1i].a+'.mp3?v=3'):dlgK>=0?('/assets/audio/A0_TP_L1_dlg_'+L1D[dlgK][1]+'.mp3?v='):('/assets/audio/A0_TP_L'+lessonNo()+'_phrase'+(L1i+1)+'.mp3?v='+(lessonNo()===1?'n1':''));var stepI=dlgK>=0?5+dlgK:L1i;window.__psAdv=function(){l1Show(stepI+1,ctx);};}
+ if(L1i>=0){audioUrl=(window.__PRO_L1&&PRO.cur)?((PRO.cur.k==='listen'||PRO.cur.a)?proUrl(PRO.cur.a):null):(U()&&dlgK<0)?('/assets/audio/lessons/'+U().steps[L1i].a+'.mp3?v=3'):dlgK>=0?('/assets/audio/A0_TP_L1_dlg_'+L1D[dlgK][1]+'.mp3?v='):('/assets/audio/A0_TP_L'+lessonNo()+'_phrase'+(L1i+1)+'.mp3?v='+(lessonNo()===1?'n1':''));var stepI=dlgK>=0?5+dlgK:L1i;window.__psAdv=function(){l1Show(stepI+1,ctx);};}
  var p=swap(c,
-  '<div class="pc-top"><div class="pc-hn">'+lbl0+'</div><div class="pc-hi">'+(dlgK>=0?'Listen to the teacher, then answer.':(kids()?'Listen, then say it!':(window.__PRO_L1?'Repeat after me.':'Listen attentively, and repeat when prompted.')))+'</div>'+(dlgK>=0?'<div class="pc-pg">'+(dlgK+1)+' / 5</div>':'')+(RS.welcome?'<div class="pc-wb">Welcome back \u2014 continuing from where you stopped</div>':'')+'</div>'+
+  '<div class="pc-top"><div class="pc-hn">'+lbl0+'</div>'+(sayCfg?'<div class="pc-fr-phrase">'+esc(sayCfg.text)+'</div>':'')+'<div class="pc-hi">'+(dlgK>=0?'Listen to the teacher, then answer.':(kids()?'Listen, then say it!':(window.__PRO_L1?'Repeat after me.':'Listen attentively, and repeat when prompted.')))+'</div>'+(dlgK>=0?'<div class="pc-pg">'+(dlgK+1)+' / 5</div>':'')+(RS.welcome?'<div class="pc-wb">Welcome back \u2014 continuing from where you stopped</div>':'')+'</div>'+
   '<div class="pc-mid">'+
    '<div class="pc-s1"><button type="button" class="pc-teach pc-spk" aria-label="Listen">'+I.mic+'</button><div class="pc-hslot"></div></div>'+
-   '<div class="pc-s2"><div class="pc-row">'+(audioUrl?'<div class="pc-cell"><button type="button" class="pc-rb pc-tl" aria-label="Hear the teacher again">'+I.mic+'</button><span>Teacher</span></div>':'')+
+   '<div class="pc-s2"><div class="pc-row">'+((audioUrl||sayCfg)?'<div class="pc-cell"><button type="button" class="pc-rb pc-tl" aria-label="Hear the teacher again">'+I.mic+'</button><span>Teacher</span></div>':'')+
     '<div class="pc-cell"><button type="button" class="pc-mic" aria-label="Record">'+I.rec+'</button><span class="pc-miclbl">Record</span></div>'+
     '<div class="pc-cell pc-repcell"><button type="button" class="pc-rb pc-rep" aria-label="Replay recording" disabled>'+I.play+'</button><span>Replay</span></div>'+
    '</div><canvas class="pc-wv" width="560" height="88"></canvas></div>'+
@@ -461,15 +524,26 @@ window.__psUI=function(partNum,blocks,ctx){
    var kick=function(){window.__psKickAt=Date.now();document.removeEventListener('pointerdown',kick,true);if(!dead&&media.paused&&!media.ended){var q4=media.play();if(q4&&q4.catch)q4.catch(function(){});}};
    document.addEventListener('pointerdown',kick,true);
   });
+ }else if(sayCfg&&window.SBTTS&&window.SBTTS.ok){
+  function playSBTTS(){
+   if(dead||!sayCfg.text||(recorder&&recorder.state==='recording'))return;
+   if(recAudio)recAudio.pause();rep.classList.remove('on');tplay=true;spk.classList.add('on');if(tl)tl.classList.add('on');if(sc())sc().listen();
+   window.SBTTS.speak(sayCfg.text,'f','steady',sayCfg.lang||'fr').then(function(result){if(dead)return;tplay=false;spk.classList.remove('on');if(tl)tl.classList.remove('on');if(sc())sc().calm();if(result==='err'){st.textContent='French voice playback was not available. You can try the speaker again.';p.classList.remove('pc-auto');ready();}else{ready();}}).catch(function(){if(dead)return;tplay=false;spk.classList.remove('on');if(tl)tl.classList.remove('on');st.textContent='French voice playback was not available. You can try the speaker again.';p.classList.remove('pc-auto');ready();});
+  }
+  T(playSBTTS,250);
+  window.__psPlayPrompt=playSBTTS;
  }else{spk.disabled=true;ready();}
  if(tl)tl.onclick=function(){
-  if(!media||(recorder&&recorder.state==='recording'))return;
+  if(recorder&&recorder.state==='recording')return;
+  if(sayCfg&&window.SBTTS){if(tplay){window.SBTTS.stop();tplay=false;spk.classList.remove('on');tl.classList.remove('on');}else if(window.__psPlayPrompt)window.__psPlayPrompt();return;}
+  if(!media)return;
   if(recAudio)recAudio.pause();rep.classList.remove('on');
   if(tplay){media.pause();}else{try{media.currentTime=0;}catch(e){}var q6=media.play();if(q6&&q6.catch)q6.catch(function(){});}
  };
  spk.onclick=function(){
-  if(!media)return;
   if(recorder&&recorder.state==='recording')return;
+  if(sayCfg&&window.SBTTS){if(tplay){window.SBTTS.stop();tplay=false;spk.classList.remove('on');if(tl)tl.classList.remove('on');}else if(window.__psPlayPrompt)window.__psPlayPrompt();return;}
+  if(!media)return;
   if(tplay){media.pause();}else{try{media.currentTime=0;}catch(e){}var q2=media.play();if(q2&&q2.catch)q2.catch(function(){});}
  };
  function startRec(){
