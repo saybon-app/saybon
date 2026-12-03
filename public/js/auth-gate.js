@@ -31,7 +31,7 @@
       /^\/professional\/(?:lesson\d*|scenario\/lesson)\.html$/i.test(p);
     if (isLesson && !window.LessonBed) {
       var s = document.createElement("script");
-      s.src = "/js/lesson-bed.js?v=1"; s.async = true;
+      s.src = "/js/lesson-bed.js?v=2"; s.async = false;
       (document.head || document.documentElement).appendChild(s);
     }
   } catch (e) {}

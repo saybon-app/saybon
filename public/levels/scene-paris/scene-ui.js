@@ -83,7 +83,7 @@ function whenUid(cb){var n=0;(function w(){if(window.lsCurrentUid||n++>12)cb();e
 var PN=[],FR=['un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix'];
 function phraseLabel(part){var i=PN.indexOf(part);if(i<0){PN.push(part);i=PN.length-1;}return 'Phrase '+(FR[i]||(i+1));}
 var L1={on:false};
-/*SBPRO*/var PRO={steps:null,rev:0,i:0,cur:null,started:false,ctx:null};
+/*SBPRO*/var PRO={steps:null,rev:0,i:0,cur:null,started:false,ctx:null,skipBusy:false};
 function proUrl(f){return '/assets/audio/professional/a0-l1/steps/'+f+'.mp3?v='+PRO.rev;}
 function proStart(ctx){
  RS.resolved=true;RS.pending=false;window.__psIntroUsed=1;
@@ -165,9 +165,21 @@ function ensureCard(root){
  if(card&&root.contains(card))return card;
  root.innerHTML='<div class="pc"><div class="pc-h"><div class="pc-lv">'+hLv()+'</div><h2 class="pc-t">'+hTt()+'</h2><i class="pc-ln"></i></div><div class="pc-b"></div><button type="button" class="pc-skip" aria-label="Skip"><span>Skip</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></div>';
  card=root.firstChild;
- card.querySelector('.pc-skip').addEventListener('click',function(){
-  if(window.__PRO_L1&&PRO.cur&&PRO.cur.k==='listen'){
-   l1Show(PRO.i+1,ctx);
+ var skipBtn=card.querySelector('.pc-skip');
+ skipBtn.addEventListener('click',function(ev){
+  if(window.__PRO_L1){
+   ev.preventDefault();ev.stopPropagation();
+   if(PRO.skipBusy)return;
+   var c=PRO.ctx||ctx;
+   if(!PRO.steps||!c){console.warn('Professional Skip: lesson context is not ready');return;}
+   PRO.skipBusy=true;
+   var next=PRO.i+1;
+   try{
+    window.__psListen=null;window.__psSkipIntro=0;window.__psAdv=null;
+    if(cleanup)cleanup();
+    proShow(next,c);
+   }catch(err){console.error('Professional Skip failed:',err);}
+   setTimeout(function(){PRO.skipBusy=false;},350);
    return;
   }
   advance();
@@ -183,7 +195,7 @@ function swap(c,html){
  return p;
 }
 window.__psUI=function(partNum,blocks,ctx){
- var root=ctx.root,api=ctx.api;if(window.__PRO_L1&&partNum<9000){PRO.ctx=ctx;if(!PRO.started){PRO.started=true;proStart(ctx);}return true;}if(U()&&partNum<9000){blocks=[{type:'text',text:' '}];}
+ var root=ctx.root,api=ctx.api;if(window.__PRO_L1)PRO.ctx=ctx;if(window.__PRO_L1&&partNum<9000){PRO.ctx=ctx;if(!PRO.started){PRO.started=true;proStart(ctx);}return true;}if(U()&&partNum<9000){blocks=[{type:'text',text:' '}];}
  if(cleanup)cleanup();
  window.__psAdv=null;
  var dead=false,timers=[],extra=[];
@@ -581,7 +593,7 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}catc
   ".pc-fb.sb3 .pc-msg small{display:none}"+
   ".pc-res:has(.pc-fb.sb3) .pc-chips{display:none}"+
   ".pc{position:relative}.pc:has(.pc-skip){padding-bottom:44px!important}"+
-  ".pc .pc-skip{position:absolute!important;right:14px;bottom:12px;left:auto!important;margin:0!important;padding:5px 12px!important;font-size:.58rem!important;min-height:0!important;width:auto!important}"+
+  ".pc .pc-skip{position:absolute!important;right:14px;bottom:12px;left:auto!important;margin:0!important;padding:5px 12px!important;font-size:.58rem!important;min-height:0!important;width:auto!important;z-index:30!important;pointer-events:auto!important;touch-action:manipulation}"+
   "@keyframes sbfbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}";
  document.head.appendChild(st);
  var CLIPS={wow:4,good:4,try:4,none:2,k3:4,k2:4,k1:4,kn:2},WORD={wow:"Très bien",good:"Pas mal",try:"Encore une fois"},last={};

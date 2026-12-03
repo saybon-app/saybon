@@ -60,10 +60,16 @@
     if (armed) return; armed = true;
     var go = function () {
       if (!wanted) return;
-      var done = function () { if (ctx && ctx.state !== "running") return; cleanup(); update(); };
-      var rs = null; try { if (ctx && ctx.state !== "running") rs = ctx.resume(); } catch (e) {}
-      var p = a.play();
-      Promise.all([rs, p]).then(function () { setTimeout(done, 50); }).catch(function () {});
+      var done = function () { cleanup(); update(); };
+      var rs = Promise.resolve();
+      try { if (ctx && ctx.state !== "running") rs = ctx.resume(); } catch (e) {}
+      var p;
+      try { p = a.play(); } catch (e) { p = Promise.reject(e); }
+      /* A rejected AudioContext resume must not cancel a successful media play.
+         Keep the gesture listeners until audio.play() itself succeeds. */
+      Promise.resolve(p).then(function () {
+        return Promise.resolve(rs).catch(function () {});
+      }).then(function () { setTimeout(done, 50); }).catch(function () {});
     };
     var cleanup = function () { armed = false; ["pointerdown", "keydown", "touchend", "click"].forEach(function (ev) { document.removeEventListener(ev, go, true); }); };
     ["pointerdown", "keydown", "touchend", "click"].forEach(function (ev) { document.addEventListener(ev, go, true); });
