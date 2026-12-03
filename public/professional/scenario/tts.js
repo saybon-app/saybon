@@ -18,16 +18,14 @@ function pickEn(){
 }
 function chunks(t){
  t=String(t).replace(/\s+/g," ").trim();
- var out=[],re=/[^,;:.!?…]+[,;:.!?…]*/g,m;
- while((m=re.exec(t))){var s=m[0].trim();if(s)out.push(s)}
- return out.length?out:[t];
+ return t?[t]:[];
 }
 var token=0;
 function speak(text,role,pace,lang){
  return new Promise(function(res){
   if(!synth){res("err");return}
   api.spoke=false;var my=++token,parts=chunks(text),i=0,male=role==="c",v=lang==="en"?pickEn():pick(male);
-  var base=lang==="en"?0.98:(api.base||0.98);
+  var base=(lang==="en"?0.98:(api.base||0.98))*(pace==="slow"?0.78:1);
   function next(){
    if(my!==token){res("ok");return}
    if(i>=parts.length){res("ok");return}

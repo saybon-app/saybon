@@ -491,6 +491,14 @@ window.__psUI=function(partNum,blocks,ctx){
  var tl=p.querySelector('.pc-tl'),spk=p.querySelector('.pc-spk'),mic=p.querySelector('.pc-mic'),rep=p.querySelector('.pc-rep'),lbl=p.querySelector('.pc-miclbl'),st=p.querySelector('.pc-st'),res=p.querySelector('.pc-res'),cv=p.querySelector('.pc-wv'),g=cv.getContext('2d');
  var hist=[],blob=null,scoring=false,tplay=false,spoke=false,lastLoud=0,recT0=0,autoGo=false,tries=0,went=false;
  for(var i=0;i<56;i++)hist.push(0);
+ var sbThreePass=/^a0-l[56]$/.test(window.__PRO_ID||'')&&!!(PRO.cur&&PRO.cur.k==='say'),sbPasses=[1,0.78,1],sbPass=0;
+ function sbStartTeacherSequence(){
+  if(!media||dead)return;
+  sbPass=0;
+  try{media.pause();media.currentTime=0;}catch(e){}
+  media.playbackRate=sbThreePass?sbPasses[0]:1;
+  var q=media.play();if(q&&q.catch)q.catch(function(){});
+ }
  function draw(){
   if(dead)return;raf=requestAnimationFrame(draw);
   var v=0;
@@ -507,10 +515,17 @@ window.__psUI=function(partNum,blocks,ctx){
  raf=requestAnimationFrame(draw);
  function ready(){tplay=false;if(tl)tl.classList.remove('on');p.classList.remove('ph-listen');p.classList.add('ph-rec');if(!scoring)mic.disabled=false;spk.classList.remove('on');if(sc())sc().calm();st.textContent='';mic.classList.add('hint');if(AUTO&&!autoGo&&!blob&&!scoring){autoGo=true;st.innerHTML='<span class="pc-yt">Your turn!</span>';T(function(){autoGo=false;if(!recorder||recorder.state!=='recording')startRec();},180);}}
  if(audioUrl){
-  media=new Audio();media.preload='auto';if(window.__PRO_L1&&PRO.cur&&PRO.cur.r>0&&PRO.cur.r<1){media.defaultPlaybackRate=PRO.cur.r;media.playbackRate=PRO.cur.r;try{media.preservesPitch=true;media.webkitPreservesPitch=true;media.mozPreservesPitch=true;}catch(e){}}media.src=audioUrl;
+  media=new Audio();media.preload='auto';if(window.__PRO_L1&&PRO.cur&&PRO.cur.r>0&&PRO.cur.r<1){media.defaultPlaybackRate=PRO.cur.r;media.playbackRate=PRO.cur.r;try{media.preservesPitch=true;media.webkitPreservesPitch=true;media.mozPreservesPitch=true;}catch(e){}}media.src=audioUrl;if(sbThreePass)media.playbackRate=1;
   media.addEventListener('play',function(){tplay=true;spk.classList.add('on');if(tl)tl.classList.add('on');mic.classList.remove('hint');st.textContent='';var _h=p.querySelector('.pc-hint');if(_h)_h.remove();if(sc())sc().listen();musicOff();});
   media.addEventListener('pause',function(){if(!media.ended){tplay=false;spk.classList.remove('on');if(tl)tl.classList.remove('on');}});
-  media.addEventListener('ended',function(){musicOn();ready();});
+  media.addEventListener('ended',function(){
+   if(sbThreePass&&sbPass<sbPasses.length-1&&!dead){
+    sbPass++;try{media.currentTime=0;media.playbackRate=sbPasses[sbPass];}catch(e){}
+    var again=media.play();if(again&&again.catch)again.catch(function(){musicOn();ready();});
+    return;
+   }
+   musicOn();ready();
+  });
   media.addEventListener('error',function(){musicOn();ready();});
   var q=media.play();if(q&&q.catch)q.catch(function(){
    var hh=document.createElement('div');hh.className='pc-hint';hh.textContent='Tap to hear the teacher';p.querySelector('.pc-hslot').appendChild(hh);
@@ -521,7 +536,15 @@ window.__psUI=function(partNum,blocks,ctx){
   function playSBTTS(){
    if(dead||!sayCfg.text||(recorder&&recorder.state==='recording'))return;
    if(recAudio)recAudio.pause();rep.classList.remove('on');tplay=true;spk.classList.add('on');if(tl)tl.classList.add('on');if(sc())sc().listen();
-   window.SBTTS.speak(sayCfg.text,'f','steady',sayCfg.lang||'fr').then(function(result){if(dead)return;tplay=false;spk.classList.remove('on');if(tl)tl.classList.remove('on');if(sc())sc().calm();if(result==='err'){st.textContent='French voice playback was not available. You can try the speaker again.';p.classList.remove('pc-auto');ready();}else{ready();}}).catch(function(){if(dead)return;tplay=false;spk.classList.remove('on');if(tl)tl.classList.remove('on');st.textContent='French voice playback was not available. You can try the speaker again.';p.classList.remove('pc-auto');ready();});
+   var passes=sbThreePass?['steady','slow','steady']:['steady'];
+   function speakPass(n){
+    if(dead)return Promise.resolve('ok');
+    return window.SBTTS.speak(sayCfg.text,'f',passes[n],sayCfg.lang||'fr').then(function(result){
+     if(result==='err'||n>=passes.length-1)return result;
+     return speakPass(n+1);
+    });
+   }
+   speakPass(0).then(function(result){if(dead)return;tplay=false;spk.classList.remove('on');if(tl)tl.classList.remove('on');if(sc())sc().calm();if(result==='err'){st.textContent='French voice playback was not available. You can try the speaker again.';p.classList.remove('pc-auto');ready();}else{ready();}}).catch(function(){if(dead)return;tplay=false;spk.classList.remove('on');if(tl)tl.classList.remove('on');st.textContent='French voice playback was not available. You can try the speaker again.';p.classList.remove('pc-auto');ready();});
   }
   T(playSBTTS,250);
   window.__psPlayPrompt=playSBTTS;
@@ -531,13 +554,13 @@ window.__psUI=function(partNum,blocks,ctx){
   if(sayCfg&&window.SBTTS){if(tplay){window.SBTTS.stop();tplay=false;spk.classList.remove('on');tl.classList.remove('on');}else if(window.__psPlayPrompt)window.__psPlayPrompt();return;}
   if(!media)return;
   if(recAudio)recAudio.pause();rep.classList.remove('on');
-  if(tplay){media.pause();}else{try{media.currentTime=0;}catch(e){}var q6=media.play();if(q6&&q6.catch)q6.catch(function(){});}
+  if(tplay){media.pause();}else{sbStartTeacherSequence();}
  };
  spk.onclick=function(){
   if(recorder&&recorder.state==='recording')return;
   if(sayCfg&&window.SBTTS){if(tplay){window.SBTTS.stop();tplay=false;spk.classList.remove('on');if(tl)tl.classList.remove('on');}else if(window.__psPlayPrompt)window.__psPlayPrompt();return;}
   if(!media)return;
-  if(tplay){media.pause();}else{try{media.currentTime=0;}catch(e){}var q2=media.play();if(q2&&q2.catch)q2.catch(function(){});}
+  if(tplay){media.pause();}else{sbStartTeacherSequence();}
  };
  function startRec(){
   if(media&&tplay)media.pause();
