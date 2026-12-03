@@ -88,14 +88,14 @@ var L1={on:false};
 function proStart(ctx){
  RS.resolved=true;RS.pending=false;window.__psIntroUsed=1;
  whenUid(function(){
-  /* A new visit always begins at the true introduction. A stale saved index
-     must never jump over the separate Part 1 dialogue. */
-  l1Write(0);rsWrite(0);RS.welcome=false;
+  /* A refresh or a return visit resumes at the last card the learner was on. A saved place is only trusted for the same steps.json revision (see l1Read), so a stale index
+     can never jump into the wrong card. */
+  RS.welcome=false;
   fetch('/assets/audio/professional/'+(window.__PRO_ID||'a0-l1')+'/steps.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('steps.json HTTP '+r.status);return r.json();}).then(function(j){
    PRO.steps=Array.isArray(j.steps)?j.steps:[];PRO.rev=j.rev||0;
    if(!PRO.steps.length)throw new Error('Professional lesson has no steps');
    /* Verified order: Introduction (s001), Part 1 dialogue (s002), then breakdown. */
-   proShow(0,ctx);
+   var rn=l1Read(),rok=rn>0&&rn<PRO.steps.length;RS.welcome=rok&&PRO.steps[rn].k!=='listen';proShow(rok?rn:0,ctx);
   }).catch(function(err){
    console.error('Professional lesson assets could not load:',err);
    var c=ensureCard(ctx.root),p=swap(c,'<div class="pc-top"><div class="pc-hn">Lesson unavailable</div></div><div class="pc-mid"><div class="pc-msg">The Professional lesson audio could not be loaded. Please check your connection and reload.</div></div><div class="pc-bot"><button type="button" class="pc-go pc-pro-reload">Reload lesson</button></div>');
@@ -133,8 +133,8 @@ function DD(){if(window.__PRO_L1&&PRO.cur)return PRO.cur.d||[];if(U())return U()
 function dlgUrl(){if(window.__PRO_L1&&PRO.cur)return proUrl(PRO.cur.a);if(U())return '/assets/audio/lessons/'+U().dlg+'.mp3?v=3';return lessonNo()===3?'/assets/audio/A0_TP_L3_dialogue.mp3?v=1':lessonNo()===2?'/assets/audio/A0_TP_L2_dialogue.mp3?v=':'/assets/audio/A0_TP_L1_dialogue.mp3?v=n1';}
 function dlgIdx(){if(window.__PRO_L1)return PRO.i;if(U())return U().steps.length;return lessonNo()===3?3:lessonNo()===2?L2P.length:5;}
 function l1Key(){if(window.__PRO_L1)return 'psL1:pro:'+(window.lsCurrentUid||'anon')+':'+String(window.__PRO_ID||'a0-l1').replace('-l','-');return 'psL1:'+(window.lsCurrentUid||'anon')+':'+(U()?((window.__psMeta||{}).level||'')+'-':'')+((window.__psMeta||{}).lesson||'');}
-function l1Read(){try{return +localStorage.getItem(l1Key())||0;}catch(e){return 0;}}
-function l1Write(n){try{if(n>0)localStorage.setItem(l1Key(),String(n));else localStorage.removeItem(l1Key());}catch(e){}}
+/*SBPRO3*/function l1Read(){try{var v=localStorage.getItem(l1Key())||'';if(window.__PRO_L1){var m=v.split('@');return (+m[0]>0&&m[1]===String(PRO.rev))?+m[0]:0;}return +v||0;}catch(e){return 0;}}
+function l1Write(n){try{if(n>0)localStorage.setItem(l1Key(),window.__PRO_L1?(n+'@'+PRO.rev):String(n));else localStorage.removeItem(l1Key());}catch(e){}}
 function lessonNo(){return (window.__psMeta||{}).lesson;}
 function isL1(){if(U())return true;var m=window.__psMeta||{};return m.level==='A0'&&(m.lesson===1||m.lesson===2||m.lesson===3);}
 /* lesson 2: Je m'appelle (intro + four phrases; the dialogue step is added when its audio exists) */
@@ -451,7 +451,7 @@ window.__psUI=function(partNum,blocks,ctx){
  raf=requestAnimationFrame(draw);
  function ready(){tplay=false;if(tl)tl.classList.remove('on');p.classList.remove('ph-listen');p.classList.add('ph-rec');if(!scoring)mic.disabled=false;spk.classList.remove('on');if(sc())sc().calm();st.textContent='';mic.classList.add('hint');if(KID&&!autoGo&&!blob&&!scoring){autoGo=true;st.innerHTML='<span class="pc-yt">Your turn!</span>';T(function(){autoGo=false;if(!recorder||recorder.state!=='recording')startRec();},650);}}
  if(audioUrl){
-  media=new Audio();media.preload='auto';media.src=audioUrl;
+  media=new Audio();media.preload='auto';if(window.__PRO_L1&&PRO.cur&&PRO.cur.r>0&&PRO.cur.r<1){media.defaultPlaybackRate=PRO.cur.r;media.playbackRate=PRO.cur.r;try{media.preservesPitch=true;media.webkitPreservesPitch=true;media.mozPreservesPitch=true;}catch(e){}}media.src=audioUrl;
   media.addEventListener('play',function(){tplay=true;spk.classList.add('on');if(tl)tl.classList.add('on');mic.classList.remove('hint');st.textContent='';var _h=p.querySelector('.pc-hint');if(_h)_h.remove();if(sc())sc().listen();musicOff();});
   media.addEventListener('pause',function(){if(!media.ended){tplay=false;spk.classList.remove('on');if(tl)tl.classList.remove('on');}});
   media.addEventListener('ended',function(){musicOn();ready();});

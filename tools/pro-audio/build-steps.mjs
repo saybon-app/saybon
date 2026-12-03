@@ -60,10 +60,19 @@ const pauseMs = (l) => (l.learnerPause ? l.pauseAfterMs : 0) + (l.freePauseMs ||
 /* sections in script order. Grouped by CONSECUTIVE lines, so two sections that share a title (e.g. "2. Breaking it down" in Part 2 and in Part 3) never merge */
 const groups = [];
 M.lines.forEach((l) => { const g = groups[groups.length - 1]; if (g && g.title === l.section) g.Ls.push(l); else groups.push({ title: l.section, Ls: [l] }); });
+/* "slow" lines (script directive S:) are the same French clip as F:, played slower by the player. Each one becomes its own repeat card */
+const SLOW_RATE = 0.7;
+for (let gi = 0; gi < groups.length; gi++) {
+  const g = groups[gi], out = []; let run = [];
+  g.Ls.forEach((l) => { if (l.slow) { if (run.length) out.push({ title: g.title, Ls: run }); out.push({ title: g.title, Ls: [l] }); run = []; } else run.push(l); });
+  if (run.length) out.push({ title: g.title, Ls: run });
+  if (out.length > 1 || (out[0] && out[0].Ls[0].slow)) { groups.splice(gi, 1, ...out); gi += out.length - 1; }
+}
 const steps = []; const jobs = [];
 const LEAD = 120, TAIL = 250, LONG_TALK = 14000, KEEP_TALK = 9000;
 for (const { title, Ls } of groups) {
   const h = headingFor(title);
+  if (Ls.length === 1 && Ls[0].slow) { jobs.push({ k: "rec", h, s: Ls[0].startMs - LEAD, e: Ls[0].endMs + TAIL, t: Ls[0].text, r: SLOW_RATE }); continue; }
   let cursor = 0;
   while (cursor < Ls.length) {
     let p = cursor; while (p < Ls.length && !isPause(Ls[p])) p++;
@@ -93,6 +102,7 @@ jobs.forEach((j, n) => {
   fs.writeFileSync(path.join(OUT, name + ".mp3"), c.buf);
   const st = { k: j.k, a: name, h: j.h };
   if (j.k === "rec") st.t = j.t;
+  if (j.r) st.r = j.r;
   if (j.k === "dlg") {
     st.w = j.run.map((l) => [+((l.endMs / 1000 + 0.1 - c.t0).toFixed(2)), +(((l.endMs + pauseMs(l) - 300) / 1000 - c.t0).toFixed(2))]);
     st.d = j.run.map((l) => (l.learnerPause ? [l.text, l.text.replace(/\s*[!?.]+$/, ""), 0] : ["", "Your turn", 1]));

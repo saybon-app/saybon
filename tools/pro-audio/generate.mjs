@@ -34,7 +34,7 @@ function parse(txt) {
     if (line.startsWith("#")) { section = line.replace(/^#+\s*/, ""); items.push({ kind: "section", title: section }); return; }
     let m = line.match(/^(G|PL):\s*(\d+)$/);
     if (m) { items.push({ kind: m[1] === "G" ? "gap" : "learner", ms: +m[2] }); return; }
-    m = line.match(/^(T|F|A|B)(?:\*(\d+))?(\+{0,3}):\s*(.+)$/);
+    m = line.match(/^(T|F|S|A|B)(?:\*(\d+))?(\+{0,3}):\s*(.+)$/);
     if (!m) die(`Script line ${n + 1} is not in the right format:\n  ${line}`);
     const [, who, rep, plus, text] = m;
     for (let i = 0; i < (rep ? +rep : 1); i++) items.push({ kind: "say", who, text, pauses: plus.length, section });
@@ -177,7 +177,7 @@ async function worker() {
 await Promise.all([worker(), worker()]);
 
 /* stitch: clip, then the right gap, in script order */
-const GAP = { T: 450, F: 400, A: 650, B: 650 };
+const GAP = { T: 450, F: 400, S: 400, A: 650, B: 650 };
 const learnerMs = (clipMs) => Math.min(8000, Math.max(2400, 1800 + clipMs * 1.3));
 let silence = null, t = 0;
 const parts = [], lines = [], sections = [];
@@ -195,8 +195,8 @@ for (const it of work) {
   let after = 0;
   if (it.pauses) { for (let k = 0; k < it.pauses; k++) { const g = learnerMs(msOf(clip)); add(silence(g)); after += g; } }
   else { add(silence(GAP[it.who])); after = GAP[it.who]; }
-  lines.push({ section: it.section, speaker: it.who === "T" ? "teacher" : it.who === "F" ? "teacher-fr" : it.who === "A" ? "dialogue-a" : "dialogue-b",
-    lang: it.who === "T" ? "en" : "fr", text: stripTags(it.text), startMs: Math.round(start), endMs: Math.round(end), learnerPause: it.pauses > 0, pauseAfterMs: Math.round(after) });
+  lines.push({ section: it.section, speaker: it.who === "T" ? "teacher" : it.who === "F" || it.who === "S" ? "teacher-fr" : it.who === "A" ? "dialogue-a" : "dialogue-b",
+    lang: it.who === "T" ? "en" : "fr", text: stripTags(it.text), startMs: Math.round(start), endMs: Math.round(end), learnerPause: it.pauses > 0, pauseAfterMs: Math.round(after), ...(it.who === "S" ? { slow: true } : {}) });
 }
 const mp3 = Buffer.concat(parts);
 const outDir = PREVIEW ? OUT_PREVIEW : OUT_PUBLIC;
