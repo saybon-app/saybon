@@ -417,11 +417,11 @@ window.__psUI=function(partNum,blocks,ctx){
  var expected=pb.expectedText||'';if(pb._l1!==undefined&&!pb._dlgAll&&U()){expected=U().steps[pb._l1].t||'';}
  var L1i=(pb._l1!==undefined)?pb._l1:-1,dlgK=(pb._dlg!==undefined)?pb._dlg:-1;
  var lbl0=L1i>=0?(window.__PRO_L1&&PRO.cur?esc(PRO.cur.h):'Phrase '+FR[L1i]):phraseLabel(partNum);
- /*SBPRO4*/var KID=kids(),AUTO=KID||!!window.__PRO_L1;
+ /*SBPRO4*/var KID=kids(),AUTO=KID||!!window.__PRO_L1,PRORP=!!window.__PRO_L1;
  if(KID&&L1i<0&&KAUD[lessonNo()+'-'+partNum])audioUrl='/assets/audio/lp/lesson'+lessonNo()+'_part'+partNum+'.mp3?v=';
  if(L1i>=0){audioUrl=(window.__PRO_L1&&PRO.cur)?proUrl(PRO.cur.a):(U()&&dlgK<0)?('/assets/audio/lessons/'+U().steps[L1i].a+'.mp3?v=3'):dlgK>=0?('/assets/audio/A0_TP_L1_dlg_'+L1D[dlgK][1]+'.mp3?v='):('/assets/audio/A0_TP_L'+lessonNo()+'_phrase'+(L1i+1)+'.mp3?v='+(lessonNo()===1?'n1':''));var stepI=dlgK>=0?5+dlgK:L1i;window.__psAdv=function(){l1Show(stepI+1,ctx);};}
  var p=swap(c,
-  '<div class="pc-top"><div class="pc-hn">'+lbl0+'</div><div class="pc-hi">'+(dlgK>=0?'Listen to the teacher, then answer.':(kids()?'Listen, then say it!':'Listen attentively, and repeat when prompted.'))+'</div>'+(dlgK>=0?'<div class="pc-pg">'+(dlgK+1)+' / 5</div>':'')+(RS.welcome?'<div class="pc-wb">Welcome back \u2014 continuing from where you stopped</div>':'')+'</div>'+
+  '<div class="pc-top"><div class="pc-hn">'+lbl0+'</div><div class="pc-hi">'+(dlgK>=0?'Listen to the teacher, then answer.':(kids()?'Listen, then say it!':(window.__PRO_L1?'Repeat after me.':'Listen attentively, and repeat when prompted.')))+'</div>'+(dlgK>=0?'<div class="pc-pg">'+(dlgK+1)+' / 5</div>':'')+(RS.welcome?'<div class="pc-wb">Welcome back \u2014 continuing from where you stopped</div>':'')+'</div>'+
   '<div class="pc-mid">'+
    '<div class="pc-s1"><button type="button" class="pc-teach pc-spk" aria-label="Listen">'+I.mic+'</button><div class="pc-hslot"></div></div>'+
    '<div class="pc-s2"><div class="pc-row">'+(audioUrl?'<div class="pc-cell"><button type="button" class="pc-rb pc-tl" aria-label="Hear the teacher again">'+I.mic+'</button><span>Teacher</span></div>':'')+
@@ -430,7 +430,7 @@ window.__psUI=function(partNum,blocks,ctx){
    '</div><canvas class="pc-wv" width="560" height="88"></canvas></div>'+
   '</div>'+
   '<div class="pc-bot"><div class="pc-st"></div><div class="pc-res"></div></div>');
- p.classList.add('pc-pr',audioUrl?'ph-listen':'ph-rec');
+ p.classList.add('pc-pr',audioUrl?'ph-listen':'ph-rec');if(PRORP){try{if(!document.getElementById('pc-auto-css')){var ac0=document.createElement('style');ac0.id='pc-auto-css';ac0.textContent='.pc-auto .pc-row{display:none!important}.pc-auto .pc-s2{min-height:0}';document.head.appendChild(ac0);}}catch(e){}p.classList.add('pc-auto');}
  if(RS.welcome){RS.welcome=false;T(function(){var w=p.querySelector('.pc-wb');if(w)w.classList.add('gone');},5200);}
  var tl=p.querySelector('.pc-tl'),spk=p.querySelector('.pc-spk'),mic=p.querySelector('.pc-mic'),rep=p.querySelector('.pc-rep'),lbl=p.querySelector('.pc-miclbl'),st=p.querySelector('.pc-st'),res=p.querySelector('.pc-res'),cv=p.querySelector('.pc-wv'),g=cv.getContext('2d');
  var hist=[],blob=null,scoring=false,tplay=false,spoke=false,lastLoud=0,recT0=0,autoGo=false,tries=0,went=false;
@@ -536,13 +536,28 @@ window.__psUI=function(partNum,blocks,ctx){
   if(sc())sc().cheer();
   T(kidsNext,2800);
  }
+ /*SBPRO5*/function proNext(){if(went)return;went=true;if(L1i>=0&&dlgK<0)l1Write(L1i+1);advance();}
+ function proResult(d){
+  var ns=!!(d&&d.noScore),quiet=!!(d&&d.quiet),rawS=(quiet||ns)?0:pickScore(d||{}),noScore=ns||(rawS===null&&!quiet),cv2=curve(Math.round(rawS||0)),heard=!ns&&cv2.heard&&!noScore&&!quiet,s=cv2.v;
+  p.classList.add('scored');st.textContent='';
+  if(!heard&&!noScore&&tries<1){
+   tries++;
+   res.innerHTML='<div class="pc-fb"><div class="pc-msg">Je n\u2019ai rien entendu<small>Speak up a little \u2014 try once more</small></div></div>';
+   blob=null;autoGo=true;T(function(){autoGo=false;p.classList.remove('scored');res.innerHTML='';st.innerHTML='<span class="pc-yt">Your turn!</span>';startRec();},1900);
+   return;
+  }
+  var msg=noScore?'On continue<small>Let\u2019s keep going</small>':!heard?'Bon effort !<small>Let\u2019s keep going</small>':(s>=cv2.hi?'Bravo !<small>Well done</small>':(s>=cv2.mid?'Tr\u00e8s bien !<small>Very good</small>':'Bon effort !<small>Good effort \u2014 on we go</small>'));
+  res.innerHTML='<div class="pc-fb">'+(heard?'<div class="pc-sc" style="--p:'+s+'"><b>'+s+'<small>%</small></b></div>':'')+'<div class="pc-msg">'+msg+'</div></div>';
+  if(heard&&s>=70&&sc())sc().cheer();
+  T(proNext,2600);
+ }
  function submit(){
   if(!blob||scoring)return;
   scoring=true;mic.disabled=true;if(recAudio)recAudio.pause();
   st.textContent='Scoring...';res.innerHTML='<div class="pc-wait"><i></i><i></i><i></i></div>';
   toWav(blob).catch(function(){return new Blob([blob],{type:'audio/webm'});}).then(function(body){window.__psSent=body.type+' '+body.size+' pk='+(body.pk!==undefined?body.pk.toFixed(3):'?');if(body.pk!==undefined&&body.pk<0.012)return {quiet:true};return fetch(api+'/api/assessPronunciation?referenceText='+encodeURIComponent(expected),{method:'POST',body:body}).then(function(r){return r.json();});}).then(function(d){
    if(dead)return;scoring=false;mic.disabled=false;
-   if(KID){kidsResult(d);return;}
+   if(KID){kidsResult(d);return;}if(PRORP){proResult(d);return;}
    var quiet=!!d.quiet,rawS=quiet?0:pickScore(d),dbg='';try{dbg=(window.__psSent||'')+' '+JSON.stringify(d).slice(0,130);}catch(e){}
    var noScore=(rawS===null&&!quiet),s=Math.round(rawS||0);
    var cv2=curve(s),hi=cv2.hi,mid=cv2.mid,heard=cv2.heard&&!noScore&&!quiet;s=cv2.v;
@@ -556,7 +571,7 @@ window.__psUI=function(partNum,blocks,ctx){
    if(s>=70&&sc())sc().cheer();
   }).catch(function(){
    if(dead)return;scoring=false;mic.disabled=false;st.textContent='';
-   if(KID){kidsResult({});return;}
+   if(KID){kidsResult({});return;}if(PRORP){proResult({noScore:1});return;}
    res.innerHTML='<div class="pc-msg">Could not score. Try again.</div><div class="pc-acts"><button type="button" class="pc-go pc-sub">Submit '+I.ok+'</button></div>';
    res.querySelector('.pc-sub').onclick=submit;
   });
