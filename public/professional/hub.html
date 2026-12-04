@@ -15,8 +15,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="/css/global.css" />
 <style>
-body{opacity:0;animation:pageEnter .8s cubic-bezier(.22,1,.36,1) forwards}
-@keyframes pageEnter{from{opacity:0}to{opacity:1}}
+body{opacity:0;transition:opacity .35s ease}
+body.rdy{opacity:1}
 html,body{min-height:100%}
 body{min-height:100vh;min-height:100dvh}
 .hb-chips{display:flex;gap:8px;justify-content:center;margin:-18px 0 22px;flex-wrap:wrap}
@@ -106,12 +106,17 @@ function url(l,e,displayN){
  }
  return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+group()+"&lv="+l.k.toLowerCase()+"&display="+displayN+"&ret="+RET();
 }
-function themeFor(l){var id="th",href=l.theme+"theme.css?v=1",old=$(id);if(old&&old.getAttribute("href")===href)return;var k=document.createElement("link");k.id=id;k.rel="stylesheet";k.href=href;document.head.appendChild(k);if(old)k.onload=function(){old.remove()}}
+function reveal(){document.body.classList.add("rdy")}
+setTimeout(reveal,2500);
+function themeFor(l,cb){var id="th",href=l.theme+"theme.css?v=1",old=$(id);if(old&&old.getAttribute("href")===href){if(cb)cb();return}var k=document.createElement("link");k.id=id;k.rel="stylesheet";k.href=href;k.onload=k.onerror=function(){if(old)old.remove();if(cb)cb()};document.head.appendChild(k)}
 var RN={A0:{1:"Everyday greetings",2:"Formal greetings",3:"Everyday introductions",4:"Formal introductions",5:"Getting to know you · Everyday French",6:"Getting to know you · Formal French"}};
 var PNM={1:"Welcome",2:"Interview",3:"Taking details",4:"Explaining a process",5:"Handling a problem"};
 function nm(l,e){if(e.pro)return (RN[l.k]||{})[e.pro]||('Professional lesson '+e.pro);if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[l.k]||{}),x=e.r.map(function(n){return a[n]}).filter(Boolean);return "Core "+(e.r.length>1?"lessons "+e.r.join(" + "):"lesson "+e.r[0])+(x.length?" - "+x.join(" / "):"")}
+var lastSig="";
+function sig(){return JSON.stringify([cur,user&&user.uid,user&&user.email,prog,proSeqDone])}
+function redraw(){if(sig()!==lastSig)draw()}
 function draw(){
- var l=ps[cur],m=unlocked(cur);themeFor(l);
+ var l=ps[cur],m=unlocked(cur);themeFor(l,reveal);lastSig=sig();
  $("h1").textContent=l.name;
  $("chips").innerHTML=ps.length>1?ps.map(function(x,i){var lk=unlocked(i)===0;return'<button data-i="'+i+'" class="'+(i===cur?"on ":"")+(lk?"lk":"")+'">'+(lk?LOCK:"")+x.k+'</button>'}).join(""):"";
  $("chips").querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(unlocked(i)===0)return;cur=i;draw()}});
@@ -124,17 +129,21 @@ var qs="f="+encodeURIComponent(S.f)+"&o="+encodeURIComponent(S.f==="__other"?S.o
 $("bk").onclick=function(){location.href="/dashboard/"};
 $("ds").onclick=function(){location.href="/dashboard/"};
 $("rs").onclick=function(){try{sessionStorage.removeItem("sbpro_bounce")}catch(e){}location.href="/professional/?change=1"};
-themeFor(ps[cur]);
+var hu=null;try{hu=JSON.parse(localStorage.getItem("sbpro_hub_user")||"null")}catch(e){}
+var cuid=(hu&&hu.uid)||(saved&&saved.uid)||"";
+if(cuid){user={uid:cuid,email:(hu&&hu.email)||""};loadProSeq(cuid);try{var c0=JSON.parse(localStorage.getItem("sbpro_prog_"+cuid)||"null");if(c0)prog=c0}catch(e){}}
+draw();
 onAuthStateChanged(auth,async function(u){
  user=u;if(u&&saved&&saved.uid&&saved.uid!==u.uid){try{localStorage.removeItem("sbpro_sel")}catch(e){}location.replace("/professional/");return}
+ if(u){try{localStorage.setItem("sbpro_hub_user",JSON.stringify({uid:u.uid,email:u.email||""}))}catch(e){}}
  loadProSeq(u?u.uid:"anon");
- if(!u){draw();return}
+ if(!u){redraw();return}
  var CK="sbpro_prog_"+u.uid;try{var c=JSON.parse(localStorage.getItem(CK)||"null");if(c)prog=c}catch(e){}
- draw();
+ redraw();
  var before=JSON.stringify(prog);
  await Promise.all(ps.filter(function(l){return l.k!=="A0"}).map(async function(l){try{var ac=new AbortController(),t=setTimeout(function(){ac.abort()},12000);var r=await fetch(API+"/api/levelProgress?uid="+u.uid+"&level="+l.key,{signal:ac.signal});clearTimeout(t);var d=await r.json();prog[l.key]=(d.completedLessons||[]).map(Number)}catch(e){if(!prog[l.key])prog[l.key]=[]}}));
  try{localStorage.setItem(CK,JSON.stringify(prog))}catch(e){}
- if(JSON.stringify(prog)!==before)draw();
+ if(JSON.stringify(prog)!==before)redraw();
 });
 </script>
 </body>
