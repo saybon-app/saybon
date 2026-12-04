@@ -95,7 +95,7 @@ function proStart(ctx){
    PRO.steps=Array.isArray(j.steps)?j.steps:[];PRO.rev=j.rev||0;
    if(!PRO.steps.length)throw new Error('Professional lesson has no steps');
    /* Lessons 5 and 6 always start at the beginning; no resume/where-you-left-off prompt. */
-   var noResume=/^a0-l[56]$/.test(window.__PRO_ID||'');
+   var noResume=false;
    var rn=noResume?0:l1Read(),rok=!noResume&&rn>0&&rn<PRO.steps.length;RS.welcome=false;proShow(rok?rn:0,ctx);
   }).catch(function(err){
    console.error('Professional lesson assets could not load:',err);
@@ -159,9 +159,9 @@ function DW(){if(window.__PRO_L1&&PRO.cur)return PRO.cur.w||[];if(U())return U()
 function DD(){if(window.__PRO_L1&&PRO.cur)return PRO.cur.d||[];if(U())return U().dd;return lessonNo()===3?L3D:lessonNo()===2?L2D:L1D;}
 function dlgUrl(){if(window.__PRO_L1&&PRO.cur)return proUrl(PRO.cur.a);if(U())return '/assets/audio/lessons/'+U().dlg+'.mp3?v=3';return lessonNo()===3?'/assets/audio/A0_TP_L3_dialogue.mp3?v=1':lessonNo()===2?'/assets/audio/A0_TP_L2_dialogue.mp3?v=':'/assets/audio/A0_TP_L1_dialogue.mp3?v=n1';}
 function dlgIdx(){if(window.__PRO_L1)return PRO.i;if(U())return U().steps.length;return lessonNo()===3?3:lessonNo()===2?L2P.length:5;}
-function l1Key(){if(window.__PRO_L1)return 'psL1:pro:'+(window.lsCurrentUid||'anon')+':'+String(window.__PRO_ID||'a0-l1').replace('-l','-');return 'psL1:'+(window.lsCurrentUid||'anon')+':'+(U()?((window.__psMeta||{}).level||'')+'-':'')+((window.__psMeta||{}).lesson||'');}
-/*SBPRO3*/function l1Read(){try{var v=localStorage.getItem(l1Key())||'';if(window.__PRO_L1){var m=v.split('@');return (+m[0]>0&&m[1]===String(PRO.rev))?+m[0]:0;}return +v||0;}catch(e){return 0;}}
-function l1Write(n){try{if(n>0)localStorage.setItem(l1Key(),window.__PRO_L1?(n+'@'+PRO.rev):String(n));else localStorage.removeItem(l1Key());}catch(e){}}
+function l1ProKey(u){return 'psL1:pro:'+(u||'anon')+':'+String(window.__PRO_ID||'a0-l1').replace('-l','-');}function l1Key(){if(window.__PRO_L1)return l1ProKey(window.lsCurrentUid);return 'psL1:'+(window.lsCurrentUid||'anon')+':'+(U()?((window.__psMeta||{}).level||'')+'-':'')+((window.__psMeta||{}).lesson||'');}
+/*SBPRO3*/function l1Read(){try{if(window.__PRO_L1){var ks=[l1ProKey(window.lsCurrentUid),l1ProKey(null)];for(var q=0;q<ks.length;q++){var m=(localStorage.getItem(ks[q])||'').split('@');if(+m[0]>0&&m[1]===String(PRO.rev))return +m[0];}return 0;}var v=localStorage.getItem(l1Key())||'';return +v||0;}catch(e){return 0;}}
+function l1Write(n){try{if(window.__PRO_L1){var ks=[l1ProKey(window.lsCurrentUid),l1ProKey(null)];for(var q=0;q<ks.length;q++){if(n>0)localStorage.setItem(ks[q],n+'@'+PRO.rev);else localStorage.removeItem(ks[q]);}return;}if(n>0)localStorage.setItem(l1Key(),String(n));else localStorage.removeItem(l1Key());}catch(e){}}
 function lessonNo(){return (window.__psMeta||{}).lesson;}
 function isL1(){if(U())return true;var m=window.__psMeta||{};return m.level==='A0'&&(m.lesson===1||m.lesson===2||m.lesson===3);}
 /* lesson 2: Je m'appelle (intro + four phrases; the dialogue step is added when its audio exists) */

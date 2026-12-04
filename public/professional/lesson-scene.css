@@ -44,3 +44,73 @@ button.pro-orb.pc-teach.on{animation:none}
 .pc-dyn-search{width:100%;box-sizing:border-box;border:1px solid rgba(255,226,170,.36);border-radius:12px;padding:10px 13px;background:rgba(31,19,13,.58);color:#fff;font:500 .82rem Manrope,system-ui,sans-serif;outline:none}
 .pc-dyn-search::placeholder{color:rgba(255,255,255,.54)}
 .pc-dyn-search:focus{border-color:#f7c66c;box-shadow:0 0 0 3px rgba(247,198,108,.15)}
+
+
+/* ===== Professional lessons: button polish (pro-ui-r5) =====
+   Scoped to body.pro-lesson so no other track is touched. */
+body.pro-lesson{
+  --pb-h:44px;--pb-r:999px;--pb-gold:#f6c85f;--pb-ink:#3a1600;
+}
+
+/* Results row: verdict on top, the two buttons centred underneath, never overflowing */
+body.pro-lesson .pc-res.sbr{
+  flex-direction:row!important;flex-wrap:wrap!important;
+  align-items:center!important;justify-content:center!important;
+  gap:14px 10px!important;
+}
+body.pro-lesson .pc-res.sbr .pc-fb{order:0!important;flex:0 0 100%!important;align-items:center}
+body.pro-lesson .pc-res.sbr .pc-redo{order:1!important}
+body.pro-lesson .pc-res.sbr .pc-next,
+body.pro-lesson .pc-res.sbr .pc-session-skip{order:2!important}
+
+/* Verdict word (Très bien / Pas mal / Encore une fois) as a tidy badge */
+body.pro-lesson .pc-fb.sb3 .pc-msg{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:8px 18px;border-radius:var(--pb-r);
+  border:1px solid rgba(246,200,95,.55);background:rgba(40,16,0,.45);
+  font:700 .74rem/1 Manrope,system-ui,sans-serif;letter-spacing:.16em;
+  text-transform:uppercase;color:#ffe2a0;text-shadow:none;
+}
+
+/* Secondary pill: Retake (was a 46px circle with text squeezed inside) */
+body.pro-lesson .pc-acts .pc-redo,
+body.pro-lesson .pc-res .pc-redo{
+  width:auto!important;height:var(--pb-h)!important;min-width:128px;
+  margin:0!important;padding:0 22px!important;border-radius:var(--pb-r)!important;
+  display:inline-flex!important;align-items:center;justify-content:center;gap:9px;
+  font:700 .8rem/1 Manrope,system-ui,sans-serif;letter-spacing:.06em;
+  color:var(--pb-gold);background:rgba(40,16,0,.38);
+  border:1.5px solid rgba(246,200,95,.7);box-shadow:none;
+  transition:transform .15s,background .15s;
+}
+body.pro-lesson .pc-acts .pc-redo svg,
+body.pro-lesson .pc-res .pc-redo svg{width:18px!important;height:18px!important;flex:none}
+body.pro-lesson .pc-acts .pc-redo span,
+body.pro-lesson .pc-res .pc-redo span{display:inline-block;line-height:1}
+body.pro-lesson .pc-acts .pc-redo:hover{background:rgba(246,200,95,.16)}
+
+/* Primary pill: Skip / Next / Continue / Reload — same height and rhythm */
+body.pro-lesson .pc-go,
+body.pro-lesson .pc-next,
+body.pro-lesson .pc-session-skip{
+  height:var(--pb-h);min-width:128px;padding:0 24px!important;
+  display:inline-flex!important;align-items:center;justify-content:center;gap:9px;
+  border:0;border-radius:var(--pb-r);cursor:pointer;
+  font:700 .8rem/1 Manrope,system-ui,sans-serif!important;letter-spacing:.06em;
+  color:var(--pb-ink);background:linear-gradient(160deg,#ffe29a,#e0a43a);
+  box-shadow:0 6px 16px rgba(0,0,0,.28);transition:transform .15s,filter .15s;
+}
+body.pro-lesson .pc-go svg,
+body.pro-lesson .pc-next svg,
+body.pro-lesson .pc-session-skip svg{width:18px!important;height:18px!important;flex:none}
+body.pro-lesson .pc-go:active,
+body.pro-lesson .pc-acts .pc-redo:active{transform:scale(.97)}
+body.pro-lesson .pc-go:disabled,body.pro-lesson .pc-next:disabled{opacity:.4;cursor:default;box-shadow:none}
+
+/* Restart / small corner links keep a comfortable tap size */
+body.pro-lesson .pc-restart{min-height:32px;padding:0 12px;border-radius:var(--pb-r)}
+
+@media(max-width:380px){
+  body.pro-lesson .pc-acts .pc-redo,body.pro-lesson .pc-go,
+  body.pro-lesson .pc-next,body.pro-lesson .pc-session-skip{min-width:112px;padding:0 16px!important}
+}
