@@ -32,6 +32,10 @@ function parse(txt) {
     const line = raw.trim();
     if (!line || line.startsWith("//")) return;
     if (line.startsWith("#")) { section = line.replace(/^#+\s*/, ""); items.push({ kind: "section", title: section }); return; }
+    /*SBL56*/let pk = line.match(/^PICK:\s*([a-z]+)\s*\|\s*(.+?)\s*\|\s*(.+)$/);
+    if (pk) { items.push({ kind: "marker", section, step: { k: "select", kind: pk[1], instruction: pk[2], cardTitle: pk[3] } }); return; }
+    pk = line.match(/^SAYQ:\s*(.+)$/);
+    if (pk) { items.push({ kind: "marker", section, step: { k: "say", t: pk[1] } }); return; }
     let m = line.match(/^(G|PL):\s*(\d+)$/);
     if (m) { items.push({ kind: m[1] === "G" ? "gap" : "learner", ms: +m[2] }); return; }
     m = line.match(/^(T|F|S|A|B)(?:\*(\d+))?(\+{0,3}):\s*(.+)$/);
@@ -184,6 +188,7 @@ const parts = [], lines = [], sections = [];
 const add = (b) => { parts.push(b); t += msOf(b); };
 for (const it of work) {
   if (it.kind === "section") { if (silence) add(silence(800)); sections.push({ title: it.title, startMs: Math.round(t) }); continue; }
+  if (it.kind === "marker") { lines.push({ section: it.section, speaker: "marker", marker: it.step, lang: "", text: "", startMs: Math.round(t), endMs: Math.round(t), learnerPause: false, pauseAfterMs: 0 }); continue; }
   if (it.kind === "gap" || it.kind === "learner") {
     if (silence) add(silence(it.ms));
     if (it.kind === "learner" && lines.length) lines[lines.length - 1].freePauseMs = (lines[lines.length - 1].freePauseMs || 0) + it.ms;   // long "speak freely" window after the previous line
@@ -203,7 +208,7 @@ const outDir = PREVIEW ? OUT_PREVIEW : OUT_PUBLIC;
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, PREVIEW ? "preview.mp3" : "lesson.mp3"), mp3);
 if (!PREVIEW) fs.writeFileSync(path.join(outDir, "manifest.json"), JSON.stringify({
-  lesson: "pro-" + LESSON_ID, title: ({ "a0-l1": "Greetings & Everyday Conversation", "a0-l2": "Formal Greetings & Professional Conversation" })[LESSON_ID] || LESSON_ID, course: "French for Professionals · A0",
+  lesson: "pro-" + LESSON_ID, title: ({ "a0-l1": "Greetings & Everyday Conversation", "a0-l2": "Formal Greetings & Professional Conversation", "a0-l5": "Getting to Know You · Everyday French", "a0-l6": "Getting to Know You · Formal French" })[LESSON_ID] || LESSON_ID, course: "French for Professionals · A0",
   audio: "lesson.mp3", durationMs: Math.round(t), voice: voiceA.name, voiceB: voiceB.name, model: model.id, tags: tagsOK,
   generated: new Date().toISOString(), sections, lines }, null, 1));
 const mins = (t / 60000).toFixed(1);

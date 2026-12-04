@@ -68,10 +68,19 @@ for (let gi = 0; gi < groups.length; gi++) {
   if (run.length) out.push({ title: g.title, Ls: run });
   if (out.length > 1 || (out[0] && out[0].Ls[0].slow)) { groups.splice(gi, 1, ...out); gi += out.length - 1; }
 }
+/*SBL56*/ /* PICK / SAYQ lines have no audio: each becomes its own card, in script order */
+for (let gi = 0; gi < groups.length; gi++) {
+  const g = groups[gi]; if (!g.Ls.some((l) => l.marker)) continue;
+  const out = []; let run = [];
+  g.Ls.forEach((l) => { if (l.marker) { if (run.length) out.push({ title: g.title, Ls: run }); out.push({ title: g.title, Ls: [l] }); run = []; } else run.push(l); });
+  if (run.length) out.push({ title: g.title, Ls: run });
+  groups.splice(gi, 1, ...out); gi += out.length - 1;
+}
 const steps = []; const jobs = [];
 const LEAD = 120, TAIL = 250, LONG_TALK = 14000, KEEP_TALK = 9000;
 for (const { title, Ls } of groups) {
   const h = headingFor(title);
+  if (Ls.length === 1 && Ls[0].marker) { jobs.push({ k: "nofile", h, step: Ls[0].marker }); continue; }
   if (Ls.length === 1 && Ls[0].slow) { jobs.push({ k: "rec", h, s: Ls[0].startMs - LEAD, e: Ls[0].endMs + TAIL, t: Ls[0].text, r: SLOW_RATE }); continue; }
   let cursor = 0;
   while (cursor < Ls.length) {
@@ -95,9 +104,11 @@ for (const { title, Ls } of groups) {
 }
 
 /* ---- write the files ---- */
-fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
+fs.mkdirSync(OUT, { recursive: true });
+for (const f of fs.readdirSync(OUT)) if (/^s\d{3}\.mp3$/.test(f)) fs.rmSync(path.join(OUT, f));   // only the old step clips; personalised phrase clips (pNNN.mp3) stay
 const rev = Date.parse(M.generated) || Date.now();
 jobs.forEach((j, n) => {
+  if (j.k === "nofile") { const ns = { k: j.step.k, ...j.step, h: j.h }; if (ns.k === "say") ns.r = 0.78; steps.push(ns); console.log("  ----  " + ns.k.padEnd(6) + "          " + j.h + (ns.t ? "  -> " + ns.t : "")); return; }
   const name = "s" + String(n + 1).padStart(3, "0"), c = cut(Math.max(0, j.s), j.e);
   fs.writeFileSync(path.join(OUT, name + ".mp3"), c.buf);
   const st = { k: j.k, a: name, h: j.h };
@@ -110,7 +121,7 @@ jobs.forEach((j, n) => {
   steps.push(st);
   console.log(`  ${name}  ${j.k.padEnd(6)} ${((c.t1 - c.t0)).toFixed(1).padStart(6)} s  ${j.h}${st.t ? "  -> " + st.t : ""}${st.w ? "  (" + st.w.length + " turns)" : ""}`);
 });
-fs.writeFileSync(path.join(SRC, "steps.json"), JSON.stringify({ lesson: "pro-" + LESSON_ID, rev, steps }));
+fs.writeFileSync(path.join(SRC, "steps.json"), JSON.stringify({ lesson: "pro-" + LESSON_ID, rev, ...(/^a0-l[56]$/.test(LESSON_ID) ? { title: M.title } : {}), steps }));
 const n = (k) => steps.filter((x) => x.k === k).length;
 console.log(`\nDone. ${steps.length} steps: ${n("listen")} listen, ${n("rec")} repeat, ${n("dlg")} speaking runs -> ${path.relative(ROOT, SRC)}${path.sep}steps.json`);
 
