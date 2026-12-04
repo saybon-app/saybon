@@ -590,6 +590,22 @@ function sbActive(){
   var ov = document.getElementById("sbmOverlay"), fr = document.getElementById("sbmFrame");
   if(!slot || !wrap || !ov || !fr) return;
   var visible = true;
+  var syncing = false;   // true while WE change the address bar, so the navigate listener ignores it
+  /* The address bar must always show the page the learner is really on (otherwise F5 reloads the music page). */
+  function watchHref(){ return "/music/watch.html?v=" + encodeURIComponent(videoId || "") + (queueMode ? "&q=1" : ""); }
+  function setBar(href){
+    if(!href || href === location.href) return;
+    syncing = true; try{ history.replaceState(history.state, "", href); }catch(err){} syncing = false;
+  }
+  function syncBar(){
+    if(!overlayOpen) return;
+    try{
+      var w = fr.contentWindow; if(!w) return;
+      var h = w.location.href;
+      if(!h || h === "about:blank" || w.location.pathname === "/music/watch.html") return;
+      setBar(h);
+    }catch(err){}
+  }
   function setMini(on){ wrap.classList.toggle("mini", on); slot.classList.toggle("is-mini", on); }
   function updateMini(){
     var want = overlayOpen ? (sbActive() && !miniDismissed) : (!visible && !miniDismissed && sbPlaying());
@@ -598,12 +614,13 @@ function sbActive(){
   if("IntersectionObserver" in window){
     new IntersectionObserver(function(es){ visible = es[0].intersectionRatio > 0.3; updateMini(); }, { threshold: [0, 0.3, 0.6] }).observe(slot);
   }
-  setInterval(updateMini, 700);
+  setInterval(function(){ updateMini(); syncBar(); }, 700);
   function stopPlayback(){ try{ if(htmlVideoEl) htmlVideoEl.pause(); else if(ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); }catch(e){} }
   function closeOverlay(){
     if(!overlayOpen) return;
     overlayOpen = false; ov.hidden = true; document.body.classList.remove("sbm-ov");
     try{ fr.src = "about:blank"; }catch(e){}
+    if(videoId) setBar(watchHref());
     updateMini();
   }
   function openOverlay(url){
@@ -625,6 +642,7 @@ function sbActive(){
       var w = fr.contentWindow;
       if(!w || w.location.href === "about:blank") return;
       if(w.location.pathname === "/music/watch.html"){ toWatch(new URL(w.location.href)); return; }
+      setBar(w.location.href);
       if(w.navigation && w.navigation.addEventListener){
         w.navigation.addEventListener("navigate", function(e){
           try{
@@ -637,7 +655,6 @@ function sbActive(){
   });
   /* Chrome / Edge: going to another page keeps this page (and the video) alive and shows the new page on top */
   if(window.navigation && window.navigation.addEventListener){
-    var syncing = false;
     window.navigation.addEventListener("navigate", function(e){
       try{
         if(syncing || !e.canIntercept || e.hashChange || e.downloadRequest !== null || e.formData || e.navigationType === "reload") return;
@@ -645,13 +662,13 @@ function sbActive(){
         if(u.origin !== location.origin) return;
         if(e.navigationType === "traverse"){
           if(overlayOpen && u.pathname === "/music/watch.html"){ e.intercept({ handler: function(){ closeOverlay(); return Promise.resolve(); } }); }
+          else if(!overlayOpen && u.pathname !== "/music/watch.html" && sbActive()){ e.intercept({ handler: function(){ openOverlay(u.href); return Promise.resolve(); } }); }
           return;
         }
         if(u.pathname === location.pathname) return;
         if(!sbActive()) return;
-        var host = location.href;
         e.intercept({ handler: function(){
-          syncing = true; try{ history.replaceState(history.state, "", host); }catch(err){} syncing = false;
+          /* the address bar now shows the page being opened, so a refresh stays on that page */
           if(u.pathname === "/music/watch.html"){ toWatch(u); } else { openOverlay(u.href); }
           return Promise.resolve();
         } });
@@ -995,7 +1012,3 @@ wSidebarOverlay.addEventListener("click", wCloseSidebar);
 
 </body>
 </html>
-
-
-
-
