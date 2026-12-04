@@ -29,6 +29,25 @@ body{min-height:100vh;min-height:100dvh}
 .hb-links a{color:rgba(255,255,255,.78);font:700 .74rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px}
 .hb-reset{position:fixed;top:16px;right:64px;height:40px;padding:0 16px 0 12px;display:flex;align-items:center;gap:7px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);color:#fff;font:700 .78rem Manrope,sans-serif;cursor:pointer;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .hb-reset svg{width:16px;height:16px}
+.lesson-grid{max-width:640px;margin:0 auto}
+.hb-gh{grid-column:1/-1;margin:18px 0 2px;font:700 .72rem Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:12px}
+.hb-gh:first-child{margin-top:0}
+.hb-gh:after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
+.hb-gh.g1{color:#e6c887}.hb-gh.g2{color:#7fd6c8}.hb-gh.g3{color:#b9a3f0}.hb-gh.g4{color:#f0a3b8}
+.lesson.g1{border-radius:18px}
+.lesson.g2{border-radius:30px}
+.lesson.g3{border-radius:8px}
+.lesson.g4{border-radius:26px 8px 26px 8px}
+.lesson.g1.locked{border-color:rgba(230,200,135,.28)}
+.lesson.g2.locked{border-color:rgba(127,214,200,.30);background:rgba(127,214,200,.06)}
+.lesson.g3.locked{border-color:rgba(185,163,240,.32);background:rgba(185,163,240,.07)}
+.lesson.g4.locked{border-color:rgba(240,163,184,.32);background:rgba(240,163,184,.07)}
+.lesson.g2.unlocked{background:linear-gradient(150deg,rgba(127,214,200,.30),rgba(127,214,200,.10));border-color:rgba(127,214,200,.6)}
+.lesson.g3.unlocked{background:linear-gradient(150deg,rgba(185,163,240,.30),rgba(185,163,240,.10));border-color:rgba(185,163,240,.6)}
+.lesson.g4.unlocked{background:linear-gradient(150deg,rgba(240,163,184,.30),rgba(240,163,184,.10));border-color:rgba(240,163,184,.6)}
+.lesson.g2 .tp-num{color:#dff7f2}.lesson.g3 .tp-num{color:#ece5ff}.lesson.g4 .tp-num{color:#ffe3ea}
+.lesson.locked .tp-num{color:rgba(255,255,255,.45)!important}
+.lesson{cursor:pointer}.lesson.locked{cursor:default}
 </style>
 <script src="/levels/bg-slideshow.js?v=1"></script>
 </head>
@@ -78,15 +97,18 @@ function group(){return window.proScenarioGroup?window.proScenarioGroup(S.f):"bu
 var LOCK='<svg class="tp-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
 /* the lesson order for every level: r = regular lessons joined into one lesson, p = the field lesson */
 var SEQ=window.PRO_CURRICULUM||{};
-function seq(l){return SEQ[l.k]||[]}
+var TOTAL=100,GROUP=25;
+function realSeq(l){return SEQ[l.k]||[]}
+function seq(l){var a=realSeq(l).slice();while(a.length<TOTAL)a.push({ph:1});return a}
 function RET(){return encodeURIComponent("/professional/hub.html"+location.search)}
 function scenDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_done")||"{}");return !!d[group()+"-"+l.k.toLowerCase()+(n>1?"-"+n:"")+"-"+S.pc]}catch(e){return false}}
 function isDone(l,e){
+ if(e.ph)return false;
  if(l.k==='A0'&&e.pro)return proSeqDone.indexOf(Number(e.pro))>=0;
  if(e.p)return scenDone(l,e.p);
  var c=prog[l.key]||[];return e.r.every(function(n){return c.indexOf(n)>=0});
 }
-function levelDone(i){var l=ps[i];return seq(l).every(function(e){return isDone(l,e)})}
+function levelDone(i){var l=ps[i];return realSeq(l).every(function(e){return isDone(l,e)})}
 function unlocked(i){
  if(/[?&]preview=1/.test(location.search))return 99;
  if(sessionStorage.getItem("saybon_admin_unlocked")==="true")return 99;
@@ -95,6 +117,7 @@ function unlocked(i){
  var l=ps[i],s=seq(l),k=0;while(k<s.length&&isDone(l,s[k]))k++;return Math.min(s.length,k+1);
 }
 function url(l,e,displayN){
+ if(e.ph)return "/professional/coming-soon.html?lv="+l.k+"&n="+displayN+"&ret="+RET();
  if(l.k==='A0'&&e.pro){return '/professional/lesson'+e.pro+'.html?f='+encodeURIComponent(S.f)+'&o='+encodeURIComponent(S.f==='__other'?S.o:'')+'&lv=A0&pc='+encodeURIComponent(S.pc)+'&display='+displayN+'&ret='+RET();}
  if(e.p)return "scenario/lesson.html?g="+group()+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(S.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(PN())+"&lesson="+encodeURIComponent(nm(l,e)+" · Lesson "+displayN)+"&seq=1&hub=1&ret="+RET();
  /* A0 Lessons 1 + 2 are delivered as the dedicated Professional Lesson 1. */
@@ -112,7 +135,7 @@ setTimeout(reveal,2500);
 function themeFor(l,cb){var id="th",href=l.theme+"theme.css?v=1",old=$(id);if(old&&old.getAttribute("href")===href){if(cb)cb();return}var k=document.createElement("link");k.id=id;k.rel="stylesheet";k.href=href;k.onload=k.onerror=function(){if(old)old.remove();if(cb)cb()};document.head.appendChild(k)}
 var RN={A0:{1:"Everyday greetings",2:"Formal greetings",3:"Everyday introductions",4:"Formal introductions",5:"Getting to know you · Everyday French",6:"Getting to know you · Formal French"}};
 var PNM={1:"Welcome",2:"Interview",3:"Taking details",4:"Explaining a process",5:"Handling a problem"};
-function nm(l,e){if(e.pro)return (RN[l.k]||{})[e.pro]||('Professional lesson '+e.pro);if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[l.k]||{}),x=e.r.map(function(n){return a[n]}).filter(Boolean);return "Core "+(e.r.length>1?"lessons "+e.r.join(" + "):"lesson "+e.r[0])+(x.length?" - "+x.join(" / "):"")}
+function nm(l,e){if(e.ph)return "Coming soon";if(e.pro)return (RN[l.k]||{})[e.pro]||('Professional lesson '+e.pro);if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[l.k]||{}),x=e.r.map(function(n){return a[n]}).filter(Boolean);return "Core "+(e.r.length>1?"lessons "+e.r.join(" + "):"lesson "+e.r[0])+(x.length?" - "+x.join(" / "):"")}
 var lastSig="";
 function sig(){return JSON.stringify([cur,user&&user.uid,user&&user.email,prog,proSeqDone])}
 function redraw(){if(sig()!==lastSig)draw()}
@@ -122,7 +145,12 @@ function draw(){
  $("chips").innerHTML=ps.length>1?ps.map(function(x,i){var lk=unlocked(i)===0;return'<button data-i="'+i+'" class="'+(i===cur?"on ":"")+(lk?"lk":"")+'">'+(lk?LOCK:"")+x.k+'</button>'}).join(""):"";
  $("chips").querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(unlocked(i)===0)return;cur=i;draw()}});
  var h="",s=seq(l);
- for(var n=1;n<=s.length;n++){var title=esc(nm(l,s[n-1]));h+=n<=m?'<button class="lesson unlocked" data-n="'+n+'" aria-label="'+title+'" title="'+title+'"><span class="tp-num">'+n+'</span></button>':'<button class="lesson locked" aria-label="Locked: '+title+'" title="Locked: '+title+'">'+LOCK+'<span class="tp-num">'+n+'</span></button>'}
+ for(var n=1;n<=s.length;n++){
+  var g=Math.floor((n-1)/GROUP)+1;
+  if((n-1)%GROUP===0)h+='<div class="hb-gh g'+g+'">Part '+g+' &middot; Lessons '+n+'&ndash;'+Math.min(n+GROUP-1,s.length)+'</div>';
+  var title=esc(nm(l,s[n-1]));
+  h+=n<=m?'<button class="lesson unlocked g'+g+'" data-n="'+n+'" aria-label="'+title+'" title="'+title+'"><span class="tp-num">'+n+'</span></button>':'<button class="lesson locked g'+g+'" aria-label="Locked: '+title+'" title="Locked: '+title+'">'+LOCK+'<span class="tp-num">'+n+'</span></button>';
+ }
  $("grid").innerHTML=h;
  $("grid").querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){location.href=url(l,seq(l)[+b.dataset.n-1],+b.dataset.n)}});
 }

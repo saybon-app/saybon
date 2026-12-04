@@ -385,7 +385,7 @@ $("dash").onclick=function(){location.href="/dashboard/"};
 /* ---------- the plan ---------- */
 function renderPlan(){
  var c=$("plan");if(!ready()||sel.started){c.classList.add("hide");return}
- var p=pace(),ps=path(),total=ps.length*25,weeks=Math.ceil(total/p.per),months=Math.round(weeks/4.3*10)/10;
+ var p=pace(),ps=path(),total=ps.length*100,weeks=Math.ceil(total/p.per),months=Math.round(weeks/4.3*10)/10;
  c.classList.remove("hide");
  c.innerHTML=badges()+'<h2>Your recommended plan</h2><div class="path">'+esc(fieldName())+' &middot; '+ps.map(function(l){return l.k}).join(" &rarr; ")+'</div>'
   +'<div class="stats"><div class="st"><b>'+total+'</b><span>lessons</span></div><div class="st"><b>'+p.per+'</b><span>per week</span></div><div class="st"><b>~'+weeks+'</b><span>weeks</span></div></div>'

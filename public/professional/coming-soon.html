@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Lesson coming soon - SayBon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+html{background:#0a1216}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;background:transparent;color:#fff;font-family:Manrope,-apple-system,BlinkMacSystemFont,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{max-width:460px;width:100%;text-align:center;padding:38px 28px;border-radius:24px;border:1px solid rgba(212,175,106,.45);background:linear-gradient(150deg,rgba(212,175,106,.2),rgba(255,255,255,.06));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.eb{font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+h1{font:600 2rem Fraunces,serif;margin:12px 0 10px;color:#f6ecd8}
+p{color:rgba(255,255,255,.82);line-height:1.55;margin-bottom:24px}
+a{display:inline-block;padding:12px 26px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:700;font-size:.85rem;text-decoration:none}
+</style>
+<script src="/levels/bg-slideshow.js?v=1"></script>
+</head>
+<body>
+<div class="card">
+ <div class="eb" id="eb">French for Professionals</div>
+ <h1>Coming soon</h1>
+ <p id="msg">This lesson is being prepared. It will open here as soon as it is ready.</p>
+ <a id="bk" href="/professional/hub.html">Back to my lessons</a>
+</div>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),lv=(q.get("lv")||"").replace(/[^A-Za-z0-9]/g,"").slice(0,3),n=parseInt(q.get("n"),10),r=q.get("ret")||"";
+ if(lv&&n>0)document.getElementById("eb").textContent="French for Professionals \u00b7 "+lv+" \u00b7 Lesson "+n;
+ if(r&&r.charAt(0)==="/"&&r.charAt(1)!=="/"&&r.indexOf("/professional/")===0)document.getElementById("bk").href=r;
+}catch(e){}})();
+</script>
+</body>
+</html>
