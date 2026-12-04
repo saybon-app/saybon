@@ -25,6 +25,8 @@ html,body{min-height:100%}
 .hb-chips svg{width:12px;height:12px}
 .hb-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 .hb-links a{color:rgba(255,255,255,.78);font:700 .74rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px}
+.hb-reset{position:fixed;top:16px;right:64px;height:40px;padding:0 16px 0 12px;display:flex;align-items:center;gap:7px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);color:#fff;font:700 .78rem Manrope,sans-serif;cursor:pointer;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hb-reset svg{width:16px;height:16px}
 </style>
 <script src="/levels/bg-slideshow.js?v=1"></script>
 </head>
@@ -32,7 +34,7 @@ html,body{min-height:100%}
 <button class="tp-corner-icon tp-corner-back" id="bk" aria-label="Back">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
 </button>
-<button class="tp-corner-icon" id="rs" aria-label="Change field, level or pace" title="Change selection" style="right:64px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button>
+<button class="hb-reset" id="rs" aria-label="Reset: choose field, level and pace again" title="Reset your selection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Reset</span></button>
 <button class="tp-corner-icon tp-corner-dash" id="ds" aria-label="Dashboard">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
 </button>
@@ -120,7 +122,7 @@ function draw(){
 var qs="f="+encodeURIComponent(S.f)+"&o="+encodeURIComponent(S.f==="__other"?S.o:"")+"&lv="+S.lv+"&tg="+S.tg+"&pc="+encodeURIComponent(S.pc);
 $("bk").onclick=function(){location.href="/dashboard/"};
 $("ds").onclick=function(){location.href="/dashboard/"};
-$("rs").onclick=function(){location.href="/professional/?change=1"};
+$("rs").onclick=function(){try{sessionStorage.removeItem("sbpro_bounce")}catch(e){}location.href="/professional/?change=1"};
 themeFor(ps[cur]);
 onAuthStateChanged(auth,async function(u){
  user=u;if(u&&saved&&saved.uid&&saved.uid!==u.uid){try{localStorage.removeItem("sbpro_sel")}catch(e){}location.replace("/professional/");return}
@@ -136,5 +138,6 @@ onAuthStateChanged(auth,async function(u){
 </script>
 </body>
 </html>
+
 
 

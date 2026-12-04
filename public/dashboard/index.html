@@ -125,7 +125,8 @@
         <i class="card-go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i>
       </div>
 
-      <div class="dash-card card-pro" onclick="window.location.href='/professional/'">
+      <script>function goPro(){var u="/professional/";try{var LV=["A0","A1","A2","B1","B2","C1","C2"],s=JSON.parse(localStorage.getItem("sbpro_sel")||"null");if(s&&s.started&&s.f&&LV.indexOf(s.lv)>=0)u="/professional/hub.html?f="+encodeURIComponent(s.f)+"&o="+encodeURIComponent(s.f==="__other"?(s.other||""):"")+"&lv="+s.lv+"&tg="+(s.tg||s.lv)+"&pc="+encodeURIComponent(s.pc||"steady")}catch(e){}window.location.href=u}</script>
+      <div class="dash-card card-pro" onclick="goPro()">
         <img class="card-ico" src="/assets/dashboard/icons/pro-briefcase.png" alt="" />
         <div class="card-text"><h3>French for Professionals</h3><span>For work and career growth</span></div>
         <i class="card-go"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i>
@@ -256,6 +257,7 @@ if(c.cap&&c.cap.length===2)q(".js-goal-caption").forEach(function(cap){cap.class
 </style>
 </body>
 </html>
+
 
 
 

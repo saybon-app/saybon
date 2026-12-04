@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Automatic redirect removed: always show the original Professional landing page first. -->
+<!-- First visit: show this selection page. After Start, always go straight to the saved hub. Reset (?change=1) comes back here. -->
+<script>(function(){try{var q=new URLSearchParams(location.search);if(q.get("change")==="1"||q.get("tab"))return;var t=+sessionStorage.getItem("sbpro_bounce")||0;if(Date.now()-t<4000)return;var u=(function(s){var LV=["A0","A1","A2","B1","B2","C1","C2"];if(!(s&&s.started&&s.f&&LV.indexOf(s.lv)>=0))return"";return "/professional/hub.html?f="+encodeURIComponent(s.f)+"&o="+encodeURIComponent(s.f==="__other"?(s.other||""):"")+"&lv="+s.lv+"&tg="+(s.tg||s.lv)+"&pc="+encodeURIComponent(s.pc||"steady")})(JSON.parse(localStorage.getItem("sbpro_sel")||"null"));if(u){sessionStorage.setItem("sbpro_bounce",String(Date.now()));document.documentElement.style.visibility="hidden";location.replace(u)}}catch(e){}})()</script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -515,8 +516,9 @@ function plays(f,el){
  step();
 }
 
-onAuthStateChanged(auth,function(u){user=u;loadProSeq(u?u.uid:"anon");var sv0=u?ls("sbpro_sel_"+u.uid):null;sel=sel0();if(sv0)for(var x in sv0)sel[x]=sv0[x];sel.started=!!sel.started;if(TABV){var uq=new URLSearchParams(location.search);if(uq.get("f")&&uq.get("lv")){sel.f=uq.get("f");sel.other=uq.get("o")||"";sel.lv=uq.get("lv");sel.tg=uq.get("tg")||sel.lv;sel.pc=uq.get("pc")||sel.pc||"steady";sel.started=true}}ls("sbpro_sel",Object.assign({uid:u?u.uid:""},sel));document.body.style.visibility="";closeDrops();updatePills();renderPlan();renderLearn();if(u&&ready()){save();if(sel.started)loadProgress()}else if(sel.started)drawLessons()});
+onAuthStateChanged(auth,function(u){user=u;loadProSeq(u?u.uid:"anon");var sv0=u?ls("sbpro_sel_"+u.uid):null;sel=sel0();if(sv0)for(var x in sv0)sel[x]=sv0[x];sel.started=!!sel.started;if(!CHANGE&&!TABV){var hu=(function(s){var LV=["A0","A1","A2","B1","B2","C1","C2"];if(!(s&&s.started&&s.f&&LV.indexOf(s.lv)>=0))return"";return "/professional/hub.html?f="+encodeURIComponent(s.f)+"&o="+encodeURIComponent(s.f==="__other"?(s.other||""):"")+"&lv="+s.lv+"&tg="+(s.tg||s.lv)+"&pc="+encodeURIComponent(s.pc||"steady")})(sel);if(hu){ls("sbpro_sel",Object.assign({uid:u?u.uid:""},sel));try{sessionStorage.setItem("sbpro_bounce",String(Date.now()))}catch(e){}location.replace(hu);return}}if(TABV){var uq=new URLSearchParams(location.search);if(uq.get("f")&&uq.get("lv")){sel.f=uq.get("f");sel.other=uq.get("o")||"";sel.lv=uq.get("lv");sel.tg=uq.get("tg")||sel.lv;sel.pc=uq.get("pc")||sel.pc||"steady";sel.started=true}}ls("sbpro_sel",Object.assign({uid:u?u.uid:""},sel));document.body.style.visibility="";closeDrops();updatePills();renderPlan();renderLearn();if(u&&ready()){save();if(sel.started)loadProgress()}else if(sel.started)drawLessons()});
 updatePills();renderPlan();renderLearn();
 </script>
 </body></html>
+
 
