@@ -272,6 +272,7 @@ require("./usage-routes")(app,{admin:admin,db:db,express:express});
 require("./live-routes")(app,{admin:admin,db:db,express:express});
 require("./delf-journey-routes")(app,{admin:admin,db:db,express:express});
 require("./school-routes")(app,{admin:admin,db:db,express:express});
+require("./pro-routes")(app,{admin:admin,db:db,express:express});
 app.listen(process.env.PORT || 3000,()=>{
 
 console.log("Translator API running")
