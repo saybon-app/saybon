@@ -334,7 +334,7 @@ h1 b{font-weight:700}
 <section id="learn" class="hide"></section>
 
 
-<script src="pro-data.js?v=4"></script>
+<script src="pro-data.js?v=8"></script>
 <script type="module">
 import { auth } from "/js/firebase-core.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -465,7 +465,7 @@ async function save(){try{if(!user||!ready())return;var t=await user.getIdToken(
 /* ---------- the lessons tab uses the same curated sequence as hub.html ---------- */
 function group(){return window.proScenarioGroup?window.proScenarioGroup(sel.f):"business"}
 var SEQ=window.PRO_CURRICULUM||{};
-function seq(l){return SEQ[l.k]||[]}
+function seq(l){return window.proReadyFilter?window.proReadyFilter(SEQ[l.k]||[]):(SEQ[l.k]||[])}
 function scenarioDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_done")||"{}");return !!d[group()+"-"+l.k.toLowerCase()+(n>1?"-"+n:"")+"-"+sel.pc]}catch(e){return false}}
 var proSeqDone=[];
 function loadProSeq(uid){
@@ -501,6 +501,7 @@ function lessonUrl(l,e,n){
  if(e.p)return "scenario/lesson.html?g="+group()+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(sel.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(fieldName())+"&lesson="+encodeURIComponent((PNM[e.p]||"Professional scenario")+" ("+fieldName()+") · Lesson "+n)+"&seq=1&hub=1&ret="+ret;
  return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+group()+"&lv="+l.k.toLowerCase()+"&display="+n+"&ret="+ret;
 }
+window.addEventListener('pro-ready',function(){try{drawLessons()}catch(e){}});
 function drawLessons(){
  var el=$("body");if(!el)return;var ps=path();if(!ps.length)return;
  if(state.hub==null||state.hub>=ps.length)state.hub=0;
@@ -586,5 +587,6 @@ onAuthStateChanged(auth,function(u){user=u;loadProSeq(u?u.uid:"anon");var sv0=u?
 updatePills();renderPlan();renderLearn();
 </script>
 </body></html>
+
 
 

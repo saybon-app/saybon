@@ -121,8 +121,9 @@ jobs.forEach((j, n) => {
   steps.push(st);
   console.log(`  ${name}  ${j.k.padEnd(6)} ${((c.t1 - c.t0)).toFixed(1).padStart(6)} s  ${j.h}${st.t ? "  -> " + st.t : ""}${st.w ? "  (" + st.w.length + " turns)" : ""}`);
 });
-fs.writeFileSync(path.join(SRC, "steps.json"), JSON.stringify({ lesson: "pro-" + LESSON_ID, rev, ...(/^a0-l[56]$/.test(LESSON_ID) ? { title: M.title } : {}), steps }));
+fs.writeFileSync(path.join(SRC, "steps.json"), JSON.stringify({ lesson: "pro-" + LESSON_ID, rev, ...(/^a0-l([5-9]|1[0-4])$/.test(LESSON_ID) ? { title: M.title } : {}), steps }));
 const n = (k) => steps.filter((x) => x.k === k).length;
 console.log(`\nDone. ${steps.length} steps: ${n("listen")} listen, ${n("rec")} repeat, ${n("dlg")} speaking runs -> ${path.relative(ROOT, SRC)}${path.sep}steps.json`);
+
 
 

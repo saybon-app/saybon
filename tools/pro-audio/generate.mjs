@@ -208,11 +208,12 @@ const outDir = PREVIEW ? OUT_PREVIEW : OUT_PUBLIC;
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, PREVIEW ? "preview.mp3" : "lesson.mp3"), mp3);
 if (!PREVIEW) fs.writeFileSync(path.join(outDir, "manifest.json"), JSON.stringify({
-  lesson: "pro-" + LESSON_ID, title: ({ "a0-l1": "Greetings & Everyday Conversation", "a0-l2": "Formal Greetings & Professional Conversation", "a0-l5": "Getting to Know You · Everyday French", "a0-l6": "Getting to Know You · Formal French" })[LESSON_ID] || LESSON_ID, course: "French for Professionals · A0",
+  lesson: "pro-" + LESSON_ID, title: ({ "a0-l1": "Greetings & Everyday Conversation", "a0-l2": "Formal Greetings & Professional Conversation", "a0-l5": "Getting to Know You · Everyday French", "a0-l6": "Getting to Know You · Formal French", "a0-l7": "The Interview · Introduce Yourself", "a0-l8": "Introduce Yourself · Everyday French", "a0-l9": "The Interview · Your Workplace", "a0-l10": "Your Workplace · Everyday French", "a0-l11": "The Interview · Languages and Goals", "a0-l12": "Languages and Goals · Everyday French", "a0-l13": "The Full Interview", "a0-l14": "The Full Conversation · Everyday French" })[LESSON_ID] || LESSON_ID, course: "French for Professionals · A0",
   audio: "lesson.mp3", durationMs: Math.round(t), voice: voiceA.name, voiceB: voiceB.name, model: model.id, tags: tagsOK,
   generated: new Date().toISOString(), sections, lines }, null, 1));
 const mins = (t / 60000).toFixed(1);
 console.log(`\n✔ Done. ${mins} minutes of audio -> ${path.relative(ROOT, outDir)}${path.sep}${PREVIEW ? "preview.mp3" : "lesson.mp3"}\n`);
+
 
 
 

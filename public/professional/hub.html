@@ -94,7 +94,7 @@ body{min-height:100vh;min-height:100dvh}
   <p class="ul-note" id="ulnote"></p>
  </div>
 </div>
-<script src="pro-data.js?v=7"></script>
+<script src="pro-data.js?v=8"></script>
 <script type="module">
 import { auth } from "/js/firebase-core.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -133,7 +133,7 @@ function paid(l,n){if(n<=FREE)return true;var a=acc[l.k]||{};if(a.full===true)re
 function isGate(n){return n===FREE+1||(n>GROUP&&(n-1)%GROUP===0)}
 function canSkip(){return !!(user&&String(user.email||"").toLowerCase()===SKIP_EMAIL)}
 function saveAcc(){try{localStorage.setItem("sbpro_acc_"+(user&&user.uid||""),JSON.stringify(acc))}catch(e){}}
-function realSeq(l){return SEQ[l.k]||[]}
+function realSeq(l){return window.proReadyFilter?window.proReadyFilter(SEQ[l.k]||[]):(SEQ[l.k]||[])}
 function seq(l){var a=realSeq(l).slice();while(a.length<TOTAL)a.push({ph:1});return a}
 function RET(){return encodeURIComponent("/professional/hub.html"+location.search)}
 function scenDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_done")||"{}");return !!d[group()+"-"+l.k.toLowerCase()+(n>1?"-"+n:"")+"-"+S.pc]}catch(e){return false}}
@@ -165,14 +165,15 @@ function url(l,e,displayN){
  }
  return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+group()+"&lv="+l.k.toLowerCase()+"&display="+displayN+"&ret="+RET();
 }
+window.addEventListener('pro-ready',function(){try{redraw()}catch(e){}});
 function reveal(){document.body.classList.add("rdy")}
 setTimeout(reveal,2500);
 function themeFor(l,cb){var id="th",href=l.theme+"theme.css?v=1",old=$(id);if(old&&old.getAttribute("href")===href){if(cb)cb();return}var k=document.createElement("link");k.id=id;k.rel="stylesheet";k.href=href;k.onload=k.onerror=function(){if(old)old.remove();if(cb)cb()};document.head.appendChild(k)}
-var RN={A0:{1:"Everyday greetings",2:"Formal greetings",3:"Everyday introductions",4:"Formal introductions",5:"Getting to know you · Everyday French",6:"Getting to know you · Formal French"}};
+var RN={A0:{1:"Everyday greetings",2:"Formal greetings",3:"Everyday introductions",4:"Formal introductions",5:"Getting to know you · Everyday French",6:"Getting to know you · Formal French",7:"The interview · Introduce yourself",8:"Introduce yourself · Everyday French",9:"The interview · Your workplace",10:"Your workplace · Everyday French",11:"The interview · Languages and goals",12:"Languages and goals · Everyday French",13:"The full interview",14:"The full conversation · Everyday French"}};
 var PNM={1:"Welcome",2:"Interview",3:"Taking details",4:"Explaining a process",5:"Handling a problem"};
 function nm(l,e){if(e.ph)return "Coming soon";if(e.pro)return (RN[l.k]||{})[e.pro]||('Professional lesson '+e.pro);if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[l.k]||{}),x=e.r.map(function(n){return a[n]}).filter(Boolean);return "Core "+(e.r.length>1?"lessons "+e.r.join(" + "):"lesson "+e.r[0])+(x.length?" - "+x.join(" / "):"")}
 var lastSig="";
-function sig(){return JSON.stringify([cur,user&&user.uid,user&&user.email,prog,proSeqDone,acc])}
+function sig(){return JSON.stringify([cur,user&&user.uid,user&&user.email,prog,proSeqDone,acc,window.PRO_READY])}
 function redraw(){if(sig()!==lastSig)draw()}
 function draw(){
  var l=ps[cur],m=unlocked(cur);themeFor(l,reveal);lastSig=sig();
@@ -252,6 +253,7 @@ onAuthStateChanged(auth,async function(u){
 </script>
 </body>
 </html>
+
 
 
 

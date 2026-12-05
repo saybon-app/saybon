@@ -134,7 +134,7 @@ function proShow(i,ctx){
   if(!PRO.session||PRO.session.start!==bounds.start||PRO.session.end!==bounds.end){PRO.session=bounds;PRO.sessionScores=[];}
  }else{PRO.session=null;PRO.sessionScores=[];}
  if(card){var globalSkip=card.querySelector('.pc-skip');if(globalSkip)globalSkip.style.display='';}
- if(s.k==='select'&&s.kind!=='country'&&s.kind!=='profession'){proShow(i+1,ctx);return;}
+ if(s.k==='select'&&s.kind!=='country'&&s.kind!=='profession'&&s.kind!=='workplace'){proShow(i+1,ctx);return;}
  if(s.k==='listen'){window.__psListen={url:proUrl(s.a),next:i+1};window.__psSkipIntro=0;window.__psUI(9000+i,[{type:'text',text:' '}],ctx);return;}
  if(s.k==='say'){var phrase=(window.SBPRO_PERSONAL&&window.SBPRO_PERSONAL.resolve)?window.SBPRO_PERSONAL.resolve(s.t||''):(s.t||'');window.__psUI(9000+i,[{type:'text',recordPrompt:true,expectedText:phrase,_l1:i,_proTts:{text:phrase,lang:'fr',template:s.t||'',lesson:window.__PRO_ID||''}}],ctx);return;}
  if(s.k==='select'){window.__psUI(9000+i,[{type:'text',recordPrompt:true,expectedText:'',_l1:i,_proSelect:s}],ctx);return;}
@@ -185,7 +185,7 @@ function l1Finish(ctx){
   else{var uid=window.lsCurrentUid,LV=window.__psLevel||'a0-tout-public';if(uid)((window.__PRO_DONE)||[lessonNo()||1]).forEach(function(ln){fetch(ctx.api+'/api/levelProgressComplete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid,level:LV,lesson:ln})}).catch(function(){});});}
  }catch(e){}
  var c=ensureCard(ctx.root);c.classList.add('fin');
- var isPro56=!!(window.__PRO_L1&&/^a0-l[56]$/.test(window.__PRO_ID||''));
+ var isPro56=false;
  var finishTitle=isPro56?'More French lessons coming soon':'Lesson complete';
  var finishCopy=isPro56?'You’ve reached the end of this lesson. More French adventures are coming soon!':(window.__PRO_L1?'You finished '+(window.__PRO_NAME||'Greetings & Everyday Conversation'):U()?'You finished '+U().fin:(lessonNo()===3?'You finished Comment \u00e7a va ?':lessonNo()===2?'You finished Je m\u2019appelle':'You finished Les salutations'))+' \u2014 well done';
  var p=swap(c,'<div class="pc-top"><div class="pc-hn">'+finishTitle+'</div></div><div class="pc-mid"><div class="pc-fin">'+(isPro56?'Bravo !':'Bravo !')+'<small>'+finishCopy+'</small></div></div><div class="pc-bot"><button type="button" class="pc-go pc-finish-skip">Skip</button><button type="button" class="pc-redo-l" style="display:block;width:100%;max-width:300px;margin:10px auto 0;padding:14px 20px;border-radius:999px;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;border:1.5px solid rgba(255,214,140,.7);background:transparent;color:#ffd68c;">Retake</button></div>');
@@ -242,40 +242,95 @@ function proSpeakLines(lines,done){
  }
  next();
 }
+function proFold(t){t=String(t||'').toLowerCase();try{t=t.normalize('NFD').replace(/[̀-ͯ]/g,'');}catch(e){}return t.replace(/[’']/g,"'");}
 function proRenderSelect(c,cfg,ctx){
- var kind=cfg.kind||'profession',profile=proPersonalRead(),P=window.SBPRO_PERSONAL||{countries:[],jobs:[],speak:function(){return Promise.resolve('err')},selSegs:function(){return []}};
+ var kind=cfg.kind||'profession',profile=proPersonalRead(),P=window.SBPRO_PERSONAL||{countries:[],jobs:[],places:[],play:function(){return Promise.resolve('err')},selSegs:function(){return []},stop:function(){}};
+ var L={country:{list:P.countries,prompt:'Select your country to hear how it is said in French',ph:'Search your country',key:'country'},
+        profession:{list:P.jobs,prompt:'Select your job to hear how it is said in French',ph:'Search your job',key:'job'},
+        workplace:{list:P.places,prompt:'Select where you work to hear how it is said in French',ph:'Search your workplace',key:'workplace'}}[kind]||{list:P.jobs,prompt:'Select to hear it in French',ph:'Search',key:'job'};
  var title=esc(cfg.cardTitle||cfg.h||'Personalise your answer'),intro=esc(cfg.instruction||'Choose an option to build your own French answer.'),uid='psel-'+PRO.i;
- var body='<div class="pc-top"><div class="pc-hn">'+title+'</div><div class="pc-hi">'+intro+'</div></div><div class="pc-mid"><div class="pc-dyn-wrap">';
- if(kind==='country'){
-  body+='<div class="pc-dyn-field"><label class="pc-dyn-label" for="'+uid+'-country-search">Find your country</label><input class="pc-dyn-search" id="'+uid+'-country-search" type="search" placeholder="Search countries..." autocomplete="off"><div class="pc-dyn-select-wrap"><select class="pc-dyn-select" id="'+uid+'-country"><option value="">Choose your country</option>'+P.countries.map(function(x){return '<option value="'+esc(x.name)+'"'+(profile.country===x.name?' selected':'')+'>'+esc(x.name)+'</option>';}).join('')+'</select></div></div>'+
-  '<div class="pc-dyn-field"><span class="pc-dyn-label">Choose the grammatical form you use</span><div class="pc-dyn-gender"><button type="button" data-gender="m" class="'+((profile.gender||'m')==='m'?'on':'')+'">Masculine</button><button type="button" data-gender="f" class="'+(profile.gender==='f'?'on':'')+'">Feminine</button></div></div>';
- }else{
-  body+='<div class="pc-dyn-field"><label class="pc-dyn-label" for="'+uid+'-job-search">Find your profession</label><input class="pc-dyn-search" id="'+uid+'-job-search" type="search" placeholder="Search occupations..." autocomplete="off"><div class="pc-dyn-select-wrap"><select class="pc-dyn-select" id="'+uid+'-job"><option value="">Choose your profession</option>'+P.jobs.map(function(x){return '<option value="'+esc(x.name)+'"'+(profile.job===x.name?' selected':'')+'>'+esc(x.name)+'</option>';}).join('')+'</select></div></div>';
-  body+='<div class="pc-dyn-foot">Your selection can be changed later. The French sentence will use the grammatical form you selected earlier.</div>';
- }
- body+='<div class="pc-dyn-answer" id="'+uid+'-answer"></div><div class="pc-dyn-actions"><button type="button" class="pc-dyn-listen" id="'+uid+'-listen" disabled> <span>🔊</span> Listen again</button><button type="button" class="pc-go pc-dyn-next" id="'+uid+'-next" disabled>Continue</button></div><div class="pc-dyn-foot">Your French sentence will be spoken automatically after you make your selection.</div></div></div><div class="pc-bot"><div class="pc-st" id="'+uid+'-status"></div><div class="pc-res"></div></div>';
+ var needGender=(kind!=='workplace'),canCustom=(kind==='profession'||kind==='workplace');
+ var body='<div class="pc-top"><div class="pc-hn pk-hn">'+esc(L.prompt)+'</div></div><div class="pc-mid"><div class="pk">'+
+  '<div class="pk-box"><input class="pk-in" id="'+uid+'-in" type="text" role="combobox" aria-expanded="false" aria-controls="'+uid+'-ls" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(L.ph)+'"><button type="button" class="pk-chev" id="'+uid+'-chev" aria-label="Show the list"><span>&#8964;</span></button><ul class="pk-ls" id="'+uid+'-ls" role="listbox" hidden></ul></div>'+
+  '<div class="pk-res" id="'+uid+'-res"></div>'+
+  
+  (canCustom?'<div class="pk-cu"><button type="button" class="pk-cub" id="'+uid+'-cub">Not in the list? Type it in French</button><div class="pk-cuf" id="'+uid+'-cuf" hidden><input class="pk-in" id="'+uid+'-cui" type="text" autocomplete="off" spellcheck="false" placeholder="'+(kind==='workplace'?'e.g. à la banque':'e.g. infirmier')+'"><button type="button" class="pk-cuo" id="'+uid+'-cuo">Hear it</button></div></div>':'')+
+  '</div></div><div class="pc-bot"><div class="pk-act"><button type="button" class="pc-dyn-listen" id="'+uid+'-listen" disabled>Listen again</button><button type="button" class="pc-go pc-dyn-next" id="'+uid+'-next" disabled>Continue</button></div></div>';
  var p=swap(c,body);p.classList.add('pc-pr');
- var answer=p.querySelector('#'+uid+'-answer'),listen=p.querySelector('#'+uid+'-listen'),next=p.querySelector('#'+uid+'-next'),status=p.querySelector('#'+uid+'-status');
- var currentLines=[],currentSegs=[],ready=false,gender=profile.gender||'m';
- function render(lines,segs){currentLines=lines||[];currentSegs=segs||[];answer.innerHTML=currentLines.map(function(line){return '<div class="pc-dyn-line">'+esc(line)+'</div>';}).join('');var ok=currentLines.length>0;listen.disabled=!ok;next.disabled=!ok;ready=ok;}
- function speakCurrent(){if(!currentLines.length)return;status.textContent='Listening to your French answer...';var pp=window.SBPRO_PERSONAL;var run=(pp&&pp.play&&currentSegs.length)?pp.play(currentSegs,{rate:1,lesson:window.__PRO_ID||''}):new Promise(function(r){proSpeakLines(currentLines,function(failed){r(failed?'err':'ok');});});run.then(function(result){status.textContent=(result==='err')?'French voice unavailable. Try the speaker again, or continue when ready.':'Très bien ! Practise your sentence, then continue.';});}
- listen.onclick=speakCurrent;
- next.onclick=function(){if(!ready)return;var nextProfile=proPersonalRead();if(kind==='country'){nextProfile.country=p.querySelector('#'+uid+'-country').value;nextProfile.gender=gender;}if(kind==='profession'){nextProfile.job=p.querySelector('#'+uid+'-job').value;}
- proPersonalWrite(nextProfile);if(cleanup)cleanup();proShow(PRO.i+1,ctx);};
- if(kind==='country'){
-  var countrySelect=p.querySelector('#'+uid+'-country'),countrySearch=p.querySelector('#'+uid+'-country-search');
-  if(countrySearch)countrySearch.oninput=function(){var q=countrySearch.value.toLowerCase(),keep=countrySelect.value;[].slice.call(countrySelect.options).forEach(function(o,i){if(i===0)return;o.hidden=q&&o.text.toLowerCase().indexOf(q)<0;});if(keep&&countrySelect.value!==keep)countrySelect.value=keep;};
-  var genderBtns=p.querySelectorAll('[data-gender]');
-  function chooseCountry(){var item=P.countries.find(function(x){return x.name===countrySelect.value;});if(!item){render([]);return;}var nat=gender==='f'?item.f:item.m;render(['Je viens '+item.from+'.','Je suis '+nat+'.'],P.selSegs('country',item,gender));speakCurrent();}
-  countrySelect.onchange=chooseCountry;genderBtns.forEach(function(b){b.onclick=function(){gender=b.getAttribute('data-gender');genderBtns.forEach(function(x){x.classList.toggle('on',x===b)});if(countrySelect.value)chooseCountry();};});
-  if(countrySelect.value){render((function(){var item=P.countries.find(function(x){return x.name===countrySelect.value;});return item?['Je viens '+item.from+'.','Je suis '+(gender==='f'?item.f:item.m)+'.']:[];})(),(function(){var item=P.countries.find(function(x){return x.name===countrySelect.value;});return item?P.selSegs('country',item,gender):[];})());speakCurrent();}
- }else{
-  var jobSelect=p.querySelector('#'+uid+'-job'),jobSearch=p.querySelector('#'+uid+'-job-search');
-  if(jobSearch)jobSearch.oninput=function(){var q=jobSearch.value.toLowerCase(),keep=jobSelect.value;[].slice.call(jobSelect.options).forEach(function(o,i){if(i===0)return;o.hidden=q&&o.text.toLowerCase().indexOf(q)<0;});if(keep&&jobSelect.value!==keep)jobSelect.value=keep;};
-  function chooseJob(){var item=P.jobs.find(function(x){return x.name===jobSelect.value;});if(!item){render([]);return;}var form=gender==='f'?item.f:item.m;render(['Je suis '+form+'.'],P.selSegs('job',item,gender));speakCurrent();}
-  jobSelect.onchange=chooseJob;
-  if(jobSelect.value){var initial=P.jobs.find(function(x){return x.name===jobSelect.value;});if(initial){render(['Je suis '+(gender==='f'?initial.f:initial.m)+'.'],P.selSegs('job',initial,gender));speakCurrent();}}
+ var inp=p.querySelector('#'+uid+'-in'),ls=p.querySelector('#'+uid+'-ls'),chev=p.querySelector('#'+uid+'-chev'),res=p.querySelector('#'+uid+'-res'),listen=p.querySelector('#'+uid+'-listen'),next=p.querySelector('#'+uid+'-next');
+ var gender=profile.gender==='f'?'f':'m',chosen=null,custom=null,hi=-1,shown=[];
+ var items=L.list||[];
+ function rowsFor(item){
+  var rows=[];
+  if(kind==='country'){rows.push({w:item.lab,cap:'the country'});rows.push({w:item.m,cap:'nationality · masculine',g:'m'});if(item.f!==item.m)rows.push({w:item.f,cap:'nationality · feminine',g:'f'});else rows[rows.length-1].cap='nationality · masculine and feminine';}
+  else if(kind==='workplace'){rows.push({w:item.lab,cap:'the place'});rows.push({w:item.at,cap:'at / in the place'});}
+  else{rows.push({w:item.m,cap:item.f!==item.m?'masculine':'masculine and feminine',g:'m'});if(item.f!==item.m)rows.push({w:item.f,cap:'feminine',g:'f'});}
+  return rows;
  }
+ var SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+ function paintRows(item){
+  var rows=rowsFor(item),html='',tiles=rows.filter(function(r){return r.g;}),plain=rows.filter(function(r){return !r.g;});
+  plain.forEach(function(r){var i=rows.indexOf(r);html+='<button type="button" class="pk-row pk-hear" data-i="'+i+'"><span class="pk-spk">'+SPK+'</span><span class="pk-t"><span class="pk-fr">'+esc(r.w)+'</span><span class="pk-cap">'+esc(r.cap)+'</span></span></button>';});
+  if(tiles.length)html+='<div class="pk-tiles'+(tiles.length===1?' one':'')+'">'+tiles.map(function(r){var i=rows.indexOf(r);return '<button type="button" class="pk-row pk-hear pk-tile'+((needGender&&r.g===gender)||tiles.length===1?' on':'')+'" data-i="'+i+'" data-g="'+r.g+'"><span class="pk-spk">'+SPK+'</span><span class="pk-t"><span class="pk-fr">'+esc(r.w)+'</span><span class="pk-cap">'+esc(r.cap)+'</span></span></button>';}).join('')+'</div>';
+  res.innerHTML=html;
+  [].slice.call(res.querySelectorAll('.pk-hear')).forEach(function(b){b.onclick=function(){
+   var r=rows[+b.getAttribute('data-i')];
+   if(b.getAttribute('data-g')&&tiles.length>1){gender=b.getAttribute('data-g');[].slice.call(res.querySelectorAll('.pk-tile')).forEach(function(t){t.classList.toggle('on',t===b);});}
+   P.stop();P.play([{w:r.w}],{rate:1,lesson:window.__PRO_ID||''});};});
+  return rows;
+ }
+ function playAll(){
+  var item=chosen||custom;if(!item)return;
+  P.stop();
+  if(custom&&!chosen){P.speakFree(custom.m||custom.at||'');return;}
+  P.play(P.selSegs(kind,item,gender),{rate:1,lesson:window.__PRO_ID||'',onSeg:function(i){var rs=res.querySelectorAll('.pk-hear');[].slice.call(rs).forEach(function(r,k){r.classList.toggle('say',k===i);});}}).then(function(){[].slice.call(res.querySelectorAll('.pk-hear')).forEach(function(r){r.classList.remove('say');});});
+ }
+ function choose(item,silent){
+  chosen=item;custom=null;inp.value=(kind==='country'||kind==='workplace'?item.name:item.name);paintRows(item);listen.disabled=false;next.disabled=false;closeList();
+  if(!silent)playAll();
+ }
+ function openList(){ls.hidden=false;inp.setAttribute('aria-expanded','true');}
+ function closeList(){ls.hidden=true;inp.setAttribute('aria-expanded','false');hi=-1;}
+ function paintList(q){
+  var f=proFold(q);shown=items.filter(function(x){return !f||proFold(x.name).indexOf(f)>=0||proFold(x.lab||x.m||'').indexOf(f)>=0||proFold(x.f||'').indexOf(f)>=0;});
+  ls.innerHTML=shown.length?shown.map(function(x,i){return '<li role="option" data-i="'+i+'" class="pk-op'+(chosen===x?' on':'')+'">'+esc(x.name)+'</li>';}).join(''):'<li class="pk-none">Nothing found. '+(canCustom?'Use the button below to type it in French.':'Try another spelling.')+'</li>';
+  [].slice.call(ls.querySelectorAll('.pk-op')).forEach(function(li){li.onmousedown=function(e){e.preventDefault();};li.onclick=function(){choose(shown[+li.getAttribute('data-i')]);};});
+  hi=-1;
+ }
+ inp.onfocus=function(){paintList('');openList();inp.select();};
+ inp.oninput=function(){paintList(inp.value);openList();};
+ chev.onclick=function(){if(ls.hidden){paintList('');openList();inp.focus();}else closeList();};
+ inp.onkeydown=function(e){
+  var ops=[].slice.call(ls.querySelectorAll('.pk-op'));
+  if(e.key==='ArrowDown'){e.preventDefault();if(ls.hidden){paintList(inp.value);openList();ops=[].slice.call(ls.querySelectorAll('.pk-op'));}hi=Math.min(ops.length-1,hi+1);}
+  else if(e.key==='ArrowUp'){e.preventDefault();hi=Math.max(0,hi-1);}
+  else if(e.key==='Enter'){e.preventDefault();var k=hi>=0?hi:(shown.length===1?0:-1);if(k>=0&&shown[k])choose(shown[k]);return;}
+  else if(e.key==='Escape'){closeList();return;}
+  else return;
+  ops.forEach(function(o,i){o.classList.toggle('hi',i===hi);if(i===hi)o.scrollIntoView({block:'nearest'});});
+ };
+ p.addEventListener('mousedown',function(e){if(!ls.hidden&&!e.target.closest('.pk-box'))closeList();});
+ if(canCustom){
+  var cub=p.querySelector('#'+uid+'-cub'),cuf=p.querySelector('#'+uid+'-cuf'),cui=p.querySelector('#'+uid+'-cui'),cuo=p.querySelector('#'+uid+'-cuo');
+  cub.onclick=function(){cuf.hidden=!cuf.hidden;if(!cuf.hidden)cui.focus();};
+  function hear(){var v=cui.value.trim();if(!v)return;chosen=null;custom=kind==='workplace'?{name:'Custom',at:v,lab:v,custom:true}:{name:'Custom',m:v,f:v,custom:true};
+   res.innerHTML='<div class="pk-row on"><div class="pk-t"><div class="pk-fr">'+esc(v)+'</div><div class="pk-cap">your own word</div></div></div>';listen.disabled=false;next.disabled=false;inp.value='';P.stop();P.speakFree(v);}
+  cuo.onclick=hear;cui.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();hear();}};
+ }
+ listen.onclick=playAll;
+ next.onclick=function(){
+  if(!(chosen||custom))return;var np=proPersonalRead();
+  if(kind==='country'){np.country=chosen.name;np.gender=gender;}
+  else if(kind==='profession'){if(chosen){np.job=chosen.name;np.jobCustom='';}else{np.job='__custom';np.jobCustom=custom.m;}np.gender=gender;}
+  else{if(chosen){np.workplace=chosen.name;np.workplaceCustom='';}else{np.workplace='__custom';np.workplaceCustom=custom.at;}}
+  proPersonalWrite(np);P.stop();if(cleanup)cleanup();proShow(PRO.i+1,ctx);
+ };
+ /* a learner coming back to this card keeps what they chose before */
+ var prev=null;
+ if(kind==='country'&&profile.country)prev=items.find(function(x){return x.name===profile.country;});
+ else if(kind==='profession'&&profile.job&&profile.job!=='__custom')prev=items.find(function(x){return x.name===profile.job;});
+ else if(kind==='workplace'&&profile.workplace&&profile.workplace!=='__custom')prev=items.find(function(x){return x.name===profile.workplace;});
+ if(prev)choose(prev,true);
 }
 window.__psUI=function(partNum,blocks,ctx){
  var root=ctx.root,api=ctx.api;if(window.__PRO_L1)PRO.ctx=ctx;if(window.__PRO_L1&&partNum<9000){PRO.ctx=ctx;if(!PRO.started){PRO.started=true;proStart(ctx);}return true;}if(U()&&partNum<9000){blocks=[{type:'text',text:' '}];}
@@ -521,7 +576,7 @@ window.__psUI=function(partNum,blocks,ctx){
  var tl=p.querySelector('.pc-tl'),spk=p.querySelector('.pc-spk'),mic=p.querySelector('.pc-mic'),rep=p.querySelector('.pc-rep'),lbl=p.querySelector('.pc-miclbl'),st=p.querySelector('.pc-st'),res=p.querySelector('.pc-res'),cv=p.querySelector('.pc-wv'),g=cv.getContext('2d');
  var hist=[],blob=null,scoring=false,tplay=false,spoke=false,lastLoud=0,recT0=0,autoGo=false,tries=0,went=false;
  for(var i=0;i<56;i++)hist.push(0);
- var sbThreePass=/^a0-l[56]$/.test(window.__PRO_ID||'')&&!!(PRO.cur&&PRO.cur.k==='say'),sbPasses=[1,0.78,1],sbPass=0;
+ var sbThreePass=/^a0-l([5-9]|1[0-4])$/.test(window.__PRO_ID||'')&&!!(PRO.cur&&PRO.cur.k==='say'),sbPasses=[1,0.78,1],sbPass=0;
  function sbStartTeacherSequence(){
   if(!media||dead)return;
   sbPass=0;
@@ -800,6 +855,7 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}catc
  new MutationObserver(function(ms){ms.forEach(function(r){r.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.classList&&n.classList.contains("pc-fb"))fix(n);else if(n.querySelectorAll)n.querySelectorAll(".pc-fb").forEach(fix)})})}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 /*SBFB-END*/
+
 
 
 
