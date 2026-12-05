@@ -502,7 +502,7 @@ window.proScenarioGroup=function(id){
  return ({health:"medical",defence:"military"})[group]||group||"business";
 };
 window.PRO_CURRICULUM={
- A0:[{pro:1},{pro:2},{pro:3},{pro:4},{pro:5},{pro:6},{pro:7},{pro:8},{pro:9},{pro:10},{pro:11},{pro:12},{pro:13},{pro:14}],
+ A0:[{pro:1},{pro:2},{pro:3},{pro:4},{pro:5},{pro:6},{pro:7},{pro:8},{pro:9},{pro:10},{pro:11},{pro:12},{pro:13},{pro:14},{pro:15},{pro:16},{pro:17},{pro:18},{pro:19},{pro:20},{pro:21},{pro:22},{pro:23},{pro:24}],
  A1:[{pro:1,lv:'A1'},{pro:2,lv:'A1'},{pro:3,lv:'A1'},{pro:4,lv:'A1'},{pro:5,lv:'A1'},{pro:6,lv:'A1'},{pro:7,lv:'A1'},{pro:8,lv:'A1'},{pro:9,lv:'A1'},{pro:10,lv:'A1'},{pro:11,lv:'A1'},{pro:12,lv:'A1'},{pro:13,lv:'A1'},{pro:14,lv:'A1'},{pro:15,lv:'A1'},{pro:16,lv:'A1'},{pro:17,lv:'A1'},{pro:18,lv:'A1'},{pro:19,lv:'A1'},{pro:20,lv:'A1'},{r:[1]},{r:[2]},{r:[5]},{r:[6]},{p:2},{p:1},{p:3},{p:4},{p:5}],
  A2:[{r:[1]},{r:[2]},{r:[3]},{r:[4]},{r:[5]},{r:[6]},{r:[7]},{r:[8]},{p:2},{p:1},{p:3},{p:4},{p:5}],
  B1:[{r:[1]},{p:2},{p:1},{p:3},{p:4},{p:5}],
@@ -519,4 +519,4 @@ window.PRO_READY=window.PRO_READY||{};
 window.proReadyFilter=function(list){return (list||[]).map(function(e){if(e&&e.lv==='A1')return window.PRO_READY['a1-'+e.pro]?e:{ph:1};return (e&&e.pro>6&&!window.PRO_READY[e.pro])?{ph:1}:e;});};
 (function(){var n=7,left=28;function done(){left--;if(left<=0){try{window.dispatchEvent(new Event('pro-ready'));}catch(e){}}}
  for(n=1;n<=20;n++)(function(k){fetch('/assets/audio/professional/a1-l'+k+'/steps.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.steps&&j.steps.length)window.PRO_READY['a1-'+k]=1;}).catch(function(){}).then(done);})(n);
- for(n=7;n<=14;n++)(function(k){fetch('/assets/audio/professional/a0-l'+k+'/steps.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.steps&&j.steps.length)window.PRO_READY[k]=1;}).catch(function(){}).then(done);})(n);})();
+ for(n=7;n<=24;n++)(function(k){fetch('/assets/audio/professional/a0-l'+k+'/steps.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.steps&&j.steps.length)window.PRO_READY[k]=1;}).catch(function(){}).then(done);})(n);})();
