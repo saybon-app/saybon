@@ -116,9 +116,10 @@ var S={f:q.get("f")||(saved&&saved.f)||"",o:q.get("o")||(saved&&saved.other)||""
 function idx(k){return LEVELS.findIndex(function(l){return l.k===k})}
 if(!S.f||idx(S.lv)<0){location.replace("/professional/")}
 if(idx(S.tg)<idx(S.lv))S.tg=S.lv;
-var ps=LEVELS.slice(idx(S.lv),idx(S.tg)+1),cur=0,user=null,prog={},proSeqDone=[];
+var ps=LEVELS.slice(idx(S.lv),idx(S.tg)+1),cur=0,user=null,prog={},proSeqDone=[],proSeqDone1=[];
 function proSeqKey(uid){return 'sbpro_a0_curriculum_v2_'+(uid||'anon')}
-function loadProSeq(uid){try{var a=JSON.parse(localStorage.getItem(proSeqKey(uid))||'[]');proSeqDone=Array.isArray(a)?a.map(Number):[]}catch(e){proSeqDone=[]}}
+function loadProSeq1(uid){try{var a=JSON.parse(localStorage.getItem('sbpro_a1_curriculum_v2_'+(uid||'anon'))||'[]');proSeqDone1=Array.isArray(a)?a.map(Number):[]}catch(e){proSeqDone1=[]}}
+function loadProSeq(uid){loadProSeq1(uid);try{var a=JSON.parse(localStorage.getItem(proSeqKey(uid))||'[]');proSeqDone=Array.isArray(a)?a.map(Number):[]}catch(e){proSeqDone=[]}}
 var pr=window.proOf&&window.proOf(S.f),fd=window.proGroup&&window.proGroup(S.f);
 var NAME=S.f==="__other"?S.o:(pr?pr.name:(fd?fd.name:""));
 if(NAME)$("eb").textContent="French for Professionals · "+NAME;
@@ -140,6 +141,7 @@ function scenDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_don
 function isDone(l,e){
  if(e.ph)return false;
  if(l.k==='A0'&&e.pro)return proSeqDone.indexOf(Number(e.pro))>=0;
+ if(l.k==='A1'&&e.pro)return proSeqDone1.indexOf(Number(e.pro))>=0;
  if(e.p)return scenDone(l,e.p);
  var c=prog[l.key]||[];return e.r.every(function(n){return c.indexOf(n)>=0});
 }
@@ -153,6 +155,7 @@ function unlocked(i){
 }
 function url(l,e,displayN){
  if(e.ph)return "/professional/coming-soon.html?lv="+l.k+"&n="+displayN+"&ret="+RET();
+ if(l.k==='A1'&&e.pro){return '/professional/a1lesson'+e.pro+'.html?f='+encodeURIComponent(S.f)+'&o='+encodeURIComponent(S.f==='__other'?S.o:'')+'&lv=A1&pc='+encodeURIComponent(S.pc)+'&display='+displayN+'&ret='+RET();}
  if(l.k==='A0'&&e.pro){return '/professional/lesson'+e.pro+'.html?f='+encodeURIComponent(S.f)+'&o='+encodeURIComponent(S.f==='__other'?S.o:'')+'&lv=A0&pc='+encodeURIComponent(S.pc)+'&display='+displayN+'&ret='+RET();}
  if(e.p)return "scenario/lesson.html?g="+group()+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(S.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(PN())+"&lesson="+encodeURIComponent(nm(l,e)+" · Lesson "+displayN)+"&seq=1&hub=1&ret="+RET();
  /* A0 Lessons 1 + 2 are delivered as the dedicated Professional Lesson 1. */
@@ -169,11 +172,12 @@ window.addEventListener('pro-ready',function(){try{redraw()}catch(e){}});
 function reveal(){document.body.classList.add("rdy")}
 setTimeout(reveal,2500);
 function themeFor(l,cb){var id="th",href=l.theme+"theme.css?v=1",old=$(id);if(old&&old.getAttribute("href")===href){if(cb)cb();return}var k=document.createElement("link");k.id=id;k.rel="stylesheet";k.href=href;k.onload=k.onerror=function(){if(old)old.remove();if(cb)cb()};document.head.appendChild(k)}
+var RNP={A1:{1:"Meeting your neighbour · Everyday French",2:"Meeting a colleague · Formal French",3:"Your day · Everyday French",4:"Your working day · Formal French",5:"At the market · Everyday French",6:"Prices and orders · Formal French"}};
 var RN={A0:{1:"Everyday greetings",2:"Formal greetings",3:"Everyday introductions",4:"Formal introductions",5:"Getting to know you · Everyday French",6:"Getting to know you · Formal French",7:"The interview · Introduce yourself",8:"Introduce yourself · Everyday French",9:"The interview · Your workplace",10:"Your workplace · Everyday French",11:"The interview · Languages and goals",12:"Languages and goals · Everyday French",13:"The full interview",14:"The full conversation · Everyday French"}};
 var PNM={1:"Welcome",2:"Interview",3:"Taking details",4:"Explaining a process",5:"Handling a problem"};
-function nm(l,e){if(e.ph)return "Coming soon";if(e.pro)return (RN[l.k]||{})[e.pro]||('Professional lesson '+e.pro);if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[l.k]||{}),x=e.r.map(function(n){return a[n]}).filter(Boolean);return "Core "+(e.r.length>1?"lessons "+e.r.join(" + "):"lesson "+e.r[0])+(x.length?" - "+x.join(" / "):"")}
+function nm(l,e){if(e.ph)return "Coming soon";if(e.pro)return ((RNP[l.k]||RN[l.k])||{})[e.pro]||('Professional lesson '+e.pro);if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[l.k]||{}),x=e.r.map(function(n){return a[n]}).filter(Boolean);return "Core "+(e.r.length>1?"lessons "+e.r.join(" + "):"lesson "+e.r[0])+(x.length?" - "+x.join(" / "):"")}
 var lastSig="";
-function sig(){return JSON.stringify([cur,user&&user.uid,user&&user.email,prog,proSeqDone,acc,window.PRO_READY])}
+function sig(){return JSON.stringify([cur,user&&user.uid,user&&user.email,prog,proSeqDone,proSeqDone1,acc,window.PRO_READY])}
 function redraw(){if(sig()!==lastSig)draw()}
 function draw(){
  var l=ps[cur],m=unlocked(cur);themeFor(l,reveal);lastSig=sig();

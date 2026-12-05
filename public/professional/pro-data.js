@@ -503,7 +503,7 @@ window.proScenarioGroup=function(id){
 };
 window.PRO_CURRICULUM={
  A0:[{pro:1},{pro:2},{pro:3},{pro:4},{pro:5},{pro:6},{pro:7},{pro:8},{pro:9},{pro:10},{pro:11},{pro:12},{pro:13},{pro:14}],
- A1:[{r:[1]},{r:[2]},{r:[5]},{r:[6]},{p:2},{p:1},{p:3},{p:4},{p:5}],
+ A1:[{pro:1,lv:'A1'},{pro:2,lv:'A1'},{pro:3,lv:'A1'},{pro:4,lv:'A1'},{pro:5,lv:'A1'},{pro:6,lv:'A1'},{r:[1]},{r:[2]},{r:[5]},{r:[6]},{p:2},{p:1},{p:3},{p:4},{p:5}],
  A2:[{r:[1]},{r:[2]},{r:[3]},{r:[4]},{r:[5]},{r:[6]},{r:[7]},{r:[8]},{p:2},{p:1},{p:3},{p:4},{p:5}],
  B1:[{r:[1]},{p:2},{p:1},{p:3},{p:4},{p:5}],
  B2:[{r:[1]},{p:2},{p:1},{p:3},{p:4},{p:5}],
@@ -516,6 +516,7 @@ window.PRO_DATA.push({"id": "border", "name": "Immigration, Customs and Border",
 
 /* A0 lessons 7-14 open only when their audio has been recorded and deployed (steps.json exists). Until then the hub shows them as "Coming soon". */
 window.PRO_READY=window.PRO_READY||{};
-window.proReadyFilter=function(list){return (list||[]).map(function(e){return (e&&e.pro>6&&!window.PRO_READY[e.pro])?{ph:1}:e;});};
-(function(){var n=7,left=8;function done(){left--;if(left<=0){try{window.dispatchEvent(new Event('pro-ready'));}catch(e){}}}
+window.proReadyFilter=function(list){return (list||[]).map(function(e){if(e&&e.lv==='A1')return window.PRO_READY['a1-'+e.pro]?e:{ph:1};return (e&&e.pro>6&&!window.PRO_READY[e.pro])?{ph:1}:e;});};
+(function(){var n=7,left=14;function done(){left--;if(left<=0){try{window.dispatchEvent(new Event('pro-ready'));}catch(e){}}}
+ for(n=1;n<=6;n++)(function(k){fetch('/assets/audio/professional/a1-l'+k+'/steps.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.steps&&j.steps.length)window.PRO_READY['a1-'+k]=1;}).catch(function(){}).then(done);})(n);
  for(n=7;n<=14;n++)(function(k){fetch('/assets/audio/professional/a0-l'+k+'/steps.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.steps&&j.steps.length)window.PRO_READY[k]=1;}).catch(function(){}).then(done);})(n);})();

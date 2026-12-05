@@ -33,7 +33,7 @@ function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;r
 function musicOff(){try{if(window.pauseAppBgMusicForRecording)window.pauseAppBgMusicForRecording();}catch(e){}}
 function musicOn(){try{if(window.resumeAppBgMusicAfterRecording)window.resumeAppBgMusicAfterRecording();}catch(e){}}
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function hLv(){var m=window.__psMeta||{},n=m.displayLesson||m.lesson||1;return esc(m.level||'A0')+' &middot; Lesson '+esc(n);}
+function hLv(){var m=window.__psMeta||{},n=m.displayLesson||m.lesson||1;return esc(window.__PRO_LEVEL_LABEL||m.level||'A0')+' &middot; Lesson '+esc(n);}
 function hTt(){var m=window.__psMeta||{},n=m.displayLesson||m.lesson||1;if(window.__PRO_L1&&window.__PRO_TITLE)return esc(window.__PRO_TITLE);if(m.title)return esc(m.title);var a=(window.__psTitle&&window.__psTitle())||'';return esc(a||('Le\u00e7on '+n));}
 /* Scoring gets stricter as levels go up. Beginners get a merciful curve. */
 var LEN={'A0':{g:.66,f:38,hi:79,mid:60},'Les Petits':{g:.6,f:42,hi:77,mid:58},'A1':{g:.77,f:28,hi:83,mid:65},'A2':{g:.86,f:17,hi:85,mid:68},'B1':{g:.93,f:5,hi:85,mid:70},'B2':{g:.98,f:0,hi:85,mid:70},'C1':{g:1,f:0,hi:85,mid:70}};
@@ -181,7 +181,7 @@ function l1Finish(ctx){
  if(cleanup)cleanup();
  l1Write(0);rsWrite(0);
  try{
-  if(window.__PRO_SEQ_V2){var sk='sbpro_a0_curriculum_v2_'+(window.lsCurrentUid||'anon'),arr=JSON.parse(localStorage.getItem(sk)||'[]'),n=Number(window.__PRO_SEQ_INDEX||0);if(n>0&&arr.indexOf(n)<0)arr.push(n);arr.sort(function(a,b){return a-b;});localStorage.setItem(sk,JSON.stringify(arr));}
+  if(window.__PRO_SEQ_V2){var sk='sbpro_'+(window.__PRO_LEVEL_KEY||'a0')+'_curriculum_v2_'+(window.lsCurrentUid||'anon'),arr=JSON.parse(localStorage.getItem(sk)||'[]'),n=Number(window.__PRO_SEQ_INDEX||0);if(n>0&&arr.indexOf(n)<0)arr.push(n);arr.sort(function(a,b){return a-b;});localStorage.setItem(sk,JSON.stringify(arr));}
   else{var uid=window.lsCurrentUid,LV=window.__psLevel||'a0-tout-public';if(uid)((window.__PRO_DONE)||[lessonNo()||1]).forEach(function(ln){fetch(ctx.api+'/api/levelProgressComplete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid,level:LV,lesson:ln})}).catch(function(){});});}
  }catch(e){}
  var c=ensureCard(ctx.root);c.classList.add('fin');
@@ -576,7 +576,7 @@ window.__psUI=function(partNum,blocks,ctx){
  var tl=p.querySelector('.pc-tl'),spk=p.querySelector('.pc-spk'),mic=p.querySelector('.pc-mic'),rep=p.querySelector('.pc-rep'),lbl=p.querySelector('.pc-miclbl'),st=p.querySelector('.pc-st'),res=p.querySelector('.pc-res'),cv=p.querySelector('.pc-wv'),g=cv.getContext('2d');
  var hist=[],blob=null,scoring=false,tplay=false,spoke=false,lastLoud=0,recT0=0,autoGo=false,tries=0,went=false;
  for(var i=0;i<56;i++)hist.push(0);
- var sbThreePass=/^a0-l([5-9]|1[0-4])$/.test(window.__PRO_ID||'')&&!!(PRO.cur&&PRO.cur.k==='say'),sbPasses=[1,0.78,1],sbPass=0;
+ var sbThreePass=/^(a0-l([5-9]|1[0-4])|a1-l[1-6])$/.test(window.__PRO_ID||'')&&!!(PRO.cur&&PRO.cur.k==='say'),sbPasses=[1,0.78,1],sbPass=0;
  function sbStartTeacherSequence(){
   if(!media||dead)return;
   sbPass=0;

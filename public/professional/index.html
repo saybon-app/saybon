@@ -467,14 +467,16 @@ function group(){return window.proScenarioGroup?window.proScenarioGroup(sel.f):"
 var SEQ=window.PRO_CURRICULUM||{};
 function seq(l){return window.proReadyFilter?window.proReadyFilter(SEQ[l.k]||[]):(SEQ[l.k]||[])}
 function scenarioDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_done")||"{}");return !!d[group()+"-"+l.k.toLowerCase()+(n>1?"-"+n:"")+"-"+sel.pc]}catch(e){return false}}
-var proSeqDone=[];
+var proSeqDone=[],proSeqDone1=[];
 function loadProSeq(uid){
+ try{var b=JSON.parse(localStorage.getItem('sbpro_a1_curriculum_v2_'+(uid||'anon'))||'[]');proSeqDone1=Array.isArray(b)?b.map(Number):[]}catch(e){proSeqDone1=[]}
  try{var a=JSON.parse(localStorage.getItem('sbpro_a0_curriculum_v2_'+(uid||'anon'))||'[]');proSeqDone=Array.isArray(a)?a.map(Number):[]}
  catch(e){proSeqDone=[]}
 }
 loadProSeq('anon');
 function itemDone(l,e){
  if(l.k==='A0'&&e.pro)return proSeqDone.indexOf(Number(e.pro))>=0;
+ if(l.k==='A1'&&e.pro)return proSeqDone1.indexOf(Number(e.pro))>=0;
  if(e.p)return scenarioDone(l,e.p);
  var c=progressMap[l.key]||[];return Array.isArray(e.r)&&e.r.every(function(n){return c.indexOf(n)>=0})
 }
@@ -495,6 +497,9 @@ var LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 var PNM={1:"Welcome",2:"Interview",3:"Taking details",4:"Explaining a process",5:"Handling a problem"};
 function lessonUrl(l,e,n){
  var ret=encodeURIComponent("/professional/hub.html?f="+encodeURIComponent(sel.f)+"&o="+encodeURIComponent(sel.f==="__other"?(sel.other||""):"")+"&lv="+sel.lv+"&tg="+sel.tg+"&pc="+encodeURIComponent(sel.pc));
+ if(l.k==="A1"&&e.pro){
+  return "/professional/a1lesson"+Number(e.pro)+".html?f="+encodeURIComponent(sel.f)+"&o="+encodeURIComponent(sel.f==="__other"?(sel.other||""):"")+"&lv=A1&pc="+encodeURIComponent(sel.pc)+"&display="+n+"&ret="+ret;
+ }
  if(l.k==="A0"&&e.pro){
   return "/professional/lesson"+Number(e.pro)+".html?f="+encodeURIComponent(sel.f)+"&o="+encodeURIComponent(sel.f==="__other"?(sel.other||""):"")+"&lv=A0&pc="+encodeURIComponent(sel.pc)+"&display="+n+"&ret="+ret;
  }
