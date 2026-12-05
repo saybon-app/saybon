@@ -90,8 +90,7 @@ body{min-height:100vh;min-height:100dvh}
   <p id="uls">Choose what suits you. You can unlock one set at a time, or the whole level at once.</p>
   <button class="ul-opt" id="ulset" type="button"><span id="ulsl">Unlock lessons 16&ndash;25<small>This set of lessons</small></span><b id="ulsp">$4</b></button>
   <button class="ul-opt full" id="ulfull" type="button"><span>Unlock the full level<small>All 100 lessons, upfront</small></span><b>$30</b></button>
-  <button class="ul-opt skip" id="ulskip" type="button" style="display:none"><span>Skip payment for this set<small>Admin only &middot; no charge, no receipt</small></span><b>&rarr;</b></button>
-  <p class="ul-fx">Prices are in US dollars. Paystack shows the converted amount at checkout.</p>
+    <p class="ul-fx">Prices are in US dollars. Paystack shows the converted amount at checkout.</p>
   <p class="ul-note" id="ulnote"></p>
  </div>
 </div>
@@ -204,7 +203,8 @@ function openUnlock(l,n){
  $("ulsl").innerHTML="Unlock lessons "+from+"&ndash;"+to+"<small>"+(first?"The rest of your first set":"Set "+set+" of 4")+"</small>";
  $("ulsp").textContent="$"+price;
  $("ulnote").textContent="";
- $("ulskip").style.display=canSkip()?"flex":"none";
+ var old=$("ulskip");if(old)old.remove();
+ if(canSkip()){var k=document.createElement("button");k.id="ulskip";k.type="button";k.className="ul-opt skip";k.innerHTML='<span>Skip payment for this set<small>Admin only &middot; no charge, no receipt</small></span><b>&rarr;</b>';k.onclick=function(){chooseUnlock("set",true)};$("ulnote").parentNode.insertBefore(k,$("ulnote").previousElementSibling)}
  $("ulov").classList.add("open");
 }
 function closeUnlock(){$("ulov").classList.remove("open")}
@@ -217,17 +217,16 @@ async function chooseUnlock(plan,skip){
   var tok=await u.getIdToken();
   var r=await fetch(API+(skip?"/api/pro/pay/admin-skip":"/api/pro/pay/init"),{method:"POST",headers:{Authorization:"Bearer "+tok,"Content-Type":"application/json"},body:JSON.stringify({level:ulCtx.level,plan:plan,set:ulCtx.set})});
   var d=await r.json().catch(function(){return{}});
-  if(!r.ok)throw new Error(d.error||"Something went wrong. Please try again.");
+  if(!r.ok)throw new Error(d.error||(r.status===404?"The payment service is not live yet (the server has not been updated). Please try again later.":r.status===401?"Please sign in again to continue.":"Something went wrong (error "+r.status+"). Please try again."));
   if(skip){acc=d.levels||acc;saveAcc();btns.forEach(function(b){b.disabled=false});closeUnlock();draw();return}
   location.href=d.url;
- }catch(e){note.textContent=e.message;btns.forEach(function(b){b.disabled=false})}
+ }catch(e){note.textContent=(e&&e.name==="TypeError")?"Could not reach the payment server. If it was asleep, wait 30 seconds and try again.":e.message;btns.forEach(function(b){b.disabled=false})}
 }
 $("ulx").onclick=closeUnlock;
 $("ulov").addEventListener("click",function(e){if(e.target===$("ulov"))closeUnlock()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeUnlock()});
 $("ulset").onclick=function(){chooseUnlock("set")};
 $("ulfull").onclick=function(){chooseUnlock("full")};
-$("ulskip").onclick=function(){chooseUnlock("set",true)};
 $("bk").onclick=function(){location.href="/dashboard/"};
 $("ds").onclick=function(){location.href="/dashboard/"};
 $("rs").onclick=function(){try{sessionStorage.removeItem("sbpro_bounce")}catch(e){}location.href="/professional/?change=1"};
