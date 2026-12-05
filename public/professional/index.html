@@ -247,6 +247,37 @@ h1 b{font-weight:700}
 .offer .ol span{white-space:normal}
 .offer .ow{margin:1em 0 0;padding-top:.95em;border-top:1px solid rgba(255,255,255,.22);font-weight:300;font-size:.92em;letter-spacing:.01em;color:rgba(255,255,255,.88);text-align:center}
 @media (max-width:700px),(orientation:portrait){.offer{flex:none;width:var(--pw);margin-top:clamp(14px,2.6svh,26px);padding:14px 18px 16px;border-radius:20px;font-size:max(min(3.4vw,1.35rem),12.5px)}}
+/* plan card: reads at a glance, sits under the hero text on wide screens */
+.lcol .plan{width:calc(var(--u)*33.6);margin:calc(var(--u)*3.2) 0 0 calc(var(--u)*.4)}
+.plan{padding:max(14px,calc(var(--u)*1.7)) max(16px,calc(var(--u)*1.9));font-family:Montserrat,sans-serif}
+.pl-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:max(12px,calc(var(--u)*1.3))}
+.pl-eb{font-weight:700;font-size:max(10px,calc(var(--u)*.88));letter-spacing:.2em;text-transform:uppercase;color:#1f8a55;white-space:nowrap}
+.pl-field{font-weight:600;font-size:max(11px,calc(var(--u)*1.05));line-height:1.2;color:#0b3d2c;background:#e3f6ec;border:1px solid #a9dcc0;border-radius:999px;padding:5px 12px;text-align:right}
+.pl-jr{display:flex;align-items:center;margin-bottom:max(12px,calc(var(--u)*1.3))}
+.pl-nd{flex:none;display:grid;place-items:center;min-width:max(36px,calc(var(--u)*3.6));height:max(28px,calc(var(--u)*2.8));padding:0 10px;border-radius:999px;background:linear-gradient(180deg,#14805a,#0a5238);color:#fff;font-weight:700;font-size:max(12px,calc(var(--u)*1.2))}
+.pl-ln{flex:1;position:relative;min-width:10px;height:2px;margin:0 5px;background:#d3e9dc;border-radius:2px;overflow:hidden}
+.pl-ln i{position:absolute;inset:0;background:#1f8a55;transform-origin:left}
+.pl-jt{flex:none;margin-left:12px;font-weight:500;font-size:max(11px,calc(var(--u)*1.05));color:#5b7568;white-space:nowrap}
+.pl-jr.many .pl-nd{min-width:0;padding:0 7px}.pl-jr.many .pl-jt{display:none}
+.pl-st{display:grid;grid-template-columns:repeat(3,1fr);gap:max(6px,calc(var(--u)*.8))}
+.pl-t{background:#fff;border:1px solid #d5eadd;border-radius:14px;padding:max(10px,calc(var(--u)*1.1)) 4px;text-align:center}
+.pl-t b{display:block;font-weight:700;font-size:max(20px,calc(var(--u)*2.5));line-height:1.1;color:#0b3d2c;font-variant-numeric:tabular-nums}
+.pl-t b em{font-style:normal}
+.pl-t span{display:block;margin-top:4px;font-weight:500;font-size:max(10.5px,calc(var(--u)*.95));color:#5b7568}
+.pl-sum{margin:max(12px,calc(var(--u)*1.2)) 0 0!important;text-align:center;font-weight:500!important;font-size:max(12px,calc(var(--u)*1.12))!important;color:#2b4a3d!important}
+.pl-sum b{font-weight:700;color:#0b3d2c}
+.pl-fine{margin:6px 0 0!important;text-align:center;font-weight:400!important;font-size:max(10px,calc(var(--u)*.88))!important;line-height:1.45!important;color:#6c8479!important}
+.plan .go{margin-top:max(12px,calc(var(--u)*1.3));font-weight:700;letter-spacing:.02em}
+@keyframes planIn{from{opacity:0;transform:translateX(-30px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes planUp{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes plT{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes plDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.plan.plan-in{animation:planIn .65s cubic-bezier(.22,1,.36,1) both}
+.plan.plan-in .pl-t{animation:plT .5s cubic-bezier(.22,1,.36,1) both}
+.plan.plan-in .pl-t:nth-child(1){animation-delay:.18s}.plan.plan-in .pl-t:nth-child(2){animation-delay:.28s}.plan.plan-in .pl-t:nth-child(3){animation-delay:.38s}
+.plan.plan-in .pl-ln i{animation:plDraw .7s .15s cubic-bezier(.22,1,.36,1) both}
+@media (max-width:700px),(orientation:portrait){.plan.plan-in{animation-name:planUp}.pl-t b{font-size:1.3rem}.pl-nd{font-size:.8rem}.pl-sum{font-size:.78rem!important}.pl-fine{font-size:.66rem!important}.pl-field,.pl-jt{font-size:.74rem}.pl-eb{font-size:.62rem}.pl-t span{font-size:.66rem}}
+@media (prefers-reduced-motion:reduce){.plan.plan-in,.plan.plan-in *{animation:none!important}}
 </style></head>
 <body>
 <button class="corner l" id="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 3.5 20.5 11"/><path d="M5.5 9.5V20h4.5v-6h4v6h4.5V9.5"/></svg></button>
@@ -398,16 +429,36 @@ KEYS.forEach(function(k){$("p"+k).onclick=function(){if($("p"+k+"d").classList.c
 $("home").onclick=function(){if(window.stopAppBgMusic){window.stopAppBgMusic()}location.href="/"};
 $("dash").onclick=function(){location.href="/dashboard/"};
 /* ---------- the plan ---------- */
+var PQ=window.matchMedia("(max-width:700px),(orientation:portrait)");
+function placePlan(){var c=$("plan"),h=document.querySelector(PQ.matches?".rcol":".lcol");if(c&&h&&c.parentNode!==h)h.appendChild(c)}
+if(PQ.addEventListener)PQ.addEventListener("change",placePlan);else if(PQ.addListener)PQ.addListener(placePlan);
+var PDAYS={relaxed:"3 days a week",steady:"5 days a week",intensive:"5 days, two lessons a day"};
+function countUp(root){
+ var els=root.querySelectorAll("[data-n]");
+ if(!els.length||(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches))return;
+ var t0=null,D=850;
+ function step(t){if(t0===null)t0=t;var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);
+  els.forEach(function(el){el.textContent=Math.round(+el.dataset.n*e)});
+  if(k<1)requestAnimationFrame(step)}
+ els.forEach(function(el){el.textContent="0"});
+ requestAnimationFrame(step);
+}
 function renderPlan(){
  var c=$("plan");if(!ready()||sel.started){c.classList.add("hide");return}
+ placePlan();
+ var wasHidden=c.classList.contains("hide");
  var p=pace(),ps=path(),total=ps.length*100,weeks=Math.ceil(total/p.per),months=Math.round(weeks/4.3*10)/10;
+ var nodes=ps.map(function(l){return '<span class="pl-nd">'+esc(l.k)+'</span>'}).join('<span class="pl-ln"><i></i></span>');
  c.classList.remove("hide");
- c.innerHTML=badges()+'<h2>Your recommended plan</h2><div class="path">'+esc(fieldName())+' &middot; '+ps.map(function(l){return l.k}).join(" &rarr; ")+'</div>'
-  +'<div class="stats"><div class="st"><b>'+total+'</b><span>lessons</span></div><div class="st"><b>'+p.per+'</b><span>per week</span></div><div class="st"><b>~'+weeks+'</b><span>weeks</span></div></div>'
-  +'<p><b>Recommended routine:</b> '+esc(p.days)+'. At that pace, about '+weeks+' weeks (roughly '+months+' months) to finish '+(ps.length>1?'all '+ps.length+' levels':'your level')+'.</p>'
-  +'<p class="cav">These are our recommended estimates, not a guarantee. We assume about 20 minutes a lesson. Your own practice decides how fast you go. You unlock each lesson by finishing the one before it.</p>'
+ c.innerHTML='<div class="pl-top"><span class="pl-eb">Your plan</span><span class="pl-field">'+esc(fieldName())+'</span></div>'
+  +'<div class="pl-jr'+(ps.length>4?' many':'')+'">'+nodes+'<span class="pl-jt">'+ps.length+(ps.length>1?' levels':' level')+'</span></div>'
+  +'<div class="pl-st"><div class="pl-t"><b data-n="'+total+'">'+total+'</b><span>lessons</span></div><div class="pl-t"><b data-n="'+p.per+'">'+p.per+'</b><span>per week</span></div><div class="pl-t"><b>~<em data-n="'+weeks+'">'+weeks+'</em></b><span>weeks</span></div></div>'
+  +'<p class="pl-sum">About <b>'+months+' months</b> at a <b>'+esc(p.name)+'</b> pace &middot; '+esc(PDAYS[p.k]||p.days)+'</p>'
+  +'<p class="pl-fine">Estimates only, based on about 20 minutes a lesson. Each lesson opens when you finish the one before it.</p>'
   +'<button class="go" id="start">Start</button>';
  $("start").onclick=function(){sel.started=true;sv();save();location.href="hub.html?f="+encodeURIComponent(sel.f)+"&o="+encodeURIComponent(sel.f==="__other"?(sel.other||""):"")+"&lv="+sel.lv+"&tg="+sel.tg+"&pc="+encodeURIComponent(sel.pc)};
+ if(wasHidden){c.classList.remove("plan-in");void c.offsetWidth;c.classList.add("plan-in");c.onanimationend=function(e){if(e.target===c)c.classList.remove("plan-in")}}
+ countUp(c);
 }
 async function save(){try{if(!user||!ready())return;var t=await user.getIdToken();fetch(API+"/api/professionalProfile",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:JSON.stringify({field:sel.f,other:sel.f==="__other"?(sel.other||"").trim().slice(0,60):"",level:sel.lv,target:sel.tg,pace:sel.pc}),keepalive:true}).catch(function(){})}catch(e){}}
 
