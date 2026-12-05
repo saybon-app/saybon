@@ -48,6 +48,18 @@ body{min-height:100vh;min-height:100dvh}
 .lesson.g2 .tp-num{color:#dff7f2}.lesson.g3 .tp-num{color:#ece5ff}.lesson.g4 .tp-num{color:#ffe3ea}
 .lesson.locked .tp-num{color:rgba(255,255,255,.45)!important}
 .lesson{cursor:pointer}.lesson.locked{cursor:default}
+.ul-ov{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,12,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ul-ov.open{display:flex}
+.ul-card{width:100%;max-width:400px;padding:26px 24px 22px;border-radius:22px;background:linear-gradient(180deg,rgba(14,40,31,.94),rgba(8,26,20,.96));border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 60px rgba(0,0,0,.5);color:#fff;font-family:Manrope,sans-serif;text-align:center;position:relative}
+.ul-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.7);font-size:22px;line-height:1;cursor:pointer}
+.ul-eb{font-weight:600;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#8cf5bd}
+.ul-card h2{font-weight:600;font-size:1.25rem;margin:8px 0 6px;letter-spacing:.005em}
+.ul-card p{font-weight:400;font-size:.84rem;line-height:1.5;color:rgba(255,255,255,.78);margin:0 0 18px}
+.ul-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 18px;margin-top:10px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:600 .88rem Manrope,sans-serif;cursor:pointer;text-align:left}
+.ul-opt small{display:block;font-weight:400;font-size:.74rem;color:rgba(255,255,255,.7);margin-top:2px}
+.ul-opt b{font-weight:700;font-size:1rem;white-space:nowrap}
+.ul-opt.full{background:linear-gradient(150deg,rgba(63,191,132,.38),rgba(11,122,77,.38));border-color:rgba(140,245,189,.7)}
+.ul-note{margin:14px 0 0!important;font-size:.76rem!important;color:#8cf5bd!important;min-height:1.2em}
 </style>
 <script src="/levels/bg-slideshow.js?v=1"></script>
 </head>
@@ -63,6 +75,17 @@ body{min-height:100vh;min-height:100dvh}
  <header class="page-header"><p class="tp-eyebrow" id="eb">French for Professionals</p><h1 id="h1">Your lessons</h1></header>
  <div class="hb-chips" id="chips"></div>
  <main class="lesson-grid" id="grid"></main>
+</div>
+<div class="ul-ov" id="ulov" role="dialog" aria-modal="true" aria-labelledby="ult">
+ <div class="ul-card">
+  <button class="ul-x" id="ulx" aria-label="Close">&times;</button>
+  <div class="ul-eb">Continue your French</div>
+  <h2 id="ult">Unlock your next lessons</h2>
+  <p id="uls">Choose what suits you. You can unlock one set at a time, or the whole level at once.</p>
+  <button class="ul-opt" id="ulset" type="button"><span id="ulsl">Unlock lessons 16&ndash;25<small>This set of lessons</small></span><b id="ulsp">$4</b></button>
+  <button class="ul-opt full" id="ulfull" type="button"><span>Unlock the full level<small>All 100 lessons, upfront</small></span><b>$30</b></button>
+  <p class="ul-note" id="ulnote"></p>
+ </div>
 </div>
 <script src="pro-data.js?v=7"></script>
 <script type="module">
@@ -97,7 +120,7 @@ function group(){return window.proScenarioGroup?window.proScenarioGroup(S.f):"bu
 var LOCK='<svg class="tp-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
 /* the lesson order for every level: r = regular lessons joined into one lesson, p = the field lesson */
 var SEQ=window.PRO_CURRICULUM||{};
-var TOTAL=100,GROUP=25;
+var TOTAL=100,GROUP=25,FREE=15,SET_PRICE=10,FIRST_BALANCE=4,FULL_PRICE=30;
 function realSeq(l){return SEQ[l.k]||[]}
 function seq(l){var a=realSeq(l).slice();while(a.length<TOTAL)a.push({ph:1});return a}
 function RET(){return encodeURIComponent("/professional/hub.html"+location.search)}
@@ -149,12 +172,38 @@ function draw(){
   var g=Math.floor((n-1)/GROUP)+1;
   if((n-1)%GROUP===0)h+='<div class="hb-gh g'+g+'">Part '+g+' &middot; Lessons '+n+'&ndash;'+Math.min(n+GROUP-1,s.length)+'</div>';
   var title=esc(nm(l,s[n-1]));
-  h+=n<=m?'<button class="lesson unlocked g'+g+'" data-n="'+n+'" aria-label="'+title+'" title="'+title+'"><span class="tp-num">'+n+'</span></button>':'<button class="lesson locked g'+g+'" aria-label="Locked: '+title+'" title="Locked: '+title+'">'+LOCK+'<span class="tp-num">'+n+'</span></button>';
+  h+=n<=m?'<button class="lesson unlocked g'+g+'" data-n="'+n+'" aria-label="'+title+'" title="'+title+'"><span class="tp-num">'+n+'</span></button>':'<button class="lesson locked g'+g+'"'+(n>FREE?' data-pay="'+n+'"':'')+' aria-label="Locked: '+title+'" title="Locked: '+title+'">'+LOCK+'<span class="tp-num">'+n+'</span></button>';
  }
  $("grid").innerHTML=h;
+ $("grid").querySelectorAll("[data-pay]").forEach(function(b){b.onclick=function(){openUnlock(l,+b.dataset.pay)}});
  $("grid").querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){location.href=url(l,seq(l)[+b.dataset.n-1],+b.dataset.n)}});
 }
 var qs="f="+encodeURIComponent(S.f)+"&o="+encodeURIComponent(S.f==="__other"?S.o:"")+"&lv="+S.lv+"&tg="+S.tg+"&pc="+encodeURIComponent(S.pc);
+
+/* ---------- unlock chooser: shown after the 15 free lessons ---------- */
+var ulCtx=null;
+function openUnlock(l,n){
+ var set=Math.floor((n-1)/GROUP)+1,from=(set-1)*GROUP+1,to=set*GROUP,first=set===1;
+ if(first)from=FREE+1;
+ var price=first?FIRST_BALANCE:SET_PRICE;
+ ulCtx={level:l.k,n:n,set:set,from:from,to:to,price:price};
+ $("ulsl").innerHTML="Unlock lessons "+from+"&ndash;"+to+"<small>"+(first?"The rest of your first set":"Set "+set+" of 4")+"</small>";
+ $("ulsp").textContent="$"+price;
+ $("ulnote").textContent="";
+ $("ulov").classList.add("open");
+}
+function closeUnlock(){$("ulov").classList.remove("open")}
+function chooseUnlock(plan){
+ if(!ulCtx)return;
+ var req={level:ulCtx.level,plan:plan,from:ulCtx.from,to:ulCtx.to,price:plan==="full"?FULL_PRICE:ulCtx.price,uid:user&&user.uid||""};
+ if(typeof window.sbProUnlock==="function"){window.sbProUnlock(req);return}
+ $("ulnote").textContent="Secure payment is being connected. We will let you know as soon as unlocking opens.";
+}
+$("ulx").onclick=closeUnlock;
+$("ulov").addEventListener("click",function(e){if(e.target===$("ulov"))closeUnlock()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeUnlock()});
+$("ulset").onclick=function(){chooseUnlock("set")};
+$("ulfull").onclick=function(){chooseUnlock("full")};
 $("bk").onclick=function(){location.href="/dashboard/"};
 $("ds").onclick=function(){location.href="/dashboard/"};
 $("rs").onclick=function(){try{sessionStorage.removeItem("sbpro_bounce")}catch(e){}location.href="/professional/?change=1"};
