@@ -208,6 +208,7 @@ var jobs=[
 {"name":"Store manager","m":"responsable de magasin","f":"responsable de magasin"},
 {"name":"Business analyst","m":"analyste commercial","f":"analyste commerciale"}
 ];
+var cities=[{"name":"Accra","fr":"Accra","at":"à Accra"},{"name":"Kumasi","fr":"Kumasi","at":"à Kumasi"},{"name":"Tamale","fr":"Tamale","at":"à Tamale"},{"name":"Takoradi","fr":"Takoradi","at":"à Takoradi"},{"name":"Sekondi","fr":"Sekondi","at":"à Sekondi"},{"name":"Cape Coast","fr":"Cape Coast","at":"à Cape Coast"},{"name":"Tema","fr":"Tema","at":"à Tema"},{"name":"Sunyani","fr":"Sunyani","at":"à Sunyani"},{"name":"Ho","fr":"Ho","at":"à Ho"},{"name":"Koforidua","fr":"Koforidua","at":"à Koforidua"},{"name":"Wa","fr":"Wa","at":"à Wa"},{"name":"Bolgatanga","fr":"Bolgatanga","at":"à Bolgatanga"},{"name":"Techiman","fr":"Techiman","at":"à Techiman"},{"name":"Obuasi","fr":"Obuasi","at":"à Obuasi"},{"name":"Tarkwa","fr":"Tarkwa","at":"à Tarkwa"},{"name":"Kasoa","fr":"Kasoa","at":"à Kasoa"},{"name":"Madina","fr":"Madina","at":"à Madina"},{"name":"Ashaiman","fr":"Ashaiman","at":"à Ashaiman"},{"name":"Winneba","fr":"Winneba","at":"à Winneba"},{"name":"Aflao","fr":"Aflao","at":"à Aflao"},{"name":"Lagos","fr":"Lagos","at":"à Lagos"},{"name":"Abuja","fr":"Abuja","at":"à Abuja"},{"name":"Ibadan","fr":"Ibadan","at":"à Ibadan"},{"name":"Kano","fr":"Kano","at":"à Kano"},{"name":"Port Harcourt","fr":"Port Harcourt","at":"à Port Harcourt"},{"name":"Abidjan","fr":"Abidjan","at":"à Abidjan"},{"name":"Yamoussoukro","fr":"Yamoussoukro","at":"à Yamoussoukro"},{"name":"Bouaké","fr":"Bouaké","at":"à Bouaké"},{"name":"San Pédro","fr":"San-Pédro","at":"à San-Pédro"},{"name":"Dakar","fr":"Dakar","at":"à Dakar"},{"name":"Lomé","fr":"Lomé","at":"à Lomé"},{"name":"Cotonou","fr":"Cotonou","at":"à Cotonou"},{"name":"Porto-Novo","fr":"Porto-Novo","at":"à Porto-Novo"},{"name":"Ouagadougou","fr":"Ouagadougou","at":"à Ouagadougou"},{"name":"Bobo-Dioulasso","fr":"Bobo-Dioulasso","at":"à Bobo-Dioulasso"},{"name":"Bamako","fr":"Bamako","at":"à Bamako"},{"name":"Niamey","fr":"Niamey","at":"à Niamey"},{"name":"Yaoundé","fr":"Yaoundé","at":"à Yaoundé"},{"name":"Douala","fr":"Douala","at":"à Douala"},{"name":"Libreville","fr":"Libreville","at":"à Libreville"},{"name":"Brazzaville","fr":"Brazzaville","at":"à Brazzaville"},{"name":"Kinshasa","fr":"Kinshasa","at":"à Kinshasa"},{"name":"Lubumbashi","fr":"Lubumbashi","at":"à Lubumbashi"},{"name":"Conakry","fr":"Conakry","at":"à Conakry"},{"name":"Kigali","fr":"Kigali","at":"à Kigali"},{"name":"Nairobi","fr":"Nairobi","at":"à Nairobi"},{"name":"Johannesburg","fr":"Johannesbourg","at":"à Johannesbourg"},{"name":"Casablanca","fr":"Casablanca","at":"à Casablanca"},{"name":"Rabat","fr":"Rabat","at":"à Rabat"},{"name":"Marrakech","fr":"Marrakech","at":"à Marrakech"},{"name":"Algiers","fr":"Alger","at":"à Alger"},{"name":"Tunis","fr":"Tunis","at":"à Tunis"},{"name":"Paris","fr":"Paris","at":"à Paris"},{"name":"Lyon","fr":"Lyon","at":"à Lyon"},{"name":"Marseille","fr":"Marseille","at":"à Marseille"},{"name":"Toulouse","fr":"Toulouse","at":"à Toulouse"},{"name":"Nice","fr":"Nice","at":"à Nice"},{"name":"Nantes","fr":"Nantes","at":"à Nantes"},{"name":"Bordeaux","fr":"Bordeaux","at":"à Bordeaux"},{"name":"Lille","fr":"Lille","at":"à Lille"},{"name":"Strasbourg","fr":"Strasbourg","at":"à Strasbourg"},{"name":"Montpellier","fr":"Montpellier","at":"à Montpellier"},{"name":"Rennes","fr":"Rennes","at":"à Rennes"},{"name":"Brussels","fr":"Bruxelles","at":"à Bruxelles"},{"name":"Geneva","fr":"Genève","at":"à Genève"},{"name":"Lausanne","fr":"Lausanne","at":"à Lausanne"},{"name":"Montreal","fr":"Montréal","at":"à Montréal"},{"name":"Quebec City","fr":"Québec","at":"à Québec"},{"name":"Ottawa","fr":"Ottawa","at":"à Ottawa"},{"name":"Toronto","fr":"Toronto","at":"à Toronto"},{"name":"London","fr":"Londres","at":"à Londres"},{"name":"Manchester","fr":"Manchester","at":"à Manchester"},{"name":"Birmingham","fr":"Birmingham","at":"à Birmingham"},{"name":"New York","fr":"New York","at":"à New York"},{"name":"Washington","fr":"Washington","at":"à Washington"},{"name":"Chicago","fr":"Chicago","at":"à Chicago"},{"name":"Houston","fr":"Houston","at":"à Houston"},{"name":"Atlanta","fr":"Atlanta","at":"à Atlanta"},{"name":"Los Angeles","fr":"Los Angeles","at":"à Los Angeles"},{"name":"Berlin","fr":"Berlin","at":"à Berlin"},{"name":"Madrid","fr":"Madrid","at":"à Madrid"},{"name":"Rome","fr":"Rome","at":"à Rome"},{"name":"Milan","fr":"Milan","at":"à Milan"},{"name":"Amsterdam","fr":"Amsterdam","at":"à Amsterdam"},{"name":"Dubai","fr":"Dubaï","at":"à Dubaï"},{"name":"Beijing","fr":"Pékin","at":"à Pékin"},{"name":"Port-au-Prince","fr":"Port-au-Prince","at":"à Port-au-Prince"},{"name":"Fort-de-France","fr":"Fort-de-France","at":"à Fort-de-France"}];
 var places=[
 {"name":"Bank","at":"à la banque","lab":"la banque"},
 {"name":"Hospital","at":"à l’hôpital","lab":"l’hôpital"},
@@ -267,6 +268,10 @@ function pickJob(p){
  if(p.job==='__custom'&&p.jobCustom)return {name:'Custom',m:p.jobCustom,f:p.jobCustom,custom:true};
  return jobs.find(function(x){return x.name===p.job;})||jobs[0];
 }
+function pickCity(p){
+ if(p.city==='__custom'&&p.cityCustom){var v=String(p.cityCustom).trim();return {name:'Custom',fr:v,at:/^(à|au|aux)\s/i.test(v)?v:'à '+v,custom:true};}
+ return cities.find(function(x){return x.name===p.city;})||cities[0];
+}
 function pickPlace(p){
  if(p.workplace==='__custom'&&p.workplaceCustom)return {name:'Custom',at:p.workplaceCustom,lab:p.workplaceCustom,custom:true};
  return places.find(function(x){return x.name===p.workplace;})||places[0];
@@ -274,7 +279,7 @@ function pickPlace(p){
 var TOKENS='city_sentence|origin_sentence|nationality_sentence|profession_sentence|work_sentence|where_sentence';
 function sentences(profile){
  var c=pickCountry(profile),j=pickJob(profile),w=pickPlace(profile),g=profile.gender==='f'?'f':'m';
- return {city_sentence:"J'habite à Accra.",origin_sentence:'Je viens '+c.from+'.',nationality_sentence:'Je suis '+(g==='f'?c.f:c.m)+'.',profession_sentence:'Je suis '+(g==='f'?j.f:j.m)+'.',
+ return {city_sentence:"J'habite "+pickCity(profile).at+".",origin_sentence:'Je viens '+c.from+'.',nationality_sentence:'Je suis '+(g==='f'?c.f:c.m)+'.',profession_sentence:'Je suis '+(g==='f'?j.f:j.m)+'.',
   work_sentence:'Je travaille '+w.at+'.',where_sentence:'Je travaille '+w.at+'.'};
 }
 function resolve(template){
@@ -288,7 +293,7 @@ function segments(template){
   var m=s.match(/^\{\{(\w+)\}\}$/);
   if(m){
    var k=m[1];
-   if(k==='city_sentence')out.push({f:FRAME.habite});
+   if(k==='city_sentence'){out.push({t:"J'habite"});out.push({w:pickCity(profile).at});}
    else if(k==='origin_sentence'){out.push({f:FRAME.viens});out.push({w:c.from});}
    else if(k==='nationality_sentence'){out.push({f:FRAME.suis});out.push({w:g==='f'?c.f:c.m});}
    else if(k==='profession_sentence'){out.push({f:FRAME.suis});out.push({w:g==='f'?j.f:j.m});}
@@ -302,6 +307,7 @@ function selSegs(kind,item,gender){
  if(!item)return [];
  if(kind==='country')return [{w:item.lab},{w:item.m}].concat(item.f!==item.m?[{w:item.f}]:[]);
  if(kind==='workplace')return [{w:item.lab},{w:item.at}];
+ if(kind==='city')return [{w:item.at}];
  return [{w:item.m}].concat(item.f!==item.m?[{w:item.f}]:[]);
 }
 var lines=null,linesP=null,tok=0,cur=null;
@@ -376,5 +382,5 @@ function play(segs,opt){
 }
 /* the browser voice for a word the learner typed */
 function speakFree(text){stop();return speak(text);}
-window.SBPRO_PERSONAL={countries:countries,jobs:jobs,places:places,speak:speak,speakFree:speakFree,resolve:resolve,segments:segments,selSegs:selSegs,play:play,stop:stop,slug:slug,wordUrl:wordUrl};
+window.SBPRO_PERSONAL={countries:countries,jobs:jobs,places:places,cities:cities,speak:speak,speakFree:speakFree,resolve:resolve,segments:segments,selSegs:selSegs,play:play,stop:stop,slug:slug,wordUrl:wordUrl};
 })();

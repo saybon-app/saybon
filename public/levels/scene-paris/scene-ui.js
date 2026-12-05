@@ -94,6 +94,15 @@ function proStart(ctx){
   fetch('/assets/audio/professional/'+(window.__PRO_ID||'a0-l1')+'/steps.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('steps.json HTTP '+r.status);return r.json();}).then(function(j){
    PRO.steps=Array.isArray(j.steps)?j.steps:[];PRO.rev=j.rev||0;
    if(!PRO.steps.length)throw new Error('Professional lesson has no steps');
+   /* Wherever the learner says their own details (city, country, nationality, job, workplace), the selector card always comes first, even if they chose before. */
+   (function(){
+    var want=[['city',/\{\{city_sentence\}\}/,'Where do you live?','Select your city.'],['country',/\{\{(origin|nationality)_sentence\}\}/,'Where are you from? What is your nationality?','Choose your country and the form you use, masculine or feminine.'],['profession',/\{\{profession_sentence\}\}/,'What do you do?','Select your occupation.'],['workplace',/\{\{(work|where)_sentence\}\}/,'Where do you work?','Select where you work.']];
+    want.forEach(function(w){
+     var at=-1,has=-1,st=PRO.steps;
+     for(var i=0;i<st.length;i++){if(st[i].k==='select'&&st[i].kind===w[0]&&has<0)has=i;if(at<0&&st[i].k==='say'&&w[1].test(st[i].t||''))at=i;}
+     if(at>=0&&(has<0||has>at))PRO.steps.splice(at,0,{k:'select',kind:w[0],h:PRO.steps[at].h,cardTitle:w[2],instruction:w[3]});
+    });
+   })();
    /* Lessons 5 and 6 always start at the beginning; no resume/where-you-left-off prompt. */
    var noResume=false;
    var rn=noResume?0:l1Read(),rok=!noResume&&rn>0&&rn<PRO.steps.length;RS.welcome=false;proShow(rok?rn:0,ctx);
@@ -134,7 +143,7 @@ function proShow(i,ctx){
   if(!PRO.session||PRO.session.start!==bounds.start||PRO.session.end!==bounds.end){PRO.session=bounds;PRO.sessionScores=[];}
  }else{PRO.session=null;PRO.sessionScores=[];}
  if(card){var globalSkip=card.querySelector('.pc-skip');if(globalSkip)globalSkip.style.display='';}
- if(s.k==='select'&&s.kind!=='country'&&s.kind!=='profession'&&s.kind!=='workplace'){proShow(i+1,ctx);return;}
+ if(s.k==='select'&&s.kind!=='country'&&s.kind!=='profession'&&s.kind!=='workplace'&&s.kind!=='city'){proShow(i+1,ctx);return;}
  if(s.k==='listen'){window.__psListen={url:proUrl(s.a),next:i+1};window.__psSkipIntro=0;window.__psUI(9000+i,[{type:'text',text:' '}],ctx);return;}
  if(s.k==='say'){var phrase=(window.SBPRO_PERSONAL&&window.SBPRO_PERSONAL.resolve)?window.SBPRO_PERSONAL.resolve(s.t||''):(s.t||'');window.__psUI(9000+i,[{type:'text',recordPrompt:true,expectedText:phrase,_l1:i,_proTts:{text:phrase,lang:'fr',template:s.t||'',lesson:window.__PRO_ID||''}}],ctx);return;}
  if(s.k==='select'){window.__psUI(9000+i,[{type:'text',recordPrompt:true,expectedText:'',_l1:i,_proSelect:s}],ctx);return;}
@@ -247,14 +256,15 @@ function proRenderSelect(c,cfg,ctx){
  var kind=cfg.kind||'profession',profile=proPersonalRead(),P=window.SBPRO_PERSONAL||{countries:[],jobs:[],places:[],play:function(){return Promise.resolve('err')},selSegs:function(){return []},stop:function(){}};
  var L={country:{list:P.countries,prompt:'Select your country to hear how it is said in French',ph:'Search your country',key:'country'},
         profession:{list:P.jobs,prompt:'Select your job to hear how it is said in French',ph:'Search your job',key:'job'},
-        workplace:{list:P.places,prompt:'Select where you work to hear how it is said in French',ph:'Search your workplace',key:'workplace'}}[kind]||{list:P.jobs,prompt:'Select to hear it in French',ph:'Search',key:'job'};
+        workplace:{list:P.places,prompt:'Select where you work to hear how it is said in French',ph:'Search your workplace',key:'workplace'},
+        city:{list:P.cities||[],prompt:'Select your city to hear how it is said in French',ph:'Search your city',key:'city'}}[kind]||{list:P.jobs,prompt:'Select to hear it in French',ph:'Search',key:'job'};
  var title=esc(cfg.cardTitle||cfg.h||'Personalise your answer'),intro=esc(cfg.instruction||'Choose an option to build your own French answer.'),uid='psel-'+PRO.i;
- var needGender=(kind!=='workplace'),canCustom=(kind==='profession'||kind==='workplace');
+ var needGender=(kind==='country'||kind==='profession'),canCustom=(kind==='profession'||kind==='workplace'||kind==='city');
  var body='<div class="pc-top"><div class="pc-hn pk-hn">'+esc(L.prompt)+'</div></div><div class="pc-mid"><div class="pk">'+
   '<div class="pk-box"><input class="pk-in" id="'+uid+'-in" type="text" role="combobox" aria-expanded="false" aria-controls="'+uid+'-ls" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(L.ph)+'"><button type="button" class="pk-chev" id="'+uid+'-chev" aria-label="Show the list"><span>&#8964;</span></button><ul class="pk-ls" id="'+uid+'-ls" role="listbox" hidden></ul></div>'+
   '<div class="pk-res" id="'+uid+'-res"></div>'+
   
-  (canCustom?'<div class="pk-cu"><button type="button" class="pk-cub" id="'+uid+'-cub">Not in the list? Type it in French</button><div class="pk-cuf" id="'+uid+'-cuf" hidden><input class="pk-in" id="'+uid+'-cui" type="text" autocomplete="off" spellcheck="false" placeholder="'+(kind==='workplace'?'e.g. à la banque':'e.g. infirmier')+'"><button type="button" class="pk-cuo" id="'+uid+'-cuo">Hear it</button></div></div>':'')+
+  (canCustom?'<div class="pk-cu"><button type="button" class="pk-cub" id="'+uid+'-cub">Not in the list? Type it in French</button><div class="pk-cuf" id="'+uid+'-cuf" hidden><input class="pk-in" id="'+uid+'-cui" type="text" autocomplete="off" spellcheck="false" placeholder="'+(kind==='workplace'?'e.g. à la banque':kind==='city'?'e.g. Kumasi':'e.g. infirmier')+'"><button type="button" class="pk-cuo" id="'+uid+'-cuo">Hear it</button></div></div>':'')+
   '</div></div><div class="pc-bot"><div class="pk-act"><button type="button" class="pc-dyn-listen" id="'+uid+'-listen" disabled>Listen again</button><button type="button" class="pc-go pc-dyn-next" id="'+uid+'-next" disabled>Continue</button></div></div>';
  var p=swap(c,body);p.classList.add('pc-pr');
  var inp=p.querySelector('#'+uid+'-in'),ls=p.querySelector('#'+uid+'-ls'),chev=p.querySelector('#'+uid+'-chev'),res=p.querySelector('#'+uid+'-res'),listen=p.querySelector('#'+uid+'-listen'),next=p.querySelector('#'+uid+'-next');
@@ -264,6 +274,7 @@ function proRenderSelect(c,cfg,ctx){
   var rows=[];
   if(kind==='country'){rows.push({w:item.lab,cap:'the country'});rows.push({w:item.m,cap:'nationality · masculine',g:'m'});if(item.f!==item.m)rows.push({w:item.f,cap:'nationality · feminine',g:'f'});else rows[rows.length-1].cap='nationality · masculine and feminine';}
   else if(kind==='workplace'){rows.push({w:item.lab,cap:'the place'});rows.push({w:item.at,cap:'at / in the place'});}
+  else if(kind==='city'){rows.push({w:item.at,cap:'in the city'});}
   else{rows.push({w:item.m,cap:item.f!==item.m?'masculine':'masculine and feminine',g:'m'});if(item.f!==item.m)rows.push({w:item.f,cap:'feminine',g:'f'});}
   return rows;
  }
@@ -313,8 +324,8 @@ function proRenderSelect(c,cfg,ctx){
  if(canCustom){
   var cub=p.querySelector('#'+uid+'-cub'),cuf=p.querySelector('#'+uid+'-cuf'),cui=p.querySelector('#'+uid+'-cui'),cuo=p.querySelector('#'+uid+'-cuo');
   cub.onclick=function(){cuf.hidden=!cuf.hidden;if(!cuf.hidden)cui.focus();};
-  function hear(){var v=cui.value.trim();if(!v)return;chosen=null;custom=kind==='workplace'?{name:'Custom',at:v,lab:v,custom:true}:{name:'Custom',m:v,f:v,custom:true};
-   res.innerHTML='<div class="pk-row on"><div class="pk-t"><div class="pk-fr">'+esc(v)+'</div><div class="pk-cap">your own word</div></div></div>';listen.disabled=false;next.disabled=false;inp.value='';P.stop();P.speakFree(v);}
+  function hear(){var v=cui.value.trim();if(!v)return;chosen=null;custom=kind==='workplace'?{name:'Custom',at:v,lab:v,custom:true}:kind==='city'?{name:'Custom',fr:v,at:(/^(à|au|aux)\s/i.test(v)?v:'à '+v),custom:true}:{name:'Custom',m:v,f:v,custom:true};
+   res.innerHTML='<div class="pk-row on"><div class="pk-t"><div class="pk-fr">'+esc(v)+'</div><div class="pk-cap">your own word</div></div></div>';listen.disabled=false;next.disabled=false;inp.value='';P.stop();P.speakFree(kind==='city'?custom.at:v);}
   cuo.onclick=hear;cui.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();hear();}};
  }
  listen.onclick=playAll;
@@ -322,6 +333,7 @@ function proRenderSelect(c,cfg,ctx){
   if(!(chosen||custom))return;var np=proPersonalRead();
   if(kind==='country'){np.country=chosen.name;np.gender=gender;}
   else if(kind==='profession'){if(chosen){np.job=chosen.name;np.jobCustom='';}else{np.job='__custom';np.jobCustom=custom.m;}np.gender=gender;}
+  else if(kind==='city'){if(chosen){np.city=chosen.name;np.cityCustom='';}else{np.city='__custom';np.cityCustom=custom.fr;}}
   else{if(chosen){np.workplace=chosen.name;np.workplaceCustom='';}else{np.workplace='__custom';np.workplaceCustom=custom.at;}}
   proPersonalWrite(np);P.stop();if(cleanup)cleanup();proShow(PRO.i+1,ctx);
  };
@@ -330,6 +342,7 @@ function proRenderSelect(c,cfg,ctx){
  if(kind==='country'&&profile.country)prev=items.find(function(x){return x.name===profile.country;});
  else if(kind==='profession'&&profile.job&&profile.job!=='__custom')prev=items.find(function(x){return x.name===profile.job;});
  else if(kind==='workplace'&&profile.workplace&&profile.workplace!=='__custom')prev=items.find(function(x){return x.name===profile.workplace;});
+ else if(kind==='city'&&profile.city&&profile.city!=='__custom')prev=items.find(function(x){return x.name===profile.city;});
  if(prev)choose(prev,true);
 }
 window.__psUI=function(partNum,blocks,ctx){
