@@ -229,13 +229,18 @@ h1 b{font-weight:700}
 .org .tt{font-weight:600}
 .org .ds{font-weight:400}
 .org .pd{font-weight:700}
-/* offer note: small, glass, same family as the pills */
-.offer{margin-top:calc(var(--u)*2.2);padding:calc(var(--u)*1.1) calc(var(--u)*1.5);border-radius:calc(var(--u)*1.6);background:rgba(8,28,20,.42);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;text-align:center;font-size:max(12px,calc(var(--u)*1.15));line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.35)}
-.offer .oh{font-weight:700;font-size:.78em;letter-spacing:.16em;text-transform:uppercase;color:#7bf5b8;margin-bottom:.35em}
-.offer p{margin:0}
-.offer b{font-weight:700}
-.offer .ow{margin-top:.5em;font-size:.92em;font-style:italic;color:rgba(255,255,255,.88)}
-@media (max-width:700px),(orientation:portrait){.offer{flex:none;width:var(--pw);margin-top:clamp(14px,2.6svh,26px);padding:12px 16px;border-radius:18px;font-size:max(min(3.5vw,1.45rem),12.5px)}}
+/* pricing card: one family (Montserrat), light weights, hairlines */
+.offer{margin-top:calc(var(--u)*2.2);padding:calc(var(--u)*1.35) calc(var(--u)*1.9) calc(var(--u)*1.45);border-radius:calc(var(--u)*2);background:linear-gradient(180deg,rgba(10,32,24,.52),rgba(6,22,16,.62));border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.22);color:#fff;font-family:Montserrat,sans-serif;font-style:normal;font-size:max(11.5px,calc(var(--u)*1.05));line-height:1.5;text-align:left}
+.offer .oh{font-weight:500;font-size:.8em;letter-spacing:.2em;text-transform:uppercase;color:#8cf5bd;text-align:center;margin-bottom:1em}
+.offer .ol{list-style:none;margin:0;padding:0}
+.offer .ol li{display:flex;align-items:baseline;gap:.7em;padding:.5em 0}
+.offer .ol li+li{border-top:1px solid rgba(255,255,255,.14)}
+.offer .ol span{font-weight:300;letter-spacing:.01em;white-space:nowrap}
+.offer .ol i{flex:1}
+.offer .ol b{font-weight:500;letter-spacing:.02em;white-space:nowrap}
+.offer .ol li:first-child b{color:#8cf5bd}
+.offer .ow{margin:1em 0 0;padding-top:.95em;border-top:1px solid rgba(255,255,255,.22);font-weight:300;font-size:.92em;letter-spacing:.01em;color:rgba(255,255,255,.88);text-align:center}
+@media (max-width:700px),(orientation:portrait){.offer{flex:none;width:var(--pw);margin-top:clamp(14px,2.6svh,26px);padding:14px 18px 16px;border-radius:20px;font-size:max(min(3.4vw,1.35rem),12.5px)}}
 </style></head>
 <body>
 <button class="corner l" id="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 3.5 20.5 11"/><path d="M5.5 9.5V20h4.5v-6h4v6h4.5V9.5"/></svg></button>
@@ -273,10 +278,14 @@ h1 b{font-weight:700}
   <div class="drop" id="ppd"></div>
  </div>
 
-   <div class="offer" aria-label="What we offer">
-    <div class="oh">How it works</div>
-    <p><b>Your first 15 lessons are free.</b> After that, <b>$10</b> unlocks the rest of your first 25 lessons, then <b>$10 for every 25 lessons</b> after that.</p>
-    <p class="ow">By lesson 15 you will already feel how far you have come &mdash; and we think you will want to keep going.</p>
+   <div class="offer" aria-label="Pricing">
+    <div class="oh">Simple, transparent pricing</div>
+    <ul class="ol">
+     <li><span>First 15 lessons</span><i></i><b>Complimentary</b></li>
+     <li><span>Lessons 16&ndash;25</span><i></i><b>$10</b></li>
+     <li><span>Each further 25 lessons</span><i></i><b>$10</b></li>
+    </ul>
+    <p class="ow">We are confident that by lesson 15 you will see for yourself how far your French has come.</p>
    </div>
    <section id="plan" class="plan hide"></section>
   </section>
