@@ -59,6 +59,12 @@ body{min-height:100vh;min-height:100dvh}
 .ul-opt small{display:block;font-weight:400;font-size:.74rem;color:rgba(255,255,255,.7);margin-top:2px}
 .ul-opt b{font-weight:700;font-size:1rem;white-space:nowrap}
 .ul-opt.full{background:linear-gradient(150deg,rgba(63,191,132,.38),rgba(11,122,77,.38));border-color:rgba(140,245,189,.7)}
+.ul-opt.skip{border-style:dashed;border-color:rgba(230,200,135,.75);background:rgba(230,200,135,.08)}
+.ul-opt:disabled{opacity:.6;cursor:wait}
+.lesson{position:relative}
+.lesson.gate{border-color:rgba(230,200,135,.85)!important;box-shadow:0 0 0 1px rgba(230,200,135,.35) inset}
+.lesson .gp{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:700 .6rem Manrope,sans-serif;letter-spacing:.04em;color:#e6c887}
+.ul-card p.ul-fx{margin:14px 0 0;font-size:.72rem;color:rgba(255,255,255,.6)}
 .ul-note{margin:14px 0 0!important;font-size:.76rem!important;color:#8cf5bd!important;min-height:1.2em}
 </style>
 <script src="/levels/bg-slideshow.js?v=1"></script>
@@ -84,6 +90,8 @@ body{min-height:100vh;min-height:100dvh}
   <p id="uls">Choose what suits you. You can unlock one set at a time, or the whole level at once.</p>
   <button class="ul-opt" id="ulset" type="button"><span id="ulsl">Unlock lessons 16&ndash;25<small>This set of lessons</small></span><b id="ulsp">$4</b></button>
   <button class="ul-opt full" id="ulfull" type="button"><span>Unlock the full level<small>All 100 lessons, upfront</small></span><b>$30</b></button>
+  <button class="ul-opt skip" id="ulskip" type="button" style="display:none"><span>Skip payment for this set<small>Admin only &middot; no charge, no receipt</small></span><b>&rarr;</b></button>
+  <p class="ul-fx">Prices are in US dollars. Paystack shows the converted amount at checkout.</p>
   <p class="ul-note" id="ulnote"></p>
  </div>
 </div>
@@ -120,7 +128,12 @@ function group(){return window.proScenarioGroup?window.proScenarioGroup(S.f):"bu
 var LOCK='<svg class="tp-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
 /* the lesson order for every level: r = regular lessons joined into one lesson, p = the field lesson */
 var SEQ=window.PRO_CURRICULUM||{};
-var TOTAL=100,GROUP=25,FREE=15,SET_PRICE=10,FIRST_BALANCE=4,FULL_PRICE=30;
+var TOTAL=100,GROUP=25,FREE=15,SET_PRICE=10,FIRST_BALANCE=4,FULL_PRICE=30,SKIP_EMAIL="saybon.fr@gmail.com";
+var acc={};
+function paid(l,n){if(n<=FREE)return true;var a=acc[l.k]||{};if(a.full===true)return true;return(a.sets||[]).indexOf(Math.ceil(n/GROUP))>=0}
+function isGate(n){return n===FREE+1||(n>GROUP&&(n-1)%GROUP===0)}
+function canSkip(){return !!(user&&String(user.email||"").toLowerCase()===SKIP_EMAIL)}
+function saveAcc(){try{localStorage.setItem("sbpro_acc_"+(user&&user.uid||""),JSON.stringify(acc))}catch(e){}}
 function realSeq(l){return SEQ[l.k]||[]}
 function seq(l){var a=realSeq(l).slice();while(a.length<TOTAL)a.push({ph:1});return a}
 function RET(){return encodeURIComponent("/professional/hub.html"+location.search)}
@@ -160,7 +173,7 @@ var RN={A0:{1:"Everyday greetings",2:"Formal greetings",3:"Everyday introduction
 var PNM={1:"Welcome",2:"Interview",3:"Taking details",4:"Explaining a process",5:"Handling a problem"};
 function nm(l,e){if(e.ph)return "Coming soon";if(e.pro)return (RN[l.k]||{})[e.pro]||('Professional lesson '+e.pro);if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[l.k]||{}),x=e.r.map(function(n){return a[n]}).filter(Boolean);return "Core "+(e.r.length>1?"lessons "+e.r.join(" + "):"lesson "+e.r[0])+(x.length?" - "+x.join(" / "):"")}
 var lastSig="";
-function sig(){return JSON.stringify([cur,user&&user.uid,user&&user.email,prog,proSeqDone])}
+function sig(){return JSON.stringify([cur,user&&user.uid,user&&user.email,prog,proSeqDone,acc])}
 function redraw(){if(sig()!==lastSig)draw()}
 function draw(){
  var l=ps[cur],m=unlocked(cur);themeFor(l,reveal);lastSig=sig();
@@ -172,7 +185,8 @@ function draw(){
   var g=Math.floor((n-1)/GROUP)+1;
   if((n-1)%GROUP===0)h+='<div class="hb-gh g'+g+'">Part '+g+' &middot; Lessons '+n+'&ndash;'+Math.min(n+GROUP-1,s.length)+'</div>';
   var title=esc(nm(l,s[n-1]));
-  h+=n<=m?'<button class="lesson unlocked g'+g+'" data-n="'+n+'" aria-label="'+title+'" title="'+title+'"><span class="tp-num">'+n+'</span></button>':'<button class="lesson locked g'+g+'"'+(n>FREE?' data-pay="'+n+'"':'')+' aria-label="Locked: '+title+'" title="Locked: '+title+'">'+LOCK+'<span class="tp-num">'+n+'</span></button>';
+  var pw=n>FREE&&!paid(l,n),gate=pw&&isGate(n);
+  h+=(n<=m&&!pw)?'<button class="lesson unlocked g'+g+'" data-n="'+n+'" aria-label="'+title+'" title="'+title+'"><span class="tp-num">'+n+'</span></button>':'<button class="lesson locked g'+g+(gate?' gate':'')+'"'+(pw?' data-pay="'+n+'"':'')+' aria-label="'+(pw?'Unlock: ':'Locked: ')+title+'" title="'+(pw?'Unlock to continue':'Locked: '+title)+'">'+LOCK+'<span class="tp-num">'+n+'</span>'+(gate?'<span class="gp">'+(n===FREE+1?'$'+FIRST_BALANCE:'$'+SET_PRICE)+'</span>':'')+'</button>';
  }
  $("grid").innerHTML=h;
  $("grid").querySelectorAll("[data-pay]").forEach(function(b){b.onclick=function(){openUnlock(l,+b.dataset.pay)}});
@@ -190,27 +204,39 @@ function openUnlock(l,n){
  $("ulsl").innerHTML="Unlock lessons "+from+"&ndash;"+to+"<small>"+(first?"The rest of your first set":"Set "+set+" of 4")+"</small>";
  $("ulsp").textContent="$"+price;
  $("ulnote").textContent="";
+ $("ulskip").style.display=canSkip()?"flex":"none";
  $("ulov").classList.add("open");
 }
 function closeUnlock(){$("ulov").classList.remove("open")}
-function chooseUnlock(plan){
+async function chooseUnlock(plan,skip){
  if(!ulCtx)return;
- var req={level:ulCtx.level,plan:plan,from:ulCtx.from,to:ulCtx.to,price:plan==="full"?FULL_PRICE:ulCtx.price,uid:user&&user.uid||""};
- if(typeof window.sbProUnlock==="function"){window.sbProUnlock(req);return}
- $("ulnote").textContent="Secure payment is being connected. We will let you know as soon as unlocking opens.";
+ var note=$("ulnote"),btns=document.querySelectorAll(".ul-opt"),u=auth.currentUser;
+ if(!u){note.textContent="Please sign in again to continue.";return}
+ note.textContent=skip?"Unlocking...":"Opening secure payment...";btns.forEach(function(b){b.disabled=true});
+ try{
+  var tok=await u.getIdToken();
+  var r=await fetch(API+(skip?"/api/pro/pay/admin-skip":"/api/pro/pay/init"),{method:"POST",headers:{Authorization:"Bearer "+tok,"Content-Type":"application/json"},body:JSON.stringify({level:ulCtx.level,plan:plan,set:ulCtx.set})});
+  var d=await r.json().catch(function(){return{}});
+  if(!r.ok)throw new Error(d.error||"Something went wrong. Please try again.");
+  if(skip){acc=d.levels||acc;saveAcc();btns.forEach(function(b){b.disabled=false});closeUnlock();draw();return}
+  location.href=d.url;
+ }catch(e){note.textContent=e.message;btns.forEach(function(b){b.disabled=false})}
 }
 $("ulx").onclick=closeUnlock;
 $("ulov").addEventListener("click",function(e){if(e.target===$("ulov"))closeUnlock()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeUnlock()});
 $("ulset").onclick=function(){chooseUnlock("set")};
 $("ulfull").onclick=function(){chooseUnlock("full")};
+$("ulskip").onclick=function(){chooseUnlock("set",true)};
 $("bk").onclick=function(){location.href="/dashboard/"};
 $("ds").onclick=function(){location.href="/dashboard/"};
 $("rs").onclick=function(){try{sessionStorage.removeItem("sbpro_bounce")}catch(e){}location.href="/professional/?change=1"};
 var hu=null;try{hu=JSON.parse(localStorage.getItem("sbpro_hub_user")||"null")}catch(e){}
 var cuid=(hu&&hu.uid)||(saved&&saved.uid)||"";
 if(cuid){user={uid:cuid,email:(hu&&hu.email)||""};loadProSeq(cuid);try{var c0=JSON.parse(localStorage.getItem("sbpro_prog_"+cuid)||"null");if(c0)prog=c0}catch(e){}}
+try{acc=JSON.parse(localStorage.getItem("sbpro_acc_"+cuid)||"{}")||{}}catch(e){acc={}}
 draw();
+async function loadAcc(u){try{var tok=await u.getIdToken(),r=await fetch(API+"/api/pro/access",{headers:{Authorization:"Bearer "+tok}});if(!r.ok)return;var d=await r.json();acc=d.levels||{};saveAcc();redraw()}catch(e){}}
 onAuthStateChanged(auth,async function(u){
  user=u;if(u&&saved&&saved.uid&&saved.uid!==u.uid){try{localStorage.removeItem("sbpro_sel")}catch(e){}location.replace("/professional/");return}
  if(u){try{localStorage.setItem("sbpro_hub_user",JSON.stringify({uid:u.uid,email:u.email||""}))}catch(e){}}
@@ -218,6 +244,7 @@ onAuthStateChanged(auth,async function(u){
  if(!u){redraw();return}
  var CK="sbpro_prog_"+u.uid;try{var c=JSON.parse(localStorage.getItem(CK)||"null");if(c)prog=c}catch(e){}
  redraw();
+ loadAcc(u);
  var before=JSON.stringify(prog);
  await Promise.all(ps.filter(function(l){return l.k!=="A0"}).map(async function(l){try{var ac=new AbortController(),t=setTimeout(function(){ac.abort()},12000);var r=await fetch(API+"/api/levelProgress?uid="+u.uid+"&level="+l.key,{signal:ac.signal});clearTimeout(t);var d=await r.json();prog[l.key]=(d.completedLessons||[]).map(Number)}catch(e){if(!prog[l.key])prog[l.key]=[]}}));
  try{localStorage.setItem(CK,JSON.stringify(prog))}catch(e){}
