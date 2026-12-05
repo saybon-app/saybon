@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="/js/auth-gate.js?v=4"></script>
+<script src="/js/lesson-bed.js?v=2"></script>
+<script src="/professional/scenario/tts.js?v=2"></script>
+<script src="/professional/a0-personalization.js?v=proa0r5"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>A1 Lesson 27 - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+<link rel="stylesheet" href="lesson-scene.css?v=pro-ui-r7" />
+</head>
+<body class="pro-lesson">
+  <button class="tp-corner-icon tp-corner-back" id="proBack" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" id="proDash" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="pro-data.js?v=9"></script>
+<script>
+(function(){
+var N=27,ID='a1-l27',TITLE="Money Basics — Everyday",NAME="Money Basics — Everyday French";
+window.__PRO_LEVEL_LABEL='A1';window.__PRO_LEVEL_KEY='a1';
+var q=new URLSearchParams(location.search),F=q.get('f')||'',O=q.get('o')||'',PC=q.get('pc')||'steady';
+if(['relaxed','steady','intensive'].indexOf(PC)<0)PC='steady';
+function $(i){return document.getElementById(i)}
+var returnTo=q.get('ret')||'/professional/hub.html';
+if(returnTo.indexOf('/professional/hub.html')!==0)returnTo='/professional/';
+window.__PRO_RETURN=returnTo;
+window.__PRO_L1=1;window.__PRO_ID=ID;window.__PRO_SEQ_V2=true;window.__PRO_SEQ_INDEX=N;
+window.__LS_DISPLAY_LESSON=N;window.__PRO_NAME=NAME;window.__PRO_TITLE=TITLE;
+$('proBack').onclick=function(){location.href=returnTo};
+$('proDash').onclick=function(){location.href='/dashboard/'};
+var last=-1;try{last=+localStorage.getItem('sbpro_bg')}catch(e){}
+var th=Math.floor(Math.random()*3);if(th===last)th=(th+1+Math.floor(Math.random()*2))%3;
+try{localStorage.setItem('sbpro_bg',String(th))}catch(e){}
+var tl=document.createElement('link');tl.rel='stylesheet';tl.href='/levels/A0/tout-public/theme.css?v=1';document.head.appendChild(tl);
+document.body.classList.add('ps-on');
+window.__PRO_L1=1;window.__PRO_ID=ID;
+window.__LS_LEVEL='a0-tout-public';window.__LS_LESSON=1;
+var m=document.createElement('script');m.type='module';m.src='/levels/lesson-engine-tp.js?v=pro-ui-r7';document.body.appendChild(m);
+})();
+</script></body></html>
+
+
+
+

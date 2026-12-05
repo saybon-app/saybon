@@ -589,7 +589,7 @@ window.__psUI=function(partNum,blocks,ctx){
  var tl=p.querySelector('.pc-tl'),spk=p.querySelector('.pc-spk'),mic=p.querySelector('.pc-mic'),rep=p.querySelector('.pc-rep'),lbl=p.querySelector('.pc-miclbl'),st=p.querySelector('.pc-st'),res=p.querySelector('.pc-res'),cv=p.querySelector('.pc-wv'),g=cv.getContext('2d');
  var hist=[],blob=null,scoring=false,tplay=false,spoke=false,lastLoud=0,recT0=0,autoGo=false,tries=0,went=false;
  for(var i=0;i<56;i++)hist.push(0);
- var sbThreePass=/^(a0-l([5-9]|1[0-9]|2[0-4])|a1-l([1-9]|1[0-9]|20))$/.test(window.__PRO_ID||'')&&!!(PRO.cur&&PRO.cur.k==='say'),sbPasses=[1,0.78,1],sbPass=0;
+ var sbThreePass=/^(a0-l([5-9]|[1-9][0-9]|100)|a1-l([1-9]|[1-9][0-9]|100))$/.test(window.__PRO_ID||'')&&!!(PRO.cur&&PRO.cur.k==='say'),sbPasses=[1,0.78,1],sbPass=0;
  function sbStartTeacherSequence(){
   if(!media||dead)return;
   sbPass=0;
