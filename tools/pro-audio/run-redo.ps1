@@ -11,6 +11,7 @@ $stopped = $false
 $ids = @(1..100 | ForEach-Object { "a0-l$_" }) + @(1..100 | ForEach-Object { "a1-l$_" })
 $done = 0
 foreach ($id in $ids) {
+  if (-not (Test-Path ".\tools\pro-audio\$id.script.txt")) { continue }
   if (Test-Path ".\public\assets\audio\professional\$id\dialogue-v3.txt") { continue }
   Write-Host "`n=== Lesson $id ===" -ForegroundColor Cyan
   node .\tools\pro-audio\generate.mjs --lesson=$id
@@ -29,3 +30,4 @@ firebase deploy --only hosting
 if ($stopped) { Write-Host "`nNot everything is recorded yet. Top up your credits and run this same block again; it carries on where it stopped. Lessons without audio show as Coming soon." -ForegroundColor Yellow }
 else { Write-Host "`nA0 lessons 1 to 100 and A1 lessons 1 to 100 are recorded and live." -ForegroundColor Green }
 explorer.exe /select,"$((Resolve-Path ".\public\assets\audio\professional\ready-index.json").Path)"
+
