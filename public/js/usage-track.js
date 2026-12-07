@@ -46,3 +46,35 @@ onAuthStateChanged(auth, function (user) {
     if (el && /\S+@\S+\.\S+/.test(el.value)) beat("email", { email: el.value.trim().toLowerCase().slice(0, 80) });
   }, true);
 })();
+
+// ---- bug detector: script errors, failed loads, server errors, very slow pages. Reports are small, capped and de-duplicated. ----
+(function () {
+  var sent = 0, seen = {}, leaving = false;
+  addEventListener("pagehide", function () { leaving = true; });
+  addEventListener("beforeunload", function () { leaving = true; });
+  function report(kind, msg, extra) {
+    try {
+      msg = String(msg || "").slice(0, 300); if (!msg || sent >= 5 || leaving) return;
+      var k = kind + msg; if (seen[k]) return; seen[k] = 1; sent++;
+      var sid = ""; try { sid = sessionStorage.getItem("sb_sid") || ""; } catch (e) {}
+      var did = ""; try { did = localStorage.getItem("sb_did") || ""; } catch (e) {}
+      var body = { sid: sid, did: did, kind: kind, msg: msg, page: location.pathname, extra: String(extra || "").slice(0, 200) };
+      var go = function (tok) { var h = { "Content-Type": "application/json" }; if (tok) h.Authorization = "Bearer " + tok; (window.__sbRawFetch || fetch)(API + "/api/live/bug", { method: "POST", headers: h, body: JSON.stringify(body), keepalive: true }).catch(function () {}); };
+      var u = auth.currentUser; if (u) u.getIdToken().then(go).catch(function () { go(null); }); else go(null);
+    } catch (e) {}
+  }
+  addEventListener("error", function (e) {
+    if (e.target && e.target !== window && e.target.tagName) { var t = e.target; report("load failed", (t.tagName || "").toLowerCase() + " " + (t.src || t.href || ""), ""); return; }
+    report("script error", e.message, (e.filename || "").split("/").pop() + ":" + e.lineno);
+  }, true);
+  addEventListener("unhandledrejection", function (e) { var r = e.reason; report("promise error", (r && (r.message || r)) || "rejected", ""); });
+  var of = window.fetch; window.__sbRawFetch = of.bind(window);
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    var p = of.apply(window, arguments);
+    if (url.indexOf("/api/live/") >= 0) return p;
+    return p.then(function (r) { if (r && r.status >= 500) report("server error", r.status + " " + url.replace(/^https?:\/\/[^/]+/, "").split("?")[0], ""); return r; },
+      function (err) { if (!document.hidden && !leaving) report("network failed", url.replace(/^https?:\/\/[^/]+/, "").split("?")[0], err && err.message); throw err; });
+  };
+  addEventListener("load", function () { setTimeout(function () { try { var n = performance.getEntriesByType("navigation")[0]; if (n && n.loadEventEnd > 9000) report("slow page", Math.round(n.loadEventEnd / 1000) + " seconds to load", ""); } catch (e) {} }, 500); });
+})();

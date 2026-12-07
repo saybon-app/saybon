@@ -24,16 +24,14 @@ module.exports = function (app, ctx) {
   }
   function areaOf(p) {
     p = String(p || "");
-    if (p.indexOf("/schools/") === 0) return "schools";
-    if (p.indexOf("/translation/") === 0 || p.indexOf("/features/translation") === 0) return "translation";
-    if (p.indexOf("/talkletics/") === 0) return "talkletics";
-    if (p.indexOf("/professional/") === 0) return "professional";
-    if (p.indexOf("/delf") === 0 || p.indexOf("/features/delf") === 0) return "delf";
-    if (p.indexOf("/levels/") === 0 || p.indexOf("/placement") === 0) return "lessons";
-    if (p.indexOf("/auth/") === 0 || p === "/" || p === "/index.html") return "front";
-    if (p.indexOf("/admin") === 0 || p.indexOf("/features/admin") === 0) return "admin";
+    var m = [["/schools/", "schools"], ["/translation/", "translation"], ["/features/translation", "translation"], ["/talkletics/", "talkletics"], ["/professional/", "professional"], ["/delf", "delf"], ["/features/delf", "delf"],
+      ["/levels/", "lessons"], ["/placement", "lessons"], ["/dashboard", "hub"], ["/library", "library"], ["/music", "music"], ["/chat", "chat"], ["/la-pause", "lapause"],
+      ["/auth/", "front"], ["/admin", "admin"], ["/features/admin", "admin"]];
+    if (p === "/" || p === "/index.html") return "front";
+    for (var k = 0; k < m.length; k++) if (p.indexOf(m[k][0]) === 0) return m[k][1];
     return "other";
   }
+
 
   function pkey(p) { return "k_" + String(p).replace(/[^a-z0-9]/gi, "_").slice(0, 60); }
   // ---------- presence ----------
@@ -58,12 +56,13 @@ module.exports = function (app, ctx) {
         await ref.set(data);
         var v = { logins: FV.increment(1), uid: uid, did: did, kind: kind, lastSeen: now }; if (email) v.email = email;
         await vref.set(v, { merge: true });
-        await dref.set({ opens: FV.increment(1) }, { merge: true });
+        await dref.set({ opens: FV.increment(1), av: { [areaOf(page)]: FV.increment(1) } }, { merge: true });
         if (areaOf(page) === "talkletics") { var pv0 = {}; pv0[pkey(page)] = { p: page, n: FV.increment(1) }; await dref.set({ pv: pv0 }, { merge: true }); }
       } else {
         var old = snap.data();
         if (old.page !== page) {
           data.pageSince = now; data.pages = (old.pages || 1) + 1; data.prevPage = old.page;
+          if (areaOf(old.page) !== areaOf(page)) await dref.set({ av: { [areaOf(page)]: FV.increment(1) } }, { merge: true });
           var spent = Math.min(1800, Math.max(0, Math.round((now - (old.pageSince || now)) / 1000)));
           if (areaOf(page) === "talkletics") { var pv1 = {}; pv1[pkey(page)] = { p: page, n: FV.increment(1) }; await dref.set({ pv: pv1 }, { merge: true }); }
           if (String(old.page || "").indexOf("/talkletics/") === 0) { var ok = pkey(old.page); var upd1 = {}; upd1[ok] = { p: s(old.page, 100), secs: FV.increment(spent) }; await dref.set({ pt: upd1 }, { merge: true }); }
@@ -103,6 +102,36 @@ module.exports = function (app, ctx) {
     catch (e) { res.status(500).json({ error: "failed" }); }
   });
 
+
+  // ---------- bug reports from pages ----------
+  var bugHits = {};
+  app.post("/api/live/bug", json, async function (req, res) {
+    res.json({ ok: true });
+    try {
+      var ip = String(req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim(), n = Date.now(), h = bugHits[ip] = (bugHits[ip] || []).filter(function (t) { return n - t < 60000; });
+      if (h.length >= 12) return; h.push(n);
+      var b = req.body || {}, tk = await tokenOf(req), kind = s(b.kind, 30), msg = s(b.msg, 300), page = s(b.page, 140); if (!kind || !msg) return;
+      var fp = require("crypto").createHash("md5").update(kind + "|" + msg.replace(/\d+/g, "#") + "|" + areaOf(page)).digest("hex").slice(0, 16);
+      var who = (tk && (tk.email || tk.uid)) || s(b.did, 20) || "unknown", ref = db.collection("liveBugs").doc(fp), now = Date.now();
+      await db.runTransaction(async function (t) {
+        var d = await t.get(ref), x = d.exists ? d.data() : { first: now, count: 0, users: [] };
+        var users = (x.users || []).slice(); if (users.indexOf(who) < 0 && users.length < 30) users.push(who);
+        t.set(ref, { kind: kind, msg: msg, page: page, area: areaOf(page), extra: s(b.extra, 200), count: (x.count || 0) + 1, users: users, first: x.first || now, last: now, lastWho: who, ua: s(req.headers["user-agent"], 140), ack: x.ack && now - (x.last || 0) < 6 * 3600 * 1000 ? true : false });
+      });
+    } catch (e) { console.error("live bug", e && e.message); }
+  });
+  app.post("/api/live/bugack", json, async function (req, res) {
+    if (!(await adminOnly(req, res))) return;
+    try { await db.collection("liveBugs").doc(s(req.body && req.body.id, 40)).set({ ack: true }, { merge: true }); res.json({ ok: true }); } catch (e) { res.status(500).json({ error: "failed" }); }
+  });
+  async function bugs(now) {
+    var sn = await db.collection("liveBugs").where("last", ">", now - 3 * 24 * 3600 * 1000).get(), rows = [];
+    sn.forEach(function (d) { var x = d.data(); rows.push({ id: d.id, kind: x.kind, msg: x.msg, page: x.page, area: x.area, extra: x.extra || "", count: x.count || 0, users: (x.users || []).length, who: (x.users || []).slice(0, 6), first: x.first, last: x.last, ua: x.ua || "", ack: !!x.ack }); });
+    rows.sort(function (a, b) { return (a.ack - b.ack) || (b.last - a.last); });
+    var open = rows.filter(function (r) { return !r.ack; });
+    return { open: open.length, hits: open.reduce(function (a, r) { return a + r.count; }, 0), rows: rows.slice(0, 60) };
+  }
+
   // ---------- the snapshot ----------
   function ms(v) { if (!v) return 0; if (typeof v === "number") return v; if (v.toMillis) return v.toMillis(); if (v._seconds) return v._seconds * 1000; var t = Date.parse(v); return isNaN(t) ? 0 : t; }
 
@@ -120,7 +149,9 @@ module.exports = function (app, ctx) {
         pagesViewed: x.pages || 1, logins: v.logins || 1, emailEntries: v.emailEntries || 0, ua: x.ua || "" };
     }).sort(function (a, b) { return b.onlineSec - a.onlineSec; });
     var dd = await db.collection("liveDaily").doc(day(now)).get(), dv = dd.exists ? dd.data() : {};
-    return { online: rows, sessionsToday: today, opensToday: dv.opens || 0, emailsToday: dv.emails || 0 };
+    var areas = {}; Object.keys(dv.av || {}).forEach(function (k) { areas[k] = { now: 0, today: dv.av[k] || 0 }; });
+    rows.forEach(function (r) { areas[r.area] = areas[r.area] || { now: 0, today: 0 }; areas[r.area].now++; if (areas[r.area].today < areas[r.area].now) areas[r.area].today = areas[r.area].now; });
+    return { online: rows, areas: areas, sessionsToday: today, opensToday: dv.opens || 0, emailsToday: dv.emails || 0 };
   }
 
   async function talkletics(now, plat) {
@@ -193,6 +224,7 @@ module.exports = function (app, ctx) {
     var now = Date.now(), r = { now: now }, errs = [];
     async function part(k, fn) { try { r[k] = await fn(now); } catch (e) { console.error("live " + k, e); errs.push(k + ": " + (e && e.message || e)); r[k] = null; } }
     await Promise.all([part("platform", platform), part("translation", translation), part("schools", schools)]);
+    await part("bugs", bugs);
     await part("talkletics", function (n) { return talkletics(n, r.platform); });
     r.errors = errs; res.json(r);
   });
