@@ -212,11 +212,11 @@ var MAIN = [
   ["library", "Library", "/library/", "lib"], ["music", "Music", "/music/admin.html", "note"], ["chat", "Chat", "/chat/admin.html", "chat"], ["lapause", "La Pause", "/la-pause/", "cup"], ["front", "Home & Sign-In", "/", "door"]
 ];
 var LIVEG = [["liveb", "Live board", "live/", "pulse"], ["bugs", "Bugs", "live/#bugs", "warn"]];
-var OTHER = [["Financials", "financials/index.html"], ["Company assets", "assets/index.html"], ["Documents", "documents/index.html"], ["Investors", "investors/index.html"], ["Usage and growth", "usage/index.html"],
-  ["Translation review", "translation-review/index.html"], ["Payouts", "payouts/index.html"], ["Passkeys", "passkeys/index.html"], ["Tester feedback", "tester-feedback/index.html"], ["Feedback and issues", "feedback/index.html"]];
-var PAGES = MAIN.slice(1).concat(LIVEG).map(function (p) { return [p[1], p[2]]; }).concat(OTHER, [["Settings", "settings/index.html"]]);
+var BUSINESS = [["Financials", "financials/index.html", "brief"], ["Company assets", "assets/index.html", "lib"], ["Documents", "documents/index.html", "book"], ["Investors", "investors/index.html", "users"], ["Usage and growth", "usage/index.html", "pulse"]];
+var OTHER = [["Translation review", "translation-review/index.html"], ["Payouts", "payouts/index.html"], ["Passkeys", "passkeys/index.html"], ["Tester feedback", "tester-feedback/index.html"], ["Feedback and issues", "feedback/index.html"]];
+var PAGES = MAIN.slice(1).concat(LIVEG).map(function (p) { return [p[1], p[2]]; }).concat(BUSINESS.map(function (b) { return [b[0], b[1]]; }), OTHER, [["Settings", "settings/index.html"]]);
 function item(p) { return '<a class="ni' + (p[0] === "dash" ? " on" : "") + '" href="' + (p[2] || "./") + '" data-a="' + p[0] + '">' + IC[p[3]] + "<span>" + esc(p[1]) + '</span><i class="bd"></i></a>'; }
-$("nav").innerHTML = MAIN.map(item).join("") + '<div class="gt">Live</div>' + LIVEG.map(item).join("") +
+$("nav").innerHTML = MAIN.map(item).join("") + '<div class="gt">Live</div>' + LIVEG.map(item).join("") + '<div class="gt">Business</div>' + BUSINESS.map(function (b) { return '<a class="ni" href="' + b[1] + '">' + IC[b[2]] + "<span>" + esc(b[0]) + "</span></a>"; }).join("") +
   '<button class="gt cl" id="ogt">Other pages' + IC.chev + '</button><div class="grp cl" id="og">' + OTHER.map(function (o) { return '<a class="ni" href="' + o[1] + '"><span>' + esc(o[0]) + "</span></a>"; }).join("") + "</div>";
 $("ogt").onclick = function () { this.classList.toggle("cl"); $("og").classList.toggle("cl"); };
 
@@ -228,7 +228,7 @@ var STATS = [
 ];
 $("stats").innerHTML = STATS.map(function (c) { return '<div class="st" data-x="' + c.id + '"><div class="ic">' + IC[c.icon] + '</div><div><div class="l">' + esc(c.name) + '</div><div class="n" id="n-' + c.id + '">0</div><div class="s" id="s-' + c.id + '">&nbsp;</div></div><a class="go" href="' + c.link + '" title="Open the ' + esc(c.name) + ' page" aria-label="Open page">' + IC.out + "</a></div>"; }).join("");
 $("pQa").innerHTML = '<div class="ph">' + IC.pulse + '<h3>Quick actions</h3></div><div class="qa">' +
-  [["Live board", "live/", "pulse"], ["Bugs", "live/#bugs", "warn"], ["Translation desk", "/translation/admin.html", "tr"], ["School console", "/schools/console.html", "cap"], ["Access keys", "passkeys/index.html", "key"], ["Settings", "settings/index.html", "gear"]].map(function (q) { return '<a href="' + q[1] + '">' + IC[q[2]] + esc(q[0]) + "</a>"; }).join("") + "</div>";
+  [["Live board", "live/", "pulse"], ["Bugs", "live/#bugs", "warn"], ["Translation desk", "/translation/admin.html", "tr"], ["School console", "/schools/console.html", "cap"], ["Access keys", "passkeys/index.html", "key"], ["Financials", "financials/index.html", "brief"]].map(function (q) { return '<a href="' + q[1] + '">' + IC[q[2]] + esc(q[0]) + "</a>"; }).join("") + "</div>";
 
 var SNAP = null, shown = false, seen = null, newIds = {}, lastOk = 0, OPEN = null;
 function who(r) { return r.email || ("Visitor " + String(r.id || "").slice(-4)); }
