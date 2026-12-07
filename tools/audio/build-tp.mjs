@@ -9,7 +9,9 @@ const ma = (n, name, script, out) => run(["make-audio.mjs", "--level", "a0", "--
 run(["make-audio.mjs", "--level", "a0", "--lesson", "1", "--name", "L1_end", "--script", "scripts/L1_end.txt", "--outdir", t, ...(process.env.SB_DRY ? ["--dry"] : [])]);
 const CFG = JSON.parse(fs.readFileSync(path.join(here, "..", "tp-lessons.json"), "utf8"));
 const TO = process.argv.includes("--to") ? +process.argv[process.argv.indexOf("--to") + 1] : 25;
+const ONLY = process.argv.includes("--only") ? +process.argv[process.argv.indexOf("--only") + 1] : 0;
 for (let n = 4; n <= TO; n++) {
+  if (ONLY && n !== ONLY) continue;
   const ns = CFG["A0-" + n].steps.length - 2;
   const p = `L${n}_a0`, flag = path.join(flags, p + ".flag");
   if (fs.existsSync(flag) && !process.argv.includes("--force")) { console.log(`${p}: already built`); continue; }
