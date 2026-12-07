@@ -1,4 +1,4 @@
-/*SBPOLITE: a praise clip waits for the teacher to finish, and the teacher waits for a praise clip, so the two never talk over each other*/
+﻿/*SBPOLITE: a praise clip waits for the teacher to finish, and the teacher waits for a praise clip, so the two never talk over each other*/
 (function(){if(window.__sbPolite)return;var act=new Set(),FB=/\/audio\/feedback\//,SKIP=/bg_music|jazz|music|\/assets\/audio\/bg/i,P=HTMLMediaElement.prototype.play;
  function live(e){return e&&!e.paused&&!e.ended;}
  function isFb(e){return FB.test(e.currentSrc||e.src||"");}
@@ -439,7 +439,7 @@ window.__psUI=function(partNum,blocks,ctx){
    stream=s2;
    try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();var ms2=actx.createMediaStreamSource(s2);mAn=actx.createAnalyser();mAn.fftSize=64;mData=new Uint8Array(mAn.frequencyBinCount);ms2.connect(mAn);}catch(e){mAn=null;}
    musicOff();
-   media=new Audio();media.preload='auto';media.src=dn+'.mp3?v=5';
+   media=new Audio();media.preload='auto';media.__cue=1;media.src=dn+'.mp3?v=5';
    media.addEventListener('playing',function(){kSpk.classList.add('on');var hx=kp.querySelector('.pc-hint');if(hx)hx.remove();if(sc())sc().listen();});
    media.addEventListener('pause',function(){if(!media.ended)kSpk.classList.remove('on');});
    media.addEventListener('ended',kEnd);
@@ -619,7 +619,7 @@ window.__psUI=function(partNum,blocks,ctx){
  raf=requestAnimationFrame(draw);
  function ready(){tplay=false;if(tl)tl.classList.remove('on');p.classList.remove('ph-listen');p.classList.add('ph-rec');if(!scoring)mic.disabled=false;spk.classList.remove('on');if(sc())sc().calm();st.textContent='';mic.classList.add('hint');if(AUTO&&!autoGo&&!blob&&!scoring){autoGo=true;st.innerHTML='<span class="pc-yt">Your turn!</span>';T(function(){autoGo=false;if(!recorder||recorder.state!=='recording')startRec();},180);}}
  if(audioUrl){
-  media=new Audio();media.preload='auto';if(window.__PRO_L1&&PRO.cur&&PRO.cur.r>0&&PRO.cur.r<1){media.defaultPlaybackRate=PRO.cur.r;media.playbackRate=PRO.cur.r;try{media.preservesPitch=true;media.webkitPreservesPitch=true;media.mozPreservesPitch=true;}catch(e){}}media.src=audioUrl;if(sbThreePass)media.playbackRate=1;
+  media=new Audio();media.preload='auto';if(window.__PRO_L1&&PRO.cur&&PRO.cur.r>0&&PRO.cur.r<1){media.defaultPlaybackRate=PRO.cur.r;media.playbackRate=PRO.cur.r;try{media.preservesPitch=true;media.webkitPreservesPitch=true;media.mozPreservesPitch=true;}catch(e){}}media.__cue=!(window.__PRO_L1&&PRO.cur&&PRO.cur.k==='listen');media.src=audioUrl;if(sbThreePass)media.playbackRate=1;
   media.addEventListener('play',function(){tplay=true;spk.classList.add('on');if(tl)tl.classList.add('on');mic.classList.remove('hint');st.textContent='';var _h=p.querySelector('.pc-hint');if(_h)_h.remove();if(sc())sc().listen();musicOff();});
   media.addEventListener('pause',function(){if(!media.ended){tplay=false;spk.classList.remove('on');if(tl)tl.classList.remove('on');}});
   media.addEventListener('ended',function(){
@@ -880,3 +880,5 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}catc
 
 
 ;(function(){try{if(!window.__sbBedLoad){window.__sbBedLoad=1;var s=document.createElement('script');s.src='/levels/lesson-bed.js?v=1';document.head.appendChild(s);}}catch(e){}})();
+
+;(function(){try{if(!window.__sbXLoad){window.__sbXLoad=1;window.__sbCueVoice='eryn';['lesson-cue.js','lesson-bed.js'].forEach(function(n){var s=document.createElement('script');s.src='/levels/'+n+'?v=1';document.head.appendChild(s);});}}catch(e){}})();

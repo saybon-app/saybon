@@ -461,3 +461,5 @@ fetch(API_BASE + "/api/levelAssets?level=" + LEVEL + "&lesson=" + LESSON)
 
 
 
+
+;(function(){try{if(!window.__sbXLoad){window.__sbXLoad=1;window.__sbCueVoice='mira';['lesson-cue.js','lesson-bed.js'].forEach(function(n){var s=document.createElement('script');s.src='/levels/'+n+'?v=1';document.head.appendChild(s);});}}catch(e){}})();
