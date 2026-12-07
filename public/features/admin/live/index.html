@@ -10,11 +10,11 @@
 <title>Live - SayBon Business Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--or:#f0c9a1;--or2:#fff0dc;--grn:#3ddc97;--red:#ff6b6b;--dim:#98a3b3;--txt:#e9eef5;--line:rgba(255,255,255,.08);--card:rgba(32,42,57,.78)}
+:root{--or:#f0c9a1;--or2:#fff0dc;--grn:#3ddc97;--red:#ff6b6b;--dim:#98a3b3;--txt:#e9eef5;--line:rgba(255,255,255,.16);--card:rgba(16,26,42,.44)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 html{background:#0d121a}
-body{font:400 12px/1.4 "Inter",sans-serif;color:var(--txt);overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(rgba(13,18,26,.93),rgba(13,18,26,.95)),url(/assets/levels/bg/bg-b1.webp) center/cover no-repeat fixed,#0d121a;transition:opacity .25s ease;-webkit-font-smoothing:antialiased}
+body{font:400 12px/1.4 "Inter",sans-serif;color:var(--txt);overflow:hidden;display:flex;flex-direction:column;background:url(/assets/levels/bg/bg-b1.webp) center/cover no-repeat fixed,#0d121a;transition:opacity .25s ease;-webkit-font-smoothing:antialiased}
 header{flex:none;padding:12px 18px 8px 62px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:46px}
 .back{position:fixed;top:11px;left:16px;z-index:6;width:34px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--or);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px}
 .back:hover{border-color:var(--or)}
@@ -69,6 +69,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;pad
 .btn2{background:none;border:1px solid var(--or);color:var(--or);border-radius:999px;padding:2px 10px;font:600 10px "Inter",sans-serif;cursor:pointer}
 .err{color:var(--red);font-size:11px;padding:2px 18px}
 @media(max-width:860px){body{overflow:auto}main{grid-template-columns:1fr;flex:none}.sec.open{flex:none;max-height:70vh}html,body{height:auto}}
+.sec,.back,.pill,.card{backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25)}
+body{text-shadow:0 1px 3px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
