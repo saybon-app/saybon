@@ -61,7 +61,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;pad
 </style>
 </head>
 <body>
-<a class="back" href="/features/admin/" aria-label="Back">&#8249;</a>
+<a class="back" href="/features/admin/" aria-label="Back to admin">&#8249;</a>
 <header>
   <h1><span class="dot" id="dot"></span>Live</h1>
   <div id="cap">Connecting&hellip;</div>
@@ -79,11 +79,12 @@ function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function
 function dur(s) { s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + "h " + m + "m" : m ? m + "m " + (s % 60) + "s" : s + "s"; }
 function ago(t, now) { if (!t) return "never"; var s = (now - t) / 1000; return s < 60 ? "just now" : dur(s) + " ago"; }
 function clock(t) { return t ? new Date(t).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "-"; }
-var AREAS = { lessons: "Lessons and placement", professional: "French for Professionals", delf: "DELF", translation: "Translation", schools: "French for Schools (pages)", front: "Home and sign-in", admin: "Admin", other: "Other pages" };
+var AREAS = { talkletics: "Talkletics",  lessons: "Lessons and placement", professional: "French for Professionals", delf: "DELF", translation: "Translation", schools: "French for Schools (pages)", front: "Home and sign-in", admin: "Admin", other: "Other pages" };
 var open = {}, gopen = {}, ropen = {}, snap = null, capList = [], capI = 0;
 
 var SECS = [
   { id: "online", col: "c1", title: "Who is on the platform now", build: sOnline },
+  { id: "talk", col: "c1", title: "Talkletics: who is playing", build: sTalk },
   { id: "orders", col: "c1", title: "Translation orders", build: sOrders },
   { id: "workers", col: "c1", title: "Translators at work", build: sWorkers },
   { id: "alerts", col: "c2", title: "Key alerts", build: sAlerts },
@@ -107,6 +108,17 @@ function sOnline(d, now) {
     html += "</div></div>";
   });
   return { n: p.online.length, sub: p.online.length ? keys.length + " area" + (keys.length === 1 ? "" : "s") + " active" : "quiet", html: html };
+}
+function placeName(p) { var m = String(p || "").replace(/^\/talkletics\//, "").replace(/\.html.*$/, "").replace(/-/g, " "); return m ? m.charAt(0).toUpperCase() + m.slice(1) : "Home"; }
+function sTalk(d, now) {
+  var t = d.talkletics; if (!t) return { n: "-", sub: "unavailable", html: '<div class="em">Could not load.</div>' };
+  var html = '<div class="kv"><div><b>' + t.players.length + '</b><span>playing now</span></div><div><b>' + t.visitsToday + '</b><span>place visits today</span></div><div><b>' + t.places.length + '</b><span>places visited today</span></div></div>';
+  html += '<div class="r m"><span>Player</span><span>Where</span><span>Time there</span><span>Logged on</span></div>';
+  t.players.forEach(function (x) { html += '<div class="r"><b>' + esc(x.email || x.kind) + '</b><span>' + esc(x.title || placeName(x.page)) + '</span><span>' + dur(x.onPageSec) + '</span><span class="m">' + clock(x.firstSeen) + '<br>' + x.logins + ' login' + (x.logins === 1 ? "" : "s") + '</span></div>'; });
+  if (!t.players.length) html += '<div class="em">Nobody is in Talkletics right now.</div>';
+  html += '<div class="em" style="margin-top:8px">Today, by place</div>';
+  t.places.forEach(function (p) { html += '<div class="r" style="grid-template-columns:2fr 1fr 1fr 0"><b>' + esc(placeName(p.page)) + '</b><span>' + p.visits + ' visit' + (p.visits === 1 ? "" : "s") + '</span><span class="m">avg ' + dur(p.avgSec) + '</span><span></span></div>'; });
+  return { n: t.players.length, sub: t.visitsToday + " visits today", html: html };
 }
 function sOrders(d, now) {
   var t = d.translation; if (!t) return { n: "-", sub: "unavailable", html: '<div class="em">Could not load.</div>' };
@@ -197,6 +209,7 @@ function render() {
 function caption() {
   if (!snap) return; var now = snap.now, L = [], p = snap.platform, t = snap.translation, s = snap.schools;
   if (p) { L.push("<b>" + p.online.length + "</b> on the platform now, <b>" + p.opensToday + "</b> logins and <b>" + p.emailsToday + "</b> emails typed today"); p.online.slice(0, 4).forEach(function (x) { L.push("<b>" + esc(x.email || x.kind) + "</b> has been on <b>" + esc(x.page) + "</b> for " + dur(x.onPageSec)); }); }
+  if (snap.talkletics && snap.talkletics.players.length) L.push("<b>" + snap.talkletics.players.length + "</b> playing Talkletics now, <b>" + snap.talkletics.visitsToday + "</b> place visits today");
   if (t) L.push("<b>" + t.counts.inProgress + "</b> translation orders being worked on, <b>" + t.counts.open + "</b> waiting for a translator, <b>" + t.awaitingReview + "</b> to review");
   if (s) { var al = s.events.filter(function (e) { return e.flags.length && !e.ack; }); if (al.length) L.push("<b>" + al.length + "</b> unseen key alerts. Latest: " + esc(al[0].name) + " - " + esc(al[0].flags.join("; "))); L.push("<b>" + s.totals.nearEnd + "</b> learners nearing the end of a level, <b>" + s.totals.finished + "</b> finished"); }
   capList = L;
@@ -221,6 +234,7 @@ function load() {
     var p = d.platform, s = d.schools; $("h1s").textContent = p ? p.online.length + " online" : ""; $("h2s").textContent = s ? s.totals.students + " learners" : ""; render();
   }).catch(function (e) { $("dot").className = "dot off"; $("err").textContent = "Cannot reach the server: " + e.message + ". Trying again..."; });
 }
+try { var hs = location.hash.replace("#", ""); if (hs) open[hs] = true; } catch (e) {}
 window.addEventListener("adminAuthorized", function () { load(); });
 setTimeout(load, 2500);
 setInterval(function () { if (!document.hidden) load(); }, 10000);
