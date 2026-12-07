@@ -1,28 +1,31 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
 /* SayBon admin skin: dark glass over the SayBon background. Applied to every page under /features/admin/. */
 html{background:#0b0f16}
-body{font-family:"Inter","Manrope",sans-serif!important;color:#e8edf4!important;background:radial-gradient(520px 420px at 8% 4%,rgba(124,80,200,.28),transparent 70%),linear-gradient(rgba(11,16,24,.86),rgba(11,16,24,.93)),url(/assets/levels/bg/bg-b1.webp) center/cover no-repeat fixed,#0b0f16!important}
+body{font-family:"Inter","Manrope",sans-serif!important;color:#e8edf4!important;background:linear-gradient(rgba(13,18,26,.93),rgba(13,18,26,.95)),url(/assets/levels/bg/bg-b1.webp) center/cover no-repeat fixed,#0b0f16!important}
 body{transition:opacity .25s ease}
-h1,h2,h3,.bh-title,[class$="-title"]{font-family:"Barlow Condensed","Inter",sans-serif!important;font-weight:700!important;letter-spacing:.06em!important;color:#fff!important}
-h1{text-transform:uppercase;letter-spacing:.14em!important}
-.bh-eyebrow,.eb,[class$="-eyebrow"]{color:#f4cfa5!important;letter-spacing:.2em!important}
+h1,h2,h3,.bh-title,[class$="-title"]{font-family:"Inter",sans-serif!important;font-weight:600!important;letter-spacing:0!important;color:#fff!important}
+h1{font-size:22px!important;letter-spacing:.02em!important}
+h2{font-size:15px!important}
+h3{font-size:13px!important}
+.bh-eyebrow,.eb,[class$="-eyebrow"]{color:#f0c9a1!important;letter-spacing:.2em!important}
 [class$="-sub"],.sub,[class$="-subtitle"]{color:#9aa6b6!important}
 /* every card-like surface becomes the same glass */
 [class$="-card"],[class*="-card "],[class$="-item"],[class$="-nav-card"],[class$="-modal"],[class$="-total-bar"],[class$="-alt-item"],.stat-card,.panel,.k,.p,.c,.cardx,.add-form,.as-nav-card,.bh-card{
-  background:rgba(38,48,64,.66)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:20px!important;
-  box-shadow:0 14px 34px rgba(0,0,0,.3)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#e8edf4!important}
+  background:rgba(32,42,57,.78)!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:12px!important;
+  box-shadow:none!important;color:#e8edf4!important}
 [class$="-item"]{border-radius:14px!important;box-shadow:none!important}
 [class$="-nav-card"]:hover,.bh-card:hover{border-color:rgba(244,207,165,.5)!important}
-[class$="-corner-icon"],.nav-icon-btn,.ic{background:rgba(38,48,64,.75)!important;border:1px solid rgba(255,255,255,.14)!important;color:#f4cfa5!important;border-radius:12px!important}
-input,select,textarea{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;border-radius:12px!important;font-family:"Inter",sans-serif!important}
+[class$="-corner-icon"],.nav-icon-btn,.ic{background:rgba(38,48,64,.75)!important;border:1px solid rgba(255,255,255,.14)!important;color:#f0c9a1!important;border-radius:12px!important}
+body{font-size:13px!important}
+input,select,textarea{font-size:13px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important;color:#fff!important;border-radius:12px!important;font-family:"Inter",sans-serif!important}
 input::placeholder,textarea::placeholder{color:#7d8899!important}
-input:focus,select:focus,textarea:focus{border-color:#f4cfa5!important;outline:none!important}
+input:focus,select:focus,textarea:focus{border-color:#f0c9a1!important;outline:none!important}
 select option{background:#1b2230;color:#fff}
-table{border-collapse:collapse}th{color:#f4cfa5!important;font-size:.72rem!important;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.04)!important}
+table{border-collapse:collapse}th{color:#f0c9a1!important;font-size:.72rem!important;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.04)!important}
 td,th{border-color:rgba(255,255,255,.08)!important}
 button[class*="btn"],.btn,a.btn{border-radius:999px!important;font-family:"Inter",sans-serif!important}
 button[class*="secondary"],.btn.secondary{background:transparent!important;border:1px solid rgba(255,255,255,.25)!important;color:#e8edf4!important}
 a{color:inherit}
-.k b,.stat-card b,.big{color:#f4cfa5!important;font-family:"Barlow Condensed","Inter",sans-serif!important}
+.k b,.stat-card b,.big{color:#f0c9a1!important;font-family:"Inter",sans-serif!important;font-weight:600!important}
 *::-webkit-scrollbar-track{background:transparent!important}
 *::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2)!important;border-radius:6px}
