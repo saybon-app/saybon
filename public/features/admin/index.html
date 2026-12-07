@@ -22,7 +22,7 @@ body.fx .app{filter:blur(9px);opacity:.35;pointer-events:none;user-select:none}
 .side{width:214px;flex:none;height:100%;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px 10px;z-index:30}
 .logo{font:600 16px/1.15 "Inter",sans-serif;color:#fff;padding:2px 8px 12px;letter-spacing:.02em}
 .logo span{display:block;color:var(--pe);letter-spacing:.14em;font-size:11px;text-transform:uppercase;margin-top:2px}
-.nav{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
 .ni{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;color:#c7d0dc;font-size:12px;font-weight:500;margin-bottom:1px;transition:background .15s,color .15s}
 .ni svg{color:#8f9bad}
 .ni:hover{background:rgba(255,255,255,.06);color:#fff}
@@ -126,6 +126,8 @@ body.fx .app{filter:blur(9px);opacity:.35;pointer-events:none;user-select:none}
 .hrl{display:flex;gap:3px;font-size:9px;color:var(--dim)}.hrl span{flex:1;text-align:center}
 .ak{border:1px solid var(--line);border-radius:6px;padding:2px 9px;font-size:11px;color:var(--pe)}.ak:hover{border-color:var(--pe)}
 .fl{color:var(--red)}
+@media(max-height:800px){.ni{padding:5px 10px}.logo{padding-bottom:6px}.gt{padding:6px 10px 4px;margin-top:3px}}
+@media(max-height:660px){.ni{padding:3px 10px}.ni svg{width:14px;height:14px}}
 @media(max-width:1300px){.stats{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:1300px) and (min-width:901px){.main{overflow-y:auto}.body{flex:none}.pn{flex:none;min-height:240px}.lg{max-height:300px}}
 @media(max-width:900px){
@@ -216,7 +218,7 @@ var BUSINESS = [["Financials", "financials/index.html", "brief"], ["Company asse
 var OTHER = [["Translation review", "translation-review/index.html"], ["Payouts", "payouts/index.html"], ["Passkeys", "passkeys/index.html"], ["Tester feedback", "tester-feedback/index.html"], ["Feedback and issues", "feedback/index.html"]];
 var PAGES = MAIN.slice(1).concat(LIVEG).map(function (p) { return [p[1], p[2]]; }).concat(BUSINESS.map(function (b) { return [b[0], b[1]]; }), OTHER, [["Settings", "settings/index.html"]]);
 function item(p) { return '<a class="ni' + (p[0] === "dash" ? " on" : "") + '" href="' + (p[2] || "./") + '" data-a="' + p[0] + '">' + IC[p[3]] + "<span>" + esc(p[1]) + '</span><i class="bd"></i></a>'; }
-$("nav").innerHTML = MAIN.map(item).join("") + '<div class="gt">Live</div>' + LIVEG.map(item).join("") + '<div class="gt">Business</div>' + BUSINESS.map(function (b) { return '<a class="ni" href="' + b[1] + '">' + IC[b[2]] + "<span>" + esc(b[0]) + "</span></a>"; }).join("") +
+$("nav").innerHTML = MAIN.map(item).join("") + '<div class="gt">Live</div>' + LIVEG.map(item).join("") + item(["business", "Business", "business/", "brief"]) +
   '<button class="gt cl" id="ogt">Other pages' + IC.chev + '</button><div class="grp cl" id="og">' + OTHER.map(function (o) { return '<a class="ni" href="' + o[1] + '"><span>' + esc(o[0]) + "</span></a>"; }).join("") + "</div>";
 $("ogt").onclick = function () { this.classList.toggle("cl"); $("og").classList.toggle("cl"); };
 
@@ -228,7 +230,7 @@ var STATS = [
 ];
 $("stats").innerHTML = STATS.map(function (c) { return '<div class="st" data-x="' + c.id + '"><div class="ic">' + IC[c.icon] + '</div><div><div class="l">' + esc(c.name) + '</div><div class="n" id="n-' + c.id + '">0</div><div class="s" id="s-' + c.id + '">&nbsp;</div></div><a class="go" href="' + c.link + '" title="Open the ' + esc(c.name) + ' page" aria-label="Open page">' + IC.out + "</a></div>"; }).join("");
 $("pQa").innerHTML = '<div class="ph">' + IC.pulse + '<h3>Quick actions</h3></div><div class="qa">' +
-  [["Live board", "live/", "pulse"], ["Bugs", "live/#bugs", "warn"], ["Translation desk", "/translation/admin.html", "tr"], ["School console", "/schools/console.html", "cap"], ["Access keys", "passkeys/index.html", "key"], ["Financials", "financials/index.html", "brief"]].map(function (q) { return '<a href="' + q[1] + '">' + IC[q[2]] + esc(q[0]) + "</a>"; }).join("") + "</div>";
+  [["Live board", "live/", "pulse"], ["Bugs", "live/#bugs", "warn"], ["Translation desk", "/translation/admin.html", "tr"], ["School console", "/schools/console.html", "cap"], ["Access keys", "passkeys/index.html", "key"], ["Business", "business/", "brief"]].map(function (q) { return '<a href="' + q[1] + '">' + IC[q[2]] + esc(q[0]) + "</a>"; }).join("") + "</div>";
 
 var SNAP = null, shown = false, seen = null, newIds = {}, lastOk = 0, OPEN = null;
 function who(r) { return r.email || ("Visitor " + String(r.id || "").slice(-4)); }
