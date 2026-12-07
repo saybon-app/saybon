@@ -20,7 +20,14 @@ Lessons 1-5 of A2 to C2 (built):
 - C1: subtle nuance / persuading and negotiating / humour and irony / leading a discussion / shifting register
 - C2: slang / rhetoric / storytelling / legal and diplomatic French / speaking with authority
 
-Before writing lessons 6-100 of any level: check the previous level's exit row and the grammar already taught.
+Lessons 6-7 of A2 to C2 (built):
+- A2: giving reasons / apologising and explaining a delay
+- B1: describing with où and dont / presenting your company
+- B2: regrets and what might have been / explaining what went wrong (passive)
+- C1: idioms and expressions / reading between the lines
+- C2: understanding fast, reduced speech / toasts and speeches
+
+Before writing lessons 8-100 of any level: check the previous level's exit row and the grammar already taught.
 
 ## Standard lesson format (from December 2026)
 1. The dialogue plays once at the start, whole, with no repeating and no "you don't need to understand" line. The learner hears it as a preview and knows we come back to it.
