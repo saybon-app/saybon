@@ -878,3 +878,5 @@ if(document.body)go();else document.addEventListener('DOMContentLoaded',go)}catc
 
 
 
+
+;(function(){try{if(!window.__sbBedLoad){window.__sbBedLoad=1;var s=document.createElement('script');s.src='/levels/lesson-bed.js?v=1';document.head.appendChild(s);}}catch(e){}})();
