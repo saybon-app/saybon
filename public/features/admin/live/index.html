@@ -70,6 +70,19 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;pad
 .btn2{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:2px 10px;font:600 10px "Inter",sans-serif;cursor:pointer}
 .err{color:var(--red);font-size:11px;padding:2px 18px}
 @media(max-width:860px){body{overflow:auto}main{grid-template-columns:1fr;flex:none}.sec.open{flex:none;max-height:70vh}html,body{height:auto}}
+
+@keyframes bkG{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(46,204,133,.55)}50%{opacity:.5;box-shadow:0 0 0 5px rgba(46,204,133,0)}}
+@keyframes bkR{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,77,77,.6)}50%{opacity:.5;box-shadow:0 0 0 5px rgba(255,77,77,0)}}
+.ni .bd{background:#2ecc85;color:#04140c;animation:bkG 1.8s ease-in-out infinite}
+.ni .bd.r{background:#e5484d;color:#fff;animation:bkR 1.8s ease-in-out infinite}
+.bell b{background:#e5484d!important;color:#fff!important;animation:bkR 1.8s ease-in-out infinite}
+.led.g{background:#2ecc85;box-shadow:0 0 6px #2ecc85;animation:bkG 1.8s ease-in-out infinite}
+.led.r{background:#e5484d;animation:bkR 1.8s ease-in-out infinite}
+.ph em.on{background:#2ecc85;color:#04140c;border-radius:999px;padding:1px 9px;font-weight:600;animation:bkG 1.8s ease-in-out infinite}
+.chip{background:#e5484d;border-color:#e5484d;color:#fff}.chip.g{background:#2ecc85;border-color:#2ecc85;color:#04140c}.rr.alert{border-left-color:#e5484d}.rr.alert .chip{animation:bkR 1.8s ease-in-out infinite}
+.todo{margin:4px 0 2px;color:#e8edf4}.todo .lb{color:#fff}
+.sec[data-on="1"][data-k="online"] .big,.sec[data-on="1"][data-k="talk"] .big{background:#2ecc85;color:#04140c;border-radius:8px;animation:bkG 1.8s ease-in-out infinite}
+.sec[data-on="1"][data-k="bugs"] .big,.sec[data-on="1"][data-k="alerts"] .big{background:#e5484d;color:#fff;border-radius:8px;animation:bkR 1.8s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -163,12 +176,12 @@ function evRow(e, now) {
 function sBugs(d, now) {
   var b = d.bugs; if (!b) return { n: "-", sub: "unavailable", html: '<div class="em">Could not load.</div>' };
   var html = '<div class="kv"><div><b>' + b.open + '</b><span>open problems</span></div><div><b>' + b.hits + '</b><span>times hit</span></div></div>';
-  html += '<div class="em">Pages report script errors, files that fail to load, server errors and very slow loads. The same problem is grouped into one line.</div>';
+  html += '<div class="em"><b style="color:#fff">What to do with a bug:</b> read the "What to do" line under it. If it needs fixing, press <i>Copy fix request</i> and paste it to Claude. After it is fixed and deployed, press <i>Mark handled</i>.</div>';
   b.rows.forEach(function (r) {
     var k = "bug:" + r.id;
     html += '<div class="rr ' + (r.ack ? "ok" : "alert") + (ropen[k] ? " open" : "") + '" data-r="' + k + '" data-s="bugs"><div class="top"><span class="chip">' + esc(r.kind) + '</span><b>' + esc(r.msg.slice(0, 90)) + '</b><span class="m">' + r.count + 'x, ' + r.users + ' user' + (r.users === 1 ? "" : "s") + '</span><span class="m">' + ago(r.last, now) + '</span></div>' +
-      '<div class="more"><div><span class="lb">What it means</span> ' + esc(bugHow(r).what) + '</div><div><span class="lb">What to do</span> ' + esc(bugHow(r).todo) + '</div><div><span class="lb">How urgent</span> ' + esc(bugHow(r).level) + '</div><div>Page: ' + esc(r.page) + ' (' + esc(AREAS[r.area] || r.area) + ')</div>' + (r.extra ? '<div>Where: ' + esc(r.extra) + '</div>' : "") + '<div>First seen ' + clock(r.first) + ', last ' + clock(r.last) + '</div><div>Hit: ' + esc(r.who.join(", ")) + '</div><div>' + esc(r.ua) + '</div>' +
-      '<div class="ba2"><button class="btn2" data-copybug="' + esc(r.id) + '">Copy fix request</button>' + (!r.ack ? ' <button class="btn2" data-bugack="' + esc(r.id) + '">Mark handled</button>' : " handled") + '</div></div></div>';
+      '<div class="todo"><span class="lb">What to do</span> ' + esc(bugHow(r).todo) + '</div><div class="ba2"><button class="btn2" data-copybug="' + esc(r.id) + '">Copy fix request</button>' + (!r.ack ? ' <button class="btn2" data-bugack="' + esc(r.id) + '">Mark handled</button>' : " handled") + '</div>' +
+      '<div class="more"><div><span class="lb">What it means</span> ' + esc(bugHow(r).what) + '</div><div><span class="lb">How urgent</span> ' + esc(bugHow(r).level) + '</div><div>Page: ' + esc(r.page) + ' (' + esc(AREAS[r.area] || r.area) + ')</div>' + (r.extra ? '<div>Where: ' + esc(r.extra) + '</div>' : "") + '<div>First seen ' + clock(r.first) + ', last ' + clock(r.last) + '</div><div>Hit: ' + esc(r.who.join(", ")) + '</div><div>' + esc(r.ua) + '</div></div></div>';
   });
   if (!b.rows.length) html += '<div class="em">No problems reported in the last 3 days.</div>';
   return { n: b.open, sub: b.open ? b.hits + " reports" : "all clear", html: html };
@@ -226,7 +239,7 @@ function render() {
       var tl = TL[S.id] || ["#555", ""]; el.innerHTML = '<div class="tl" style="background:' + tl[0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' + tl[1] + '</svg></div><div class="sh" data-sh="' + S.id + '"><div class="t">' + esc(S.title) + '<small></small></div><span class="chip" style="display:none"></span><span class="big"></span><span class="car">&#9656;</span></div><div class="sb"></div>';
       $(S.col).appendChild(el);
     }
-    el.querySelector(".t small").textContent = out.sub; var bg = el.querySelector(".big"); if (bg.textContent !== String(out.n)) { if (bg.textContent) { bg.classList.remove("flip"); void bg.offsetWidth; bg.classList.add("flip"); } bg.textContent = out.n; }
+    el.dataset.k = S.id; el.dataset.on = (Number(out.n) > 0) ? "1" : "0"; el.querySelector(".t small").textContent = out.sub; var bg = el.querySelector(".big"); if (bg.textContent !== String(out.n)) { if (bg.textContent) { bg.classList.remove("flip"); void bg.offsetWidth; bg.classList.add("flip"); } bg.textContent = out.n; }
     var sb = el.querySelector(".sb"), top = sb.scrollTop; sb.innerHTML = out.html; sb.scrollTop = top;
     el.classList.toggle("open", !!open[S.id]); if (open[S.id]) any[S.col] = 1;
   });

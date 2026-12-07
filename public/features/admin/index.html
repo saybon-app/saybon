@@ -28,7 +28,7 @@ body.fx .app{filter:blur(9px);opacity:.35;pointer-events:none;user-select:none}
 .ni:hover{background:rgba(255,255,255,.06);color:#fff}
 .ni.on{background:rgba(255,255,255,.14);color:#fff}.ni.on svg{color:var(--pe)}
 .ni .bd{margin-left:auto;font-size:10px;font-weight:600;color:#08140d;background:var(--grn);border-radius:999px;padding:1px 7px;display:none;font-style:normal}
-.ni .bd{color:#111}.ni .bd.r{background:#fff;color:#111}
+
 .gt{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 10px 6px;margin-top:6px;border-top:1px solid var(--line);font:600 10px "Inter",sans-serif;letter-spacing:.1em;color:#7f8b9d;text-transform:uppercase}
 .gt svg{width:13px;height:13px;transition:transform .2s}
 .gt.cl svg{transform:rotate(-90deg)}
@@ -148,6 +148,22 @@ body.menu .side{transform:none}
 .pn{flex:none;min-height:220px}.lg{max-height:300px}
 }
 @media(min-width:901px){.shade{display:none!important}}
+
+@keyframes bkG{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(46,204,133,.55)}50%{opacity:.5;box-shadow:0 0 0 5px rgba(46,204,133,0)}}
+@keyframes bkR{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,77,77,.6)}50%{opacity:.5;box-shadow:0 0 0 5px rgba(255,77,77,0)}}
+.ni .bd{background:#2ecc85;color:#04140c;animation:bkG 1.8s ease-in-out infinite}
+.ni .bd.r{background:#e5484d;color:#fff;animation:bkR 1.8s ease-in-out infinite}
+.bell b{background:#e5484d!important;color:#fff!important;animation:bkR 1.8s ease-in-out infinite}
+.led.g{background:#2ecc85;box-shadow:0 0 6px #2ecc85;animation:bkG 1.8s ease-in-out infinite}
+.led.r{background:#e5484d;animation:bkR 1.8s ease-in-out infinite}
+.ph em.on{background:#2ecc85;color:#04140c;border-radius:999px;padding:1px 9px;font-weight:600;animation:bkG 1.8s ease-in-out infinite}
+.st.live{background:rgba(46,204,133,.16);border-color:rgba(46,204,133,.45)}
+.st.alert{background:rgba(229,72,77,.24);border-color:rgba(229,72,77,.6)}
+.bk{display:none;width:7px;height:7px;border-radius:50%;margin-left:6px;vertical-align:middle}
+.st.live .bk{display:inline-block;background:#2ecc85;animation:bkG 1.8s ease-in-out infinite}
+.st.alert .bk{display:inline-block;background:#e5484d;animation:bkR 1.8s ease-in-out infinite}
+.ur .av{position:relative}.ur .av:after{content:"";position:absolute;right:-1px;bottom:-1px;width:8px;height:8px;border-radius:50%;background:#2ecc85;border:2px solid #1a1d22;animation:bkG 1.8s ease-in-out infinite}
+.tag.Bugs{background:#e5484d;color:#fff}
 </style>
 </head>
 <body>
@@ -232,7 +248,7 @@ var STATS = [
   { id: "pro", name: "Professionals", icon: "brief", link: "/professional/hub.html" }, { id: "gen", name: "Lessons", icon: "book", link: "/levels/" },
   { id: "bug", name: "Open bugs", icon: "warn", link: "live/#bugs" }
 ];
-$("stats").innerHTML = STATS.map(function (c) { return '<div class="st" data-x="' + c.id + '"><div class="ic">' + IC[c.icon] + '</div><div><div class="l">' + esc(c.name) + '</div><div class="n" id="n-' + c.id + '">0</div><div class="s" id="s-' + c.id + '">&nbsp;</div></div><a class="go" href="' + c.link + '" title="Open the ' + esc(c.name) + ' page" aria-label="Open page">' + IC.out + "</a></div>"; }).join("");
+$("stats").innerHTML = STATS.map(function (c) { return '<div class="st" data-x="' + c.id + '"><div class="ic">' + IC[c.icon] + '</div><div><div class="l">' + esc(c.name) + '<i class="bk"></i></div><div class="n" id="n-' + c.id + '">0</div><div class="s" id="s-' + c.id + '">&nbsp;</div></div><a class="go" href="' + c.link + '" title="Open the ' + esc(c.name) + ' page" aria-label="Open page">' + IC.out + "</a></div>"; }).join("");
 $("pQa").innerHTML = '<div class="ph">' + IC.pulse + '<h3>Quick actions</h3></div><div class="qa">' +
   [["Live board", "live/", "pulse"], ["Bugs", "live/#bugs", "warn"], ["Translation desk", "/translation/admin.html", "tr"], ["School console", "/schools/console.html", "cap"], ["Access keys", "passkeys/index.html", "key"], ["Business", "business/", "brief"]].map(function (q) { return '<a href="' + q[1] + '">' + IC[q[2]] + esc(q[0]) + "</a>"; }).join("") + "</div>";
 
@@ -329,7 +345,7 @@ var DET = {
       return '<div class="bg' + (r.ack ? " done" : "") + '"><div class="bt"><span class="tag">' + esc(r.kind) + "</span><b>" + esc((r.msg || "").slice(0, 110)) + "</b></div><div class=\"bm\">" + esc(r.page || "") + " &middot; " + r.count + "x &middot; " + r.users + " user" + (r.users === 1 ? "" : "s") + " &middot; " + ago(r.last) + "</div>" +
         "<div><span class=\"lb\">What it means</span> " + esc(h.what) + "</div><div><span class=\"lb\">What to do</span> " + esc(h.todo) + "</div><div><span class=\"lb\">How urgent</span> " + esc(h.level) + "</div>" +
         '<div class="ba"><button class="ak" data-copybug="' + esc(r.id) + '">Copy fix request</button>' + (r.ack ? '<span class="dim">handled</span>' : '<button class="ak" data-bugack="' + esc(r.id) + '">Mark handled</button>') + "</div></div>";
-    }).join("") || '<div class="emp">No problems reported in the last 3 days.</div>') };
+    }).join("") || '<div class="emp">No problems reported in the last 3 days. When one appears you will see here: what it means, what to do, and a Copy fix request button.</div>') };
   },
   alerts: function (d) {
     var s = d.schools, b = d.bugs, ev = s ? s.events.filter(function (e) { return e.flags.length && !e.ack; }) : [], bg = b ? b.rows.filter(function (r) { return !r.ack; }) : [];
@@ -350,7 +366,10 @@ function apply(d) {
   var pp = pr.pro || {}, gg = pr.general || {};
   stat("pro", pp.now != null ? pp.now : (A.professional || {}).now || 0, pp.withAccess != null ? pp.withAccess + " access, " + pp.paid + " paid" : ((A.professional || {}).today || 0) + " visits today");
   stat("gen", gg.now != null ? gg.now : (A.lessons || {}).now || 0, gg.learners != null ? gg.learners + " learners" : ((A.lessons || {}).today || 0) + " visits today");
-  stat("bug", b ? b.open : 0, b ? b.hits + " times hit" : "no data yet");
+  stat("bug", b ? b.open : 0, b ? (b.open ? b.hits + " hits, tap to fix" : "all clear") : "no data yet");
+  function mark(id, cls) { var c = document.querySelector('.st[data-x="' + id + '"]'); if (c) c.className = "st" + (cls ? " " + cls : ""); }
+  mark("users", nowTot ? "live" : ""); mark("talk", T && T.players.length ? "live" : ""); mark("pro", (pp.now != null ? pp.now : (A.professional || {}).now || 0) ? "live" : ""); mark("gen", (gg.now != null ? gg.now : (A.lessons || {}).now || 0) ? "live" : "");
+  mark("bug", b && b.open ? "alert" : ""); mark("sch", al ? "alert" : "");
   document.querySelectorAll(".nav .ni[data-a]").forEach(function (a) { var bd = a.querySelector(".bd"), k = a.dataset.a, n = 0, red = false;
     if (k === "bugs") { n = b ? b.open : 0; red = true; } else if (k === "liveb") n = nowTot; else if (k === "dash") n = 0; else n = (A[k] || {}).now || 0;
     bd.textContent = n; bd.style.display = n ? "inline-block" : "none"; bd.className = "bd" + (red ? " r" : ""); });
@@ -360,7 +379,7 @@ function apply(d) {
   var hadNew = seen && ids.some(function (i) { return seen.indexOf(i) < 0; }); seen = ids;
   Object.keys(newIds).forEach(function (k) { if (Date.now() - newIds[k] > 20000) delete newIds[k]; });
   var lg = $("lgl"), top = lg ? lg.scrollTop : 0, go = function (h, t2) { return '<a class="go" href="' + h + '" title="Open ' + t2 + '" aria-label="Open page">' + IC.out + "</a>"; };
-  $("pOnline").innerHTML = '<div class="ph">' + IC.users + "<h3>Logged in now</h3><em>" + nowTot + " online</em></div>" + '<div class="lg" id="lgl">' + (rows.map(function (r) { return userRow(r, newIds[r.id] ? " new" : ""); }).join("") || '<div class="emp">Nobody is online right now. People appear here the moment they sign in.</div>') + "</div>" + go("live/", "the Live board");
+  $("pOnline").innerHTML = '<div class="ph">' + IC.users + "<h3>Logged in now</h3><em class=\"" + (nowTot ? "on" : "") + "\">" + nowTot + " online</em></div>" + '<div class="lg" id="lgl">' + (rows.map(function (r) { return userRow(r, newIds[r.id] ? " new" : ""); }).join("") || '<div class="emp">Nobody is online right now. People appear here the moment they sign in.</div>') + "</div>" + go("live/", "the Live board");
   lg = $("lgl"); lg.scrollTop = hadNew ? 0 : top;
   var f = feed(d);
   $("pAct").innerHTML = '<div class="ph">' + IC.pulse + "<h3>Recent activity</h3><em>" + f.length + " events</em></div>" + '<div class="act">' + (f.slice(0, 12).map(actRow).join("") || '<div class="emp">No activity yet.</div>') + "</div>" + go("live/", "the Live board");
