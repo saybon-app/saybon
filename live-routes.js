@@ -56,13 +56,13 @@ module.exports = function (app, ctx) {
         await ref.set(data);
         var v = { logins: FV.increment(1), uid: uid, did: did, kind: kind, lastSeen: now }; if (email) v.email = email;
         await vref.set(v, { merge: true });
-        await dref.set({ opens: FV.increment(1), av: { [areaOf(page)]: FV.increment(1) } }, { merge: true });
+        await dref.set({ opens: FV.increment(1), av: { [areaOf(page)]: FV.increment(1) }, ah: { ["h" + new Date().getUTCHours()]: { [areaOf(page)]: FV.increment(1) } } }, { merge: true });
         if (areaOf(page) === "talkletics") { var pv0 = {}; pv0[pkey(page)] = { p: page, n: FV.increment(1) }; await dref.set({ pv: pv0 }, { merge: true }); }
       } else {
         var old = snap.data();
         if (old.page !== page) {
           data.pageSince = now; data.pages = (old.pages || 1) + 1; data.prevPage = old.page;
-          if (areaOf(old.page) !== areaOf(page)) await dref.set({ av: { [areaOf(page)]: FV.increment(1) } }, { merge: true });
+          if (areaOf(old.page) !== areaOf(page)) await dref.set({ av: { [areaOf(page)]: FV.increment(1) }, ah: { ["h" + new Date().getUTCHours()]: { [areaOf(page)]: FV.increment(1) } } }, { merge: true });
           var spent = Math.min(1800, Math.max(0, Math.round((now - (old.pageSince || now)) / 1000)));
           if (areaOf(page) === "talkletics") { var pv1 = {}; pv1[pkey(page)] = { p: page, n: FV.increment(1) }; await dref.set({ pv: pv1 }, { merge: true }); }
           if (String(old.page || "").indexOf("/talkletics/") === 0) { var ok = pkey(old.page); var upd1 = {}; upd1[ok] = { p: s(old.page, 100), secs: FV.increment(spent) }; await dref.set({ pt: upd1 }, { merge: true }); }
@@ -151,7 +151,8 @@ module.exports = function (app, ctx) {
     var dd = await db.collection("liveDaily").doc(day(now)).get(), dv = dd.exists ? dd.data() : {};
     var areas = {}; Object.keys(dv.av || {}).forEach(function (k) { areas[k] = { now: 0, today: dv.av[k] || 0 }; });
     rows.forEach(function (r) { areas[r.area] = areas[r.area] || { now: 0, today: 0 }; areas[r.area].now++; if (areas[r.area].today < areas[r.area].now) areas[r.area].today = areas[r.area].now; });
-    return { online: rows, areas: areas, sessionsToday: today, opensToday: dv.opens || 0, emailsToday: dv.emails || 0 };
+    var hours = [], hh; for (hh = 0; hh < 24; hh++) { var hb = (dv.ah || {})["h" + hh] || {}; var o = { all: 0 }; Object.keys(hb).forEach(function (a) { o[a] = hb[a]; o.all += hb[a]; }); hours.push(o); }
+    return { online: rows, areas: areas, hours: hours, sessionsToday: today, opensToday: dv.opens || 0, emailsToday: dv.emails || 0 };
   }
 
   async function talkletics(now, plat) {
