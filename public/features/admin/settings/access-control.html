@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en"><head><!--sbskin--><link rel="stylesheet" href="/features/admin/skin/admin-skin.css"><script src="/features/admin/skin/admin-skin.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><script src="/js/admin-fetch.js"></script>
 <script type="module" src="/features/admin/auth/admin-guard.js"></script><script type="module"> import { auth } from "/js/firebase-core.js"; import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"; onAuthStateChanged(auth, async function(user){ if(user){ window.currentAdminIdToken = await user.getIdToken(); } }); </script>

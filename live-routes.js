@@ -163,6 +163,14 @@ module.exports = function (app, ctx) {
     return { players: players, places: places, visitsToday: total };
   }
 
+  async function cnt(col) { try { var r = await db.collection(col).count().get(); return r.data().count; } catch (e) { try { return (await db.collection(col).limit(5000).get()).size; } catch (e2) { return 0; } } }
+  async function products(now, plat) {
+    var A = (plat && plat.areas) || {}, pr = A.professional || { now: 0, today: 0 }, ge = A.lessons || { now: 0, today: 0 }, out = { pro: { now: pr.now, today: pr.today, withAccess: 0, paid: 0 }, general: { now: ge.now, today: ge.today, learners: 0, placed: 0 } };
+    var r = await Promise.all([cnt("proAccess"), db.collection("proPayments").where("status", "==", "paid").limit(2000).get().then(function (x) { return x.size; }).catch(function () { return 0; }), cnt("levelProgress"), cnt("learnerLevels")]);
+    out.pro.withAccess = r[0]; out.pro.paid = r[1]; out.general.learners = r[2]; out.general.placed = r[3];
+    return out;
+  }
+
   async function translation() {
     var jobsS = await db.collection("translationJobs").limit(600).get(), jobs = [], c = { total: 0, open: 0, inProgress: 0, full: 0, done: 0, paid: 0, revenue: 0 };
     jobsS.forEach(function (d) {
@@ -226,6 +234,7 @@ module.exports = function (app, ctx) {
     async function part(k, fn) { try { r[k] = await fn(now); } catch (e) { console.error("live " + k, e); errs.push(k + ": " + (e && e.message || e)); r[k] = null; } }
     await Promise.all([part("platform", platform), part("translation", translation), part("schools", schools)]);
     await part("bugs", bugs);
+    await part("products", function (n) { return products(n, r.platform); });
     await part("talkletics", function (n) { return talkletics(n, r.platform); });
     r.errors = errs; res.json(r);
   });
