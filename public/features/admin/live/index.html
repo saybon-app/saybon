@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/admin-fetch.js"></script>
+<script type="module" src="/features/admin/auth/admin-guard.js"></script>
+<title>Live - SayBon Business Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@500;600&display=optional" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Manrope",sans-serif;background:linear-gradient(165deg,#0c1016 0%,#151b26 50%,#1b2230 100%);color:#e6e1d3;display:flex;flex-direction:column;overflow:hidden}
+header{padding:14px 22px 10px 72px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;flex:none}
+.back{position:fixed;top:14px;left:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(212,175,106,.32);background:rgba(255,255,255,.05);color:#d4af6a;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:18px}
+h1{font-family:"Fraunces",serif;font-weight:600;font-size:1.5rem;color:#f6f1e4}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#58d68d;margin-right:8px;box-shadow:0 0 0 0 rgba(88,214,141,.6);animation:pl 1.8s infinite}
+.dot.off{background:#e07a5f;animation:none}
+@keyframes pl{70%{box-shadow:0 0 0 9px rgba(88,214,141,0)}100%{box-shadow:0 0 0 0 rgba(88,214,141,0)}}
+#cap{flex:1;min-width:240px;font-size:.92rem;color:#d9d3c2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s}
+#cap b{color:#e8c98a}
+#upd{font-size:.72rem;color:#6f778a}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 18px 16px}
+.col{display:flex;flex-direction:column;gap:8px;min-height:0}
+.ch{flex:none;display:flex;align-items:baseline;gap:10px;padding:2px 4px}
+.ch h2{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#d4af6a}
+.ch span{font-size:.75rem;color:#8b92a3}
+.sec{background:rgba(255,255,255,.03);border:1px solid rgba(212,175,106,.18);border-radius:16px;display:flex;flex-direction:column;min-height:0;flex:none;transition:opacity .25s,border-color .25s}
+.sec.open{flex:1 1 0;border-color:rgba(212,175,106,.55);background:rgba(255,255,255,.045)}
+.col.has-open .sec:not(.open){opacity:.55}
+.sh{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;user-select:none;flex:none}
+.sh .t{flex:1;font-weight:700;font-size:.95rem;color:#f6f1e4}
+.sh .t small{display:block;font-weight:500;font-size:.74rem;color:#8b92a3;margin-top:2px}
+.big{font-family:"Fraunces",serif;font-size:1.7rem;color:#e8c98a;line-height:1}
+.chip{font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(224,122,95,.18);color:#f0a08c}
+.chip.g{background:rgba(88,214,141,.15);color:#7fe0a8}.chip.y{background:rgba(232,201,138,.16);color:#e8c98a}
+.car{color:#8b92a3;transition:transform .2s}.sec.open .car{transform:rotate(90deg)}
+.sb{display:none;overflow:auto;padding:0 16px 14px;flex:1 1 0;min-height:0}
+.sec.open .sb{display:block}
+.grp{border-top:1px solid rgba(255,255,255,.06)}
+.gh{display:flex;align-items:center;gap:10px;padding:9px 2px;cursor:pointer;font-size:.86rem}
+.gh .n{flex:1;color:#e6e1d3;font-weight:600}.gh .c{color:#e8c98a;font-weight:800}
+.grp .gb{display:none;padding:0 0 8px}.grp.open .gb{display:block}
+.grp.open .gh .n{color:#e8c98a}
+.grp.dim{opacity:.5}
+.r{display:grid;grid-template-columns:1.3fr 1.6fr 1fr 1fr;gap:8px;padding:7px 8px;border-radius:9px;font-size:.78rem;align-items:center}
+.r:nth-child(odd){background:rgba(255,255,255,.03)}
+.r .m{color:#8b92a3}.r b{color:#f6f1e4;font-weight:700}
+.rr{padding:9px 10px;border-radius:10px;margin:5px 0;background:rgba(255,255,255,.035);font-size:.8rem;line-height:1.55;cursor:pointer}
+.rr.alert{border-left:3px solid #e07a5f}.rr.warn{border-left:3px solid #e8c98a}.rr.ok{border-left:3px solid transparent}
+.rr .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rr .top b{color:#f6f1e4}
+.rr .more{display:none;margin-top:6px;color:#b9b4a5;font-size:.76rem}
+.rr.open .more{display:block}
+.rr .more div{padding:1px 0}
+.bar{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b98f45,#e8c98a)}
+.kv{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 10px}.kv div{background:rgba(255,255,255,.04);border-radius:12px;padding:9px 13px;min-width:90px}.kv b{display:block;font-family:"Fraunces",serif;font-size:1.4rem;color:#e8c98a}.kv span{font-size:.7rem;color:#8b92a3}
+.em{color:#8b92a3;font-size:.84rem;padding:10px 2px}
+.btn2{background:none;border:1px solid rgba(212,175,106,.4);color:#e8c98a;border-radius:999px;padding:3px 10px;font:700 .68rem Manrope;cursor:pointer}
+.err{color:#f0a08c;font-size:.76rem;padding:4px 18px}
+@media(max-width:860px){body{overflow:auto}main{grid-template-columns:1fr;flex:none}.sec.open{flex:none;max-height:70vh}html,body{height:auto}}
+</style>
+</head>
+<body>
+<a class="back" href="/features/admin/" aria-label="Back">&#8249;</a>
+<header>
+  <h1><span class="dot" id="dot"></span>Live</h1>
+  <div id="cap">Connecting&hellip;</div>
+  <div id="upd"></div>
+</header>
+<div class="err" id="err"></div>
+<main>
+  <div class="col" id="c1"><div class="ch"><h2>SayBon operations</h2><span id="h1s"></span></div></div>
+  <div class="col" id="c2"><div class="ch"><h2>French for Schools</h2><span id="h2s"></span></div></div>
+</main>
+<script>
+var API = "https://saybonapp-server.onrender.com";
+var $ = function (i) { return document.getElementById(i); };
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function dur(s) { s = Math.max(0, Math.round(s)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + "h " + m + "m" : m ? m + "m " + (s % 60) + "s" : s + "s"; }
+function ago(t, now) { if (!t) return "never"; var s = (now - t) / 1000; return s < 60 ? "just now" : dur(s) + " ago"; }
+function clock(t) { return t ? new Date(t).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "-"; }
+var AREAS = { lessons: "Lessons and placement", professional: "French for Professionals", delf: "DELF", translation: "Translation", schools: "French for Schools (pages)", front: "Home and sign-in", admin: "Admin", other: "Other pages" };
+var open = {}, gopen = {}, ropen = {}, snap = null, capList = [], capI = 0;
+
+var SECS = [
+  { id: "online", col: "c1", title: "Who is on the platform now", build: sOnline },
+  { id: "orders", col: "c1", title: "Translation orders", build: sOrders },
+  { id: "workers", col: "c1", title: "Translators at work", build: sWorkers },
+  { id: "alerts", col: "c2", title: "Key alerts", build: sAlerts },
+  { id: "near", col: "c2", title: "Learners nearing the end", build: sNear },
+  { id: "keys", col: "c2", title: "Schools, keys and emails", build: sKeys }
+];
+
+function sOnline(d, now) {
+  var p = d.platform; if (!p) return { n: "-", sub: "unavailable", html: '<div class="em">Could not load.</div>' };
+  var g = {}; p.online.forEach(function (x) { (g[x.area] = g[x.area] || []).push(x); });
+  var html = '<div class="kv"><div><b>' + p.online.length + '</b><span>online now</span></div><div><b>' + p.opensToday + '</b><span>logins today</span></div><div><b>' + p.emailsToday + '</b><span>emails typed today</span></div></div>';
+  var keys = Object.keys(g).sort(function (a, b) { return g[b].length - g[a].length; });
+  if (!keys.length) html += '<div class="em">Nobody is on the site right now.</div>';
+  keys.forEach(function (a) {
+    var k = "online:" + a;
+    html += '<div class="grp' + (gopen[k] ? " open" : "") + '" data-g="' + k + '" data-s="online"><div class="gh"><span class="n">' + esc(AREAS[a] || a) + '</span><span class="c">' + g[a].length + '</span></div><div class="gb">' +
+      '<div class="r m"><span>Who</span><span>Page</span><span>On page</span><span>Logged on</span></div>';
+    g[a].forEach(function (x) {
+      html += '<div class="r"><b>' + esc(x.email || (x.kind === "visitor" ? "visitor" : x.kind)) + '</b><span class="m">' + esc(x.page) + '</span><span>' + dur(x.onPageSec) + '</span><span class="m">' + clock(x.firstSeen) + '<br>' + x.logins + ' login' + (x.logins === 1 ? "" : "s") + ', ' + x.emailEntries + ' email' + (x.emailEntries === 1 ? "" : "s") + '</span></div>';
+    });
+    html += "</div></div>";
+  });
+  return { n: p.online.length, sub: p.online.length ? keys.length + " area" + (keys.length === 1 ? "" : "s") + " active" : "quiet", html: html };
+}
+function sOrders(d, now) {
+  var t = d.translation; if (!t) return { n: "-", sub: "unavailable", html: '<div class="em">Could not load.</div>' };
+  var c = t.counts;
+  var html = '<div class="kv"><div><b>' + c.total + '</b><span>orders in</span></div><div><b>' + c.open + '</b><span>waiting for a translator</span></div><div><b>' + c.inProgress + '</b><span>being worked on</span></div><div><b>' + c.done + '</b><span>completed</span></div><div><b>' + t.awaitingReview + '</b><span>to review</span></div><div><b>' + t.awaitingPayment + '</b><span>awaiting payment</span></div></div>';
+  t.jobs.forEach(function (j) {
+    var k = "job:" + j.id, st = j.status === "completed" || j.status === "done" ? "done" : j.slots >= 3 ? "full" : j.slots ? "working" : "open";
+    html += '<div class="rr ' + (st === "open" ? "warn" : "ok") + (ropen[k] ? " open" : "") + '" data-r="' + k + '" data-s="orders"><div class="top"><b>' + esc(j.id.slice(0, 8)) + '</b><span>' + j.words + ' words, ' + esc(j.plan) + ', ' + j.price + (j.paid ? " (paid)" : "") + '</span><span class="chip ' + (st === "done" ? "g" : st === "open" ? "y" : "") + '">' + (st === "done" ? "completed" : st === "open" ? "open" : j.slots + " of 3 translators") + '</span></div><div class="more"><div>Created ' + clock(j.created) + '</div>' +
+      (j.translators.length ? j.translators.map(function (x) { return "<div>" + esc(x.email) + " (key " + esc(x.key) + "): " + (x.submitted ? (x.reviewed ? "submitted, reviewed" : "submitted, waiting for review") : "working") + "</div>"; }).join("") : "<div>No translator has taken it yet.</div>") + '</div></div>';
+  });
+  if (!t.jobs.length) html += '<div class="em">No orders yet.</div>';
+  return { n: c.inProgress, sub: c.total + " orders, " + c.open + " waiting", html: html };
+}
+function sWorkers(d) {
+  var t = d.translation; if (!t) return { n: "-", sub: "unavailable", html: '<div class="em">Could not load.</div>' };
+  var w = t.workers, busy = w.filter(function (x) { return x.working; }).length;
+  var html = '<div class="kv"><div><b>' + t.translators.approved + '</b><span>approved translators</span></div><div><b>' + t.translators.total + '</b><span>applied</span></div><div><b>' + busy + '</b><span>working now</span></div></div>';
+  w.forEach(function (x) { html += '<div class="rr ' + (x.working ? "warn" : "ok") + '"><div class="top"><b>' + esc(x.email) + '</b><span class="m">key ' + esc(x.key) + '</span><span class="chip ' + (x.working ? "y" : "g") + '">' + x.working + ' in progress, ' + x.submitted + ' submitted</span></div></div>'; });
+  if (!w.length) html += '<div class="em">No translator has taken an order yet.</div>';
+  return { n: busy, sub: t.translators.approved + " approved", html: html };
+}
+function evRow(e, now) {
+  var k = "ev:" + e.id;
+  return '<div class="rr ' + (e.flags.length && !e.ack ? "alert" : "ok") + (ropen[k] ? " open" : "") + '" data-r="' + k + '" data-s="alerts"><div class="top"><b>' + esc(e.name) + '</b><span class="m">' + esc(e.schoolName) + (e.className ? ", " + esc(e.className) : "") + '</span><span class="m">' + ago(e.at, now) + '</span>' +
+    (e.stage && e.stage !== "switched off" ? '<span class="chip y">' + esc(e.stage) + '</span>' : "") + '</div><div>' + (e.flags.length ? esc(e.flags.join("; ")) : "Normal sign-in") + '</div><div class="more"><div>Key ' + esc(e.key || "...") + ' | email: ' + esc(e.email || "none given") + ' | device ' + esc(e.device) + ' (#' + e.deviceNo + ' for this key)</div><div>' + esc(e.ua) + '</div><div>Lessons done in this level: ' + e.inLevel + ' of 25</div>' +
+    (e.flags.length && !e.ack ? '<div><button class="btn2" data-ack="' + esc(e.id) + '">Mark as seen</button></div>' : "") + '</div></div>';
+}
+function sAlerts(d, now) {
+  var s = d.schools; if (!s) return { n: "-", sub: "unavailable", html: '<div class="em">Could not load.</div>' };
+  var open_ = s.events.filter(function (e) { return e.flags.length && !e.ack; });
+  var risky = open_.filter(function (e) { return e.stage === "nearing the end" || e.stage === "finished level"; });
+  var html = '<div class="kv"><div><b>' + open_.length + '</b><span>unseen alerts</span></div><div><b>' + risky.length + '</b><span>from learners near or at the end</span></div><div><b>' + s.deviceCap + '</b><span>devices allowed per key</span></div></div>';
+  html += '<div class="em">An alert appears when a key is used on a new device or with a different email. Nothing is blocked yet, it is recorded and shown here.</div>';
+  var list = open_.concat(s.events.filter(function (e) { return !(e.flags.length && !e.ack); }).slice(0, 15));
+  list.forEach(function (e) { html += evRow(e, now); });
+  if (!s.events.length) html += '<div class="em">No key sign-ins recorded yet. They start appearing after this goes live.</div>';
+  return { n: open_.length, sub: risky.length ? risky.length + " near the end" : "recent key sign-ins", html: html, chip: open_.length ? "" : "g" };
+}
+function stuRow(sc, r, now, k) {
+  var pct = Math.round(r.inLevel / 25 * 100);
+  return '<div class="rr ' + (r.flagCount ? "alert" : r.stage ? "warn" : "ok") + (ropen[k] ? " open" : "") + '" data-r="' + k + '" data-s="' + (k.split(":")[0] === "n" ? "near" : "keys") + '"><div class="top"><b>' + esc(r.name) + '</b><span class="m">' + esc(sc.name) + (r.className ? ", " + esc(r.className) : "") + '</span><span class="m">' + r.inLevel + ' of 25 (' + esc(r.level.toUpperCase()) + ')</span>' +
+    (r.stage ? '<span class="chip y">' + esc(r.stage) + '</span>' : "") + (r.flagCount ? '<span class="chip">' + r.flagCount + ' alert' + (r.flagCount === 1 ? "" : "s") + '</span>' : "") + '</div><div class="bar"><i style="width:' + pct + '%"></i></div><div class="more">' +
+    '<div>Key: ' + esc(r.key || "-") + (r.status !== "active" ? " (switched off)" : "") + '</div><div>Emails used: ' + (r.emails.length ? esc(r.emails.join(", ")) : "none given") + '</div><div>Sign-ins: ' + r.signIns + ', last ' + ago(r.lastSignIn, now) + '</div>' +
+    '<div>Devices: ' + (r.devices.length ? r.devices.map(function (v) { return esc(v.id) + " (" + ago(v.last, now) + ")"; }).join(", ") : "none yet") + (r.devices.length > snap.schools.deviceCap ? " - OVER THE LIMIT" : "") + '</div>' +
+    '<div>' + r.lessonsDone + ' lessons done in all, ' + r.tries + ' attempts, ' + r.stars + ' stars. Last active ' + esc(r.lastActive || "never") + '</div>' + (r.lastFlag ? '<div>Last alert: ' + esc(r.lastFlag) + '</div>' : "") + '</div></div>';
+}
+function sNear(d, now) {
+  var s = d.schools; if (!s) return { n: "-", sub: "unavailable", html: '<div class="em">Could not load.</div>' };
+  var list = [];
+  s.schools.forEach(function (sc) { sc.students.forEach(function (r) { if (r.stage && r.stage !== "switched off") list.push([sc, r]); }); });
+  list.sort(function (a, b) { return b[1].inLevel - a[1].inLevel; });
+  var html = '<div class="kv"><div><b>' + s.totals.nearEnd + '</b><span>20+ of 25 done</span></div><div><b>' + s.totals.finished + '</b><span>finished their level</span></div><div><b>' + s.totals.students + '</b><span>learners in all</span></div></div>';
+  list.forEach(function (x) { html += stuRow(x[0], x[1], now, "n:" + x[0].id + x[1].id); });
+  if (!list.length) html += '<div class="em">Nobody is close to the end of a level yet.</div>';
+  return { n: s.totals.nearEnd + s.totals.finished, sub: s.totals.finished + " finished", html: html };
+}
+function sKeys(d, now) {
+  var s = d.schools; if (!s) return { n: "-", sub: "unavailable", html: '<div class="em">Could not load.</div>' };
+  var html = '<div class="kv"><div><b>' + s.schools.length + '</b><span>schools</span></div><div><b>' + s.totals.students + '</b><span>keys</span></div><div><b>' + s.totals.active + '</b><span>used at least once</span></div><div><b>' + s.totals.flagged + '</b><span>keys with alerts</span></div></div>';
+  s.schools.forEach(function (sc) {
+    var k = "sch:" + sc.id, fl = sc.students.filter(function (r) { return r.flagCount; }).length;
+    html += '<div class="grp' + (gopen[k] ? " open" : "") + '" data-g="' + k + '" data-s="keys"><div class="gh"><span class="n">' + esc(sc.name) + (sc.disabled ? " (off)" : "") + '</span>' + (fl ? '<span class="chip">' + fl + ' with alerts</span>' : "") + '<span class="c">' + sc.students.length + '</span></div><div class="gb">';
+    sc.students.forEach(function (r) { html += stuRow(sc, r, now, "k:" + sc.id + r.id); });
+    html += "</div></div>";
+  });
+  if (!s.schools.length) html += '<div class="em">No schools yet.</div>';
+  return { n: s.totals.students, sub: s.totals.flagged + " with alerts", html: html };
+}
+
+function render() {
+  if (!snap) return;
+  var now = snap.now, any = {};
+  SECS.forEach(function (S) {
+    var out; try { out = S.build(snap, now); } catch (e) { out = { n: "!", sub: "error", html: '<div class="em">' + esc(e.message) + "</div>" }; }
+    var el = $("sec-" + S.id);
+    if (!el) {
+      el = document.createElement("div"); el.id = "sec-" + S.id; el.className = "sec";
+      el.innerHTML = '<div class="sh" data-sh="' + S.id + '"><div class="t">' + esc(S.title) + '<small></small></div><span class="chip" style="display:none"></span><span class="big"></span><span class="car">&#9656;</span></div><div class="sb"></div>';
+      $(S.col).appendChild(el);
+    }
+    el.querySelector(".t small").textContent = out.sub; el.querySelector(".big").textContent = out.n;
+    var sb = el.querySelector(".sb"), top = sb.scrollTop; sb.innerHTML = out.html; sb.scrollTop = top;
+    el.classList.toggle("open", !!open[S.id]); if (open[S.id]) any[S.col] = 1;
+  });
+  $("c1").classList.toggle("has-open", !!any.c1); $("c2").classList.toggle("has-open", !!any.c2);
+  document.querySelectorAll(".grp").forEach(function (g) { var sec = g.dataset.s, sibs = document.querySelectorAll('.grp[data-s="' + sec + '"]'); var oneOpen = Array.prototype.some.call(sibs, function (x) { return x.classList.contains("open"); }); g.classList.toggle("dim", oneOpen && !g.classList.contains("open")); });
+}
+function caption() {
+  if (!snap) return; var now = snap.now, L = [], p = snap.platform, t = snap.translation, s = snap.schools;
+  if (p) { L.push("<b>" + p.online.length + "</b> on the platform now, <b>" + p.opensToday + "</b> logins and <b>" + p.emailsToday + "</b> emails typed today"); p.online.slice(0, 4).forEach(function (x) { L.push("<b>" + esc(x.email || x.kind) + "</b> has been on <b>" + esc(x.page) + "</b> for " + dur(x.onPageSec)); }); }
+  if (t) L.push("<b>" + t.counts.inProgress + "</b> translation orders being worked on, <b>" + t.counts.open + "</b> waiting for a translator, <b>" + t.awaitingReview + "</b> to review");
+  if (s) { var al = s.events.filter(function (e) { return e.flags.length && !e.ack; }); if (al.length) L.push("<b>" + al.length + "</b> unseen key alerts. Latest: " + esc(al[0].name) + " - " + esc(al[0].flags.join("; "))); L.push("<b>" + s.totals.nearEnd + "</b> learners nearing the end of a level, <b>" + s.totals.finished + "</b> finished"); }
+  capList = L;
+}
+setInterval(function () { if (!capList.length) return; var c = $("cap"); c.style.opacity = 0; setTimeout(function () { capI = (capI + 1) % capList.length; c.innerHTML = capList[capI]; c.style.opacity = 1; }, 350); }, 5000);
+
+document.addEventListener("click", function (e) {
+  var ack = e.target.closest("[data-ack]");
+  if (ack) { e.stopPropagation(); fetch(API + "/api/live/ack", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: ack.dataset.ack }) }).then(load); return; }
+  var sh = e.target.closest("[data-sh]");
+  if (sh) { var id = sh.dataset.sh, was = open[id]; var col = SECS.filter(function (s) { return s.id === id; })[0].col; SECS.forEach(function (s) { if (s.col === col) open[s.id] = false; }); open[id] = !was; render(); return; }
+  var gh = e.target.closest(".gh");
+  if (gh) { var g = gh.parentNode, k = g.dataset.g, was2 = gopen[k]; document.querySelectorAll('.grp[data-s="' + g.dataset.s + '"]').forEach(function (x) { gopen[x.dataset.g] = false; }); gopen[k] = !was2; render(); return; }
+  var rr = e.target.closest(".rr");
+  if (rr) { var rk = rr.dataset.r, was3 = ropen[rk]; var scope = rr.closest(".sb"); scope.querySelectorAll(".rr").forEach(function (x) { ropen[x.dataset.r] = false; x.classList.remove("open"); }); ropen[rk] = !was3; rr.classList.toggle("open", !was3); }
+});
+
+function load() {
+  return fetch(API + "/api/live/snapshot").then(function (r) { if (!r || !r.ok) throw new Error(r ? "server said " + r.status : "not signed in yet"); return r.json(); }).then(function (d) {
+    snap = d; $("dot").className = "dot"; $("err").textContent = (d.errors && d.errors.length) ? "Some parts did not load: " + d.errors.join(" | ") : "";
+    $("upd").textContent = "updated " + new Date().toLocaleTimeString("en-GB"); caption(); if (!$("cap").dataset.s) { $("cap").dataset.s = 1; $("cap").innerHTML = capList[0] || ""; }
+    var p = d.platform, s = d.schools; $("h1s").textContent = p ? p.online.length + " online" : ""; $("h2s").textContent = s ? s.totals.students + " learners" : ""; render();
+  }).catch(function (e) { $("dot").className = "dot off"; $("err").textContent = "Cannot reach the server: " + e.message + ". Trying again..."; });
+}
+window.addEventListener("adminAuthorized", function () { load(); });
+setTimeout(load, 2500);
+setInterval(function () { if (!document.hidden) load(); }, 10000);
+</script>
+</body>
+</html>

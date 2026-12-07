@@ -11,6 +11,7 @@ var crypto = require("crypto");
 module.exports = function (app, ctx) {
   var admin = ctx.admin, db = ctx.db;
   var ADMINS = ["saybon.fr@gmail.com", "adlaideduah@gmail.com"];
+  app.locals.adminEmails = ADMINS;   // shared with live-routes.js
   var PEPPER = process.env.SCHOOL_KEY_PEPPER || "saybon-schools-v1";
   var ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // no 0/O/1/I so keys can be read out and typed
   var TS = function () { return admin.firestore.FieldValue.serverTimestamp(); };
@@ -88,6 +89,7 @@ module.exports = function (app, ctx) {
       if (!s.exists || s.data().status !== "active") return res.status(403).json({ error: "This key has been switched off. Ask your school." });
       var sdata = s.data();
       if (!sdata.activated) await stRef.update({ activated: true, activatedAt: TS() });
+      try { if (app.locals.liveKeyEvent) await app.locals.liveKeyEvent({ schoolId: k.schoolId, schoolName: school.name || "", studentId: k.studentId, name: sdata.name || "", className: sdata.className || "", keyLast4: raw.slice(-4), deviceId: String((req.body && req.body.deviceId) || "").slice(0, 40), email: String((req.body && req.body.email) || "").trim().toLowerCase().slice(0, 80), ua: String(req.headers["user-agent"] || "").slice(0, 160), ip: ip }); } catch (e) { console.error("live key event", e && e.message); }
       var tok = await admin.auth().createCustomToken("stu_" + k.schoolId + "_" + k.studentId, { school: k.schoolId, role: "student", student: k.studentId });
       return res.json({ token: tok, role: "student", name: sdata.name, level: sdata.level || "a0", access: accessOf(sdata), school: pubSchool(k.schoolId, school), locked: st !== "active" });
     } catch (e) { console.error("schools redeem", e); res.status(500).json({ error: "Something went wrong. Try again." }); }
@@ -471,3 +473,5 @@ module.exports = function (app, ctx) {
     } catch (e) { console.error("schools history", e); res.status(500).json({ error: "failed" }); }
   });
 };
+
+

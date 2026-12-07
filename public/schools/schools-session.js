@@ -1,13 +1,16 @@
 // Shared by every French for Schools page: sign-in with a key, "who am I", and authorised calls to the server.
 import { auth } from "/js/firebase-core.js";
+import "/js/usage-track.js";
 import { onAuthStateChanged, signInWithCustomToken, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { SCHOOLS_API, isSchoolsAllowed } from "/schools/schools-config.js";
 
 export { auth, signOut };
 export function whenUser(){ return new Promise(function(res){ var off = onAuthStateChanged(auth, function(u){ off(); res(u); }); }); }
 
-export async function redeem(key){
-  var r = await fetch(SCHOOLS_API + "/api/schools/redeem", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: key }) });
+export function deviceId(){ try { var d = localStorage.getItem("sb_did"); if (!d) { d = "d" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("sb_did", d); } return d; } catch (e) { return "nostore"; } }
+export async function redeem(key, email){
+  email = String(email || "").trim().toLowerCase(); try { if (email) localStorage.setItem("sb_email", email); else email = localStorage.getItem("sb_email") || ""; } catch (e) {}
+  var r = await fetch(SCHOOLS_API + "/api/schools/redeem", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: key, deviceId: deviceId(), email: email }) });
   var d = await r.json().catch(function(){ return {}; });
   if (!r.ok) { var e = new Error(d.error || "That key is not valid."); e.status = r.status; throw e; }
   await signInWithCustomToken(auth, d.token);
@@ -36,3 +39,5 @@ export async function whoAmI(){
   }
   return { kind: "other", user: user };
 }
+
+

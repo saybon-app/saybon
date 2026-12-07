@@ -13,8 +13,36 @@ function send(user, event) {
   }).catch(function () {});
 }
 onAuthStateChanged(auth, function (user) {
-  if (!user) return;
+  if (!user || /^(stu|sch)_/.test(user.uid)) return;
   var day = new Date().toISOString().slice(0, 10);
   if (ls("sb_act") !== day + user.uid) { ls("sb_act", day + user.uid); send(user, "active"); }
   if (/\/placement\//.test(location.pathname) && ls("sb_po") !== user.uid) { ls("sb_po", user.uid); send(user, "placement_open"); }
 });
+
+
+
+// ---- live presence: which page, how long, sessions, emails typed. Sends a small beat every 20 s while the page is visible. ----
+(function () {
+  var sid; try { sid = sessionStorage.getItem("sb_sid"); if (!sid) { sid = "s" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); sessionStorage.setItem("sb_sid", sid); } } catch (e) { sid = "s" + Math.random().toString(36).slice(2, 10); }
+  var did; try { did = localStorage.getItem("sb_did"); if (!did) { did = "d" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem("sb_did", did); } } catch (e) { did = "nostore"; }
+  var user = null, opened = false;
+  onAuthStateChanged(auth, function (u) { user = u; beat(opened ? "beat" : "open"); opened = true; });
+  function beat(t, extra) {
+    var go = function (tok) {
+      var h = { "Content-Type": "application/json" }; if (tok) h.Authorization = "Bearer " + tok;
+      var b = { sid: sid, did: did, t: t, page: location.pathname, title: (document.title || "").slice(0, 80) };
+      if (extra) for (var k in extra) b[k] = extra[k];
+      fetch(API + "/api/live/beat", { method: "POST", headers: h, body: JSON.stringify(b), keepalive: true }).catch(function () {});
+    };
+    if (user) user.getIdToken().then(go).catch(function () { go(null); }); else go(null);
+  }
+  setInterval(function () { if (!document.hidden) beat("beat"); }, 20000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) beat("beat"); });
+  document.addEventListener("change", function (e) {
+    var el = e.target; if (el && el.tagName === "INPUT" && (el.type === "email" || /email/i.test(el.id + el.name)) && /\S+@\S+\.\S+/.test(el.value)) beat("email", { email: el.value.trim().toLowerCase().slice(0, 80) });
+  }, true);
+  document.addEventListener("submit", function (e) {
+    var f = e.target; if (!f || !f.querySelector) return; var el = f.querySelector('input[type="email"]');
+    if (el && /\S+@\S+\.\S+/.test(el.value)) beat("email", { email: el.value.trim().toLowerCase().slice(0, 80) });
+  }, true);
+})();

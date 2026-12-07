@@ -33,6 +33,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#0a0a0b;font-family:va
     <h1 id="ttl">Enter your passkey</h1>
     <p id="lead">Type the key your school gave you.</p>
     <input id="k" placeholder="KEY" maxlength="24" spellcheck="false" autocapitalize="characters" aria-label="Your passkey">
+    <input id="em" type="email" placeholder="Your email (optional)" maxlength="80" autocomplete="email" aria-label="Your email" style="margin-top:10px;font-size:15px;letter-spacing:.02em;text-transform:none;font-weight:500">
     <button id="go" type="submit">Enter</button>
     <div class="err" id="e" role="alert"></div>
   </form>
@@ -62,7 +63,9 @@ $("k").addEventListener("input", e => {
 });
 $("f").addEventListener("submit", async ev => {
   ev.preventDefault(); $("e").textContent = ""; $("go").disabled = true; $("go").textContent = "Checking...";
-  try { const d = await redeem($("k").value); go(d.role); }
+  try { const d = await redeem($("k").value, ($("em")&&$("em").value)||""); go(d.role); }
   catch (e) { $("e").textContent = e.message || "That key is not valid."; $("go").disabled = false; $("go").textContent = "Enter"; }
 });
 </script></body></html>
+
+
