@@ -5,6 +5,7 @@
 //   dlg    : one continuous track, microphone open in every learner turn   (the dialogue card with the dots)
 // Every card gets a heading taken from the script (Part 1 - Greetings, 1. Bonjour, ...). No text of the audio is ever shown.
 // Pure Node, no ffmpeg. Cuts on MP3 frame boundaries. Run from the project root:  node tools/pro-audio/build-steps.mjs   (Lesson 2: add --lesson=a0-l2)
+import { addSegments } from "./segments.mjs";
 import fs from "fs"; import path from "path";
 const ROOT = process.cwd();
 const LESSON_ID = ((process.argv.slice(2).find((a) => a.startsWith("--lesson=")) || "--lesson=a0-l1").split("=")[1] || "a0-l1").trim();   // a0-l1 (default) or a0-l2
@@ -121,7 +122,8 @@ jobs.forEach((j, n) => {
   steps.push(st);
   console.log(`  ${name}  ${j.k.padEnd(6)} ${((c.t1 - c.t0)).toFixed(1).padStart(6)} s  ${j.h}${st.t ? "  -> " + st.t : ""}${st.w ? "  (" + st.w.length + " turns)" : ""}`);
 });
-fs.writeFileSync(path.join(SRC, "steps.json"), JSON.stringify({ lesson: "pro-" + LESSON_ID, rev, ...(/^(a0-l([5-9]|[1-9][0-9]|100)|a1-l([1-9]|[1-9][0-9]|100))$/.test(LESSON_ID) ? { title: M.title } : {}), steps }));
+addSegments(steps);
+fs.writeFileSync(path.join(SRC, "steps.json"), JSON.stringify({ lesson: "pro-" + LESSON_ID, rev, ...(/^(a0-l([5-9]|[1-9][0-9]|100)|a1-l([1-9]|[1-9][0-9]|100)|(a2|b1|b2|c1|c2)-l([1-9]|[1-9][0-9]|100))$/.test(LESSON_ID) ? { title: M.title } : {}), steps }));
 const n = (k) => steps.filter((x) => x.k === k).length;
 console.log(`\nDone. ${steps.length} steps: ${n("listen")} listen, ${n("rec")} repeat, ${n("dlg")} speaking runs -> ${path.relative(ROOT, SRC)}${path.sep}steps.json`);
 

@@ -231,7 +231,13 @@ function ensureCard(root){
   return card;
 }
 function swap(c,html){
- var b=c.querySelector('.pc-b'),old=[].slice.call(b.children);
+ var b=c.querySelector('.pc-b');
+ /*SBSOFT*/var sg=(window.__PRO_L1&&PRO&&PRO.cur&&PRO.cur.g!==undefined)?PRO.cur.g:null;
+ if(sg!==null&&c.__sbg===sg){var live=b.querySelector('.pc-pn:not(.out)');
+  if(live){if(!document.getElementById('sb-soft-css')){var st0=document.createElement('style');st0.id='sb-soft-css';st0.textContent='@keyframes sbsoft{from{opacity:.25}to{opacity:1}}.pc-pn.soft .pc-mid,.pc-pn.soft .pc-bot,.pc-pn.soft .pc-top{animation:sbsoft .28s ease}';document.head.appendChild(st0);}
+   live.className='pc-pn soft';live.removeAttribute('style');live.innerHTML=html;return live;}}
+ c.__sbg=sg;
+ var old=[].slice.call(b.children);
  var p=document.createElement('div');p.className='pc-pn '+(old.length?'in':'first');p.innerHTML=html;b.appendChild(p);
  old.forEach(function(o){o.classList.add('out');setTimeout(function(){if(o.parentNode)o.remove();},900);});
  setTimeout(function(){[].slice.call(b.children).forEach(function(n){if(n!==p&&n.parentNode)n.remove();});},1000);
@@ -589,7 +595,7 @@ window.__psUI=function(partNum,blocks,ctx){
  var tl=p.querySelector('.pc-tl'),spk=p.querySelector('.pc-spk'),mic=p.querySelector('.pc-mic'),rep=p.querySelector('.pc-rep'),lbl=p.querySelector('.pc-miclbl'),st=p.querySelector('.pc-st'),res=p.querySelector('.pc-res'),cv=p.querySelector('.pc-wv'),g=cv.getContext('2d');
  var hist=[],blob=null,scoring=false,tplay=false,spoke=false,lastLoud=0,recT0=0,autoGo=false,tries=0,went=false;
  for(var i=0;i<56;i++)hist.push(0);
- var sbThreePass=/^(a0-l([5-9]|[1-9][0-9]|100)|a1-l([1-9]|[1-9][0-9]|100))$/.test(window.__PRO_ID||'')&&!!(PRO.cur&&PRO.cur.k==='say'),sbPasses=[1,0.78,1],sbPass=0;
+ var sbThreePass=/^(a0-l([5-9]|[1-9][0-9]|100)|a1-l([1-9]|[1-9][0-9]|100)|(a2|b1|b2|c1|c2)-l([1-9]|[1-9][0-9]|100))$/.test(window.__PRO_ID||'')&&!!(PRO.cur&&PRO.cur.k==='say'),sbPasses=[1,0.78,1],sbPass=0;
  function sbStartTeacherSequence(){
   if(!media||dead)return;
   sbPass=0;
