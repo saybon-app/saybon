@@ -10,11 +10,11 @@
 <title>Live - SayBon Business Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--or:#f0c9a1;--or2:#fff0dc;--grn:#3ddc97;--red:#ff6b6b;--dim:#98a3b3;--txt:#e9eef5;--line:rgba(255,255,255,.16);--card:rgba(16,26,42,.44)}
+:root{--or:#aab1bb;--or2:#ffffff;--grn:#e8edf4;--red:#ff6b6b;--dim:#98a3b3;--txt:#e9eef5;--line:rgba(255,255,255,.08);--card:rgba(24,28,34,.84)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 html{background:#0d121a}
-body{font:400 12px/1.4 "Inter",sans-serif;color:var(--txt);overflow:hidden;display:flex;flex-direction:column;background:url(/assets/levels/bg/bg-b1.webp) center/cover no-repeat fixed,#0d121a;transition:opacity .25s ease;-webkit-font-smoothing:antialiased}
+body{font:400 12px/1.4 "Inter",sans-serif;color:var(--txt);overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(rgba(12,14,17,.93),rgba(12,14,17,.95)),url(/assets/levels/bg/bg-b1.webp) center/cover no-repeat fixed,#0d121a;transition:opacity .25s ease;-webkit-font-smoothing:antialiased}
 header{flex:none;padding:12px 18px 8px 62px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:46px}
 .back{position:fixed;top:11px;left:16px;z-index:6;width:34px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--or);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px}
 .back:hover{border-color:var(--or)}
@@ -29,7 +29,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;pad
 .col{display:flex;flex-direction:column;gap:8px;min-height:0}
 .ch{display:none}
 .sec{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0;flex:none;transition:opacity .2s,border-color .2s}
-.sec.open{flex:1 1 0;border-color:rgba(240,201,161,.4)}
+.sec.open{flex:1 1 0;border-color:rgba(255,255,255,.4)}
 .col.has-open .sec:not(.open){opacity:.45}
 .tl{position:absolute;left:14px;top:12px;width:18px;height:18px;display:flex;align-items:center;justify-content:center;color:var(--or);background:none!important;box-shadow:none}
 .tl svg{width:16px;height:16px}
@@ -40,8 +40,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;pad
 .big{font:600 14px/1 "Inter",sans-serif;color:#fff;background:rgba(255,255,255,.07);border-radius:8px;padding:4px 10px;min-width:2em;text-align:center}
 .big.flip{animation:flip .45s ease}
 @keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
-.chip{font:600 9px/1 "Inter",sans-serif;padding:3px 7px;border-radius:999px;border:1px solid rgba(255,107,107,.45);color:var(--red);letter-spacing:.04em;text-transform:uppercase}
-.chip.g{border-color:rgba(61,220,151,.45);color:var(--grn)}.chip.y{border-color:rgba(240,201,161,.45);color:var(--or)}
+.chip{font:600 9px/1 "Inter",sans-serif;padding:3px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;letter-spacing:.04em;text-transform:uppercase}
+.chip.g{border-color:rgba(255,255,255,.35);color:#fff}.chip.y{border-color:rgba(255,255,255,.45);color:var(--or)}
 .car{color:#6f7b8c;font-size:10px;transition:transform .2s}.sec.open .car{transform:rotate(90deg);color:var(--or)}
 .sb{display:none;overflow:auto;padding:0 14px 10px;flex:1 1 0;min-height:0}
 .sec.open .sb{display:block}
@@ -56,9 +56,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;pad
 .r.m{color:#6f7b8c;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:none!important}
 .r b{font:600 12px "Inter",sans-serif;color:var(--or)}.r .m{color:var(--dim)}
 .rr{padding:7px 10px;margin:4px 0;background:rgba(255,255,255,.035);border-radius:8px;line-height:1.5;cursor:pointer;border-left:2px solid rgba(255,255,255,.12);font-size:11px}
-.rr:hover{background:rgba(240,201,161,.07)}
-.rr.alert{border-left-color:var(--red)}.rr.warn{border-left-color:var(--or)}
-.rr .top{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.rr .top b{font:600 12px "Inter",sans-serif;color:var(--or)}
+.rr:hover{background:rgba(255,255,255,.07)}
+.rr.alert{border-left-color:#fff}.rr.warn{border-left-color:var(--or)}
+.rr .top{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.rr .top b{font:600 12px "Inter",sans-serif;color:#fff}
 .rr .top .m{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:0 7px;color:var(--dim);font-size:10px}
 .rr .more{display:none;margin-top:5px;color:var(--dim);font-size:11px}
 .rr.open .more{display:block}
@@ -66,11 +66,10 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;pad
 .bar{height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--or);border-radius:2px}
 .kv{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.kv div{background:rgba(255,255,255,.05);border-radius:8px;padding:6px 10px;min-width:84px}.kv b{display:block;font:600 16px/1.2 "Inter",sans-serif;color:#fff}.kv span{font-size:10px;color:var(--dim)}
 .em{color:var(--dim);padding:6px 2px;font-size:11px}
-.btn2{background:none;border:1px solid var(--or);color:var(--or);border-radius:999px;padding:2px 10px;font:600 10px "Inter",sans-serif;cursor:pointer}
+.lb{display:inline-block;min-width:82px;color:#fff;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.ba2{margin-top:5px;display:flex;gap:8px}
+.btn2{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:2px 10px;font:600 10px "Inter",sans-serif;cursor:pointer}
 .err{color:var(--red);font-size:11px;padding:2px 18px}
 @media(max-width:860px){body{overflow:auto}main{grid-template-columns:1fr;flex:none}.sec.open{flex:none;max-height:70vh}html,body{height:auto}}
-.sec,.back,.pill,.card{backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25)}
-body{text-shadow:0 1px 3px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -158,8 +157,8 @@ function sWorkers(d) {
 function evRow(e, now) {
   var k = "ev:" + e.id;
   return '<div class="rr ' + (e.flags.length && !e.ack ? "alert" : "ok") + (ropen[k] ? " open" : "") + '" data-r="' + k + '" data-s="alerts"><div class="top"><b>' + esc(e.name) + '</b><span class="m">' + esc(e.schoolName) + (e.className ? ", " + esc(e.className) : "") + '</span><span class="m">' + ago(e.at, now) + '</span>' +
-    (e.stage && e.stage !== "switched off" ? '<span class="chip y">' + esc(e.stage) + '</span>' : "") + '</div><div>' + (e.flags.length ? esc(e.flags.join("; ")) : "Normal sign-in") + '</div><div class="more"><div>Key ' + esc(e.key || "...") + ' | email: ' + esc(e.email || "none given") + ' | device ' + esc(e.device) + ' (#' + e.deviceNo + ' for this key)</div><div>' + esc(e.ua) + '</div><div>Lessons done in this level: ' + e.inLevel + ' of 25</div>' +
-    (e.flags.length && !e.ack ? '<div><button class="btn2" data-ack="' + esc(e.id) + '">Mark as seen</button></div>' : "") + '</div></div>';
+    (e.stage && e.stage !== "switched off" ? '<span class="chip y">' + esc(e.stage) + '</span>' : "") + '</div><div>' + (e.flags.length ? esc(e.flags.join("; ")) : "Normal sign-in") + '</div><div class="more"><div><span class="lb">What to do</span> ' + esc(keyHow(e)) + '</div><div>Key ' + esc(e.key || "...") + ' | email: ' + esc(e.email || "none given") + ' | device ' + esc(e.device) + ' (#' + e.deviceNo + ' for this key)</div><div>' + esc(e.ua) + '</div><div>Lessons done in this level: ' + e.inLevel + ' of 25</div>' +
+    (e.flags.length && !e.ack ? '<div><button class="btn2" data-ack="' + esc(e.id) + '">Done</button></div>' : "") + '</div></div>';
 }
 function sBugs(d, now) {
   var b = d.bugs; if (!b) return { n: "-", sub: "unavailable", html: '<div class="em">Could not load.</div>' };
@@ -168,8 +167,8 @@ function sBugs(d, now) {
   b.rows.forEach(function (r) {
     var k = "bug:" + r.id;
     html += '<div class="rr ' + (r.ack ? "ok" : "alert") + (ropen[k] ? " open" : "") + '" data-r="' + k + '" data-s="bugs"><div class="top"><span class="chip">' + esc(r.kind) + '</span><b>' + esc(r.msg.slice(0, 90)) + '</b><span class="m">' + r.count + 'x, ' + r.users + ' user' + (r.users === 1 ? "" : "s") + '</span><span class="m">' + ago(r.last, now) + '</span></div>' +
-      '<div class="more"><div>Page: ' + esc(r.page) + ' (' + esc(AREAS[r.area] || r.area) + ')</div>' + (r.extra ? '<div>Where: ' + esc(r.extra) + '</div>' : "") + '<div>First seen ' + clock(r.first) + ', last ' + clock(r.last) + '</div><div>Hit: ' + esc(r.who.join(", ")) + '</div><div>' + esc(r.ua) + '</div>' +
-      (!r.ack ? '<div><button class="btn2" data-bugack="' + esc(r.id) + '">Mark as seen</button></div>' : "") + '</div></div>';
+      '<div class="more"><div><span class="lb">What it means</span> ' + esc(bugHow(r).what) + '</div><div><span class="lb">What to do</span> ' + esc(bugHow(r).todo) + '</div><div><span class="lb">How urgent</span> ' + esc(bugHow(r).level) + '</div><div>Page: ' + esc(r.page) + ' (' + esc(AREAS[r.area] || r.area) + ')</div>' + (r.extra ? '<div>Where: ' + esc(r.extra) + '</div>' : "") + '<div>First seen ' + clock(r.first) + ', last ' + clock(r.last) + '</div><div>Hit: ' + esc(r.who.join(", ")) + '</div><div>' + esc(r.ua) + '</div>' +
+      '<div class="ba2"><button class="btn2" data-copybug="' + esc(r.id) + '">Copy fix request</button>' + (!r.ack ? ' <button class="btn2" data-bugack="' + esc(r.id) + '">Mark handled</button>' : " handled") + '</div></div></div>';
   });
   if (!b.rows.length) html += '<div class="em">No problems reported in the last 3 days.</div>';
   return { n: b.open, sub: b.open ? b.hits + " reports" : "all clear", html: html };
@@ -238,7 +237,7 @@ function caption() {
   if (!snap) return; var now = snap.now, L = [], p = snap.platform, t = snap.translation, s = snap.schools;
   if (p) { L.push("<b>" + p.online.length + "</b> on the platform now, <b>" + p.opensToday + "</b> logins and <b>" + p.emailsToday + "</b> emails typed today"); p.online.slice(0, 4).forEach(function (x) { L.push("<b>" + esc(x.email || x.kind) + "</b> has been on <b>" + esc(x.page) + "</b> for " + dur(x.onPageSec)); }); }
   if (snap.talkletics && snap.talkletics.players.length) L.push("<b>" + snap.talkletics.players.length + "</b> playing Talkletics now, <b>" + snap.talkletics.visitsToday + "</b> place visits today");
-  if (snap.bugs && snap.bugs.open) L.push("<b style=\"color:#ff5a4d\">" + snap.bugs.open + "</b> open bug" + (snap.bugs.open === 1 ? "" : "s") + ", " + snap.bugs.hits + " reports");
+  if (snap.bugs && snap.bugs.open) L.push("<b>" + snap.bugs.open + "</b> open bug" + (snap.bugs.open === 1 ? "" : "s") + ", " + snap.bugs.hits + " reports");
   if (t) L.push("<b>" + t.counts.inProgress + "</b> translation orders being worked on, <b>" + t.counts.open + "</b> waiting for a translator, <b>" + t.awaitingReview + "</b> to review");
   if (s) { var al = s.events.filter(function (e) { return e.flags.length && !e.ack; }); if (al.length) L.push("<b>" + al.length + "</b> unseen key alerts. Latest: " + esc(al[0].name) + " - " + esc(al[0].flags.join("; "))); L.push("<b>" + s.totals.nearEnd + "</b> learners nearing the end of a level, <b>" + s.totals.finished + "</b> finished"); }
   capList = L;
@@ -248,6 +247,8 @@ setInterval(function () { if (!capList.length) return; var c = $("cap"); c.style
 document.addEventListener("click", function (e) {
   var ack = e.target.closest("[data-ack]");
   if (ack) { e.stopPropagation(); fetch(API + "/api/live/ack", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: ack.dataset.ack }) }).then(load); return; }
+  var cb = e.target.closest("[data-copybug]");
+  if (cb) { e.stopPropagation(); var rr = ((snap && snap.bugs && snap.bugs.rows) || []).filter(function (x) { return x.id === cb.dataset.copybug; })[0]; if (rr) copyText(bugText(rr), cb); return; }
   var ba = e.target.closest("[data-bugack]");
   if (ba) { e.stopPropagation(); fetch(API + "/api/live/bugack", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: ba.dataset.bugack }) }).then(load); return; }
   var sh = e.target.closest("[data-sh]");
@@ -270,6 +271,35 @@ try { var hs = location.hash.replace("#", ""); if (hs.indexOf(":") > 0) { open.o
 window.addEventListener("adminAuthorized", function () { load(); });
 setTimeout(load, 2500);
 setInterval(function () { if (!document.hidden) load(); }, 10000);
+
+var BUGHELP = {
+  "script error": ["A page's code crashed while someone was using it.", "Press Copy fix request and send it to me (Claude) to fix."],
+  "promise error": ["Something in a page failed quietly, often a sign-in or connection problem.", "If it keeps coming back or hits several people, copy the fix request and send it to me."],
+  "load failed": ["A file (picture, script or style) did not load. After a deploy this usually means a missing file or a wrong path.", "Press Copy fix request and send it to me; it is normally a quick fix."],
+  "server error": ["The SayBon server answered with an error.", "Copy the fix request and send it to me. If many appear at once, also check the Render dashboard."],
+  "network failed": ["A request never reached the server. One-offs are the learner's connection; many at once means the server was asleep or down.", "Ignore a single one. If several people hit it, check Render, then send it to me."],
+  "slow page": ["A page took over 9 seconds to load, often the free server waking up.", "Only worry if it keeps happening. Then copy the fix request and send it to me."]
+};
+function bugHow(r) {
+  var h = BUGHELP[r.kind] || ["A problem was reported on a page.", "Copy the fix request and send it to me."];
+  var urgent = r.users >= 3 || r.count >= 10;
+  return { what: h[0], todo: h[1], level: urgent ? "Fix soon: it is hitting several people." : (r.count > 1 ? "Keep an eye on it." : "One-off: ignore it unless it comes back.") };
+}
+function bugText(r) {
+  return "SayBon bug report\nWhat: " + r.kind + " - " + r.msg + (r.extra ? "\nWhere in the code: " + r.extra : "") + "\nPage: " + r.page + "\nHit " + r.count + " time(s) by " + r.users + " user(s). First seen " + new Date(r.first).toLocaleString() + ", last seen " + new Date(r.last).toLocaleString() + "\nDevice: " + (r.ua || "unknown") + "\nPlease find the cause, fix it, and give me the patch with the deploy commands.";
+}
+function keyHow(e) {
+  var f = (e.flags || []).join(" ");
+  if (/over the limit/.test(f)) return "This key is on more devices than allowed, so it is probably being shared. Ask the school. If it keeps happening, switch the key off in the School console.";
+  if (/new device/.test(f)) return "The key was used on a second device. Often a learner using a phone and a laptop. Only act if the number keeps growing.";
+  if (/different email/.test(f)) return "A different email was used with this key. Fine if the learner changed email; if not, the key may be shared.";
+  return "Nothing to do.";
+}
+function copyText(t, btn) {
+  function ok() { var o = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = o; }, 1500); }
+  try { navigator.clipboard.writeText(t).then(ok, function () { fb(); }); } catch (e) { fb(); }
+  function fb() { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); ok(); } catch (e) {} a.remove(); }
+}
 </script>
 </body>
 </html>
