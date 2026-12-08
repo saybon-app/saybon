@@ -38,7 +38,7 @@ function parse(txt) {
     if (pk) { items.push({ kind: "marker", section, step: { k: "say", t: pk[1] } }); return; }
     let m = line.match(/^(G|PL):\s*(\d+)$/);
     if (m) { items.push({ kind: m[1] === "G" ? "gap" : "learner", ms: +m[2] }); return; }
-    m = line.match(/^(T|F|S|A|B)(?:\*(\d+))?(\+{0,3}):\s*(.+)$/);
+    m = line.match(/^(T|F|S|A|B|Q)(?:\*(\d+))?(\+{0,3}):\s*(.+)$/);   // Q = the teacher's QUESTION half of a greeting pair (Eryn, French, no pause: the reply F+ line follows at once)
     if (!m) die(`Script line ${n + 1} is not in the right format:\n  ${line}`);
     const [, who, rep, plus, text] = m;
     for (let i = 0; i < (rep ? +rep : 1); i++) items.push({ kind: "say", who, text, pauses: plus.length, section });
@@ -162,7 +162,7 @@ console.log(`  Second speaker in dialogues (B):   ${voiceB.name}\n`);
 fs.mkdirSync(CACHE, { recursive: true });
 const voiceFor = (x) => (x.who === "B" ? voiceB : voiceA);
 const textFor = (x) => (tagsOK ? x.text : stripTags(x.text));
-const langFor = (x) => (x.who === "T" ? null : "fr");
+const langFor = (x) => (x.who === "T" ? null : "fr");   // Q and F are French
 const shortFr = (x) => langFor(x) && stripTags(x.text).replace(/[^\p{L}\s'-]/gu, "").trim().split(/\s+/).length <= 2;
 const keyOf = (x) => crypto.createHash("sha1").update([voiceFor(x).id, model.id, JSON.stringify(settings), textFor(x)].concat(LESSON_ID !== "a0-l1" && shortFr(x) ? ["fr"] : []).join("|")).digest("hex").slice(0, 24);
 const jobs = new Map();
@@ -181,7 +181,7 @@ async function worker() {
 await Promise.all([worker(), worker()]);
 
 /* stitch: clip, then the right gap, in script order */
-const GAP = { T: 450, F: 400, S: 400, A: 650, B: 650 };
+const GAP = { T: 450, F: 400, S: 400, A: 650, B: 650, Q: 180 };   // Q: short gap, so question and reply sound like one exchange
 const learnerMs = (clipMs) => Math.min(8000, Math.max(2400, 1800 + clipMs * 1.3));
 let silence = null, t = 0;
 const parts = [], lines = [], sections = [];
@@ -200,8 +200,8 @@ for (const it of work) {
   let after = 0;
   if (it.pauses) { for (let k = 0; k < it.pauses; k++) { const g = learnerMs(msOf(clip)); add(silence(g)); after += g; } }
   else { add(silence(GAP[it.who])); after = GAP[it.who]; }
-  lines.push({ section: it.section, speaker: it.who === "T" ? "teacher" : it.who === "F" || it.who === "S" ? "teacher-fr" : it.who === "A" ? "dialogue-a" : "dialogue-b",
-    lang: it.who === "T" ? "en" : "fr", text: stripTags(it.text), startMs: Math.round(start), endMs: Math.round(end), learnerPause: it.pauses > 0, pauseAfterMs: Math.round(after), ...(it.who === "S" ? { slow: true } : {}) });
+  lines.push({ section: it.section, speaker: it.who === "T" ? "teacher" : it.who === "F" || it.who === "S" || it.who === "Q" ? "teacher-fr" : it.who === "A" ? "dialogue-a" : "dialogue-b",
+    lang: it.who === "T" ? "en" : "fr", text: stripTags(it.text), startMs: Math.round(start), endMs: Math.round(end), learnerPause: it.pauses > 0, pauseAfterMs: Math.round(after), ...(it.who === "S" ? { slow: true } : {}), ...(it.who === "Q" ? { q: true } : {}) });
 }
 const mp3 = Buffer.concat(parts);
 const outDir = PREVIEW ? OUT_PREVIEW : OUT_PUBLIC;
@@ -213,8 +213,3 @@ if (!PREVIEW) fs.writeFileSync(path.join(outDir, "manifest.json"), JSON.stringif
   generated: new Date().toISOString(), sections, lines }, null, 1));
 const mins = (t / 60000).toFixed(1);
 console.log(`\n✔ Done. ${mins} minutes of audio -> ${path.relative(ROOT, outDir)}${path.sep}${PREVIEW ? "preview.mp3" : "lesson.mp3"}\n`);
-
-
-
-
-
