@@ -1,25 +1,25 @@
 # SayBon overhaul: where we are
 
-Updated 12/8/2026, 10:17:28 AM
+Updated 12/8/2026, 10:59:49 AM
 
-**DONE 15  .  READY TO RUN 5  .  WAITING FOR YOU 2  .  STILL TO BUILD 6**
+**DONE 19  .  READY TO RUN 0  .  WAITING FOR YOU 3  .  STILL TO BUILD 6**
 
 READY = built, the run script finishes it. YOU = I need a yes, a file or a listen from you. TO BUILD = not built yet.
 
 ## French for Professionals
 
-- [ ] **READY**  A0 scripts in the new format (short intro, 3 repeats max, rising questions)  
-      1 of 98 . still old: 97 lessons
-- [ ] **READY**  A0 audio recorded from the new scripts  
-      0 of 98 up to date . to record: lessons 1
-- [ ] **READY**  A1 scripts in the new format (short intro, 3 repeats max, rising questions)  
-      0 of 100 . still old: 100 lessons
+- [x] **DONE**  A0 scripts in the new format (short intro, 3 repeats max, rising questions)  
+      98 of 98
+- [x] **DONE**  A0 audio recorded from the new scripts  
+      98 of 98 up to date
+- [x] **DONE**  A1 scripts in the new format (short intro, 3 repeats max, rising questions)  
+      100 of 100
 - [x] **DONE**  A1 audio recorded from the new scripts  
-      0 of 100 up to date
-- [ ] **READY**  A0 Lesson 1: greetings as question and reply pairs (pilot)  
+      100 of 100 up to date
+- [x] **DONE**  A0 Lesson 1: greetings as question and reply pairs (pilot)  
       you listen first, then we copy the pattern to the other lessons that teach greetings and question-answer pairs
-- [ ] **READY**  Question-and-reply pairs taught as one unit (Q: line then F+: reply, scored once)  
-      run the overhaul first, it lists the candidates
+- [ ] **YOU**  Question-and-reply pairs taught as one unit (Q: line then F+: reply, scored once)  
+      150 candidates in tools\overhaul\pairs-to-review.txt: tell me which are real pairs
 - [ ] **YOU**  Dialogue at the END of each lesson (today 185 lessons open with a listen-only conversation)  
       this changes the lesson design: say yes and it becomes the next batch
 
