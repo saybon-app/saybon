@@ -182,7 +182,9 @@ async function main() {
   ui.h.textContent = n === 3 ? "Bravo !" : (n === 2 ? "Très bien !" : "Bon effort !");
   ui.say.innerHTML = '<span class="stars">' + h + "</span>"; ui.stt.textContent = ""; sceneDo("cheer"); markComplete();
   play("readlp_done");
-  var c = await buttons([["Back to lessons", "back", "pri"], ["Read it again", "again", ""]]);
-  if (c === "again") { oks = {}; return main(); } location.href = "./";
+  var c = await buttons([["Write it", "write", "pri"], ["Read it again", "again", ""], ["Back to lessons", "back", ""]]);
+  if (c === "again") { oks = {}; return main(); }
+  if (c === "write") { try { var WM = await import("/levels/writing-engine.js?v=1"); await WM.runWriting({ root: root, key: "a0lp-" + LESSON, lang: "en" }); } catch (e) {} }
+  location.href = "./";
 }
 main();
