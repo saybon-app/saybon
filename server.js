@@ -272,10 +272,10 @@ require("./usage-routes")(app,{admin:admin,db:db,express:express});
 require("./live-routes")(app,{admin:admin,db:db,express:express});
 require("./delf-journey-routes")(app,{admin:admin,db:db,express:express});
 require("./school-routes")(app,{admin:admin,db:db,express:express,ghsRate:function(){return getUsdToGhsRate();}});
-require("./company-routes")(app,{admin:admin,db:db,express:express,ghsRate:function(){return getUsdToGhsRate();}});
 require("./pro-routes")(app,{admin:admin,db:db,express:express,ghsRate:function(){return getUsdToGhsRate();}});
 require("./register-routes")(app,{admin:admin,db:db,express:express});
 require("./bug-routes")(app,{admin:admin,db:db,express:express});
+require("./costs-routes")(app,{admin:admin,db:db,express:express,ghsRate:function(){return getUsdToGhsRate();}});
 app.listen(process.env.PORT || 3000,()=>{
 
 console.log("Translator API running")
@@ -5249,6 +5249,8 @@ app.get("/api/listGeneratedAudio", requireAdminAuth, async(req,res)=>{ try{ var 
 
 
 app.get("/api/downloadAudio", function(req,res){ try{ var fileUrl = req.query.url || ""; if(!fileUrl.startsWith("https://storage.googleapis.com/saybon-3e3c2.firebasestorage.app/")){ return res.status(400).json({error:"invalid audio URL"}); } https.get(fileUrl, function(proxyRes){ res.set("Content-Type", "audio/mpeg"); res.set("Content-Disposition", "attachment; filename=lesson-audio.mp3"); proxyRes.pipe(res); }).on("error", function(err){ console.error(err); res.status(500).json({error:"could not download file"}); }); }catch(err){ console.error(err); res.status(500).json({error:"could not download file"}); } });
+
+
 
 
 

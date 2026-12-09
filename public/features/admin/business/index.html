@@ -224,8 +224,14 @@ $("nav").innerHTML = MAIN.map(item).join("") + '<div class="gt">Live</div>' + LI
   '<button class="gt cl" id="ogt">Other pages' + IC.chev + '</button><div class="grp cl" id="og">' + OTHER.map(function (o) { return '<a class="ni" href="' + L(o[1]) + '"><span>' + esc(o[0]) + "</span></a>"; }).join("") + "</div>";
 $("ogt").onclick = function () { this.classList.toggle("cl"); $("og").classList.toggle("cl"); };
 var T = [["Financials", "financials/index.html", "brief", "Your money records."], ["Company assets", "assets/index.html", "lib", "What the company owns."], ["Documents", "documents/index.html", "book", "Company documents."],
-  ["Investors", "investors/index.html", "users", "Investor records."], ["Usage and growth", "usage/index.html", "pulse", "How SayBon is being used and how it is growing."]];
+  ["Investors", "investors/index.html", "users", "Investor records."], ["Usage and growth", "usage/index.html", "pulse", "How SayBon is being used and how it is growing."], ["Monthly spend", "business/costs/index.html", "warn", "What SayBon costs to run each month, and when each payment is taken."]];
 $("tiles").innerHTML = T.map(function (t) { return '<div class="tile"><div class="ic">' + IC[t[2]] + "</div><h3>" + esc(t[0]) + "</h3><p>" + esc(t[3]) + '</p><a class="btnp" href="' + L(t[1]) + '">Open ' + IC.out + "</a></div>"; }).join("");
+/* monthly spend: show the total on its tile and blink red when a payment is due within 3 days */
+(function(){var tl=$("tiles").children[5];if(!tl)return;var p=tl.querySelector("p");
+function go(){fetch("https://saybonapp-server.onrender.com/api/financeCosts").then(function(r){return r.json()}).then(function(d){if(!d||d.monthlyUSD===undefined)return;
+p.textContent="About $"+d.monthlyUSD.toFixed(2)+" a month ($"+d.yearlyUSD.toFixed(0)+" a year)."+(d.dueSoon?" PAYMENT DUE SOON: "+d.dueSoonNames.join(", "):"");
+if(d.dueSoon){tl.style.cssText="background:rgba(229,72,77,.24);border-color:rgba(229,72,77,.6);animation:bkR 1.6s ease-in-out infinite";var n=document.querySelector('.ni.on');if(n){var e=document.createElement("i");e.className="bd r";e.style.display="inline-block";e.textContent="!";n.appendChild(e)}}}).catch(function(){})}
+window.addEventListener("adminAuthorized",go);setTimeout(go,1500)})();
 $("burger").onclick = function () { document.body.classList.toggle("menu"); };
 $("shade").onclick = function () { document.body.classList.remove("menu"); };
 setTimeout(function () { if (window.__sbReveal) window.__sbReveal(); }, 300); window.addEventListener("adminAuthorized", function () { if (window.__sbReveal) window.__sbReveal(); });

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>window.__sbGate=1</script>
+<script src="/features/admin/skin/admin-skin.js"></script>
+<script src="/js/admin-fetch.js"></script>
+<title>Monthly spend - SayBon Control</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0d121a}
+body{font:400 13px/1.4 "Inter",sans-serif;color:#e9eef5;min-height:100vh;padding:18px;background:linear-gradient(rgba(12,14,17,.93),rgba(12,14,17,.95)),url(/assets/levels/bg/bg-b1.webp) center/cover no-repeat fixed,#0d121a}
+.w{max-width:760px;margin:0 auto}
+.back{display:inline-flex;align-items:center;gap:6px;color:#aab1bb;text-decoration:none;font-size:12px;margin-bottom:12px}
+h1{font:600 20px "Inter",sans-serif;color:#fff}
+.sub{color:#98a3b3;font-size:12px;margin:3px 0 14px}
+.card{background:rgba(24,28,34,.84);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.big div{font-size:11px;color:#98a3b3}.big b{display:block;font:600 24px/1.2 "Inter",sans-serif;color:#fff}
+.row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
+.row:last-child{border-bottom:0}
+.row .n{flex:1;min-width:0}.row .n b{font-weight:500;color:#fff}.row .n small{display:block;color:#98a3b3;font-size:11px}
+.row .a{text-align:right;white-space:nowrap}.row .a b{color:#fff;font-weight:600}.row .a small{display:block;color:#98a3b3;font-size:11px}
+.row button{border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:4px 9px;font-size:11px;color:#c7d0dc;background:none;cursor:pointer}
+.row button:hover{border-color:#fff;color:#fff}
+.f{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px}
+.f input,.f select{width:100%;height:36px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#e9eef5;font:inherit;padding:0 10px}
+.f .full{grid-column:1/-1}
+.go{margin-top:10px;height:36px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;font:600 13px "Inter",sans-serif;cursor:pointer}
+h2{font:600 13px "Inter",sans-serif;color:#fff;margin-bottom:8px}
+@keyframes bkR{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,77,77,.6)}50%{opacity:.55;box-shadow:0 0 0 6px rgba(255,77,77,0)}}
+.row.due{background:rgba(229,72,77,.18);border-radius:10px;padding-left:8px;padding-right:8px;animation:bkR 1.6s ease-in-out infinite}
+.row.due .when{color:#ff8a8a;font-weight:600}
+.alertbar{display:none;background:rgba(229,72,77,.24);border:1px solid rgba(229,72,77,.6);border-radius:12px;padding:10px 14px;margin-bottom:12px;color:#fff;font-weight:600;animation:bkR 1.6s ease-in-out infinite}
+.note{color:#98a3b3;font-size:11.5px;margin-top:8px}
+@media(max-width:560px){.big{grid-template-columns:1fr 1fr}.f{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+  <a class="back" href="../index.html">&larr; Business</a>
+  <h1>Monthly spend</h1>
+  <p class="sub">What SayBon costs to run each month. Yearly costs are divided by 12. Add the day each one is taken and it will blink red 3 days before.</p>
+  <div class="alertbar" id="ab"></div>
+  <div class="card big">
+    <div>Every month<b id="m">...</b></div>
+    <div>In cedis<b id="g">...</b></div>
+    <div>Every year<b id="y">...</b></div>
+  </div>
+  <div class="card"><h2>Costs</h2><div id="list"><p class="note">Loading...</p></div></div>
+  <div class="card">
+    <h2 id="ft">Add a cost</h2>
+    <div class="f">
+      <input id="nm" class="full" placeholder="What is it? (for example: Domain saybonapp.com)">
+      <input id="am" type="number" step="0.01" min="0" placeholder="Price in dollars">
+      <select id="pd"><option value="month">Per month</option><option value="year">Per year</option></select>
+      <input id="dy" type="number" min="1" max="31" placeholder="Day it is taken (1-31)">
+      <select id="mo" style="display:none"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
+      <input id="nt" class="full" placeholder="Note (optional)">
+    </div>
+    <button class="go" id="sv">Save</button> <button class="go" id="cn" style="display:none">Cancel</button>
+    <p class="note" id="st"></p>
+  </div>
+</div>
+<script type="module" src="../../auth/admin-guard.js"></script>
+<script>
+var API = "https://saybonapp-server.onrender.com", editing = null, DATA = [];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function usd(n){return "$"+Number(n).toFixed(2)}
+function load(){
+  fetch(API+"/api/financeCosts").then(function(r){return r.json()}).then(function(d){
+    if(!d.items) throw 0;
+    DATA=d.items; var ab=$("ab"); if(d.dueSoon){ab.style.display="block";ab.textContent="Payment due soon: "+d.dueSoonNames.join(", ")}else ab.style.display="none"; $("m").textContent=usd(d.monthlyUSD); $("y").textContent=usd(d.yearlyUSD);
+    $("g").textContent=d.ghsRate?"GH₵ "+(d.monthlyUSD*d.ghsRate).toFixed(0):"-";
+    $("list").innerHTML=d.items.length?d.items.map(function(i){
+      var sub=i.period==="year"?usd(i.amount)+" a year, "+usd(i.monthly)+" a month":"every month";
+      var due=i.daysUntil!==null&&i.daysUntil<=3, when=i.daysUntil===null?"":(i.daysUntil===0?"Taken TODAY":i.daysUntil===1?"Taken tomorrow":"Next: "+i.nextDue+(due?" (in "+i.daysUntil+" days)":""));
+      return '<div class="row'+(due?" due":"")+'"><div class="n"><b>'+esc(i.name)+'</b><small>'+esc(sub)+(i.note?" - "+esc(i.note):"")+(when?' <span class="when">- '+when+'</span>':'')+'</small></div><div class="a"><b>'+usd(i.monthly)+'</b><small>a month</small></div><button data-e="'+i.id+'">Edit</button><button data-d="'+i.id+'">Remove</button></div>';
+    }).join(""):'<p class="note">Nothing added yet.</p>';
+  }).catch(function(){$("list").innerHTML='<p class="note">Could not load. Check you are signed in as admin and that the server is awake, then refresh.</p>'});
+}
+$("list").onclick=function(e){
+  var d=e.target.getAttribute("data-d"), ed=e.target.getAttribute("data-e");
+  if(d){ if(!confirm("Remove this cost?"))return; fetch(API+"/api/financeCostDelete",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:d})}).then(load); }
+  if(ed){ var i=DATA.filter(function(x){return x.id===ed})[0]; if(!i)return; editing=ed; $("nm").value=i.name; $("am").value=i.amount; $("pd").value=i.period; $("nt").value=i.note; $("dy").value=i.day||""; $("mo").value=i.month||1; $("mo").style.display=i.period==="year"?"":"none"; $("ft").textContent="Edit cost"; $("cn").style.display=""; window.scrollTo(0,document.body.scrollHeight); }
+};
+function reset(){editing=null;$("nm").value="";$("am").value="";$("nt").value="";$("dy").value="";$("mo").style.display="none";$("pd").value="month";$("ft").textContent="Add a cost";$("cn").style.display="none"}
+$("cn").onclick=reset;
+$("pd").onchange=function(){$("mo").style.display=this.value==="year"?"":"none"};
+$("sv").onclick=function(){
+  var b={id:editing,name:$("nm").value,amount:$("am").value,period:$("pd").value,day:$("dy").value,month:$("mo").value,note:$("nt").value};
+  if(!b.name||b.amount===""){$("st").textContent="Please fill in the name and the price.";return}
+  $("st").textContent="Saving...";
+  fetch(API+"/api/financeCostSave",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;$("st").textContent="Saved.";reset();load()}).catch(function(){$("st").textContent="Could not save. Try again."});
+};
+setTimeout(function(){if(window.__sbReveal)window.__sbReveal()},300);
+window.addEventListener("adminAuthorized",function(){if(window.__sbReveal)window.__sbReveal();load()});
+setTimeout(load,1200);
+</script>
+</body>
+</html>
