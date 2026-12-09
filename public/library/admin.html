@@ -34,6 +34,7 @@ input:focus,select:focus,textarea:focus{border-color:#B8924A}
 .bk .t{flex:1;min-width:0;font-size:13.5px}.bk .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bk .t span{color:var(--mut);font-size:12px}
 .bk button{background:#232733;color:var(--txt);border:0;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
 .ills{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.ill{position:relative;width:104px}.ill img{width:104px;height:70px;object-fit:cover;border-radius:6px;background:#222;display:block}.ill b{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;border-radius:4px;padding:1px 6px}.ill button{position:absolute;right:3px;top:3px;background:rgba(0,0,0,.7);color:#fff;border:0;border-radius:4px;font-size:11px;padding:1px 6px;cursor:pointer}.ill code{display:block;font-size:11px;color:var(--gold);margin-top:3px}
+.imp{border:1px dashed rgba(216,178,106,.5);border-radius:12px;padding:12px 14px;margin-top:8px;background:rgba(216,178,106,.05)}
 .pub{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:14px}
 #gate{max-width:480px;margin:90px auto;text-align:center;color:var(--mut);line-height:1.6;padding:0 20px}
 </style>
@@ -44,6 +45,12 @@ input:focus,select:focus,textarea:focus{border-color:#B8924A}
 <div class="wrap" id="app" style="display:none">
 <div class="card">
 <h2 id="formTitle">Add a book</h2>
+<div class="imp"><b>Quick way: upload a Word document</b>
+<div class="hint" style="margin:4px 0 8px">One .docx file with the story and its pictures in place. Chapter titles should use Word&rsquo;s Heading style. The text, chapters and pictures fill in below. Check them, add the title, author, level and cover, then press Save book.</div>
+<label style="margin-top:6px">French (or the main) document</label><input id="docFr" type="file" accept=".docx">
+<div id="docEnBox" style="display:none"><label>English document (same chapters, same order)</label><input id="docEn" type="file" accept=".docx"></div>
+<div class="pub" style="margin-top:10px"><input type="checkbox" id="docCov"><label for="docCov" style="margin:0;color:var(--txt)">Use the first picture as the cover</label></div>
+<div class="hint" id="docMsg"></div></div>
 <label>Title</label><input id="title" type="text" placeholder="Book title">
 <div class="r2" style="margin-top:0">
 <div><label>Author</label><input id="author" type="text" placeholder="Author"></div>
@@ -90,7 +97,7 @@ function counts(){
   const mk = markers($("fr").value + "\n\n" + $("en").value), bad = mk.filter(n => n < 1 || n > illData.length);
   $("count").textContent = f.length + " paragraphs, about " + w + " words. " + chapN($("fr").value) + " chapters, " + illData.length + " pictures." + (bad.length ? " Picture markers " + bad.join(", ") + " have no matching picture." : "");
   const bil = $("format").value === "bilingual";
-  $("enBox").style.display = bil ? "" : "none";
+  $("enBox").style.display = bil ? "" : "none"; $("docEnBox").style.display = bil ? "" : "none";
   const a = chapN($("fr").value), b = chapN($("en").value);
   $("alignHint").textContent = bil ? (a === b ? "French and English both have " + a + " chapters." : "French has " + a + " chapters but English has " + b + ". They must match.") : "";
   $("alignHint").style.color = bil && a !== b ? "#ff8a94" : "";
@@ -151,6 +158,93 @@ $("list").addEventListener("click", async e => {
     catch (err) { say("Delete failed: " + (err.code || err.message), false); }
   }
 });
+
+/* ---- Word document import: reads the .docx itself, no outside library ---- */
+async function unzip(buf){
+  const dv = new DataView(buf), u8 = new Uint8Array(buf); let e = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error("This does not look like a Word (.docx) file.");
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const files = {};
+  for (let k = 0; k < n; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const meth = dv.getUint16(p + 10, true), csz = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl));
+    files[name] = { meth: meth, csz: csz, off: off }; p += 46 + nl + xl + cl;
+  }
+  return { has: n => !!files[n], get: async name => {
+    const f = files[name]; if (!f) return null;
+    const lh = f.off, start = lh + 30 + dv.getUint16(lh + 26, true) + dv.getUint16(lh + 28, true), raw = u8.subarray(start, start + f.csz);
+    if (f.meth === 0) return raw;
+    if (f.meth !== 8) throw new Error("Unsupported compression in the file.");
+    const ds = new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Uint8Array(await new Response(ds).arrayBuffer());
+  } };
+}
+const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+async function readDocx(file){
+  const z = await unzip(await file.arrayBuffer()), dec = b => new TextDecoder().decode(b);
+  const docB = await z.get("word/document.xml"); if (!docB) throw new Error("This does not look like a Word (.docx) file.");
+  const xml = new DOMParser().parseFromString(dec(docB), "application/xml");
+  const rels = {}, rb = await z.get("word/_rels/document.xml.rels");
+  if (rb) new DOMParser().parseFromString(dec(rb), "application/xml").querySelectorAll("Relationship").forEach(r => { rels[r.getAttribute("Id")] = r.getAttribute("Target"); });
+  const out = [], pics = []; let skipped = 0, title = "";
+  const inFallback = el => { for (let a = el.parentNode; a && a.nodeType === 1; a = a.parentNode) if (a.localName === "Fallback") return true; return false; };
+  const paras = Array.from(xml.getElementsByTagNameNS(W, "p"));
+  for (const p of paras) {
+    const ps = p.getElementsByTagNameNS(W, "pStyle")[0], style = ps ? (ps.getAttributeNS(W, "val") || ps.getAttribute("w:val") || "") : "";
+    const isTitle = /^title$/i.test(style), isHead = /^heading\s*\d/i.test(style) || /^(heading|titre)/i.test(style);
+    let txt = "";
+    const flush = () => { const t = txt.replace(/\s+/g, " ").trim(); txt = ""; if (!t) return; if (isTitle && !title && !out.length) { title = t; return; } out.push(isHead || isTitle ? "# " + t : t); };
+    const walk = el => {
+      for (let c = el.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType !== 1) continue;
+        const ln = c.localName;
+        if (ln === "Fallback" || ln === "delText" || ln === "instrText") continue;
+        if (ln === "t") txt += c.textContent;
+        else if (ln === "tab") txt += " ";
+        else if (ln === "br" || ln === "cr") txt += " ";
+        else if (ln === "blip" || ln === "imagedata") {
+          const rid = c.getAttribute("r:embed") || c.getAttribute("r:id") || c.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "embed") || c.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+          if (rid && rels[rid]) { flush(); pics.push({ target: rels[rid] }); out.push("[img:" + pics.length + "]"); }
+        } else walk(c);
+      }
+    };
+    walk(p); flush();
+  }
+  const imgs = [];
+  for (const pc of pics) {
+    const t = pc.target.replace(/^\/+/, ""), name = t.indexOf("word/") === 0 ? t : "word/" + t.replace(/^\.\.\//, ""), ext = (name.split(".").pop() || "").toLowerCase();
+    const type = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", bmp: "image/bmp" }[ext];
+    const b = type ? await z.get(name) : null; imgs.push(b ? new Blob([b], { type: type }) : null);
+  }
+  return { paras: out, imgs: imgs, title: title };
+}
+function fixMarkers(paras, imgs){   /* drop markers of pictures that could not be read, renumber the rest */
+  const map = {}; let n = 0; imgs.forEach((b, i) => { if (b) map[i + 1] = ++n; });
+  return paras.map(p => { const m = /^\[img:(\d+)\]$/.exec(p); if (!m) return p; return map[m[1]] ? "[img:" + map[m[1]] + "]" : null; }).filter(x => x !== null);
+}
+$("docFr").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  if ((($("fr").value.trim()) || illData.length) && !confirm("This will replace the French text and the pictures now in the form. Continue?")) { e.target.value = ""; return; }
+  $("docMsg").textContent = "Reading the document…"; $("docMsg").style.color = "";
+  try {
+    const r = await readDocx(f), good = r.imgs.filter(Boolean), lost = r.imgs.length - good.length;
+    illData = []; for (const b of good) illData.push(await shrink(b, 900, 900, .72));
+    $("fr").value = fixMarkers(r.paras, r.imgs).join("\n\n");
+    if (!$("title").value.trim()) $("title").value = r.title || f.name.replace(/\.docx$/i, "").replace(/[_-]+/g, " ");
+    if ($("docCov").checked && illData.length) { coverData = await shrink(good[0], 600, 800, .82); $("covPrev").src = coverData; $("covPrev").style.display = ""; }
+    drawIlls();
+    $("docMsg").textContent = "Done: " + chapN($("fr").value) + " chapters and " + illData.length + " pictures read." + (lost ? " " + lost + " picture(s) were in a format that cannot be shown (for example EMF) and were left out. Save them as PNG or JPG in Word and upload again." : "") + (chapN($("fr").value) ? "" : " No chapter titles were found. In Word, give each chapter title the Heading 1 style, or type # before it below.");
+    $("docMsg").style.color = lost ? "#ff8a94" : "#7be0a0";
+  } catch (err) { $("docMsg").textContent = err.message || "Could not read that file."; $("docMsg").style.color = "#ff8a94"; }
+  e.target.value = "";
+});
+$("docEn").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const r = await readDocx(f); $("en").value = r.paras.filter(p => !/^\[img:\d+\]$/.test(p)).join("\n\n"); counts(); $("docMsg").textContent = "English text read: " + chapN($("en").value) + " chapters."; $("docMsg").style.color = "#7be0a0"; }
+  catch (err) { $("docMsg").textContent = err.message || "Could not read that file."; $("docMsg").style.color = "#ff8a94"; }
+  e.target.value = "";
+});
 $("save").onclick = async () => {
   const title = $("title").value.trim(), fr = $("fr").value.trim(), bil = $("format").value === "bilingual", en = $("en").value.trim();
   if (!title) return say("Add a title.", false);
@@ -181,3 +275,4 @@ onAuthStateChanged(auth, async u => {
 </script>
 </body>
 </html>
+
