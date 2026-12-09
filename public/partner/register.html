@@ -35,9 +35,16 @@ input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;pa
 textarea{min-height:64px;resize:vertical}select option{color:#111}
 input:focus,select:focus,textarea:focus{border-color:#fff}::placeholder{color:rgba(255,255,255,.5)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips label{display:flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid rgba(255,255,255,.34);border-radius:99px;font-size:13.5px;cursor:pointer}
-.dep{display:grid;grid-template-columns:1.2fr 1.4fr .6fr .7fr;gap:6px;margin-top:6px}
+.dep{display:grid;grid-template-columns:1.3fr 1.3fr .7fr auto;gap:6px;margin-top:8px;align-items:start}
 @media(max-width:560px){.dep{grid-template-columns:1fr 1fr}}
 .dep input,.dep select{padding:9px 10px;font-size:13px}
+.dd input.dt{margin-top:6px}.hide{display:none!important}
+.lvgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+@media(max-width:560px){.lvgrid{grid-template-columns:repeat(2,1fr)}}
+.lvgrid label.f{margin:0 0 3px}.lvgrid select{padding:9px 10px;font-size:13.5px}
+.tot{font-size:13px;margin-top:6px;color:var(--gold);font-weight:600}
+.pt{margin-top:8px;border-radius:14px;padding:12px 14px;background:rgba(244,217,138,.14);border:1px solid rgba(244,217,138,.45);font-size:13.5px;line-height:1.5}
+.rm{background:none;border:0;color:rgba(255,255,255,.7);font:600 12px var(--sans);cursor:pointer;padding:10px 4px}
 .lnk{background:none;border:0;color:var(--gold);font:600 13px var(--sans);cursor:pointer;padding:8px 0}
 .agr{max-height:21vh;overflow:auto;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);font-size:13px;line-height:1.55}
 .agr h4{margin:10px 0 2px;font-size:13px}.agr p{margin:0 0 4px}.agr li{margin:0 0 3px}
@@ -63,13 +70,28 @@ canvas{display:block;width:100%;height:104px;border-radius:14px;background:#fff;
 <script>
 var API="https://saybonapp-server.onrender.com",Q=new URLSearchParams(location.search),KIND=Q.get("kind")==="school"?"school":"company";
 var $=function(i){return document.getElementById(i)},esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-var C=null,step=0,D={rows:[{dept:"",field:"",n:"",level:"A0"}],levels:["A0"]},hasInk=false,pdf64="";
+var C=null,step=0,D={rows:[{dept:"",field:"",n:"",level:""}],levels:["A0"],lv:{},unsure:false},hasInk=false,pdf64="";
 $("bk").onclick=function(e){if(history.length>1){e.preventDefault();history.back()}};
 fetch(API+"/api/register/content?kind="+KIND).then(function(r){return r.json()}).then(function(c){C=c;$("ttl").textContent=KIND==="school"?"Register your school":"Register your organisation";$("sub").textContent=c.label+" · partnership";draw()}).catch(function(){$("bd").innerHTML='<p style="text-align:center">Could not load. Please check your connection and reload.</p>'});
+var LVS=["A0","A1","A2","B1","B2","C1","C2"];
+var NUMS=[];for(var _i=1;_i<=30;_i++)NUMS.push(String(_i));["35","40","45","50","60","70","80","90","100","125","150","200","250","300","400","500"].forEach(function(x){NUMS.push(x)});
+var TYPES_CO=["Private company","Military or armed forces","Government ministry or agency","University or college","Bank or financial institution","Hospital or health service","Hotel, tourism or hospitality","Mining, oil or energy","Agriculture or farming","Telecoms or technology","NGO or non-profit","Embassy or international organisation","Police or security service"];
+var TYPES_SC=["Private school","International school","Public school","Language centre","University or college","Nursery or primary school","Secondary school"];
+var DEPTS=["Management","Operations","Procurement","Logistics","Finance and accounts","Sales and marketing","Customer service","Human resources","Legal","IT","Production","Health and safety","Training","Communications","Protocol and reception","Peacekeeping and missions","Medical","Engineering"];
+var FIELDS=["General business","Hospitality and tourism","Banking and finance","Health and medicine","Law and justice","Agriculture","Mining and energy","Engineering and construction","Education","Telecoms and IT","Military and security","Diplomacy and public service","Trade, import and export","Customer service"];
+/* a dropdown with a "type your own" option */
+function dd(opts,val,ph,attrs){var inList=!val||opts.indexOf(val)>=0;
+ return '<div class="dd" '+(attrs||"")+'><select class="ds"><option value="">Choose...</option>'+opts.map(function(o){return'<option'+(o===val?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'<option value="__o"'+(inList?"":" selected")+'>Other (type it)</option></select><input type="text" class="dt'+(inList?" hide":"")+'" placeholder="'+esc(ph||"Type it here")+'" value="'+(inList?"":esc(val))+'" maxlength="80"></div>'}
+function ddVal(d){var s=d.querySelector("select"),t=d.querySelector(".dt");return s.value==="__o"?t.value.trim():s.value}
+function ddSet(d,v){var s=d.querySelector("select"),t=d.querySelector(".dt"),ok=[].slice.call(s.options).some(function(o){return o.value===v&&v!==""&&v!=="__o"});if(ok){s.value=v;t.classList.add("hide")}else{s.value="__o";t.value=v;t.classList.remove("hide")}}
+function sumLv(){var n=0;LVS.forEach(function(l){n+=parseInt(D.lv[l],10)||0});return n}
+function lvString(){if(D.unsure)return"Not sure yet: employees will take the placement test";return LVS.filter(function(l){return(parseInt(D.lv[l],10)||0)>0}).map(function(l){return l+": "+D.lv[l]}).join(", ")}
 function keep(){var g=function(i){var e=$(i);return e?e.value:undefined},set=function(k,i){var v=g(i);if(v!==undefined)D[k]=v};
- ["org","orgType","address","city","country","adminName","adminRole","email","phone","whatsapp","count","notes","signerName","signerTitle"].forEach(function(k){set(k,"f_"+k)});
+ ["org","address","city","country","adminName","adminRole","email","phone","whatsapp","notes","signerName","signerTitle"].forEach(function(k){set(k,"f_"+k)});
+ document.querySelectorAll(".dd[data-k]").forEach(function(d){D[d.dataset.k]=ddVal(d)});
  if(KIND==="school"){D.levels=[].slice.call(document.querySelectorAll(".lv:checked")).map(function(x){return x.value})}
- else{var r=[];document.querySelectorAll(".dep").forEach(function(d){var i=d.querySelectorAll("input,select");r.push({dept:i[0].value,field:i[1].value,n:i[2].value,level:i[3].value})});if(r.length)D.rows=r}}
+ else{var r=[];document.querySelectorAll(".dep").forEach(function(d){var x=d.querySelectorAll(".dd");r.push({dept:ddVal(x[0]),field:ddVal(x[1]),n:ddVal(x[2]),level:""})});if(r.length)D.rows=r;
+  if($("unsure")){D.unsure=$("unsure").checked;document.querySelectorAll(".lvn").forEach(function(s){D.lv[s.dataset.l]=s.value})}}}
 function inp(k,label,ph,type,req){return '<div><label class="f" for="f_'+k+'">'+label+(req?' *':'')+'</label><input id="f_'+k+'" type="'+(type||"text")+'" placeholder="'+esc(ph||"")+'" value="'+esc(D[k]||"")+'" maxlength="140"></div>'}
 function draw(){
  document.querySelectorAll("#steps i").forEach(function(e,i){e.classList.toggle("on",i<=step)});
@@ -81,13 +103,18 @@ function draw(){
   ft='<span></span><button class="b p" id="nx" style="flex:0 0 auto;min-width:180px">Continue</button>';
  } else if(step===1){
   var school=KIND==="school";
-  h='<div class="row">'+inp("org",school?"School name":"Organisation name","","text",1)+inp("orgType",school?"Type of school":"Type of organisation",school?"For example international school":"For example company, military, university")+'</div>'
+  h='<div class="row">'+inp("org",school?"School name":"Organisation name","","text",1)+'<div><label class="f">'+(school?"Type of school":"Type of organisation")+' *</label>'+dd(school?TYPES_SC:TYPES_CO,D.orgType,school?"Type of school":"Type of organisation","data-k=\"orgType\"")+'</div></div>'
    +'<div class="row">'+inp("address","Address","Street or area")+'<div class="row">'+inp("city","City")+inp("country","Country")+'</div></div>'
    +'<div class="row">'+inp("adminName","Administrator (the person we deal with)","Full name","text",1)+inp("adminRole","Position")+'</div>'
-   +'<div class="row">'+inp("email","Email","name@organisation.com","email",1)+inp("count",school?"Number of students":"Number of employees","","text",1)+'</div>'
+   +'<div class="row">'+inp("email","Email","name@organisation.com","email",1)+'<div><label class="f">'+(school?"Number of students":"Number of employees who will learn")+' *</label>'+dd(NUMS,D.count,"Type the number","data-k=\"count\" id=\"cnt\"")+'</div></div>'
    +'<div class="row">'+inp("phone","Call line","+233...","tel")+inp("whatsapp","WhatsApp line","+233...","tel")+'</div><div style="font-size:12px;opacity:.7;margin-top:3px">Give at least one phone or WhatsApp number.</div>';
   if(school){h+='<label class="f">Levels you expect to start with</label><div class="chips">'+["A0","A1","A2"].map(function(l){return'<label><input type="checkbox" class="lv" value="'+l+'"'+(D.levels.indexOf(l)>=0?" checked":"")+'> '+l+'</label>'}).join("")+'</div>'}
-  else{h+='<label class="f">Departments, the French each needs, and how many people</label><div id="deps">'+D.rows.map(function(r){return '<div class="dep"><input type="text" placeholder="Department" value="'+esc(r.dept)+'" maxlength="60"><input type="text" placeholder="Field, for example procurement" value="'+esc(r.field)+'" maxlength="80"><input type="text" placeholder="People" value="'+esc(r.n)+'" maxlength="10"><select>'+["A0","A1","A2","B1","B2","C1","C2"].map(function(l){return'<option'+(l===r.level?" selected":"")+'>'+l+'</option>'}).join("")+'</select></div>'}).join("")+'</div><button class="lnk" id="addd" type="button">+ Add a department</button>'}
+  else{
+   h+='<label class="f">How many people at each level?</label><div class="lvgrid" id="lvg"'+(D.unsure?' style="display:none"':'')+'>'+LVS.map(function(l){return'<div><label class="f" style="margin:0 0 3px">'+l+'</label><select class="lvn" data-l="'+l+'"><option value="0">0</option>'+NUMS.map(function(n){return'<option'+(String(D.lv[l])===n?" selected":"")+'>'+n+'</option>'}).join("")+'</select></div>'}).join("")+'</div>'
+   +'<div class="tot" id="lvtot"></div>'
+   +'<label class="chk"><input type="checkbox" id="unsure"'+(D.unsure?" checked":"")+'><span>I do not know their levels yet</span></label>'
+   +'<div class="pt'+(D.unsure?"":" hide")+'" id="ptn"><b>No problem.</b> Ask your employees to take the placement test first. On the SayBon home page they tap <b>Get started</b>, take the placement test, and they will be shown their level. You can register now and set each person\'s level in your hub afterwards.</div>'
+   +'<label class="f" style="margin-top:14px">Departments, the French each needs, and how many people</label><div id="deps">'+D.rows.map(function(r,i){return '<div class="dep"><div>'+dd(DEPTS,r.dept,"Type the department")+'</div><div>'+dd(FIELDS,r.field,"Type the field of work")+'</div><div>'+dd(NUMS,r.n,"How many")+'</div><button class="rm" type="button" data-rm="'+i+'" aria-label="Remove this department">Remove</button></div>'}).join("")+'</div><button class="lnk" id="addd" type="button">+ Add a department</button>'}
   h+='<label class="f" for="f_notes">Anything else we should know (optional)</label><textarea id="f_notes" maxlength="800">'+esc(D.notes||"")+'</textarea>';
   ft='<button class="b g" id="pv">Back</button><button class="b p" id="nx">Continue</button>';
  } else {
@@ -99,13 +126,24 @@ function draw(){
  }
  $("bd").innerHTML=h;$("ft").innerHTML=ft;$("err").textContent="";$("bd").scrollTop=0;
  if($("nx"))$("nx").onclick=next;if($("pv"))$("pv").onclick=function(){keep();step--;draw()};
- if($("addd"))$("addd").onclick=function(){keep();D.rows.push({dept:"",field:"",n:"",level:"A0"});draw()};
+ if($("addd"))$("addd").onclick=function(){keep();D.rows.push({dept:"",field:"",n:"",level:""});draw()};
+ if(step===1)wireStep1();
  if(step===2){setupSig();$("go").onclick=send;if(!D.signerName){}}
 }
+function wireStep1(){
+ var bd=$("bd");
+ bd.onchange=function(e){var t=e.target;
+  if(t.classList.contains("ds")){var x=t.parentNode.querySelector(".dt");if(t.value==="__o"){x.classList.remove("hide");x.focus()}else x.classList.add("hide")}
+  if(t.classList.contains("lvn")){D.lv[t.dataset.l]=t.value;var n=sumLv();if(n>0)ddSet($("cnt"),String(n));showTot()}
+  if(t.id==="unsure"){D.unsure=t.checked;$("lvg").style.display=t.checked?"none":"";$("ptn").classList.toggle("hide",!t.checked);showTot()}};
+ bd.onclick=function(e){var b=e.target.closest(".rm");if(!b)return;keep();if(D.rows.length>1)D.rows.splice(+b.dataset.rm,1);else D.rows=[{dept:"",field:"",n:"",level:""}];draw()};
+ showTot()}
+function showTot(){var e=$("lvtot");if(!e)return;var n=sumLv();e.textContent=(D.unsure||!n)?"":"Levels add up to "+n+" people."}
 function err(m){$("err").textContent=m}
 function next(){keep();
  if(step===1){
-  if(!D.org||!D.adminName||!D.email||!D.count)return err("Please fill in the fields marked *.");
+  if(!D.org||!D.orgType||!D.adminName||!D.email||!D.count)return err("Please fill in the fields marked *.");
+  if(KIND==="company"&&!D.unsure){var n=sumLv();if(n>0&&parseInt(D.count,10)!==n)return err("Your levels add up to "+n+" people, but the number of employees is "+D.count+". Please make them match.")}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(D.email))return err("Please enter a valid email address.");
   if(!D.phone&&!D.whatsapp)return err("Please give a phone or WhatsApp number.");
  }
@@ -125,7 +163,7 @@ async function send(){keep();D.agreed=$("agree").checked;
  if(!hasInk)return err("Please sign in the box.");
  var b=$("go");b.disabled=true;b.textContent="Sending...";err("");
  try{
-  var body={kind:KIND,org:D.org,orgType:D.orgType,address:D.address,city:D.city,country:D.country,adminName:D.adminName,adminRole:D.adminRole,email:D.email,phone:D.phone,whatsapp:D.whatsapp,count:D.count,levels:KIND==="school"?(D.levels||[]).join(", "):"",rows:KIND==="school"?[]:D.rows,notes:D.notes,agreed:true,signerName:D.signerName,signerTitle:D.signerTitle,signature:$("cv").toDataURL("image/png")};
+  var body={kind:KIND,org:D.org,orgType:D.orgType,address:D.address,city:D.city,country:D.country,adminName:D.adminName,adminRole:D.adminRole,email:D.email,phone:D.phone,whatsapp:D.whatsapp,count:D.count,levels:KIND==="school"?(D.levels||[]).join(", "):lvString(),rows:KIND==="school"?[]:D.rows,notes:D.notes,agreed:true,signerName:D.signerName,signerTitle:D.signerTitle,signature:$("cv").toDataURL("image/png")};
   var r=await fetch(API+"/api/register/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}),d=await r.json().catch(function(){return{}});
   if(!r.ok)throw new Error(d.error||"Could not send. Please try again.");
   pdf64=d.pdf||"";done()
@@ -142,3 +180,5 @@ function done(){
  if($("dl"))$("dl").onclick=function(){var a=document.createElement("a");a.href="data:application/pdf;base64,"+pdf64;a.download="SayBon-agreement-signed.pdf";document.body.appendChild(a);a.click();a.remove()};
 }
 </script></body></html>
+
+

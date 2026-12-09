@@ -41,7 +41,7 @@ module.exports = function (app, ctx) {
     field("Name", r.org); field("Type", r.orgType); field("Address", [r.address, r.city, r.country].filter(Boolean).join(", "));
     field("Administrator", r.adminName + (r.adminRole ? ", " + r.adminRole : "")); field("Email", r.email); field("Phone", r.phone); field("WhatsApp", r.whatsapp);
     field(K.units.charAt(0).toUpperCase() + K.units.slice(1), r.count); field("Levels", r.levels);
-    (r.rows || []).forEach(function (x, i) { field(i ? "" : "Departments", x.dept + ": " + x.field + ", " + x.n + " " + K.units + ", from " + x.level); });
+    (r.rows || []).forEach(function (x, i) { field(i ? "" : "Departments", x.dept + ": " + x.field + ", " + x.n + " " + K.units + (x.level ? ", from " + x.level : "")); });
     field("Notes", r.notes);
     y -= 8;
     para("The agreement", { bold: true, size: 12, after: 5 });
@@ -100,7 +100,7 @@ module.exports = function (app, ctx) {
       if (hits[ip].length >= 5) return res.status(429).json({ error: "Too many submissions. Please try again later." });
       var b = req.body || {}, kind = b.kind === "school" ? "school" : (b.kind === "company" ? "company" : "");
       if (!kind) return res.status(400).json({ error: "Something went wrong. Please reload the page." });
-      var r = { kind: kind, org: c(b.org, 120), orgType: c(b.orgType, 60), address: c(b.address, 160), city: c(b.city, 60), country: c(b.country, 60), adminName: c(b.adminName, 80), adminRole: c(b.adminRole, 80), email: c(b.email, 120).toLowerCase(), phone: c(b.phone, 40), whatsapp: c(b.whatsapp, 40), count: c(b.count, 20), levels: c(b.levels, 60), notes: c(b.notes, 800), signerName: c(b.signerName, 80), signerTitle: c(b.signerTitle, 80) };
+      var r = { kind: kind, org: c(b.org, 120), orgType: c(b.orgType, 60), address: c(b.address, 160), city: c(b.city, 60), country: c(b.country, 60), adminName: c(b.adminName, 80), adminRole: c(b.adminRole, 80), email: c(b.email, 120).toLowerCase(), phone: c(b.phone, 40), whatsapp: c(b.whatsapp, 40), count: c(b.count, 20), levels: c(b.levels, 160), notes: c(b.notes, 800), signerName: c(b.signerName, 80), signerTitle: c(b.signerTitle, 80) };
       r.rows = (Array.isArray(b.rows) ? b.rows : []).slice(0, 12).map(function (x) { return { dept: c(x && x.dept, 60), field: c(x && x.field, 80), n: c(x && x.n, 10), level: c(x && x.level, 6) }; }).filter(function (x) { return x.dept || x.field; });
       if (!r.org || !r.adminName || !r.count) return res.status(400).json({ error: "Please fill in the name, the administrator and the number of " + AG.KINDS[kind].units + "." });
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email)) return res.status(400).json({ error: "Please enter a valid email address." });
