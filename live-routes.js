@@ -6,7 +6,7 @@
 // Key sign-ins are recorded and FLAGGED here; nothing is blocked yet.
 module.exports = function (app, ctx) {
   var admin = ctx.admin, db = ctx.db, FV = admin.firestore.FieldValue;
-  function admins() { return app.locals.adminEmails || []; }   // set by school-routes.js
+  function admins() { return app.locals.adminEmails || ["saybon.fr@gmail.com", "adlaideduah@gmail.com"]; }   // set by school-routes.js
   var DEVICE_CAP = 3, ONLINE_MS = 75 * 1000;
   var json = ctx.express.json ? ctx.express.json({ limit: "20kb" }) : function (q, r, n) { n(); };
   var day = function (t) { return new Date(t || Date.now()).toISOString().slice(0, 10); };
