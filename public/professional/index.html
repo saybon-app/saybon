@@ -223,6 +223,15 @@ h1 b{font-weight:700}
 .ibox{background:rgba(8,40,30,.55);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:12px 16px 10px;color:#eefaf2;font-family:Montserrat,system-ui,sans-serif}
 .ibox .ih{display:block!important;font:700 1.05rem Montserrat,sans-serif;margin:0 0 10px;color:#f4d98a}
 .ibox b{display:block;font-size:.86rem}.ibox small{display:block;font-size:.72rem;opacity:.78;margin-top:3px}
+.keyrow2{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:10px}
+.keyrow2 b{display:block;margin-bottom:8px}
+#kform{display:flex;gap:8px}
+#kin{flex:1;min-width:0;padding:13px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:600 15px inherit;letter-spacing:.06em;outline:none}
+#kin::placeholder{color:rgba(255,255,255,.65);letter-spacing:0;font-weight:500}
+#kin:focus{border-color:#f0d78c;background:rgba(255,255,255,.18)}
+#kgo{padding:0 20px;border-radius:14px;border:0;background:#f0d78c;color:#1d3a2c;font:700 15px inherit;cursor:pointer}
+#kmsg{display:block;margin-top:6px;min-height:1em}
+.sumul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.5;opacity:.9}
 .keyrow{opacity:.65;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:8px}
 .ibox input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:8px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:500 .86rem Montserrat,sans-serif;outline:0}
 .ibox input::placeholder{color:rgba(238,250,242,.6)}.ibox input:focus{border-color:#6ef0b0}
@@ -262,8 +271,11 @@ h1 b{font-weight:700}
    <p class="backl" id="bk1">&larr; Back</p>
    <div class="ibox">
     <h3 class="ih">For my organisation</h3>
-    <div class="keyrow"><b>Do you have an access key from SayBon?</b><small>Key entry opens when your hub is ready.</small></div>
-    <div class="regt"><b>Would you like to arrange this for your company, institution or business?</b><small>See the partnership and pricing, then register and sign on screen. We countersign and email you the signed agreement.</small></div>
+    <div class="keyrow2"><b>Do you have an access key from SayBon?</b>
+     <form id="kform" autocomplete="off"><input id="kin" type="text" placeholder="Enter your access key" autocapitalize="characters" spellcheck="false" aria-label="Access key"><button type="submit" id="kgo">Enter</button></form>
+     <small id="kmsg" aria-live="polite"></small></div>
+    <div class="regt"><b>Would you like to arrange this for your company, institution or business?</b><small>What you get, how it works and the pricing, all before you sign:</small>
+     <ul class="sumul"><li>Every employee learns at their own level, A0 to C2</li><li>One administrator manages staff and keys</li><li>Pay per set of 25 lessons, or all levels at once</li><li>Sign on screen &mdash; we countersign and email your signed agreement</li></ul></div>
     <a class="pill start" id="rg_go" href="/partner/register.html?kind=company" style="text-decoration:none;margin-top:12px;width:100%;justify-content:center"><span class="lab">Register my organisation</span></a>
    </div>
   </div>
@@ -375,7 +387,7 @@ function paceDrop(){var el=$("ppd");el.innerHTML='<p class="s">How fast do you w
 /* ---------- gateway: individual or institution ---------- */
 (function(){
  var rc=document.querySelector(".rcol"),qs=new URLSearchParams(location.search);
- function mode(m){rc.classList.remove("m-gate","m-me","m-in");rc.classList.add("m-"+m);document.body.classList.toggle("mi",m==="in")}
+ function mode(m){rc.classList.remove("m-gate","m-me","m-in");rc.classList.add("m-"+m);document.body.classList.toggle("mi",m==="in");try{var u=new URL(location.href);if(m==="gate")u.searchParams.delete("go");else u.searchParams.set("go",m==="in"?"inst":"me");u.searchParams.delete("change");history.replaceState(null,"",u.pathname+u.search)}catch(e){}}
  mode(qs.get("change")||qs.get("tab")||qs.get("go")==="me"?"me":(qs.get("go")==="inst"?"in":"gate"));
  $("gme").onclick=function(){mode("me")};$("gin").onclick=function(){mode("in")};
  $("bk1").onclick=function(){mode("gate")};$("bk2").onclick=function(){mode("gate")};
@@ -392,7 +404,7 @@ function chosen(k,v){
  if(n){DR[n]();openDrop(n)}else{closeDrops();save()}
  renderPlan();renderLearn();
 }
-document.addEventListener("click",function(e){var pl=document.querySelector(".pills");if(pl&&e.composedPath().indexOf(pl)<0)closeDrops()});
+document.addEventListener("click",function(e){var pl=$("selp");if(pl&&e.composedPath().indexOf(pl)<0)closeDrops()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrops()});
 KEYS.forEach(function(k){$("p"+k).onclick=function(){if($("p"+k+"d").classList.contains("open"))closeDrops();else{DR[k]();openDrop(k)}}});
 $("home").onclick=function(){if(window.stopAppBgMusic){window.stopAppBgMusic()}location.href="/"};
@@ -513,6 +525,7 @@ function plays(f,el){
 onAuthStateChanged(auth,function(u){user=u;var sv0=u?ls("sbpro_sel_"+u.uid):null;sel=sel0();if(sv0)for(var x in sv0)sel[x]=sv0[x];sel.started=!!sel.started;if(TABV){var uq=new URLSearchParams(location.search);if(uq.get("f")&&uq.get("lv")){sel.f=uq.get("f");sel.other=uq.get("o")||"";sel.lv=uq.get("lv");sel.tg=uq.get("tg")||sel.lv;sel.pc=uq.get("pc")||sel.pc||"steady";sel.started=true}}ls("sbpro_sel",Object.assign({uid:u?u.uid:""},sel));document.body.style.visibility="";if(!TABV&&!CHANGE&&ready()&&sel.started){location.replace(hubUrl());return}closeDrops();updatePills();renderPlan();renderLearn();if(u&&ready()){save();if(sel.started)loadProgress()}else if(sel.started)drawLessons()});
 updatePills();renderPlan();renderLearn();
 </script>
+<script>(function(){var f=document.getElementById("kform");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("kin").value.trim(),m=document.getElementById("kmsg");m.textContent=v?"Thank you. Organisation hubs are opening soon \u2014 we\u2019ll email you when your key can be used.":"Please type your access key first."});})();</script>
 </body></html>
 
 
