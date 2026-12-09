@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Public figures - SayBon admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Fraunces:wght@600&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Manrope",system-ui,sans-serif;background:linear-gradient(165deg,#0c1016,#1b2230) fixed;color:#e6e1d3;min-height:100vh;padding:60px 20px;line-height:1.5}
+.s{max-width:860px;margin:0 auto}.cn{position:fixed;top:16px;left:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(212,175,106,.32);display:flex;align-items:center;justify-content:center;color:#d4af6a;text-decoration:none}
+.e{font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#d4af6a;margin-bottom:8px}h1{font-family:"Fraunces",serif;font-weight:600;font-size:1.8rem;color:#f6f1e4;margin-bottom:6px}.sub{color:#8b92a3;font-size:.9rem;margin-bottom:24px}
+.c{background:rgba(255,255,255,.03);border:1px solid rgba(212,175,106,.16);border-radius:16px;padding:16px 18px;margin-bottom:12px}.c b{color:#f6f1e4}.g{color:#9aa4ab;font-size:.85rem;margin-top:4px}.g b{color:#cfd6da;font-weight:600}
+.t{display:inline-block;font-size:.7rem;font-weight:700;border-radius:99px;padding:2px 9px;margin-left:6px}.new{background:#4a3b0a;color:#ffd36b}.contacted{background:#1f2a3a;color:#9cc4ff}.closed{background:#0e3b27;color:#6ef0b0}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}button{border:0;border-radius:10px;padding:8px 13px;font-weight:700;cursor:pointer;background:#d4af6a;color:#1c1408;font-size:.8rem;margin-left:6px}button.s2{background:#2b3035;color:#eceff1}
+h2{font-family:"Fraunces",serif;font-size:1.15rem;color:#f6f1e4;margin:26px 0 10px}label{display:block;font-size:.78rem;color:#8b92a3;margin:14px 0 5px}input,textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid rgba(212,175,106,.25);border-radius:12px;padding:12px 14px;color:#ece7d9;font:500 .92rem "Manrope",sans-serif}textarea{min-height:120px}
+.m{min-height:20px;font-size:.85rem;margin-top:10px}</style></head><body>
+<a class="cn" href="index.html" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></a><div class="s"><div class="e">Investors</div><h1>Public figures</h1><p class="sub">These appear on the investor overview and business plan. Anything you leave empty is simply not shown. Only put in numbers that are true today.</p>
+<div class="c"><label>Learners on the platform (for example 1,250)</label><input id="learners">
+<label>Lessons completed (for example 18,400)</label><input id="lessonsCompleted">
+<label>Countries reached (for example 14)</label><input id="countries">
+<label>Schools and organisations registered (for example 6)</label><input id="institutions">
+<label>Note under the numbers (for example: Figures as of December 2026)</label><input id="updatedNote">
+<label>The amount you are raising (for example: We are raising $250,000 in a pre-seed round)</label><input id="askAmount">
+<label>A line about the raise (optional)</label><input id="askNote">
+<label>Where the money goes: one per line, like "Lesson content | 40" (the number is a percentage)</label><textarea id="useOfFunds"></textarea>
+<div style="margin-top:16px"><button id="sv">Save</button></div><div class="m" id="m"></div></div></div><script type="module">
+import { auth } from "/js/firebase-core.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+var API="https://saybonapp-server.onrender.com",E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+async function call(path,opt){var t=await auth.currentUser.getIdToken(),r=await fetch(API+path,Object.assign({headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"}},opt||{})),d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||"failed");return d}
+
+var F=["learners","lessonsCompleted","countries","institutions","updatedNote","askAmount","askNote","useOfFunds"],$=function(i){return document.getElementById(i)};
+async function load(){try{var d=await fetch(API+"/api/invest/config").then(function(r){return r.json()});F.forEach(function(k){$(k).value=d[k]||""})}catch(e){}}
+$("sv").onclick=async function(){var b={};F.forEach(function(k){b[k]=$(k).value});$("m").textContent="Saving...";try{await call("/api/invest/config",{method:"POST",body:JSON.stringify(b)});$("m").style.color="#6ef0b0";$("m").textContent="Saved. The investor pages update within a couple of minutes."}catch(e){$("m").style.color="#ffb3b0";$("m").textContent=e.message}};
+onAuthStateChanged(auth,function(u){if(!u){$("m").innerHTML='Please <a style="color:#d4af6a" href="/auth/">sign in</a> with the SayBon admin account.';return}load()});
+</script></body></html>

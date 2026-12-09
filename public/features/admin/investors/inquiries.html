@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Investor enquiries - SayBon admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Fraunces:wght@600&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Manrope",system-ui,sans-serif;background:linear-gradient(165deg,#0c1016,#1b2230) fixed;color:#e6e1d3;min-height:100vh;padding:60px 20px;line-height:1.5}
+.s{max-width:860px;margin:0 auto}.cn{position:fixed;top:16px;left:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(212,175,106,.32);display:flex;align-items:center;justify-content:center;color:#d4af6a;text-decoration:none}
+.e{font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#d4af6a;margin-bottom:8px}h1{font-family:"Fraunces",serif;font-weight:600;font-size:1.8rem;color:#f6f1e4;margin-bottom:6px}.sub{color:#8b92a3;font-size:.9rem;margin-bottom:24px}
+.c{background:rgba(255,255,255,.03);border:1px solid rgba(212,175,106,.16);border-radius:16px;padding:16px 18px;margin-bottom:12px}.c b{color:#f6f1e4}.g{color:#9aa4ab;font-size:.85rem;margin-top:4px}.g b{color:#cfd6da;font-weight:600}
+.t{display:inline-block;font-size:.7rem;font-weight:700;border-radius:99px;padding:2px 9px;margin-left:6px}.new{background:#4a3b0a;color:#ffd36b}.contacted{background:#1f2a3a;color:#9cc4ff}.closed{background:#0e3b27;color:#6ef0b0}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}button{border:0;border-radius:10px;padding:8px 13px;font-weight:700;cursor:pointer;background:#d4af6a;color:#1c1408;font-size:.8rem;margin-left:6px}button.s2{background:#2b3035;color:#eceff1}
+h2{font-family:"Fraunces",serif;font-size:1.15rem;color:#f6f1e4;margin:26px 0 10px}label{display:block;font-size:.78rem;color:#8b92a3;margin:14px 0 5px}input,textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid rgba(212,175,106,.25);border-radius:12px;padding:12px 14px;color:#ece7d9;font:500 .92rem "Manrope",sans-serif}textarea{min-height:120px}
+.m{min-height:20px;font-size:.85rem;margin-top:10px}</style></head><body>
+<a class="cn" href="index.html" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></a><div class="s"><div class="e">Investors</div><h1>Enquiries</h1><p class="sub">Everyone who filled in an investor form, and everyone who accepted the confidentiality agreement.</p><div id="o">Signing in...</div></div><script type="module">
+import { auth } from "/js/firebase-core.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+var API="https://saybonapp-server.onrender.com",E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+async function call(path,opt){var t=await auth.currentUser.getIdToken(),r=await fetch(API+path,Object.assign({headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"}},opt||{})),d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||"failed");return d}
+
+function dt(s){return s?new Date(s).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):""}
+async function load(){var o=document.getElementById("o");
+ try{var d=await call("/api/invest/inquiries"),h="";
+  h+='<h2>Enquiries ('+d.inquiries.length+')</h2>'+(d.inquiries.length?d.inquiries.map(function(r){var st=r.status||"new";
+   return '<div class="c"><div class="top"><div><b>'+E(r.name)+'</b>'+(r.org?' ('+E(r.org)+')':'')+'<span class="t '+st+'">'+st+'</span></div><div>'+["new","contacted","closed"].filter(function(x){return x!==st}).map(function(x){return'<button class="s2" data-id="'+r.id+'" data-s="'+x+'">Mark '+x+'</button>'}).join("")+'</div></div>'
+   +'<div class="g"><b>'+E(r.tierLabel)+'</b> &middot; '+E(r.range)+' &middot; '+E(r.country)+' &middot; '+dt(r.createdAt)+'</div><div class="g"><a style="color:#d4af6a" href="mailto:'+E(r.email)+'">'+E(r.email)+'</a>'+(r.phone?' &middot; '+E(r.phone):'')+'</div>'+(r.message?'<div class="g" style="margin-top:8px;color:#cfc9ba">'+E(r.message)+'</div>':'')+'</div>'}).join(""):'<div class="c">No enquiries yet.</div>');
+  h+='<h2>Confidentiality agreements accepted ('+d.ndas.length+')</h2>'+(d.ndas.length?d.ndas.map(function(r){return'<div class="c"><b>'+E(r.name)+'</b><div class="g">'+E(r.email)+' &middot; '+dt(r.createdAt)+' &middot; version '+E(r.version)+'</div></div>'}).join(""):'<div class="c">None yet.</div>');
+  o.innerHTML=h;
+  o.querySelectorAll("button[data-id]").forEach(function(b){b.onclick=async function(){b.disabled=true;try{await call("/api/invest/status",{method:"POST",body:JSON.stringify({id:b.dataset.id,status:b.dataset.s})});load()}catch(e){alert(e.message)}}});
+ }catch(e){o.textContent=e.message}}
+onAuthStateChanged(auth,function(u){if(!u){document.getElementById("o").innerHTML='Please <a style="color:#d4af6a" href="/auth/">sign in</a> with the SayBon admin account.';return}load()});
+</script></body></html>
