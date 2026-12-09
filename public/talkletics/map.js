@@ -49,8 +49,16 @@
     var lk=b.querySelector(".tkm-lock");
     if(!open&&!lk){lk=document.createElement("span");lk.className="tkm-lock";lk.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';b.appendChild(lk);}
     if(open&&lk)lk.remove();
+    b.setAttribute("data-slug",p.slug);b.setAttribute("data-name",p.name);
     b.onclick=open?function(){if(BUILT[p.slug])location.href=p.slug+".html";else toast(p.name+" is being built.");}:null;
   }
+  // Safety net: one listener on the map itself, so a tap always works even if the map was just redrawn.
+  mapEl.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("button.tkm-node-unlocked");
+    if(!b||!mapEl.contains(b))return;
+    var sl=b.getAttribute("data-slug");
+    if(BUILT[sl])location.href=sl+".html";else toast(b.getAttribute("data-name")+" is being built.");
+  });
 
   function toast(t){var e=document.getElementById("tkmToast");if(!e){e=document.createElement("div");e.id="tkmToast";e.style.cssText="position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:50;padding:10px 18px;border-radius:99px;background:rgba(20,20,30,.82);color:#fff;font:600 14px Poppins,sans-serif;backdrop-filter:blur(8px);transition:opacity .3s";document.body.appendChild(e);}
     e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0;},2200);}
