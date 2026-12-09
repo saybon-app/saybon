@@ -220,17 +220,18 @@ h1 b{font-weight:700}
 .rcol.m-in #gate,.rcol.m-in #selp,.rcol.m-in .free,.rcol.m-in #bk2{display:none!important}
 @media(max-width:700px){body.mi .tag,body.mi .bar{display:none}body.mi,body.mi .hero{overflow-y:auto!important;height:auto!important;min-height:100%}body.mi .cols{padding-bottom:50px}}
 .backl{cursor:pointer;color:rgba(238,250,242,.85);font:700 .78rem Montserrat,system-ui,sans-serif;letter-spacing:.08em;margin:0 0 10px 4px}
-.ibox{background:rgba(8,40,30,.55);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:12px 16px 10px;color:#eefaf2;font-family:Montserrat,system-ui,sans-serif}
-.ibox .ih{display:block!important;font:700 1.05rem Montserrat,sans-serif;margin:0 0 10px;color:#f4d98a}
+.ibox{background:rgba(8,40,30,.55);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:26px 22px 24px;color:#eefaf2;font-family:Montserrat,system-ui,sans-serif}
+.ibox .ih{display:block!important;font:700 1.05rem Montserrat,sans-serif;margin:0 0 22px;color:#f4d98a}
 .ibox b{display:block;font-size:.86rem}.ibox small{display:block;font-size:.72rem;opacity:.78;margin-top:3px}
-.keyrow2{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:10px}
-.keyrow2 b{display:block;margin-bottom:8px}.ibox .cap{display:block;margin-top:8px;font-size:12px;font-weight:500;opacity:.8;text-align:center}
+.keyrow2{padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:26px}
+.keyrow2 b{display:block;margin-bottom:8px}@media(max-width:480px){.ibox{padding:24px 16px 22px}#rg_go .lab{font-size:.9rem;white-space:nowrap;overflow:visible;text-overflow:clip}#rg_go{padding-left:10px;padding-right:10px}}
+.ibox .cap{display:block;margin-top:12px;font-size:10.5px;line-height:1.5;font-weight:500;opacity:.75;text-align:center}
 #kform{display:flex;gap:8px}
-#kin{flex:1;min-width:0;padding:13px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:600 15px inherit;letter-spacing:.06em;outline:none}
+#kin{flex:1;min-width:0;padding:15px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:600 15px inherit;letter-spacing:.06em;outline:none}
 #kin::placeholder{color:rgba(255,255,255,.65);letter-spacing:0;font-weight:500}
 #kin:focus{border-color:#f0d78c;background:rgba(255,255,255,.18)}
 #kgo{padding:0 20px;border-radius:14px;border:0;background:#f0d78c;color:#1d3a2c;font:700 15px inherit;cursor:pointer}
-#kmsg{display:block;margin-top:6px;min-height:0;text-align:center}
+#kmsg{display:block;font-size:10.5px;margin-top:6px;min-height:0;text-align:center}
 .sumul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.5;opacity:.9}
 .keyrow{opacity:.65;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:8px}
 .ibox input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:8px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:500 .86rem Montserrat,sans-serif;outline:0}
@@ -273,10 +274,10 @@ h1 b{font-weight:700}
     <h3 class="ih">For my organisation</h3>
     <div class="keyrow2">
      <form id="kform" autocomplete="off"><input id="kin" type="text" placeholder="Access key" autocapitalize="characters" spellcheck="false" aria-label="Access key"><button type="submit" id="kgo">Enter</button></form>
-     <small class="cap" id="kcap">Have an access key from SayBon?</small>
+     <small class="cap" id="kcap">Were you given an access key by SayBon? Enter it here.</small>
      <small id="kmsg" aria-live="polite"></small></div>
-    <a class="pill start" id="rg_go" href="/partner/register.html?kind=company" style="text-decoration:none;margin-top:4px;width:100%;justify-content:center"><span class="lab">Register my organisation</span></a>
-    <small class="cap">Arrange customised French training for your organisation.</small>
+    <a class="pill start" id="rg_go" href="/partner/register.html?kind=company" style="text-decoration:none;margin-top:0;width:100%;justify-content:center;padding-top:14px;padding-bottom:14px"><span class="lab">Register my organisation</span></a>
+    <small class="cap">Training customised to your organisation&rsquo;s exact needs. Once registered, you&rsquo;ll be given an access key to enter here.</small>
    </div>
   </div>
    <p class="backl" id="bk2">&larr; Back</p>
