@@ -75,6 +75,7 @@ body{font-family:"Manrope",-apple-system,sans-serif;background:linear-gradient(1
 <p class="tp-ghs-note" id="ghsNote"></p>
 
 <button class="tp-btn" id="payButton">Pay Securely</button>
+<button class="tp-btn" id="ownerSkip" style="display:none;margin-top:10px;background:#2b3345;color:#e6e1d3">Owner only: continue without paying</button>
 <p class="tp-status" id="payStatus"></p>
 </div>
 
@@ -193,6 +194,26 @@ async function startStripePayment(){
   }
 }
 
+/* owner only: continue to the "paid" state without paying, for testing. The server checks the owner again and logs no income. */
+(function(){
+  import("/js/owner-skip.js").then(function(m){ m.isOwner().then(function(ok){
+    if(!ok) return; var ob = document.getElementById("ownerSkip"); if(!ob) return; ob.style.display = "inline-block";
+    ob.onclick = async function(){
+      if(!confirm("Owner test: create the job and mark it paid without taking payment?")) return;
+      ob.disabled = true; document.getElementById("payStatus").textContent = "Creating the test job...";
+      try{
+    const documentText = sessionStorage.getItem("saybon_doc_text") || "";
+    const sourceLanguage = sessionStorage.getItem("saybon_source_language") || "";
+    const clientFile = sessionStorage.getItem("saybon_client_file") || ""; const originalFileUrl = sessionStorage.getItem("saybon_original_file_url") || ""; const originalFileType = sessionStorage.getItem("saybon_original_file_type") || "";
+        const jobRes = await fetch(API_BASE + "/api/createTranslationJobForPaystack", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email, plan: plan, wordCount: words, targetLanguage: language, sourceLanguage: sourceLanguage, clientFile: clientFile, documentText: documentText, price: price, priceGhs: convertedAmount || 0, originalFileUrl: originalFileUrl, originalFileType: originalFileType }) });
+        const jobData = await jobRes.json(); if(!jobRes.ok || !jobData.jobId) throw new Error("Could not create the job.");
+        await m.ownerPost("/api/owner/translation/skip", { jobId: jobData.jobId });
+        localStorage.setItem("saybon_last_job", jobData.jobId); window.location = "/translation/success.html";
+      }catch(e){ document.getElementById("payStatus").textContent = e.message || "Could not do that."; ob.disabled = false; }
+    };
+  }); }).catch(function(){});
+})();
+
 async function startPaystackPayment(){
   if(!convertedAmount){
     document.getElementById("payStatus").textContent = "Please wait for the price to load first.";
@@ -305,6 +326,8 @@ function copyJobCode(){
 </script>
 </body>
 </html>
+
+
 
 
 

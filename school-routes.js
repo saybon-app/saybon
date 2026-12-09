@@ -467,6 +467,22 @@ module.exports = function (app, ctx) {
       res.json({ paid: true, receipt: receipt });
     } catch (e) { console.error("schools pay verify", e); res.status(500).json({ error: "failed" }); }
   });
+  // Owner only: unlock for the school without taking payment, so the whole flow can be tested. Logs no income. Checked on the server.
+  app.post("/api/schools/pay/ownerSkip", json, async function (req, res) {
+    if (!(app.locals.ownerOf && await app.locals.ownerOf(req))) return res.status(403).json({ error: "owner only" });
+    var me = await who(req, res); if (!me) return;
+    var sc = await schoolOf(req, res, me, true); if (!sc) return;
+    try {
+      var p = await plan(sc.ref); if (p.students < 1) return res.status(400).json({ error: "Register your students first." }); if (p.total < 1) return res.status(400).json({ error: "Everything is already unlocked for your students." });
+      var ul = p.unlocks || [], ref = "owner_" + sc.id.slice(0, 14) + "_" + Date.now().toString(36);
+      for (var i = 0; i < ul.length; i += 400) { var batch = db.batch(); ul.slice(i, i + 400).forEach(function (u) { batch.update(sc.ref.collection("students").doc(u.id), { unlocked: admin.firestore.FieldValue.arrayUnion(u.level) }); }); await batch.commit(); }
+      var items = p.items.map(function (i) { return { level: i.level, kind: i.kind, label: label(i), count: i.count, unit: i.unit, subtotal: i.subtotal }; });
+      var receipt = { number: "TEST-" + ref.slice(-6).toUpperCase(), reference: ref, school: sc.data.name, students: p.students, items: items, amount: 0, currency: "USD", paidOn: today(), test: true };
+      await db.collection("schoolPayments").doc(ref).set({ schoolId: sc.id, students: p.students, items: items, unlocks: ul, amount: 0, currency: "USD", ghs: 0, status: "paid", ownerSkip: true, createdAt: TS(), paidAt: TS(), receipt: receipt });
+      await log(sc.id, "owner", "unlocked without payment (test)", ul.length + " student unlocks");
+      res.json({ paid: true, test: true, receipt: receipt });
+    } catch (e) { console.error("schools owner skip", e); res.status(500).json({ error: "failed" }); }
+  });
   app.get("/api/schools/pay/history", async function (req, res) {
     var me = await who(req, res); if (!me) return;
     var sc = await schoolOf(req, res, me, true); if (!sc) return;
@@ -478,3 +494,5 @@ module.exports = function (app, ctx) {
     } catch (e) { console.error("schools history", e); res.status(500).json({ error: "failed" }); }
   });
 };
+
+

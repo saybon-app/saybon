@@ -305,6 +305,27 @@ module.exports = function (app, ctx) {
       res.json({ paid: true, usd: p.usd });
     } catch (e) { console.error("company pay verify", e); bug("company pay verify", e); res.status(500).json({ error: "failed" }); }
   });
+  // Owner only: unlock the chosen levels without taking payment, so the whole flow can be tested. Logs no income. Checked on the server.
+  app.post("/api/company/pay/ownerSkip", json, async function (req, res) {
+    if (!(app.locals.ownerOf && await app.locals.ownerOf(req))) return res.status(403).json({ error: "owner only" });
+    var me = await who(req, res); if (!me) return;
+    var co = await companyOf(req, res, me, true); if (!co) return;
+    try {
+      var b = req.body || {}, mode = b.mode === "all" ? "all" : "next", want = (b.levels || []).map(lvl).filter(function (x, i, a) { return a.indexOf(x) === i; });
+      var list = await staffList(co), pl = plan(co.data, list, mode, want.length ? want : null), buy = pl.lines.filter(function (l) { return l.status === "buy"; });
+      if (!buy.length) return res.status(400).json({ error: "There is nothing to unlock." });
+      var packs = {}; buy.forEach(function (l) { packs[l.level] = l.to; });
+      var ref = "owner_" + co.id.slice(0, 10) + "_" + Date.now().toString(36);
+      await db.runTransaction(async function (tx) {
+        var cur = await tx.get(co.ref), have = Object.assign({}, cur.data().packs || {});
+        Object.keys(packs).forEach(function (L) { have[L] = Math.max(have[L] | 0, packs[L]); });
+        tx.update(co.ref, { packs: have, updatedAt: TS() });
+      });
+      await db.collection("companyPayments").doc(ref).set({ companyId: co.id, email: "owner test", packs: packs, lines: buy.map(function (l) { return { level: l.level, employees: l.employees, from: l.have + 1, to: l.to, usd: 0 }; }), usd: 0, ghs: 0, rate: 0, employees: pl.employees, status: "paid", ownerSkip: true, createdAt: TS(), paidAt: TS() });
+      await log(co.id, "owner", "unlocked without payment (test)", Object.keys(packs).join(", "));
+      res.json({ paid: true, usd: 0, test: true });
+    } catch (e) { console.error("company owner skip", e); bug("company owner skip", e); res.status(500).json({ error: "failed" }); }
+  });
   app.get("/api/company/pay/history", async function (req, res) {
     var me = await who(req, res); if (!me) return;
     var co = await companyOf(req, res, me, true); if (!co) return;

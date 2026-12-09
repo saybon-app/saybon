@@ -29,9 +29,14 @@ export async function openPaywall(o) {
     '<label class="field"><span>Email for the receipt</span><input id="pwEmail" type="email" value="' + E(q.billingEmail) + '" placeholder="bursar@yourschool.edu.gh"></label><div class="err" id="pwErr"></div>' +
     '<div class="row"><button class="btn gold" id="pwPay">Pay $' + q.total.toLocaleString("en-US") + ' securely</button><button class="btn ghost" id="pwClose">Not now</button></div><p class="small" style="text-align:left">Payment is taken by Paystack: mobile money and cards are accepted. Your access opens as soon as the payment is confirmed. No contact with SayBon is needed.</p>';
   document.getElementById("pwClose").onclick = close;
+  import("/js/owner-skip.js").then(m => m.isOwner().then(ok => { if (!ok) return; const row = document.querySelector("#pwPay").parentNode, b = document.createElement("button"); b.className = "btn ghost"; b.id = "pwOwner"; b.textContent = "Owner only: unlock without paying";
+    b.onclick = async () => { if (!confirm("Owner test: unlock these lessons for the school without taking payment?")) return; b.disabled = true; b.textContent = "Unlocking..."; try { await m.ownerPost("/api/schools/pay/ownerSkip" + (o.schoolId ? "?school=" + encodeURIComponent(o.schoolId) : ""), { schoolId: o.schoolId }); location.reload(); } catch (e) { document.getElementById("pwErr").textContent = e.message; b.disabled = false; b.textContent = "Owner only: unlock without paying"; } };
+    row.appendChild(b); })).catch(() => {});
   document.getElementById("pwPay").onclick = async () => {
     const b = document.getElementById("pwPay"), er = document.getElementById("pwErr"); er.textContent = ""; b.disabled = true; b.textContent = "Opening secure payment...";
     try { const d = await api("/api/schools/pay/init" + (o.schoolId ? "?school=" + encodeURIComponent(o.schoolId) : ""), { method: "POST", body: { email: document.getElementById("pwEmail").value, schoolId: o.schoolId } }); location.href = d.url; }
     catch (e) { er.textContent = e.message; b.disabled = false; b.textContent = "Pay $" + q.total.toLocaleString("en-US") + " securely"; }
   };
 }
+
+
