@@ -16,7 +16,7 @@ module.exports = function (app, ctx) {
   async function who(req, res) {
     var h = req.headers.authorization || "", t = h.indexOf("Bearer ") === 0 ? h.slice(7) : null;
     if (!t) { res.status(401).json({ error: "sign in first" }); return null; }
-    try { var d = await admin.auth().verifyIdToken(t); return { uid: d.uid, email: String(d.email || "").toLowerCase() }; }
+    try { var d = await admin.auth().verifyIdToken(t); return { uid: d.uid, email: String(d.email || "").toLowerCase(), company: d.company || null, role: d.role || null, staff: d.staff || null }; }
     catch (e) { res.status(401).json({ error: "sign in again" }); return null; }
   }
   function describe(packs, isAdmin) {
@@ -28,12 +28,16 @@ module.exports = function (app, ctx) {
 
   app.get("/api/pro/access", async function (req, res) {
     var me = await who(req, res); if (!me) return;
-    try { res.json(describe(await packsOf(me.uid), ADMINS.indexOf(me.email) >= 0)); }
+    try {
+      if (me.company && app.locals.companyAccess) return res.json(await app.locals.companyAccess(me));   // organisation members: the organisation's payments decide
+      res.json(describe(await packsOf(me.uid), ADMINS.indexOf(me.email) >= 0));
+    }
     catch (e) { console.error("pro access", e); if (app.locals.reportBug) app.locals.reportBug("pro access: " + (e && e.message), "server", e && e.stack); res.status(500).json({ error: "failed" }); }
   });
 
   app.post("/api/pro/pay/init", json, async function (req, res) {
     var me = await who(req, res); if (!me) return;
+    if (me.company) return res.status(403).json({ error: "Your organisation's administrator unlocks lessons for you." });
     try {
       var key = process.env.PAYSTACK_SECRET_KEY; if (!key) return res.status(500).json({ error: "payments are not configured yet" });
       var a = describe(await packsOf(me.uid), false); if (!a.next) return res.status(400).json({ error: "Everything is already unlocked." });

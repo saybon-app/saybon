@@ -68,9 +68,9 @@ module.exports = function (app, ctx) {
     y = top - 190;
     if (!counter) para("Awaiting SayBon's countersignature.", { size: 9, color: grey });
     if (counter && counter.passkey) {
-      np(); para("Your administrator passkey", { bold: true, size: 13, after: 6 });
+      np(); para(r.kind === "company" ? "Your administrator access key" : "Your administrator passkey", { bold: true, size: 13, after: 6 });
       para(counter.passkey, { bold: true, size: 20, after: 8 });
-      para("Open saybonapp.com/schools, choose \"My school has a passkey\" and type this key. Keep it private: it opens your school's hub. If it is ever lost or shared by mistake, ask SayBon and it will be replaced.", { size: 10 });
+      para(r.kind === "company" ? "Open saybonapp.com/professional, choose \"For my organisation\" and type this key in the access key box. Keep it private: it opens your organisation's hub, where you add employees, give each an individual key, and pay. If it is ever lost or shared by mistake, ask SayBon and it will be replaced." : "Open saybonapp.com/schools, choose \"My school has a passkey\" and type this key. Keep it private: it opens your school's hub. If it is ever lost or shared by mistake, ask SayBon and it will be replaced.", { size: 10 });
     }
     return Buffer.from(await pdf.save());
   }
@@ -134,6 +134,10 @@ module.exports = function (app, ctx) {
       if (!d.exists) return res.status(404).json({ error: "not found" });
       var r = d.data(), K = AG.KINDS[r.kind], passkey = null, schoolId = r.schoolId || null;
       if (r.status === "countersigned") return res.status(400).json({ error: "Already countersigned." });
+      if (r.kind === "company") {
+        if (!app.locals.createCompany) return res.status(500).json({ error: "Organisation setup is not available." });
+        var madeC = await app.locals.createCompany(r.org, r.email, me.email); passkey = madeC.masterKey; schoolId = madeC.companyId;
+      }
       if (r.kind === "school") {
         if (!app.locals.createSchool) return res.status(500).json({ error: "School setup is not available." });
         var made = await app.locals.createSchool(r.org, r.email, me.email); passkey = made.masterKey; schoolId = made.schoolId;
@@ -141,7 +145,7 @@ module.exports = function (app, ctx) {
       var pdf = await buildPdf(r, { date: new Date().toISOString().slice(0, 10), passkey: passkey });
       await ref.update({ status: "countersigned", countersignedAt: TS(), countersignedBy: me.email, schoolId: schoolId || null });
       var att = { filename: "SayBon-" + r.kind + "-agreement-fully-signed.pdf", content: pdf };
-      var body = "Dear " + r.adminName + ",\n\nThank you for partnering with SayBon. Your fully signed agreement is attached." + (passkey ? "\n\nYour administrator passkey is in the attached agreement (last page). Open saybonapp.com/schools, choose \"My school has a passkey\" and enter it." : "\n\nYour hub and administrator access key will follow within 48 hours.") + "\n\nSayBon · Easy · Fun · French";
+      var body = "Dear " + r.adminName + ",\n\nThank you for partnering with SayBon. Your fully signed agreement is attached." + (passkey ? "\n\nYour administrator " + (r.kind === "company" ? "access key" : "passkey") + " is in the attached agreement (last page). " + (r.kind === "company" ? "Open saybonapp.com/professional, choose \"For my organisation\" and enter it in the access key box." : "Open saybonapp.com/schools, choose \"My school has a passkey\" and enter it.") : "\n\nYour hub and administrator access key will follow within 48 hours.") + "\n\nSayBon · Easy · Fun · French";
       var sent = await mail(r.email, "SayBon: your signed partnership agreement", body, att);
       res.json({ ok: true, emailed: sent, passkey: passkey, pdf: pdf.toString("base64") });
     } catch (e) { console.error("register countersign", e); if (app.locals.reportBug) app.locals.reportBug("register countersign: " + (e && e.message), "server", e && e.stack); res.status(500).json({ error: "failed" }); }

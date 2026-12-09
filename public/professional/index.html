@@ -304,7 +304,7 @@ h1 b{font-weight:700}
 <script src="pro-data.js?v=2"></script>
 <script type="module">
 import { auth } from "/js/firebase-core.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 var API="https://saybonapp-server.onrender.com";
 var D=window.PRO_DATA;
 var LEVELS=[
@@ -392,6 +392,25 @@ function paceDrop(){var el=$("ppd");el.innerHTML='<p class="s">How fast do you w
  var g0=qs.get("go");mode(g0==="inst"?"in":g0==="me"?"me":(qs.get("change")||qs.get("tab"))?"me":"gate");
  $("gme").onclick=function(){mode("me")};$("gin").onclick=function(){mode("in")};
  $("bk1").onclick=function(){mode("gate")};$("bk2").onclick=function(){mode("gate")};
+})();
+/* organisation access keys: the administrator goes to the organisation hub, an employee goes to their own lessons */
+(function(){
+ var f=$("kform");if(!f)return;
+ f.addEventListener("submit",async function(e){
+  e.preventDefault();var v=$("kin").value.trim(),m=$("kmsg"),b=$("kgo");
+  if(!v){m.textContent="Please type your access key first.";return}
+  if(/^SCH/i.test(v.replace(/[^A-Za-z]/g,"").slice(0,3))){location.href="/schools/?key=1";return}
+  m.textContent="Checking your key...";b.disabled=true;
+  try{
+   var r=await fetch(API+"/api/company/redeem",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:v})}),d=await r.json().catch(function(){return{}});
+   if(!r.ok)throw new Error(d.error||"That key is not valid.");
+   await signInWithCustomToken(auth,d.token);
+   if(d.role==="company_admin"){location.href="/professional/company/";return}
+   var s={f:d.field||"business",other:"",lv:d.level||"A0",tg:d.level||"A0",pc:"steady",started:true,uid:d.uid};
+   try{localStorage.setItem("sbpro_sel",JSON.stringify(s));localStorage.setItem("sbpro_sel_"+d.uid,JSON.stringify(s))}catch(x){}
+   location.href="hub.html?f="+encodeURIComponent(s.f)+"&o=&lv="+s.lv+"&tg="+s.tg+"&pc=steady";
+  }catch(x){m.textContent=x.message||"Something went wrong. Try again.";b.disabled=false}
+ });
 })();
 var DR={f:fieldDrop,l:levelDrop,t:targetDrop,p:paceDrop};
 function nextOpen(){ // open the first thing still missing, in order
@@ -523,10 +542,10 @@ function plays(f,el){
  step();
 }
 
-onAuthStateChanged(auth,function(u){user=u;var sv0=u?ls("sbpro_sel_"+u.uid):null;sel=sel0();if(sv0)for(var x in sv0)sel[x]=sv0[x];sel.started=!!sel.started;if(TABV){var uq=new URLSearchParams(location.search);if(uq.get("f")&&uq.get("lv")){sel.f=uq.get("f");sel.other=uq.get("o")||"";sel.lv=uq.get("lv");sel.tg=uq.get("tg")||sel.lv;sel.pc=uq.get("pc")||sel.pc||"steady";sel.started=true}}ls("sbpro_sel",Object.assign({uid:u?u.uid:""},sel));document.body.style.visibility="";if(!TABV&&!CHANGE&&ready()&&sel.started){location.replace(hubUrl());return}closeDrops();updatePills();renderPlan();renderLearn();if(u&&ready()){save();if(sel.started)loadProgress()}else if(sel.started)drawLessons()});
+onAuthStateChanged(auth,function(u){if(u&&String(u.uid).indexOf("org_")===0&&!TABV&&!CHANGE){location.replace("/professional/company/");return}user=u;var sv0=u?ls("sbpro_sel_"+u.uid):null;sel=sel0();if(sv0)for(var x in sv0)sel[x]=sv0[x];sel.started=!!sel.started;if(TABV){var uq=new URLSearchParams(location.search);if(uq.get("f")&&uq.get("lv")){sel.f=uq.get("f");sel.other=uq.get("o")||"";sel.lv=uq.get("lv");sel.tg=uq.get("tg")||sel.lv;sel.pc=uq.get("pc")||sel.pc||"steady";sel.started=true}}ls("sbpro_sel",Object.assign({uid:u?u.uid:""},sel));document.body.style.visibility="";if(!TABV&&!CHANGE&&ready()&&sel.started){location.replace(hubUrl());return}closeDrops();updatePills();renderPlan();renderLearn();if(u&&ready()){save();if(sel.started)loadProgress()}else if(sel.started)drawLessons()});
 updatePills();renderPlan();renderLearn();
 </script>
-<script>(function(){var f=document.getElementById("kform");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("kin").value.trim(),m=document.getElementById("kmsg");m.textContent=v?"Thank you. Organisation hubs are opening soon \u2014 we\u2019ll email you when your key can be used.":"Please type your access key first."});})();</script>
+
 </body></html>
 
 

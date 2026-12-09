@@ -70,8 +70,15 @@ var ACC={limit:10,packs:0,next:{pack:1,from:11,to:25,price:10}};   /* closed unt
 function isAdm(){return /[?&]preview=1/.test(location.search)||sessionStorage.getItem("saybon_admin_unlocked")==="true"||(user&&String(user.email||"").toLowerCase()==="saybon.fr@gmail.com")}
 function offset(i){return 0}   /* every level shows its own 100 slots; a paid set opens the same slots on every level */
 async function loadAccess(){try{var t=await user.getIdToken();var r=await fetch(API+"/api/pro/access",{headers:{Authorization:"Bearer "+t}});if(r.ok){ACC=await r.json();draw()}}catch(e){}}
+var SELL={A0:1,A1:1};   /* levels with sets on sale; the others show the lessons that exist, all open, and the rest as coming soon */
 var payBox=null;
+function orgAsk(){
+ if(!payBox){payBox=document.createElement("div");payBox.style.cssText="position:fixed;inset:0;z-index:99;background:rgba(0,10,8,.6);display:flex;align-items:center;justify-content:center;padding:18px";document.body.appendChild(payBox)}
+ payBox.innerHTML='<div style="width:min(380px,100%);background:rgba(12,40,32,.96);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:26px 22px 20px;color:#fff;text-align:center;font-family:Montserrat,system-ui,sans-serif"><div style="font:700 20px/1.25 Montserrat,system-ui,sans-serif;margin:4px 0 8px">These lessons open when your organisation unlocks them</div><div style="font:400 13px/1.5 Montserrat,system-ui,sans-serif;opacity:.8">Please ask your administrator to unlock the next set. It opens for you as soon as it is paid.</div><button id="payNo" style="display:block;width:100%;margin-top:18px;padding:12px;border:1px solid rgba(255,255,255,.35);border-radius:99px;cursor:pointer;font:600 14px Montserrat,system-ui,sans-serif;color:#fff;background:transparent">OK</button></div>';
+ payBox.style.display="flex";$("payNo").onclick=function(){payBox.style.display="none"};
+}
 function askPay(){
+ if(ACC.company){orgAsk();return}
  var n=ACC.next;if(!n)return;
  if(!payBox){payBox=document.createElement("div");payBox.style.cssText="position:fixed;inset:0;z-index:99;background:rgba(0,10,8,.6);display:flex;align-items:center;justify-content:center;padding:18px";document.body.appendChild(payBox)}
  payBox.innerHTML='<div style="width:min(380px,100%);background:rgba(12,40,32,.96);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:26px 22px 20px;color:#fff;text-align:center;font-family:Montserrat,system-ui,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.5)">'
@@ -135,13 +142,13 @@ function draw(){
  var CHG='<button class="ic" id="icc" data-side="l" data-tip="Change your field, level or pace" aria-label="Change your field, level or pace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button>',HOM='<button class="ic" id="ich" data-side="r" data-tip="Back to the French for Professionals home page" aria-label="French for Professionals home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>';$("chips").innerHTML=CHG+(ps.length>1?ps.map(function(x,i){var lk=unlocked(i)===0;return'<button data-i="'+i+'" class="'+(i===cur?"on ":"")+(lk?"lk":"")+'">'+(lk?LOCK:"")+x.k+'</button>'}).join(""):"")+HOM;
  $("chips").querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(unlocked(i)===0)return;cur=i;draw()}});
 function icGo(id,url){var b=$(id);b.onclick=function(){if(window.matchMedia("(hover:none)").matches&&!b.classList.contains("tip")){document.querySelectorAll(".ic.tip").forEach(function(x){x.classList.remove("tip")});b.classList.add("tip");setTimeout(function(){b.classList.remove("tip")},3500);return}location.href=url}}
-icGo("icc","/professional/?change=1&go=me");icGo("ich","/professional/?home=1");
+if(ACC.company&&$("icc"))$("icc").style.display="none";else icGo("icc","/professional/?change=1&go=me");icGo("ich","/professional/?home=1");
  var h="",s=seq(l);
- var off=offset(cur),lim=isAdm()?9999:ACC.limit;
+ var off=offset(cur),lim=(isAdm()||!SELL[l.k])?9999:ACC.limit;
  var real=s.length,payHtml=function(n){return '<button class="lesson locked" data-pay="1">'+LOCK+'<span class="tp-num">'+n+'</span></button>'};
  SETS.forEach(function(g,gi){
   var open=lim>=g[1],part=lim>g[0]-1&&lim<g[1];
-  h+='<div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:'+(gi?'18px':'4px')+' 2px 2px;color:#fff;font:700 .78rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase"><span>Lessons '+g[0]+' - '+g[1]+'</span><span style="opacity:.7;letter-spacing:.06em">'+(open?'Unlocked':(part?'Partly free':'Locked'))+'</span></div>';
+  h+='<div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:'+(gi?'18px':'4px')+' 2px 2px;color:#fff;font:700 .78rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase"><span>Lessons '+g[0]+' - '+g[1]+'</span><span style="opacity:.7;letter-spacing:.06em">'+((g[0]>real&&!SELL[l.k])?'Coming soon':(open?'Unlocked':(part?'Partly free':'Locked')))+'</span></div>';
   for(var n=g[0];n<=g[1];n++){
    if(n>real){h+=n>lim?payHtml(n):'<button class="lesson locked" title="Coming soon">'+LOCK+'<span class="tp-num">'+n+'</span></button>';continue}
    h+=n<=m?(n<=lim?'<button class="lesson unlocked" data-n="'+n+'"><span class="tp-num">'+n+'</span></button>':payHtml(n)):'<button class="lesson locked">'+LOCK+'<span class="tp-num">'+n+'</span></button>';
@@ -159,13 +166,15 @@ themeFor(ps[cur]);
 onAuthStateChanged(auth,async function(u){
  user=u;if(u&&saved&&saved.uid&&saved.uid!==u.uid){try{localStorage.removeItem("sbpro_sel")}catch(e){}location.replace("/professional/");return}
  if(!u){draw();return}
- loadAccess();
+ var accP=loadAccess();
  var CK="sbpro_prog_"+u.uid;try{var c=JSON.parse(localStorage.getItem(CK)||"null");if(c)prog=c}catch(e){}
  draw();
  var before=JSON.stringify(prog);
  await Promise.all(ps.map(async function(l){try{var ac=new AbortController(),t=setTimeout(function(){ac.abort()},12000);var r=await fetch(API+"/api/levelProgress?uid="+u.uid+"&level="+l.key,{signal:ac.signal});clearTimeout(t);var d=await r.json();prog[l.key]=(d.completedLessons||[]).map(Number)}catch(e){if(!prog[l.key])prog[l.key]=[]}}));
  try{localStorage.setItem(CK,JSON.stringify(prog))}catch(e){}
  if(JSON.stringify(prog)!==before)draw();
+ try{await accP}catch(e){}
+ if(ACC.company&&!ACC.admin){try{var l0=ps[0],tot=seq(l0).filter(function(e){return isDone(l0,e)}).length,tk=await u.getIdToken();fetch(API+"/api/company/ping",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify({done:tot})})}catch(e){}}
 });
 </script>
 </body>
