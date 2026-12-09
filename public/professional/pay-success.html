@@ -1,36 +1,28 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Payment - French for Professionals</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0a4430;font-family:"Inter",system-ui,sans-serif;color:#17261f}
-.w{min-height:100vh;display:grid;place-items:center;padding:20px}
-.rc{width:min(520px,100%);background:#fff;border-radius:20px;padding:32px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center}
-.rc h1{font:600 26px "Source Serif 4",Georgia,serif;margin:6px 0 8px;color:#0a3a29}.rc p{color:#41564b;line-height:1.55;margin:0 0 16px}
-.sp{width:34px;height:34px;border-radius:50%;border:3px solid #cfe7da;border-top-color:#1b7a52;margin:0 auto 14px;animation:r .9s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
-.btn{display:inline-block;padding:12px 24px;border-radius:999px;border:0;background:#0a4430;color:#fff;font:600 14px "Inter";cursor:pointer;text-decoration:none}
-.btn.ghost{background:transparent;color:#0a4430;border:1px solid #0a4430;margin-left:8px}
-</style></head><body>
-<div class="w"><div class="rc" id="box"><div class="sp"></div><p>Confirming your payment...</p></div></div>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a3d2e;color:#fff;font-family:Montserrat,system-ui,sans-serif;text-align:center;padding:20px}
+.c{width:min(420px,100%);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:30px 22px}
+h1{font-size:22px;margin:0 0 8px}p{opacity:.85;line-height:1.5;margin:6px 0}a,button{display:inline-block;margin-top:16px;padding:12px 22px;border:0;border-radius:99px;font:700 14px Montserrat,sans-serif;color:#0b3d2c;background:linear-gradient(180deg,#f4fcf7,#cfeedd);text-decoration:none;cursor:pointer}</style></head><body>
+<div class="c" id="b"><p>Confirming your payment...</p></div>
 <script type="module">
 import { auth } from "/js/firebase-core.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-var API="https://saybonapp-server.onrender.com";
-var E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-var qs=new URLSearchParams(location.search),ref=qs.get("reference")||qs.get("trxref"),box=document.getElementById("box");
-function back(){return '<a class="btn" href="/professional/hub.html">Back to my lessons</a>'}
-function wait(){return new Promise(function(res){var off=onAuthStateChanged(auth,function(u){off();res(u)})})}
-async function check(u,n){
-  try{
-    var tok=await u.getIdToken(),r=await fetch(API+"/api/pro/pay/verify?reference="+encodeURIComponent(ref),{headers:{Authorization:"Bearer "+tok}});
-    var d=await r.json().catch(function(){return{}});
-    if(!r.ok)throw new Error(d.error||"We could not check this payment.");
-    if(d.paid){try{localStorage.removeItem("sbpro_acc_"+u.uid)}catch(e){}return location.replace("/professional/receipt.html?reference="+encodeURIComponent(ref))}
-    if(n<4)return setTimeout(function(){check(u,n+1)},2500);
-    box.innerHTML='<h1>Payment not confirmed yet</h1><p>If you were charged, do not pay again. Wait a minute and check again; your lessons open as soon as the payment is confirmed.</p><button class="btn" id="re">Check again</button> <a class="btn ghost" href="/professional/hub.html">My lessons</a>';
-    document.getElementById("re").onclick=function(){box.innerHTML='<div class="sp"></div><p>Checking...</p>';check(u,0)};
-  }catch(e){box.innerHTML='<h1>We could not check this payment</h1><p>'+E(e.message)+'</p>'+back()}
+const API = "https://saybonapp-server.onrender.com", b = document.getElementById("b");
+const qs = new URLSearchParams(location.search), ref = qs.get("reference") || qs.get("trxref");
+function back() { try { const s = JSON.parse(localStorage.getItem("sbpro_sel") || "null"); if (s && s.f && s.lv) return "/professional/hub.html?f=" + encodeURIComponent(s.f) + "&o=" + encodeURIComponent(s.other || "") + "&lv=" + s.lv + "&tg=" + (s.tg || s.lv) + "&pc=" + encodeURIComponent(s.pc || "steady"); } catch (e) {} return "/professional/"; }
+function ok() { b.innerHTML = '<h1>Payment received</h1><p>Your lessons are unlocked.</p><a href="' + back() + '">Back to my lessons</a>'; setTimeout(() => location.replace(back()), 2500); }
+function retry(n, u) { check(n, u); }
+async function check(n, u) {
+  try {
+    const t = await u.getIdToken(), r = await fetch(API + "/api/pro/pay/verify?reference=" + encodeURIComponent(ref), { headers: { Authorization: "Bearer " + t } }), d = await r.json();
+    if (d.paid) return ok();
+    if (n < 4) return setTimeout(() => check(n + 1, u), 2500);
+    b.innerHTML = '<h1>Payment not confirmed yet</h1><p>If you were charged, do not pay again. Wait a minute and check again; your lessons open as soon as the payment is confirmed.</p><button id="re">Check again</button>';
+    document.getElementById("re").onclick = () => { b.innerHTML = "<p>Checking...</p>"; check(0, u); };
+  } catch (e) { b.innerHTML = '<h1>We could not check this payment</h1><p>' + (e.message || "") + '</p><a href="' + back() + '">Back to my lessons</a>'; }
 }
-if(!ref)box.innerHTML='<h1>No payment to check</h1>'+back();
-else{var u=await wait();if(!u)location.replace("/auth/login.html");else check(u,0)}
+if (!ref) b.innerHTML = '<h1>No payment to check</h1><a href="/professional/">Back</a>';
+else onAuthStateChanged(auth, u => { if (u) check(0, u); else location.replace("/auth/"); });
 </script></body></html>

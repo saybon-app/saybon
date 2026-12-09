@@ -15,11 +15,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="/css/global.css" />
 <style>
-html{background:#0a1216!important}
-body{background:transparent!important;opacity:0;transition:opacity .35s ease}
-body.rdy{opacity:1}
-html,body{min-height:100%}
-body{min-height:100vh;min-height:100dvh}
+body{opacity:0;animation:pageEnter .8s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes pageEnter{from{opacity:0;transform:translateY(18px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
 .hb-chips{display:flex;gap:8px;justify-content:center;margin:-18px 0 22px;flex-wrap:wrap}
 .hb-chips button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:7px 16px;font:700 .78rem Manrope,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
 .hb-chips button.on{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.7)}
@@ -27,45 +24,6 @@ body{min-height:100vh;min-height:100dvh}
 .hb-chips svg{width:12px;height:12px}
 .hb-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 .hb-links a{color:rgba(255,255,255,.78);font:700 .74rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px}
-.hb-reset{position:fixed;top:16px;right:64px;height:40px;padding:0 16px 0 12px;display:flex;align-items:center;gap:7px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);color:#fff;font:700 .78rem Manrope,sans-serif;cursor:pointer;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.hb-reset svg{width:16px;height:16px}
-.lesson-grid{max-width:640px;margin:0 auto}
-.hb-gh{grid-column:1/-1;margin:18px 0 2px;font:700 .72rem Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:12px}
-.hb-gh:first-child{margin-top:0}
-.hb-gh:after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
-.hb-gh.g1{color:#e6c887}.hb-gh.g2{color:#7fd6c8}.hb-gh.g3{color:#b9a3f0}.hb-gh.g4{color:#f0a3b8}
-.lesson.g1{border-radius:18px}
-.lesson.g2{border-radius:30px}
-.lesson.g3{border-radius:8px}
-.lesson.g4{border-radius:26px 8px 26px 8px}
-.lesson.g1.locked{border-color:rgba(230,200,135,.28)}
-.lesson.g2.locked{border-color:rgba(127,214,200,.30);background:rgba(127,214,200,.06)}
-.lesson.g3.locked{border-color:rgba(185,163,240,.32);background:rgba(185,163,240,.07)}
-.lesson.g4.locked{border-color:rgba(240,163,184,.32);background:rgba(240,163,184,.07)}
-.lesson.g2.unlocked{background:linear-gradient(150deg,rgba(127,214,200,.30),rgba(127,214,200,.10));border-color:rgba(127,214,200,.6)}
-.lesson.g3.unlocked{background:linear-gradient(150deg,rgba(185,163,240,.30),rgba(185,163,240,.10));border-color:rgba(185,163,240,.6)}
-.lesson.g4.unlocked{background:linear-gradient(150deg,rgba(240,163,184,.30),rgba(240,163,184,.10));border-color:rgba(240,163,184,.6)}
-.lesson.g2 .tp-num{color:#dff7f2}.lesson.g3 .tp-num{color:#ece5ff}.lesson.g4 .tp-num{color:#ffe3ea}
-.lesson.locked .tp-num{color:rgba(255,255,255,.45)!important}
-.lesson{cursor:pointer}.lesson.locked{cursor:default}
-.ul-ov{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,12,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.ul-ov.open{display:flex}
-.ul-card{width:100%;max-width:400px;padding:26px 24px 22px;border-radius:22px;background:linear-gradient(180deg,rgba(14,40,31,.94),rgba(8,26,20,.96));border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 60px rgba(0,0,0,.5);color:#fff;font-family:Manrope,sans-serif;text-align:center;position:relative}
-.ul-x{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.7);font-size:22px;line-height:1;cursor:pointer}
-.ul-eb{font-weight:600;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#8cf5bd}
-.ul-card h2{font-weight:600;font-size:1.25rem;margin:8px 0 6px;letter-spacing:.005em}
-.ul-card p{font-weight:400;font-size:.84rem;line-height:1.5;color:rgba(255,255,255,.78);margin:0 0 18px}
-.ul-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 18px;margin-top:10px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:600 .88rem Manrope,sans-serif;cursor:pointer;text-align:left}
-.ul-opt small{display:block;font-weight:400;font-size:.74rem;color:rgba(255,255,255,.7);margin-top:2px}
-.ul-opt b{font-weight:700;font-size:1rem;white-space:nowrap}
-.ul-opt.full{background:linear-gradient(150deg,rgba(63,191,132,.38),rgba(11,122,77,.38));border-color:rgba(140,245,189,.7)}
-.ul-opt.skip{border-style:dashed;border-color:rgba(230,200,135,.75);background:rgba(230,200,135,.08)}
-.ul-opt:disabled{opacity:.6;cursor:wait}
-.lesson{position:relative}
-.lesson.gate{border-color:rgba(230,200,135,.85)!important;box-shadow:0 0 0 1px rgba(230,200,135,.35) inset}
-.lesson .gp{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:700 .6rem Manrope,sans-serif;letter-spacing:.04em;color:#e6c887}
-.ul-card p.ul-fx{margin:14px 0 0;font-size:.72rem;color:rgba(255,255,255,.6)}
-.ul-note{margin:14px 0 0!important;font-size:.76rem!important;color:#8cf5bd!important;min-height:1.2em}
 </style>
 <script src="/levels/bg-slideshow.js?v=1"></script>
 </head>
@@ -73,7 +31,7 @@ body{min-height:100vh;min-height:100dvh}
 <button class="tp-corner-icon tp-corner-back" id="bk" aria-label="Back">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
 </button>
-<button class="hb-reset" id="rs" aria-label="Reset: choose field, level and pace again" title="Reset your selection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span>Reset</span></button>
+<button class="tp-corner-icon" id="rs" aria-label="Change field, level or pace" title="Change selection" style="right:64px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button>
 <button class="tp-corner-icon tp-corner-dash" id="ds" aria-label="Dashboard">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
 </button>
@@ -82,19 +40,7 @@ body{min-height:100vh;min-height:100dvh}
  <div class="hb-chips" id="chips"></div>
  <main class="lesson-grid" id="grid"></main>
 </div>
-<div class="ul-ov" id="ulov" role="dialog" aria-modal="true" aria-labelledby="ult">
- <div class="ul-card">
-  <button class="ul-x" id="ulx" aria-label="Close">&times;</button>
-  <div class="ul-eb">Continue your French</div>
-  <h2 id="ult">Unlock your next lessons</h2>
-  <p id="uls">Choose what suits you. You can unlock one set at a time, or the whole level at once.</p>
-  <button class="ul-opt" id="ulset" type="button"><span id="ulsl">Unlock lessons 16&ndash;25<small>This set of lessons</small></span><b id="ulsp">$4</b></button>
-  <button class="ul-opt full" id="ulfull" type="button"><span>Unlock the full level<small>All 100 lessons, upfront</small></span><b>$30</b></button>
-    <p class="ul-fx">Prices are in US dollars. Paystack shows the converted amount at checkout.</p>
-  <p class="ul-note" id="ulnote"></p>
- </div>
-</div>
-<script src="pro-data.js?v=9"></script>
+<script src="pro-data.js?v=3"></script>
 <script type="module">
 import { auth } from "/js/firebase-core.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -105,8 +51,7 @@ var LEVELS=[
  {k:"A2",name:"A2 - Elementary",key:"a2",base:"/levels/A2/",theme:"/levels/A2/"},
  {k:"B1",name:"B1 - Intermediate",key:"b1",base:"/levels/B1/",theme:"/levels/B1/"},
  {k:"B2",name:"B2 - Upper intermediate",key:"b2",base:"/levels/B2/",theme:"/levels/B2/"},
- {k:"C1",name:"C1 - Advanced",key:"c1",base:"/levels/C1/",theme:"/levels/C1/"},
- {k:"C2",name:"C2 - Mastery",key:"c2",base:"/levels/C1/",theme:"/levels/C1/"}
+ {k:"C1",name:"C1 - Advanced",key:"c1",base:"/levels/C1/",theme:"/levels/C1/"}
 ];
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -116,38 +61,53 @@ var S={f:q.get("f")||(saved&&saved.f)||"",o:q.get("o")||(saved&&saved.other)||""
 function idx(k){return LEVELS.findIndex(function(l){return l.k===k})}
 if(!S.f||idx(S.lv)<0){location.replace("/professional/")}
 if(idx(S.tg)<idx(S.lv))S.tg=S.lv;
-var ps=LEVELS.slice(idx(S.lv),idx(S.tg)+1),cur=0,user=null,prog={},proSeqDone=[],proSeqDone1=[],PSX={};
-function proSeqKey(uid){return 'sbpro_a0_curriculum_v2_'+(uid||'anon')}
-function loadProSeq1(uid){try{var a=JSON.parse(localStorage.getItem('sbpro_a1_curriculum_v2_'+(uid||'anon'))||'[]');proSeqDone1=Array.isArray(a)?a.map(Number):[]}catch(e){proSeqDone1=[]}}
-function loadProSeqX(uid){['A2','B1','B2','C1','C2'].forEach(function(k){try{var a=JSON.parse(localStorage.getItem('sbpro_'+k.toLowerCase()+'_curriculum_v2_'+(uid||'anon'))||'[]');PSX[k]=Array.isArray(a)?a.map(Number):[]}catch(e){PSX[k]=[]}})}
-function loadProSeq(uid){loadProSeqX(uid);loadProSeq1(uid);try{var a=JSON.parse(localStorage.getItem(proSeqKey(uid))||'[]');proSeqDone=Array.isArray(a)?a.map(Number):[]}catch(e){proSeqDone=[]}}
+var ps=LEVELS.slice(idx(S.lv),idx(S.tg)+1),cur=0,user=null,prog={};
+var ACC={limit:10,packs:0,next:{pack:1,from:11,to:25,price:10}};   /* closed until the server says otherwise */
+function isAdm(){return /[?&]preview=1/.test(location.search)||sessionStorage.getItem("saybon_admin_unlocked")==="true"||(user&&String(user.email||"").toLowerCase()==="saybon.fr@gmail.com")}
+function offset(i){var t=0;for(var k=0;k<i;k++)t+=seq(ps[k]).length;return t}
+async function loadAccess(){try{var t=await user.getIdToken();var r=await fetch(API+"/api/pro/access",{headers:{Authorization:"Bearer "+t}});if(r.ok){ACC=await r.json();draw()}}catch(e){}}
+var payBox=null;
+function askPay(){
+ var n=ACC.next;if(!n)return;
+ if(!payBox){payBox=document.createElement("div");payBox.style.cssText="position:fixed;inset:0;z-index:99;background:rgba(0,10,8,.6);display:flex;align-items:center;justify-content:center;padding:18px";document.body.appendChild(payBox)}
+ payBox.innerHTML='<div style="width:min(380px,100%);background:rgba(12,40,32,.96);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:26px 22px 20px;color:#fff;text-align:center;font-family:Montserrat,system-ui,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.5)">'
+  +'<div style="font:600 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7bf5b8">Unlock</div>'
+  +'<div style="font:700 22px/1.2 Montserrat,system-ui,sans-serif;margin:10px 0 4px">Lessons '+n.from+' to '+n.to+'</div>'
+  +'<div style="font:700 34px/1.1 Montserrat,system-ui,sans-serif;margin:8px 0 2px">$'+n.price+'</div>'
+  +'<div style="font:400 12px/1.4 Montserrat,system-ui,sans-serif;opacity:.75">Paid securely in cedis at today\'s rate</div>'
+  +'<button id="payGo" style="display:block;width:100%;margin-top:18px;padding:13px;border:0;border-radius:99px;cursor:pointer;font:700 15px Montserrat,system-ui,sans-serif;color:#0b3d2c;background:linear-gradient(180deg,#f4fcf7,#cfeedd)">Pay securely</button>'
+  +'<button id="payNo" style="display:block;width:100%;margin-top:8px;padding:11px;border:1px solid rgba(255,255,255,.35);border-radius:99px;cursor:pointer;font:600 14px Montserrat,system-ui,sans-serif;color:#fff;background:transparent">Not now</button>'
+  +'<div id="payEr" style="font:500 12px/1.4 Montserrat,system-ui,sans-serif;color:#ffb3b0;margin-top:8px;min-height:14px"></div></div>';
+ payBox.style.display="flex";
+ $("payNo").onclick=function(){payBox.style.display="none"};
+ $("payGo").onclick=async function(){var b=this;b.disabled=true;b.textContent="One moment...";
+  try{if(!user){location.href="/auth/";return}var t=await user.getIdToken();var r=await fetch(API+"/api/pro/pay/init",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:"{}"});var d=await r.json();if(!r.ok||!d.url)throw new Error(d.error||"Could not start the payment.");location.href=d.url}
+  catch(e){$("payEr").textContent=e.message;b.disabled=false;b.textContent="Pay securely"}};
+}
 var pr=window.proOf&&window.proOf(S.f),fd=window.proGroup&&window.proGroup(S.f);
 var NAME=S.f==="__other"?S.o:(pr?pr.name:(fd?fd.name:""));
 if(NAME)$("eb").textContent="French for Professionals · "+NAME;
 function PN(){try{var p=window.proOf&&window.proOf(S.f);return p?p.name:""}catch(e){return ""}}
-function group(){return window.proScenarioGroup?window.proScenarioGroup(S.f):"business"}
+var G={"medical-professionals":"medical","legal-professionals":"legal","military-peacekeeping":"military","police-security":"police","immigration-customs-border":"border","banker":"banking","accountant":"banking","insurance-agent":"banking","freight-forwarder":"logistics","driver":"logistics","procurement":"logistics","hotel-receptionist":"hospitality","chef":"hospitality","tour-guide":"hospitality","flight-attendant":"hospitality","education-research":"education"};
 var LOCK='<svg class="tp-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
 /* the lesson order for every level: r = regular lessons joined into one lesson, p = the field lesson */
-var SEQ=window.PRO_CURRICULUM||{};
-var TOTAL=100,GROUP=25,FREE=15,SET_PRICE=10,FIRST_BALANCE=4,FULL_PRICE=30,SKIP_EMAIL="saybon.fr@gmail.com";
-var acc={};
-function paid(l,n){if(n<=FREE)return true;var a=acc[l.k]||{};if(a.full===true)return true;return(a.sets||[]).indexOf(Math.ceil(n/GROUP))>=0}
-function isGate(n){return n===FREE+1||(n>GROUP&&(n-1)%GROUP===0)}
-function canSkip(){return !!(user&&String(user.email||"").toLowerCase()===SKIP_EMAIL)}
-function saveAcc(){try{localStorage.setItem("sbpro_acc_"+(user&&user.uid||""),JSON.stringify(acc))}catch(e){}}
-function realSeq(l){return window.proReadyFilter?window.proReadyFilter(SEQ[l.k]||[]):(SEQ[l.k]||[])}
-function seq(l){var a=realSeq(l).slice();while(a.length<TOTAL)a.push({ph:1});return a}
+var P5=[{p:2},{p:1},{p:3},{p:4},{p:5}]; /* the five field lessons: interview, welcome, details, process, problem */
+var SEQ={
+ A0:[{r:[1,2]},{r:[3,4]},{r:[5]},{r:[6]},{r:[7,8]}].concat(P5),
+ A1:[{r:[1]},{r:[2]},{r:[5]},{r:[6]}].concat(P5),
+ A2:[{r:[1]},{r:[2]},{r:[3]},{r:[4]},{r:[5]},{r:[6]},{r:[7]},{r:[8]}].concat(P5),
+ B1:[{r:[1]}].concat(P5),
+ B2:[{r:[1]}].concat(P5),
+ C1:[{r:[1]}].concat(P5)
+};
+function seq(l){return SEQ[l.k]||[{p:1}]}
 function RET(){return encodeURIComponent("/professional/hub.html"+location.search)}
-function scenDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_done")||"{}");return !!d[group()+"-"+l.k.toLowerCase()+(n>1?"-"+n:"")+"-"+S.pc]}catch(e){return false}}
+function scenDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_done")||"{}");return !!d[(G[S.f]||"business")+"-"+l.k.toLowerCase()+(n>1?"-"+n:"")+"-"+S.pc]}catch(e){return false}}
 function isDone(l,e){
- if(e.ph)return false;
- if(e.pro&&PSX[l.k])return PSX[l.k].indexOf(Number(e.pro))>=0;
- if(l.k==='A0'&&e.pro)return proSeqDone.indexOf(Number(e.pro))>=0;
- if(l.k==='A1'&&e.pro)return proSeqDone1.indexOf(Number(e.pro))>=0;
  if(e.p)return scenDone(l,e.p);
  var c=prog[l.key]||[];return e.r.every(function(n){return c.indexOf(n)>=0});
 }
-function levelDone(i){var l=ps[i];return realSeq(l).every(function(e){return isDone(l,e)})}
+function levelDone(i){var l=ps[i];return seq(l).every(function(e){return isDone(l,e)})}
 function unlocked(i){
  if(/[?&]preview=1/.test(location.search))return 99;
  if(sessionStorage.getItem("saybon_admin_unlocked")==="true")return 99;
@@ -155,117 +115,42 @@ function unlocked(i){
  if(i>0&&!levelDone(i-1))return 0;
  var l=ps[i],s=seq(l),k=0;while(k<s.length&&isDone(l,s[k]))k++;return Math.min(s.length,k+1);
 }
-function url(l,e,displayN){
- if(e.ph)return "/professional/coming-soon.html?lv="+l.k+"&n="+displayN+"&ret="+RET();
- if(e.pro&&l.k!=='A0'&&l.k!=='A1'){return '/professional/'+l.k.toLowerCase()+'lesson'+e.pro+'.html?f='+encodeURIComponent(S.f)+'&o='+encodeURIComponent(S.f==='__other'?S.o:'')+'&lv='+l.k+'&pc='+encodeURIComponent(S.pc)+'&display='+displayN+'&ret='+RET();}
- if(l.k==='A1'&&e.pro){return '/professional/a1lesson'+e.pro+'.html?f='+encodeURIComponent(S.f)+'&o='+encodeURIComponent(S.f==='__other'?S.o:'')+'&lv=A1&pc='+encodeURIComponent(S.pc)+'&display='+displayN+'&ret='+RET();}
- if(l.k==='A0'&&e.pro){return '/professional/lesson'+e.pro+'.html?f='+encodeURIComponent(S.f)+'&o='+encodeURIComponent(S.f==='__other'?S.o:'')+'&lv=A0&pc='+encodeURIComponent(S.pc)+'&display='+displayN+'&ret='+RET();}
- if(e.p)return "scenario/lesson.html?g="+group()+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(S.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(PN())+"&lesson="+encodeURIComponent(nm(l,e)+" · Lesson "+displayN)+"&seq=1&hub=1&ret="+RET();
- /* A0 Lessons 1 + 2 are delivered as the dedicated Professional Lesson 1. */
- if(l.k==="A0"&&e.r&&e.r.length===2&&e.r[0]===1&&e.r[1]===2){
-  return "/professional/lesson1.html?f="+encodeURIComponent(S.f)+"&o="+encodeURIComponent(S.f==="__other"?S.o:"")+"&lv=A0&pc="+encodeURIComponent(S.pc)+"&ret="+RET();
- }
- /* A0 Lessons 3 + 4 are delivered as the dedicated Professional Lesson 2. */
- if(l.k==="A0"&&e.r&&e.r.length===2&&e.r[0]===3&&e.r[1]===4){
-  return "/professional/lesson2.html?f="+encodeURIComponent(S.f)+"&o="+encodeURIComponent(S.f==="__other"?S.o:"")+"&lv=A0&pc="+encodeURIComponent(S.pc)+"&ret="+RET();
- }
- return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+group()+"&lv="+l.k.toLowerCase()+"&display="+displayN+"&ret="+RET();
+function url(l,e){
+ if(e.p)return "scenario/lesson.html?g="+(G[S.f]||"business")+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(S.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(PN())+"&seq=1&hub=1&ret="+RET();
+ return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+(G[S.f]||"business")+"&lv="+l.k.toLowerCase()+"&ret="+RET();
 }
-window.addEventListener('pro-ready',function(){try{redraw()}catch(e){}});
-function reveal(){document.body.classList.add("rdy")}
-setTimeout(reveal,2500);
-function themeFor(l,cb){var id="th",href=l.theme+"theme.css?v=1",old=$(id);if(old&&old.getAttribute("href")===href){if(cb)cb();return}var k=document.createElement("link");k.id=id;k.rel="stylesheet";k.href=href;k.onload=k.onerror=function(){if(old)old.remove();if(cb)cb()};document.head.appendChild(k)}
-var RNP={A1:{1:"Meeting your neighbour · Everyday French",2:"Meeting a colleague · Formal French",3:"Your day · Everyday French",4:"Your working day · Formal French",5:"At the market · Everyday French",6:"Prices and orders · Formal French",7:"Your Family · Everyday French",8:"Your Team · Formal French",9:"Finding Your Way · Everyday French",10:"Welcoming a Visitor · Formal French",11:"At the Café · Everyday French",12:"The Business Lunch · Formal French",13:"Your Weekend · Everyday French",14:"Your Work Report · Formal French",15:"How Do You Feel? · Everyday French",16:"Problems at Work · Formal French",17:"On the Phone · Everyday French",18:"On the Phone at Work · Formal French",19:"A Day in the City · Everyday Capstone",20:"Your First Week · Formal Capstone",21:"Your Morning · Everyday French",22:"Your Working Day Routine · Formal French",23:"Household Tasks · Everyday French",24:"Office Tasks and Admin · Formal French",25:"Cooking a Meal · Everyday French",26:"Catering and Events · Formal French",27:"Money Basics · Everyday French",28:"Banking · Formal French",29:"Hobbies · Everyday French",30:"Talking About Interests · Formal French",31:"Last Weekend · Everyday French",32:"Last Week at Work · Formal French",33:"A Trip You Took · Everyday French",34:"A Business Trip · Formal French",35:"Telling a Story · Everyday French",36:"Reporting an Event · Formal French",37:"Childhood · Everyday French",38:"Your Career So Far · Formal French",39:"Good and Bad News · Everyday French",40:"Congratulations and Condolences · Formal French",41:"Your Plans for Next Year · Everyday French",42:"Goals at Work · Formal French",43:"Making Decisions · Everyday French",44:"Planning a Project · Formal French",45:"Dreams and Careers · Everyday French",46:"Career Development · Formal French",47:"Making Promises · Everyday French",48:"Commitments at Work · Formal French",49:"Next Week's Schedule · Everyday French",50:"Managing a Calendar · Formal French",51:"Bargaining at the Market · Everyday French",52:"Negotiating a Price · Formal French",53:"Buying Groceries · Everyday French",54:"Ordering Supplies · Formal French",55:"At the Post Office · Everyday French",56:"Shipping and Delivery · Formal French",57:"Returning Something · Everyday French",58:"Complaints and Refunds · Formal French",59:"Fixing Things · Everyday French",60:"Maintenance Requests · Formal French",61:"Renting a Flat · Everyday French",62:"Renting an Office · Formal French",63:"Moving House · Everyday French",64:"Moving to a New City for Work · Formal French",65:"Using Public Transport · Everyday French",66:"Travel Problems · Formal French",67:"Planning a Holiday · Everyday French",68:"Organising a Business Trip · Formal French",69:"At the Hotel · Everyday French",70:"Hotel Services · Formal French",71:"Looking for a Job · Everyday French",72:"Your CV · Formal French",73:"Preparing for an Interview · Everyday French",74:"The Job Interview · Formal French",75:"Your First Day · Everyday French",76:"Joining a Team · Formal French",77:"Giving Instructions · Everyday French",78:"Giving Instructions at Work · Formal French",79:"Explaining Your Job to a Friend · Everyday French",80:"Giving a Short Presentation · Formal French",81:"Giving Your Opinion · Everyday French",82:"Giving an Opinion in a Meeting · Formal French",83:"Comparing · Everyday French",84:"Comparing Options · Formal French",85:"Sports and Fitness · Everyday French",86:"Health and Wellbeing at Work · Formal French",87:"Music and Culture · Everyday French",88:"Culture and Etiquette · Formal French",89:"Media and News · Everyday French",90:"Social Media and Communication · Formal French",91:"Emergencies · Everyday French",92:"Incidents at Work · Formal French",93:"Lost and Stolen · Everyday French",94:"Reporting a Problem · Formal French",95:"Giving Advice · Everyday French",96:"Giving Professional Advice · Formal French",97:"A Week in Your Life · Everyday Capstone",98:"A Month at Work · Formal Capstone",99:"The Full Everyday Conversation · Everyday French",100:"The Full Formal Conversation · Formal French"}};
-RNP.A2={1:"Catching Up With a Friend · Everyday French",2:"Reconnecting With a Contact · Formal French",3:"A Story From Your Past · Everyday French",4:"Describing an Experience at Work · Formal French",5:"Tu or Vous · Both Registers",6:"Giving Reasons · Everyday French",7:"Apologising and Explaining a Delay · Formal French"};
-RNP.B1={1:"Debating With Friends · Everyday French",2:"Contributing in a Meeting · Formal French",3:"\"If I Had the Time...\" · Everyday French",4:"Proposals and Conditions · Formal French",5:"Softening and Strengthening · Both Registers",6:"Describing With Où and Dont · Everyday French",7:"Presenting Your Company · Formal French"};
-RNP.B2={1:"Debating Current Issues · Everyday French",2:"Presenting an Argument · Formal French",3:"Telling a Complex Story · Everyday French",4:"Writing and Reporting · Formal French",5:"Disagreeing Diplomatically · Both Registers",6:"Regrets and What Might Have Been · Everyday French",7:"Explaining What Went Wrong · Formal French"};
-RNP.C1={1:"Expressing Subtle Nuance · Everyday French",2:"Persuading and Negotiating · Formal French",3:"Humour and Irony · Everyday French",4:"Leading a Discussion · Formal French",5:"Shifting Register · Both Registers",6:"Idioms and Expressions · Everyday French",7:"Reading Between the Lines · Formal French"};
-RNP.C2={1:"Slang and Informal French · Everyday French",2:"Rhetoric and Formal Formulas · Formal French",3:"Storytelling and Eloquence · Everyday French",4:"Diplomatic and Legal French · Formal French",5:"Speaking With Authority · Both Registers",6:"Understanding Fast, Reduced Speech · Everyday French",7:"Toasts and Speeches · Formal French"};
-var RN={A0:{1:"Everyday greetings",2:"Formal greetings",3:"Everyday introductions",4:"Formal introductions",5:"Getting to know you · Everyday French",6:"Getting to know you · Formal French",7:"The interview · Introduce yourself",8:"Introduce yourself · Everyday French",9:"The interview · Your workplace",10:"Your workplace · Everyday French",11:"The interview · Languages and goals",12:"Languages and goals · Everyday French",13:"The full interview",14:"The full conversation · Everyday French",15:"What Time Is It? · Everyday French",16:"The Time at Work · Formal French",17:"The Days of the Week · Everyday French",18:"Days and Dates at Work · Formal French",19:"Months and Birthdays · Everyday French",20:"The Calendar · Formal French",21:"Making Plans with a Friend · Everyday French",22:"Making an Appointment · Formal French",23:"Being Late and Cancelling · Everyday French",24:"Rescheduling a Meeting · Formal French",25:"Your Home · Everyday French",26:"Your Office · Formal French",27:"Rooms and Things · Everyday French",28:"Office Equipment · Formal French",29:"Where Is It? · Everyday French",30:"Where Is It at Work? · Formal French",31:"My Things · Everyday French",32:"Your Things · Formal French",33:"Colours and Sizes · Everyday French",34:"Describing Objects at Work · Formal French",35:"Food and Drink · Everyday French",36:"At the Canteen · Formal French",37:"Ordering at a Café · Everyday French",38:"Ordering at a Restaurant · Formal French",39:"Likes and Dislikes · Everyday French",40:"Special Diets and Allergies · Formal French",41:"Prices and Numbers · Everyday French",42:"Prices at Work · Formal French",43:"Buying Clothes · Everyday French",44:"At the Shop · Formal French",45:"Transport · Everyday French",46:"Getting to Work · Formal French",47:"Left, Right, Straight · Everyday French",48:"Giving Directions at Work · Formal French",49:"Where Is the…? · Everyday French",50:"Finding an Address · Formal French",51:"Buying a Ticket · Everyday French",52:"Booking Travel · Formal French",53:"At the Airport · Everyday French",54:"Arriving at a Visitor's Workplace · Formal French",55:"Your Family · Everyday French",56:"Colleagues and Bosses · Formal French",57:"Friends and Neighbours · Everyday French",58:"Introducing Someone · Formal French",59:"Describing People · Everyday French",60:"Describing a Colleague · Formal French",61:"Age and Birthdays · Everyday French",62:"Years and Experience at Work · Formal French",63:"Where Are People From? · Everyday French",64:"Colleagues from Abroad · Formal French",65:"What Do You Do All Day? · Everyday French",66:"Your Daily Tasks · Formal French",67:"Study and School · Everyday French",68:"Meetings · Formal French",69:"Messages and Calls · Everyday French",70:"Emails · Formal French",71:"Asking for Help · Everyday French",72:"Asking a Colleague for Help · Formal French",73:"Phone Basics · Everyday French",74:"Answering the Phone at Work · Formal French",75:"How Are You Feeling? · Everyday French",76:"Asking About a Colleague · Formal French",77:"The Body and Pain · Everyday French",78:"Feeling Unwell at Work · Formal French",79:"At the Pharmacy · Everyday French",80:"At the Clinic · Formal French",81:"The Weather · Everyday French",82:"Weather and Small Talk at Work · Formal French",83:"Seasons and Holidays · Everyday French",84:"Public Holidays and Leave · Formal French",85:"Tomorrow · Everyday French",86:"Plans for the Week · Formal French",87:"Yesterday · Everyday French",88:"Yesterday at Work · Formal French",89:"The Weekend · Everyday French",90:"Weekend Small Talk with Colleagues · Formal French",91:"Invitations · Everyday French",92:"Formal Invitations · Formal French",93:"Saying Thank You and Sorry · Everyday French",94:"Polite Phrases at Work · Formal French",95:"Meeting and Making Plans · Everyday French",96:"A Day Out · Everyday French",97:"Your First Day at Work · Formal French",98:"A Meeting · Formal French",99:"The Full Everyday Conversation · Everyday French",100:"The Full Formal Conversation · Formal French"}};
+function themeFor(l){var id="th",href=l.theme+"theme.css?v=1",old=$(id);if(old&&old.getAttribute("href")===href)return;var k=document.createElement("link");k.id=id;k.rel="stylesheet";k.href=href;document.head.appendChild(k);if(old)k.onload=function(){old.remove()}}
+var RN={A0:{1:"Greetings",2:"My name",3:"How are you",4:"Enchanté and vous",5:"Please and thank you",6:"Reading practice",7:"Where you live",8:"Countries"}};
 var PNM={1:"Welcome",2:"Interview",3:"Taking details",4:"Explaining a process",5:"Handling a problem"};
-function nm(l,e){if(e.ph)return "Coming soon";if(e.pro)return ((RNP[l.k]||RN[l.k])||{})[e.pro]||('Professional lesson '+e.pro);if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[l.k]||{}),x=e.r.map(function(n){return a[n]}).filter(Boolean);return "Core "+(e.r.length>1?"lessons "+e.r.join(" + "):"lesson "+e.r[0])+(x.length?" - "+x.join(" / "):"")}
-var lastSig="";
-function sig(){return JSON.stringify([cur,user&&user.uid,user&&user.email,prog,proSeqDone,proSeqDone1,PSX,acc,window.PRO_READY])}
-function redraw(){if(sig()!==lastSig)draw()}
+function nm(l,e){if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[l.k]||{}),x=e.r.map(function(n){return a[n]}).filter(Boolean);return "Core "+(e.r.length>1?"lessons "+e.r.join(" + "):"lesson "+e.r[0])+(x.length?" - "+x.join(" / "):"")}
 function draw(){
- var l=ps[cur],m=unlocked(cur);themeFor(l,reveal);lastSig=sig();
+ var l=ps[cur],m=unlocked(cur);themeFor(l);
  $("h1").textContent=l.name;
  $("chips").innerHTML=ps.length>1?ps.map(function(x,i){var lk=unlocked(i)===0;return'<button data-i="'+i+'" class="'+(i===cur?"on ":"")+(lk?"lk":"")+'">'+(lk?LOCK:"")+x.k+'</button>'}).join(""):"";
  $("chips").querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(unlocked(i)===0)return;cur=i;draw()}});
  var h="",s=seq(l);
- for(var n=1;n<=s.length;n++){
-  var g=Math.floor((n-1)/GROUP)+1;
-  if((n-1)%GROUP===0)h+='<div class="hb-gh g'+g+'">Part '+g+' &middot; Lessons '+n+'&ndash;'+Math.min(n+GROUP-1,s.length)+'</div>';
-  var title=esc(nm(l,s[n-1]));
-  var pw=n>FREE&&!paid(l,n),gate=pw&&isGate(n);
-  h+=(n<=m&&!pw)?'<button class="lesson unlocked g'+g+'" data-n="'+n+'" aria-label="'+title+'" title="'+title+'"><span class="tp-num">'+n+'</span></button>':'<button class="lesson locked g'+g+(gate?' gate':'')+'"'+(pw?' data-pay="'+n+'"':'')+' aria-label="'+(pw?'Unlock: ':'Locked: ')+title+'" title="'+(pw?'Unlock to continue':'Locked: '+title)+'">'+LOCK+'<span class="tp-num">'+n+'</span>'+(gate?'<span class="gp">'+(n===FREE+1?'$'+FIRST_BALANCE:'$'+SET_PRICE)+'</span>':'')+'</button>';
- }
+ var off=offset(cur),lim=isAdm()?9999:ACC.limit;
+ for(var n=1;n<=s.length;n++){h+=n<=m?(off+n<=lim?'<button class="lesson unlocked" data-n="'+n+'"><span class="tp-num">'+n+'</span></button>':'<button class="lesson locked" data-pay="1">'+LOCK+'<span class="tp-num">'+n+'</span></button>'):'<button class="lesson locked">'+LOCK+'<span class="tp-num">'+n+'</span></button>'}
  $("grid").innerHTML=h;
- $("grid").querySelectorAll("[data-pay]").forEach(function(b){b.onclick=function(){openUnlock(l,+b.dataset.pay)}});
- $("grid").querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){location.href=url(l,seq(l)[+b.dataset.n-1],+b.dataset.n)}});
+ $("grid").querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){location.href=url(l,seq(l)[+b.dataset.n-1])}});
+ $("grid").querySelectorAll("[data-pay]").forEach(function(b){b.onclick=askPay});
 }
 var qs="f="+encodeURIComponent(S.f)+"&o="+encodeURIComponent(S.f==="__other"?S.o:"")+"&lv="+S.lv+"&tg="+S.tg+"&pc="+encodeURIComponent(S.pc);
-
-/* ---------- unlock chooser: shown after the 15 free lessons ---------- */
-var ulCtx=null;
-function openUnlock(l,n){
- var set=Math.floor((n-1)/GROUP)+1,from=(set-1)*GROUP+1,to=set*GROUP,first=set===1;
- if(first)from=FREE+1;
- var price=first?FIRST_BALANCE:SET_PRICE;
- ulCtx={level:l.k,n:n,set:set,from:from,to:to,price:price};
- $("ulsl").innerHTML="Unlock lessons "+from+"&ndash;"+to+"<small>"+(first?"The rest of your first set":"Set "+set+" of 4")+"</small>";
- $("ulsp").textContent="$"+price;
- $("ulnote").textContent="";
- var old=$("ulskip");if(old)old.remove();
- if(canSkip()){var k=document.createElement("button");k.id="ulskip";k.type="button";k.className="ul-opt skip";k.innerHTML='<span>Skip payment for this set<small>Admin only &middot; no charge, no receipt</small></span><b>&rarr;</b>';k.onclick=function(){chooseUnlock("set",true)};$("ulnote").parentNode.insertBefore(k,$("ulnote").previousElementSibling)}
- $("ulov").classList.add("open");
-}
-function closeUnlock(){$("ulov").classList.remove("open")}
-async function chooseUnlock(plan,skip){
- if(!ulCtx)return;
- var note=$("ulnote"),btns=document.querySelectorAll(".ul-opt"),u=auth.currentUser;
- if(!u){note.textContent="Please sign in again to continue.";return}
- note.textContent=skip?"Unlocking...":"Opening secure payment...";btns.forEach(function(b){b.disabled=true});
- try{
-  var tok=await u.getIdToken();
-  var r=await fetch(API+(skip?"/api/pro/pay/admin-skip":"/api/pro/pay/init"),{method:"POST",headers:{Authorization:"Bearer "+tok,"Content-Type":"application/json"},body:JSON.stringify({level:ulCtx.level,plan:plan,set:ulCtx.set})});
-  var d=await r.json().catch(function(){return{}});
-  if(!r.ok)throw new Error(d.error||(r.status===404?"The payment service is not live yet (the server has not been updated). Please try again later.":r.status===401?"Please sign in again to continue.":"Something went wrong (error "+r.status+"). Please try again."));
-  if(skip){acc=d.levels||acc;saveAcc();btns.forEach(function(b){b.disabled=false});closeUnlock();draw();return}
-  location.href=d.url;
- }catch(e){note.textContent=(e&&e.name==="TypeError")?"Could not reach the payment server. If it was asleep, wait 30 seconds and try again.":e.message;btns.forEach(function(b){b.disabled=false})}
-}
-$("ulx").onclick=closeUnlock;
-$("ulov").addEventListener("click",function(e){if(e.target===$("ulov"))closeUnlock()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeUnlock()});
-$("ulset").onclick=function(){chooseUnlock("set")};
-$("ulfull").onclick=function(){chooseUnlock("full")};
 $("bk").onclick=function(){location.href="/dashboard/"};
 $("ds").onclick=function(){location.href="/dashboard/"};
-$("rs").onclick=function(){try{sessionStorage.removeItem("sbpro_bounce")}catch(e){}location.href="/professional/?change=1"};
-var hu=null;try{hu=JSON.parse(localStorage.getItem("sbpro_hub_user")||"null")}catch(e){}
-var cuid=(hu&&hu.uid)||(saved&&saved.uid)||"";
-if(cuid){user={uid:cuid,email:(hu&&hu.email)||""};loadProSeq(cuid);try{var c0=JSON.parse(localStorage.getItem("sbpro_prog_"+cuid)||"null");if(c0)prog=c0}catch(e){}}
-try{acc=JSON.parse(localStorage.getItem("sbpro_acc_"+cuid)||"{}")||{}}catch(e){acc={}}
-draw();
-async function loadAcc(u){try{var tok=await u.getIdToken(),r=await fetch(API+"/api/pro/access",{headers:{Authorization:"Bearer "+tok}});if(!r.ok)return;var d=await r.json();acc=d.levels||{};saveAcc();redraw()}catch(e){}}
+$("rs").onclick=function(){location.href="/professional/?change=1"};
+themeFor(ps[cur]);
 onAuthStateChanged(auth,async function(u){
  user=u;if(u&&saved&&saved.uid&&saved.uid!==u.uid){try{localStorage.removeItem("sbpro_sel")}catch(e){}location.replace("/professional/");return}
- if(u){try{localStorage.setItem("sbpro_hub_user",JSON.stringify({uid:u.uid,email:u.email||""}))}catch(e){}}
- loadProSeq(u?u.uid:"anon");
- if(!u){redraw();return}
+ if(!u){draw();return}
+ loadAccess();
  var CK="sbpro_prog_"+u.uid;try{var c=JSON.parse(localStorage.getItem(CK)||"null");if(c)prog=c}catch(e){}
- redraw();
- loadAcc(u);
+ draw();
  var before=JSON.stringify(prog);
- await Promise.all(ps.filter(function(l){return l.k!=="A0"}).map(async function(l){try{var ac=new AbortController(),t=setTimeout(function(){ac.abort()},12000);var r=await fetch(API+"/api/levelProgress?uid="+u.uid+"&level="+l.key,{signal:ac.signal});clearTimeout(t);var d=await r.json();prog[l.key]=(d.completedLessons||[]).map(Number)}catch(e){if(!prog[l.key])prog[l.key]=[]}}));
+ await Promise.all(ps.map(async function(l){try{var ac=new AbortController(),t=setTimeout(function(){ac.abort()},12000);var r=await fetch(API+"/api/levelProgress?uid="+u.uid+"&level="+l.key,{signal:ac.signal});clearTimeout(t);var d=await r.json();prog[l.key]=(d.completedLessons||[]).map(Number)}catch(e){if(!prog[l.key])prog[l.key]=[]}}));
  try{localStorage.setItem(CK,JSON.stringify(prog))}catch(e){}
- if(JSON.stringify(prog)!==before)redraw();
+ if(JSON.stringify(prog)!==before)draw();
 });
 </script>
 </body>
 </html>
-
-
-
-
