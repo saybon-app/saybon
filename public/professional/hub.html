@@ -26,6 +26,7 @@ body{opacity:0;animation:pageEnter .8s cubic-bezier(.22,1,.36,1) forwards}
 .hb-links a{color:rgba(255,255,255,.78);font:700 .74rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px}
 </style>
 <script src="/levels/bg-slideshow.js?v=1"></script>
+<style>.hb-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2px auto 30px}.hb-nav a{padding:9px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font:700 13px/1 inherit;text-decoration:none;backdrop-filter:blur(6px)}.hb-nav a:hover{background:rgba(255,255,255,.26)}</style>
 </head>
 <body>
 <button class="tp-corner-icon tp-corner-back" id="bk" aria-label="Back">
@@ -37,6 +38,7 @@ body{opacity:0;animation:pageEnter .8s cubic-bezier(.22,1,.36,1) forwards}
 </button>
 <div class="tp-stage">
  <header class="page-header"><p class="tp-eyebrow" id="eb">French for Professionals</p><h1 id="h1">Your lessons</h1></header>
+ <nav class="hb-nav" id="hbnav"><a href="/professional/?change=1&amp;go=me" id="nvc">&#8635; Change field, level or pace</a><a href="/professional/?home=1" id="nvh">&#8962; French for Professionals home</a></nav>
  <div class="hb-chips" id="chips"></div>
  <main class="lesson-grid" id="grid"></main>
 </div>
