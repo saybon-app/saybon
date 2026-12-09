@@ -278,6 +278,7 @@ require("./bug-routes")(app,{admin:admin,db:db,express:express});
 require("./costs-routes")(app,{admin:admin,db:db,express:express,ghsRate:function(){return getUsdToGhsRate();}});
 require("./owner-routes")(app,{admin:admin,db:db,express:express,confirmTranslation:confirmTranslationJobPaid});
 try{ require("./company-routes")(app,{admin:admin,db:db,express:express,ghsRate:function(){return getUsdToGhsRate();}}); }catch(e){ if(!e||e.code!=="MODULE_NOT_FOUND") throw e; }
+require("./investor-routes")(app,{admin:admin,db:db,express:express});
 app.listen(process.env.PORT || 3000,()=>{
 
 console.log("Translator API running")
