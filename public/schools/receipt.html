@@ -59,7 +59,7 @@ try {
   const r = await get(0);
   if (!r) { root.innerHTML = '<div class="err"><h2>Payment not confirmed yet</h2><p>If you were charged, do not pay again. Wait a minute and refresh this page. Your access opens as soon as the payment is confirmed.</p></div>'; }
   else {
-    const money = n => "GH₵ " + Number(n).toLocaleString("en-GH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const money = n => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     root.innerHTML = '<div class="page"><div class="head"><b>SayBon</b><span>French for Schools</span><div class="r">saybonapp.com<br>saybon.fr@gmail.com<br>Ghana</div></div>' +
       '<div class="body"><div class="kick">Official receipt</div><h1>Payment received</h1>' +
       '<div class="meta"><div><small>Received from</small><b>' + E(r.school) + '</b><p>' + E(r.email || "") + '</p></div><div><small>Receipt number</small><b class="mono">' + E(r.number) + '</b><p>Date: ' + E(r.paidOn) + '<br>Reference: ' + E(r.reference) + '</p></div></div>' +

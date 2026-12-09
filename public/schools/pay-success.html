@@ -23,7 +23,7 @@ async function check(n) {
 }
 function show(r) {
   box.innerHTML = '<div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div class="eyebrow">Payment received</div><h1>Thank you, ' + E(r.school) + '</h1><p class="lead" style="margin-top:6px">The lessons are now unlocked for your students.</p>' +
-    '<div class="sum"><div><span>Receipt</span><span class="mono">' + E(r.number) + '</span></div><div><span>Date</span><span>' + E(r.paidOn) + '</span></div>' + (r.items || []).map(i => '<div><span>' + E(i.label) + ' · ' + i.count + ' × GH₵' + i.unit + '</span><span>GH₵' + i.subtotal + '</span></div>').join('') + '<div class="t"><span>Total paid</span><span>GH₵' + r.amount.toLocaleString("en-GH") + '</span></div></div>' +
+    '<div class="sum"><div><span>Receipt</span><span class="mono">' + E(r.number) + '</span></div><div><span>Date</span><span>' + E(r.paidOn) + '</span></div>' + (r.items || []).map(i => '<div><span>' + E(i.label) + ' · ' + i.count + ' × $' + i.unit + '</span><span>$' + i.subtotal + '</span></div>').join('') + '<div class="t"><span>Total paid</span><span>$' + r.amount.toLocaleString("en-US") + '</span></div></div>' +
     '<p class="small" style="text-align:left">' + (r.emailed ? "A copy of this receipt was sent to " + E(r.email) + "." : "Keep this page or print it as your receipt. (An email copy could not be sent.)") + ' Reference: ' + E(r.reference) + '</p>' +
     '<div class="row noprint" style="margin-top:14px"><button class="btn" onclick="print()">Print receipt</button><a class="btn ghost" href="/schools/admin.html' + (school ? "?school=" + encodeURIComponent(school) : "") + '">Back to administration</a></div>';
 }

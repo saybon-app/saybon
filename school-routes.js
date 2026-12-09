@@ -11,7 +11,6 @@ var crypto = require("crypto");
 module.exports = function (app, ctx) {
   var admin = ctx.admin, db = ctx.db;
   var ADMINS = ["saybon.fr@gmail.com", "adlaideduah@gmail.com"];
-  app.locals.adminEmails = ADMINS;   // shared with live-routes.js
   var PEPPER = process.env.SCHOOL_KEY_PEPPER || "saybon-schools-v1";
   var ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   // no 0/O/1/I so keys can be read out and typed
   var TS = function () { return admin.firestore.FieldValue.serverTimestamp(); };
@@ -25,7 +24,7 @@ module.exports = function (app, ctx) {
   function studentKey() { return "STU-" + dash(rand(8)); }
   function squash(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
   function nameKey(s) { return squash(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
-  var LEVELS = ["a0", "a1", "a2", "b1", "b2"], FREE_LESSONS = 10, PACK_LESSONS = 25, PACK_PRICE = 50, BALANCE_PRICE = 30;   // 10 lessons free; GHS 30 unlocks the other 15; each further level of 25 lessons is GHS 50
+  var LEVELS = ["a0", "a1", "a2", "b1", "b2"], FREE_LESSONS = 10, PACK_LESSONS = 25, PACK_PRICE = 5, BALANCE_PRICE = 3;   // 10 lessons free; $3 unlocks the other 15; each further level of 25 lessons is $5
   function lvl(x) { x = String(x || "").toLowerCase().replace(/[^a-z0-9]/g, ""); return LEVELS.indexOf(x) >= 0 ? x : "a0"; }
   function today() { return new Date().toISOString().slice(0, 10); }
   function termStatus(s) { return "active"; }   // no terms any more: access does not expire; it is unlocked by payment per student
@@ -89,7 +88,6 @@ module.exports = function (app, ctx) {
       if (!s.exists || s.data().status !== "active") return res.status(403).json({ error: "This key has been switched off. Ask your school." });
       var sdata = s.data();
       if (!sdata.activated) await stRef.update({ activated: true, activatedAt: TS() });
-      try { if (app.locals.liveKeyEvent) await app.locals.liveKeyEvent({ schoolId: k.schoolId, schoolName: school.name || "", studentId: k.studentId, name: sdata.name || "", className: sdata.className || "", keyLast4: raw.slice(-4), deviceId: String((req.body && req.body.deviceId) || "").slice(0, 40), email: String((req.body && req.body.email) || "").trim().toLowerCase().slice(0, 80), ua: String(req.headers["user-agent"] || "").slice(0, 160), ip: ip }); } catch (e) { console.error("live key event", e && e.message); }
       var tok = await admin.auth().createCustomToken("stu_" + k.schoolId + "_" + k.studentId, { school: k.schoolId, role: "student", student: k.studentId });
       return res.json({ token: tok, role: "student", name: sdata.name, level: sdata.level || "a0", access: accessOf(sdata), school: pubSchool(k.schoolId, school), locked: st !== "active" });
     } catch (e) { console.error("schools redeem", e); res.status(500).json({ error: "Something went wrong. Try again." }); }
@@ -390,7 +388,7 @@ module.exports = function (app, ctx) {
     } catch (e) { console.error("schools settings", e); res.status(500).json({ error: "failed" }); }
   });
 
-  // ---- payment: per student, per pack. GHS 30 unlocks the other 15 lessons of the starting level; GHS 50 unlocks each further level of 25 lessons ----
+  // ---- payment: per student, per pack. $3 unlocks the other 15 lessons of the starting level; $5 unlocks each further level of 25 lessons ----
   var SITE = process.env.SITE_URL || "https://saybonapp.com";
   async function plan(ref) {
     var snap = await ref.collection("students").get(), groups = {}, unlocks = [], n = 0, total = 0, maxed = 0;
@@ -407,9 +405,9 @@ module.exports = function (app, ctx) {
     try {
       var nm = require("nodemailer"); if (!process.env.SMTP_HOST || !to) return false;
       var tr = nm.createTransport({ host: process.env.SMTP_HOST, port: +process.env.SMTP_PORT || 587, secure: +process.env.SMTP_PORT === 465, auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined });
-      var lines = (r.items || []).map(function (i) { return i.count + " x " + i.label + " @ GHS " + i.unit + " = GHS " + i.subtotal; }).join("\n");
+      var lines = (r.items || []).map(function (i) { return i.count + " x " + i.label + " @ $"  + i.unit + " = $" + i.subtotal; }).join("\n");
       await tr.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to: to, subject: "SayBon French for Schools: receipt " + r.number,
-        text: "Thank you. Receipt " + r.number + "\nSchool: " + r.school + "\n" + lines + "\nTotal: GHS " + r.amount + "\nReference: " + r.reference });
+        text: "Thank you. Receipt " + r.number + "\nSchool: " + r.school + "\n" + lines + "\nTotal: $" + r.amount + "\nReference: " + r.reference });
       return true;
     } catch (e) { console.error("receipt mail", e && e.message); return false; }
   }
@@ -417,7 +415,7 @@ module.exports = function (app, ctx) {
   app.get("/api/schools/pay/quote", async function (req, res) {
     var me = await who(req, res); if (!me) return;
     var sc = await schoolOf(req, res, me, true); if (!sc) return;
-    try { var p = await plan(sc.ref); res.json({ students: p.students, items: p.items.map(function (i) { return { level: i.level, kind: i.kind, label: label(i), count: i.count, unit: i.unit, subtotal: i.subtotal }; }), total: p.total, maxed: p.maxed, currency: "GHS", billingEmail: sc.data.billingEmail || "" }); }
+    try { var p = await plan(sc.ref); res.json({ students: p.students, items: p.items.map(function (i) { return { level: i.level, kind: i.kind, label: label(i), count: i.count, unit: i.unit, subtotal: i.subtotal }; }), total: p.total, maxed: p.maxed, currency: "USD", billingEmail: sc.data.billingEmail || "" }); }
     catch (e) { console.error("schools quote", e); res.status(500).json({ error: "failed" }); }
   });
   app.post("/api/schools/pay/init", json, async function (req, res) {
@@ -431,11 +429,11 @@ module.exports = function (app, ctx) {
       if (email !== (sc.data.billingEmail || "")) await sc.ref.update({ billingEmail: email });
       var ref = "sch_" + sc.id.slice(0, 14) + "_" + Date.now().toString(36) + rand(4).toLowerCase(), amount = p.total;
       var r = await fetch("https://api.paystack.co/transaction/initialize", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email, amount: amount * 100, currency: "GHS", reference: ref, callback_url: SITE + "/schools/pay-success.html", metadata: { schoolId: sc.id, students: p.unlocks.length } }) });
+        body: JSON.stringify({ email: email, amount: amount * 100, currency: "USD", reference: ref, callback_url: SITE + "/schools/pay-success.html", metadata: { schoolId: sc.id, students: p.unlocks.length } }) });
       var d = await r.json().catch(function () { return {}; });
       if (!r.ok || !d.status || !d.data || !d.data.authorization_url) { console.error("schools paystack init", r.status, JSON.stringify(d).slice(0, 200)); return res.status(502).json({ error: "Could not start the payment. Try again." }); }
-      await db.collection("schoolPayments").doc(ref).set({ schoolId: sc.id, students: p.unlocks.length, items: p.items.map(function (i) { return { level: i.level, kind: i.kind, label: label(i), count: i.count, unit: i.unit, subtotal: i.subtotal }; }), unlocks: p.unlocks, amount: amount, currency: "GHS", email: email, status: "pending", createdAt: TS() });
-      await log(sc.id, me.role === "saybon_admin" ? me.email : "school admin", "payment started", "GHS " + amount + " for " + p.unlocks.length + " students");
+      await db.collection("schoolPayments").doc(ref).set({ schoolId: sc.id, students: p.unlocks.length, items: p.items.map(function (i) { return { level: i.level, kind: i.kind, label: label(i), count: i.count, unit: i.unit, subtotal: i.subtotal }; }), unlocks: p.unlocks, amount: amount, currency: "USD", email: email, status: "pending", createdAt: TS() });
+      await log(sc.id, me.role === "saybon_admin" ? me.email : "school admin", "payment started", "$" + amount + " for " + p.unlocks.length + " students");
       res.json({ url: d.data.authorization_url, reference: ref });
     } catch (e) { console.error("schools pay init", e); res.status(500).json({ error: "failed" }); }
   });
@@ -452,13 +450,13 @@ module.exports = function (app, ctx) {
       var d = await r.json().catch(function () { return {}; });
       if (!r.ok || !d.status || !d.data) return res.status(502).json({ error: "Could not check the payment yet. Try again in a moment." });
       if (d.data.status !== "success") return res.json({ paid: false, status: d.data.status });
-      if (d.data.currency !== "GHS" || d.data.amount < p.amount * 100) { console.error("schools pay mismatch", ref); return res.status(409).json({ error: "The amount paid does not match. Contact SayBon." }); }
+      if (d.data.currency !== "USD" || d.data.amount < p.amount * 100) { console.error("schools pay mismatch", ref); return res.status(409).json({ error: "The amount paid does not match. Contact SayBon." }); }
       var ul = p.unlocks || [];
       for (var i = 0; i < ul.length; i += 400) { var batch = db.batch(); ul.slice(i, i + 400).forEach(function (u) { batch.update(sref.collection("students").doc(u.id), { unlocked: admin.firestore.FieldValue.arrayUnion(u.level) }); }); await batch.commit(); }
-      var receipt = { number: "SB-" + new Date().getFullYear() + "-" + ref.slice(-6).toUpperCase(), reference: ref, school: sd.data().name, students: p.students, items: p.items || [], amount: p.amount, currency: "GHS", paidOn: today(), email: p.email };
+      var receipt = { number: "SB-" + new Date().getFullYear() + "-" + ref.slice(-6).toUpperCase(), reference: ref, school: sd.data().name, students: p.students, items: p.items || [], amount: p.amount, currency: "USD", paidOn: today(), email: p.email };
       receipt.emailed = await mailReceipt(p.email, receipt);
       await db.collection("schoolPayments").doc(ref).update({ status: "paid", paidAt: TS(), receipt: receipt });
-      await log(p.schoolId, "payment", "paid", "GHS " + p.amount + " unlocked for " + ul.length + " students");
+      await log(p.schoolId, "payment", "paid", "$" + p.amount + " unlocked for " + ul.length + " students");
       res.json({ paid: true, receipt: receipt });
     } catch (e) { console.error("schools pay verify", e); res.status(500).json({ error: "failed" }); }
   });
@@ -473,5 +471,3 @@ module.exports = function (app, ctx) {
     } catch (e) { console.error("schools history", e); res.status(500).json({ error: "failed" }); }
   });
 };
-
-
