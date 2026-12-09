@@ -272,7 +272,8 @@ var LEVELS=[
  {k:"A2",name:"A2 · Elementary",sub:"Everyday situations",key:"a2",base:"/levels/A2/"},
  {k:"B1",name:"B1 · Intermediate",sub:"Handle most work situations",key:"b1",base:"/levels/B1/"},
  {k:"B2",name:"B2 · Upper intermediate",sub:"Discuss and negotiate with ease",key:"b2",base:"/levels/B2/"},
- {k:"C1",name:"C1 · Advanced",sub:"Fluent and precise",key:"c1",base:"/levels/C1/"}
+ {k:"C1",name:"C1 · Advanced",sub:"Fluent and precise",key:"c1",base:"/levels/C1/"},
+ {k:"C2",name:"C2 · Mastery",sub:"Complete command",key:"c2",base:"/levels/C2/"}
 ];
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null}
