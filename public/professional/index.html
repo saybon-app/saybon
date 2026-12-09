@@ -224,13 +224,13 @@ h1 b{font-weight:700}
 .ibox .ih{display:block!important;font:700 1.05rem Montserrat,sans-serif;margin:0 0 10px;color:#f4d98a}
 .ibox b{display:block;font-size:.86rem}.ibox small{display:block;font-size:.72rem;opacity:.78;margin-top:3px}
 .keyrow2{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:10px}
-.keyrow2 b{display:block;margin-bottom:8px}
+.keyrow2 b{display:block;margin-bottom:8px}.ibox .cap{display:block;margin-top:8px;font-size:12px;font-weight:500;opacity:.8;text-align:center}
 #kform{display:flex;gap:8px}
 #kin{flex:1;min-width:0;padding:13px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:600 15px inherit;letter-spacing:.06em;outline:none}
 #kin::placeholder{color:rgba(255,255,255,.65);letter-spacing:0;font-weight:500}
 #kin:focus{border-color:#f0d78c;background:rgba(255,255,255,.18)}
 #kgo{padding:0 20px;border-radius:14px;border:0;background:#f0d78c;color:#1d3a2c;font:700 15px inherit;cursor:pointer}
-#kmsg{display:block;margin-top:6px;min-height:1em}
+#kmsg{display:block;margin-top:6px;min-height:0;text-align:center}
 .sumul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.5;opacity:.9}
 .keyrow{opacity:.65;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:8px}
 .ibox input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:8px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:500 .86rem Montserrat,sans-serif;outline:0}
@@ -271,12 +271,12 @@ h1 b{font-weight:700}
    <p class="backl" id="bk1">&larr; Back</p>
    <div class="ibox">
     <h3 class="ih">For my organisation</h3>
-    <div class="keyrow2"><b>Do you have an access key from SayBon?</b>
-     <form id="kform" autocomplete="off"><input id="kin" type="text" placeholder="Enter your access key" autocapitalize="characters" spellcheck="false" aria-label="Access key"><button type="submit" id="kgo">Enter</button></form>
+    <div class="keyrow2">
+     <form id="kform" autocomplete="off"><input id="kin" type="text" placeholder="Access key" autocapitalize="characters" spellcheck="false" aria-label="Access key"><button type="submit" id="kgo">Enter</button></form>
+     <small class="cap" id="kcap">Have an access key from SayBon?</small>
      <small id="kmsg" aria-live="polite"></small></div>
-    <div class="regt"><b>Would you like to arrange this for your company, institution or business?</b><small>What you get, how it works and the pricing, all before you sign:</small>
-     <ul class="sumul"><li>Every employee learns at their own level, A0 to C2</li><li>One administrator manages staff and keys</li><li>Pay per set of 25 lessons, or all levels at once</li><li>Sign on screen &mdash; we countersign and email your signed agreement</li></ul></div>
-    <a class="pill start" id="rg_go" href="/partner/register.html?kind=company" style="text-decoration:none;margin-top:12px;width:100%;justify-content:center"><span class="lab">Register my organisation</span></a>
+    <a class="pill start" id="rg_go" href="/partner/register.html?kind=company" style="text-decoration:none;margin-top:4px;width:100%;justify-content:center"><span class="lab">Register my organisation</span></a>
+    <small class="cap">Arrange customised French training for your organisation.</small>
    </div>
   </div>
    <p class="backl" id="bk2">&larr; Back</p>
@@ -388,7 +388,7 @@ function paceDrop(){var el=$("ppd");el.innerHTML='<p class="s">How fast do you w
 (function(){
  var rc=document.querySelector(".rcol"),qs=new URLSearchParams(location.search);
  function mode(m){rc.classList.remove("m-gate","m-me","m-in");rc.classList.add("m-"+m);document.body.classList.toggle("mi",m==="in");try{var u=new URL(location.href);if(m==="gate"){u.searchParams.delete("go");u.searchParams.delete("change");u.searchParams.set("home","1")}else{u.searchParams.set("go",m==="in"?"inst":"me");u.searchParams.delete("home");u.searchParams.set("change","1")}history.replaceState(null,"",u.pathname+u.search)}catch(e){}}
- mode(qs.get("home")==="1"&&!qs.get("go")?"gate":qs.get("change")||qs.get("tab")||qs.get("go")==="me"?"me":(qs.get("go")==="inst"?"in":"gate"));
+ var g0=qs.get("go");mode(g0==="inst"?"in":g0==="me"?"me":(qs.get("change")||qs.get("tab"))?"me":"gate");
  $("gme").onclick=function(){mode("me")};$("gin").onclick=function(){mode("in")};
  $("bk1").onclick=function(){mode("gate")};$("bk2").onclick=function(){mode("gate")};
 })();
