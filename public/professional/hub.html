@@ -26,19 +26,20 @@ body{opacity:0;animation:pageEnter .8s cubic-bezier(.22,1,.36,1) forwards}
 .hb-links a{color:rgba(255,255,255,.78);font:700 .74rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px}
 </style>
 <script src="/levels/bg-slideshow.js?v=1"></script>
-<style>.hb-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2px auto 30px}.hb-nav a{padding:9px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font:700 13px/1 inherit;text-decoration:none;backdrop-filter:blur(6px)}.hb-nav a:hover{background:rgba(255,255,255,.26)}</style>
+<style>.hb-chips{align-items:center}.hb-chips button.ic{position:relative;width:34px;height:34px;padding:0;justify-content:center}.hb-chips button.ic svg{width:17px;height:17px}
+.hb-chips button.ic::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:190px;padding:8px 11px;border-radius:10px;background:rgba(10,20,18,.94);border:1px solid rgba(255,255,255,.3);color:#fff;font:600 12px/1.35 Manrope,sans-serif;text-align:center;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
+.hb-chips button.ic.tip::after,.hb-chips button.ic:hover::after,.hb-chips button.ic:focus-visible::after{opacity:1}
+.hb-chips button.ic[data-side="l"]::after{left:0;transform:none}.hb-chips button.ic[data-side="r"]::after{left:auto;right:0;transform:none}</style>
 </head>
 <body>
 <button class="tp-corner-icon tp-corner-back" id="bk" aria-label="Back">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
 </button>
-<button class="tp-corner-icon" id="rs" aria-label="Change field, level or pace" title="Change selection" style="right:64px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button>
 <button class="tp-corner-icon tp-corner-dash" id="ds" aria-label="Dashboard">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
 </button>
 <div class="tp-stage">
  <header class="page-header"><p class="tp-eyebrow" id="eb">French for Professionals</p><h1 id="h1">Your lessons</h1></header>
- <nav class="hb-nav" id="hbnav"><a href="/professional/?change=1&amp;go=me" id="nvc">&#8635; Change field, level or pace</a><a href="/professional/?home=1" id="nvh">&#8962; French for Professionals home</a></nav>
  <div class="hb-chips" id="chips"></div>
  <main class="lesson-grid" id="grid"></main>
 </div>
@@ -131,8 +132,10 @@ function nm(l,e){if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[
 function draw(){
  var l=ps[cur],m=unlocked(cur);themeFor(l);
  $("h1").textContent=l.name;
- $("chips").innerHTML=ps.length>1?ps.map(function(x,i){var lk=unlocked(i)===0;return'<button data-i="'+i+'" class="'+(i===cur?"on ":"")+(lk?"lk":"")+'">'+(lk?LOCK:"")+x.k+'</button>'}).join(""):"";
+ var CHG='<button class="ic" id="icc" data-side="l" data-tip="Change your field, level or pace" aria-label="Change your field, level or pace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button>',HOM='<button class="ic" id="ich" data-side="r" data-tip="Back to the French for Professionals home page" aria-label="French for Professionals home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>';$("chips").innerHTML=CHG+(ps.length>1?ps.map(function(x,i){var lk=unlocked(i)===0;return'<button data-i="'+i+'" class="'+(i===cur?"on ":"")+(lk?"lk":"")+'">'+(lk?LOCK:"")+x.k+'</button>'}).join(""):"")+HOM;
  $("chips").querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(unlocked(i)===0)return;cur=i;draw()}});
+function icGo(id,url){var b=$(id);b.onclick=function(){if(window.matchMedia("(hover:none)").matches&&!b.classList.contains("tip")){document.querySelectorAll(".ic.tip").forEach(function(x){x.classList.remove("tip")});b.classList.add("tip");setTimeout(function(){b.classList.remove("tip")},3500);return}location.href=url}}
+icGo("icc","/professional/?change=1&go=me");icGo("ich","/professional/?home=1");
  var h="",s=seq(l);
  var off=offset(cur),lim=isAdm()?9999:ACC.limit;
  var real=s.length,payHtml=function(n){return '<button class="lesson locked" data-pay="1">'+LOCK+'<span class="tp-num">'+n+'</span></button>'};
@@ -151,7 +154,7 @@ function draw(){
 var qs="f="+encodeURIComponent(S.f)+"&o="+encodeURIComponent(S.f==="__other"?S.o:"")+"&lv="+S.lv+"&tg="+S.tg+"&pc="+encodeURIComponent(S.pc);
 $("bk").onclick=function(){location.href="/dashboard/"};
 $("ds").onclick=function(){location.href="/dashboard/"};
-$("rs").onclick=function(){location.href="/professional/?change=1"};
+
 themeFor(ps[cur]);
 onAuthStateChanged(auth,async function(u){
  user=u;if(u&&saved&&saved.uid&&saved.uid!==u.uid){try{localStorage.removeItem("sbpro_sel")}catch(e){}location.replace("/professional/");return}
