@@ -118,12 +118,12 @@ function ini(s){return esc(String(s||"?").trim().charAt(0).toUpperCase()||"?")}
 var D=null,open={},prevTally={},fails=0,timer=null,filter="";
 async function load(){
  try{
-  var u=auth.currentUser; if(!u){return}
+  var u=auth.currentUser; if(!u){$("dot").className="dot bad";$("upd").textContent="Not signed in yet…";return}
   var t=await u.getIdToken();
   var r=await fetch(API+"/api/adminLive",{headers:{Authorization:"Bearer "+t},cache:"no-store"});
-  if(!r.ok)throw new Error(r.status);
+  if(!r.ok){var er="";try{er=(await r.json()).error||""}catch(x){}throw new Error("Server said "+r.status+(er?": "+er:""))}
   D=await r.json();fails=0;draw();
- }catch(e){fails++;$("dot").className="dot bad";$("upd").textContent=fails>2?"Can’t reach the server. Retrying…":"Reconnecting…"}
+ }catch(e){fails++;$("dot").className="dot bad";$("upd").textContent=(fails>2?"Can’t load: ":"Reconnecting: ")+(e&&e.message?e.message:"no answer")}
 }
 function strip(){
  var T=D.tally,on=D.online.length;
