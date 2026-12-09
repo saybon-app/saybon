@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partner registrations - SayBon admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111315;color:#eceff1;font:14px/1.5 system-ui,Segoe UI,Arial,sans-serif;padding:20px}
+h1{font-size:20px;margin:0 0 4px}.sub{color:#9aa4ab;margin:0 0 16px}
+.card{background:#1a1d20;border:1px solid #2b3035;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.new{background:#4a3b0a;color:#ffd36b}.ok{background:#0e3b27;color:#6ef0b0}.k{background:#1f2a3a;color:#9cc4ff}
+.g{color:#9aa4ab;font-size:13px;margin-top:6px}.g b{color:#cfd6da;font-weight:600}
+button{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:#6ef0b0;color:#0b2418}button.s{background:#2b3035;color:#eceff1}button:disabled{opacity:.5}
+pre{background:#0d0f10;border:1px solid #2b3035;border-radius:10px;padding:10px;overflow:auto;font-size:12.5px;margin:8px 0 0}
+</style></head><body>
+<h1>Partner registrations</h1><p class="sub">Schools and organisations that registered and signed. Countersign to send them the fully signed agreement.</p>
+<div id="o">Signing in...</div>
+<script type="module">
+import { auth } from "/js/firebase-core.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+var API="https://saybonapp-server.onrender.com",o=document.getElementById("o"),E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function dl(b64,name){var a=document.createElement("a");a.href="data:application/pdf;base64,"+b64;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+async function call(path,opt){var t=await auth.currentUser.getIdToken(),r=await fetch(API+path,Object.assign({headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"}},opt||{})),d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||"failed");return d}
+async function load(){
+ try{var d=await call("/api/register/list");
+  o.innerHTML=d.requests.length?d.requests.map(function(r){
+   var done=r.status==="countersigned";
+   return '<div class="card"><div class="top"><div><b>'+E(r.org)+'</b> <span class="tag k">'+(r.kind==="school"?"School":"Organisation")+'</span> <span class="tag '+(done?"ok":"new")+'">'+(done?"Countersigned":"Needs countersigning")+'</span></div><div>'+(done?'':'<button data-id="'+r.id+'">Countersign and email</button>')+'</div></div>'
+    +'<div class="g"><b>'+E(r.adminName)+'</b>'+(r.adminRole?', '+E(r.adminRole):'')+' · '+E(r.email)+' · call '+E(r.phone||"-")+' · WhatsApp '+E(r.whatsapp||"-")+'</div>'
+    +'<div class="g">'+E(r.count)+' '+(r.kind==="school"?'students':'employees')+(r.levels?' · levels '+E(r.levels):'')+' · signed by '+E(r.signerName)+', '+E(r.signerTitle)+' on '+E(r.signedDate)+' · '+E((r.city||"")+(r.country?", "+r.country:""))+'</div>'
+    +((r.rows||[]).length?'<div class="g">'+r.rows.map(function(x){return E(x.dept)+': '+E(x.field)+' ('+E(x.n)+', '+E(x.level)+')'}).join(' · ')+'</div>':'')
+    +(r.notes?'<div class="g">Notes: '+E(r.notes)+'</div>':'')+'<div id="m'+r.id+'"></div></div>'}).join(""):'<div class="card">No registrations yet.</div>';
+  o.querySelectorAll("button[data-id]").forEach(function(b){b.onclick=async function(){
+   if(!confirm("Countersign with your signature and email the signed agreement to the "+"client?"))return;
+   b.disabled=true;b.textContent="Working...";var m=document.getElementById("m"+b.dataset.id);
+   try{var d=await call("/api/register/countersign",{method:"POST",body:JSON.stringify({id:b.dataset.id})});
+    m.innerHTML='<pre>'+(d.emailed?'Signed agreement emailed to the client.':'Email is not set up on the server: download the PDF below and send it yourself.')+(d.passkey?'\nSchool administrator passkey (shown once, also inside the PDF): '+E(d.passkey):'')+'</pre><button class="s" id="d'+b.dataset.id+'" style="margin-top:8px">Download signed PDF</button>';
+    document.getElementById("d"+b.dataset.id).onclick=function(){dl(d.pdf,"SayBon-agreement-fully-signed.pdf")};b.remove()}
+   catch(e){m.innerHTML='<pre>'+E(e.message)+'</pre>';b.disabled=false;b.textContent="Countersign and email"}}});
+ }catch(e){o.textContent=e.message}
+}
+onAuthStateChanged(auth,function(u){if(!u){o.innerHTML='Please <a style="color:#6ef0b0" href="/auth/">sign in</a> with the SayBon admin account.';return}load()});
+</script></body></html>

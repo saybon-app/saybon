@@ -19,6 +19,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#0a0a0b;font-family:va
 .glass input:focus{border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.2)}
 .glass button{width:100%;margin-top:14px;padding:16px;border:0;border-radius:16px;background:#fff;color:#0d1f17;font:700 16px var(--sans);cursor:pointer;transition:background .2s,transform .2s}
 .glass button:hover{background:#e9f5ee;transform:translateY(-1px)}.glass button:disabled{opacity:.65}
+.glass button small{display:block;font:500 12.5px var(--sans);opacity:.7;margin-top:3px}.glass button.alt{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}.glass button.alt:hover{background:rgba(255,255,255,.24)}.glass[hidden]{display:none}
 .err{min-height:20px;margin-top:14px;font-size:13.5px;color:#ffc3b8;font-weight:500}
 .corner{position:fixed;top:16px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;z-index:20;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);transition:background .15s,transform .12s;text-decoration:none}
 .corner:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}.corner svg{width:22px;height:22px}
@@ -29,11 +30,16 @@ html,body{height:100%;margin:0;overflow:hidden;background:#0a0a0b;font-family:va
 <a class="corner back" href="/" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
 <a class="corner dash" href="/dashboard/" aria-label="SayBon dashboard" title="SayBon dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg></a>
 <div class="wrap">
-  <form class="glass" id="f" autocomplete="off">
+  <div class="glass" id="gw">
+    <h1>French for Schools</h1>
+    <p>Welcome. Choose what fits you.</p>
+    <button type="button" id="gk">My school has a passkey<small>Enter your passkey</small></button>
+    <button type="button" id="gr" class="alt">Register my school<small>See the partnership, sign, and receive your passkey</small></button>
+  </div>
+  <form class="glass" id="f" autocomplete="off" hidden>
     <h1 id="ttl">Enter your passkey</h1>
     <p id="lead">Type the key your school gave you.</p>
     <input id="k" placeholder="KEY" maxlength="24" spellcheck="false" autocapitalize="characters" aria-label="Your passkey">
-    <input id="em" type="email" placeholder="Your email (optional)" maxlength="80" autocomplete="email" aria-label="Your email" style="margin-top:10px;font-size:15px;letter-spacing:.02em;text-transform:none;font-weight:500">
     <button id="go" type="submit">Enter</button>
     <div class="err" id="e" role="alert"></div>
   </form>
@@ -52,6 +58,9 @@ const w = await whoAmI();
   else d.style.display = "none";   // signed out: there is no dashboard to open without logging in
 })();
 if (w.kind === "school_admin" || w.kind === "student") go(w.kind);
+$("gk").onclick = () => { $("gw").hidden = true; $("f").hidden = false; $("k").focus(); };
+$("gr").onclick = () => { location.href = "/partner/register.html?kind=school"; };
+if (new URLSearchParams(location.search).get("key") === "1" || w.kind === "saybon") { $("gw").hidden = true; $("f").hidden = false; }
 if (w.kind === "saybon") {
   $("ttl").textContent = "Welcome back"; $("lead").textContent = "You are signed in as SayBon staff.";
   $("k").style.display = "none"; $("k").required = false;
@@ -63,9 +72,7 @@ $("k").addEventListener("input", e => {
 });
 $("f").addEventListener("submit", async ev => {
   ev.preventDefault(); $("e").textContent = ""; $("go").disabled = true; $("go").textContent = "Checking...";
-  try { const d = await redeem($("k").value, ($("em")&&$("em").value)||""); go(d.role); }
+  try { const d = await redeem($("k").value); go(d.role); }
   catch (e) { $("e").textContent = e.message || "That key is not valid."; $("go").disabled = false; $("go").textContent = "Enter"; }
 });
 </script></body></html>
-
-

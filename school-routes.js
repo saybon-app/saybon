@@ -190,16 +190,22 @@ module.exports = function (app, ctx) {
   async function staff(req, res) { var me = await who(req, res); if (!me) return null; if (me.role !== "saybon_admin") { res.status(403).json({ error: "SayBon staff only" }); return null; } return me; }
   function dateOk(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || "")); }
 
+  async function createSchool(nameIn, billingEmail, by, termName) {
+    var name = squash(nameIn).slice(0, 90);
+    if (name.length < 3) throw new Error("school name is needed");
+    var id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) + "-" + rand(4).toLowerCase(), key = await uniqueKey(masterKey);
+    await db.collection("schools").doc(id).set({ name: name, billingEmail: squash(billingEmail).slice(0, 120), plan: "basic", termName: squash(termName || "Free introductory term").slice(0, 60), masterHash: hash(key), masterLast4: clean(key).slice(-4), createdAt: TS(), createdBy: by });
+    await db.collection("schoolKeys").doc(hash(key)).set({ type: "master", schoolId: id, revoked: false });
+    await log(id, by, "school created", name);
+    return { schoolId: id, masterKey: key };
+  }
+  app.locals.createSchool = createSchool;   // used by register-routes when SayBon countersigns a school's agreement
   app.post("/api/schools/admin/create", json, async function (req, res) {
     var me = await staff(req, res); if (!me) return;
     try {
-      var b = req.body || {}, name = squash(b.name).slice(0, 90);
-      if (name.length < 3) return res.status(400).json({ error: "school name is needed" });
-      var id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) + "-" + rand(4).toLowerCase(), key = await uniqueKey(masterKey);
-      await db.collection("schools").doc(id).set({ name: name, billingEmail: squash(b.billingEmail).slice(0, 120), plan: "basic", termName: squash(b.termName || "Free introductory term").slice(0, 60), masterHash: hash(key), masterLast4: clean(key).slice(-4), createdAt: TS(), createdBy: me.email });
-      await db.collection("schoolKeys").doc(hash(key)).set({ type: "master", schoolId: id, revoked: false });
-      await log(id, me.email, "school created", name);
-      res.json({ schoolId: id, masterKey: key });
+      var b = req.body || {};
+      if (squash(b.name).length < 3) return res.status(400).json({ error: "school name is needed" });
+      res.json(await createSchool(b.name, b.billingEmail, me.email, b.termName));
     } catch (e) { console.error("schools create", e); res.status(500).json({ error: "failed" }); }
   });
   app.post("/api/schools/admin/master", json, async function (req, res) {
@@ -428,11 +434,12 @@ module.exports = function (app, ctx) {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return res.status(400).json({ error: "A billing email is needed for the receipt." });
       if (email !== (sc.data.billingEmail || "")) await sc.ref.update({ billingEmail: email });
       var ref = "sch_" + sc.id.slice(0, 14) + "_" + Date.now().toString(36) + rand(4).toLowerCase(), amount = p.total;
+      var rate = await ctx.ghsRate(), ghs = Math.ceil(p.total * rate);   // prices are shown in dollars; Paystack charges the cedi equivalent, rounded up
       var r = await fetch("https://api.paystack.co/transaction/initialize", { method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email, amount: amount * 100, currency: "USD", reference: ref, callback_url: SITE + "/schools/pay-success.html", metadata: { schoolId: sc.id, students: p.unlocks.length } }) });
+        body: JSON.stringify({ email: email, amount: ghs * 100, currency: "GHS", reference: ref, callback_url: SITE + "/schools/pay-success.html", metadata: { schoolId: sc.id, students: p.unlocks.length } }) });
       var d = await r.json().catch(function () { return {}; });
       if (!r.ok || !d.status || !d.data || !d.data.authorization_url) { console.error("schools paystack init", r.status, JSON.stringify(d).slice(0, 200)); return res.status(502).json({ error: "Could not start the payment. Try again." }); }
-      await db.collection("schoolPayments").doc(ref).set({ schoolId: sc.id, students: p.unlocks.length, items: p.items.map(function (i) { return { level: i.level, kind: i.kind, label: label(i), count: i.count, unit: i.unit, subtotal: i.subtotal }; }), unlocks: p.unlocks, amount: amount, currency: "USD", email: email, status: "pending", createdAt: TS() });
+      await db.collection("schoolPayments").doc(ref).set({ schoolId: sc.id, students: p.unlocks.length, items: p.items.map(function (i) { return { level: i.level, kind: i.kind, label: label(i), count: i.count, unit: i.unit, subtotal: i.subtotal }; }), unlocks: p.unlocks, amount: amount, currency: "USD", ghs: ghs, rate: rate, email: email, status: "pending", createdAt: TS() });
       await log(sc.id, me.role === "saybon_admin" ? me.email : "school admin", "payment started", "$" + amount + " for " + p.unlocks.length + " students");
       res.json({ url: d.data.authorization_url, reference: ref });
     } catch (e) { console.error("schools pay init", e); res.status(500).json({ error: "failed" }); }
@@ -450,10 +457,10 @@ module.exports = function (app, ctx) {
       var d = await r.json().catch(function () { return {}; });
       if (!r.ok || !d.status || !d.data) return res.status(502).json({ error: "Could not check the payment yet. Try again in a moment." });
       if (d.data.status !== "success") return res.json({ paid: false, status: d.data.status });
-      if (d.data.currency !== "USD" || d.data.amount < p.amount * 100) { console.error("schools pay mismatch", ref); return res.status(409).json({ error: "The amount paid does not match. Contact SayBon." }); }
+      if (d.data.currency !== "GHS" || d.data.amount < (p.ghs || 0) * 100) { console.error("schools pay mismatch", ref); return res.status(409).json({ error: "The amount paid does not match. Contact SayBon." }); }
       var ul = p.unlocks || [];
       for (var i = 0; i < ul.length; i += 400) { var batch = db.batch(); ul.slice(i, i + 400).forEach(function (u) { batch.update(sref.collection("students").doc(u.id), { unlocked: admin.firestore.FieldValue.arrayUnion(u.level) }); }); await batch.commit(); }
-      var receipt = { number: "SB-" + new Date().getFullYear() + "-" + ref.slice(-6).toUpperCase(), reference: ref, school: sd.data().name, students: p.students, items: p.items || [], amount: p.amount, currency: "USD", paidOn: today(), email: p.email };
+      var receipt = { number: "SB-" + new Date().getFullYear() + "-" + ref.slice(-6).toUpperCase(), reference: ref, school: sd.data().name, students: p.students, items: p.items || [], amount: p.amount, currency: "USD", ghs: p.ghs, rate: p.rate, paidOn: today(), email: p.email };
       receipt.emailed = await mailReceipt(p.email, receipt);
       await db.collection("schoolPayments").doc(ref).update({ status: "paid", paidAt: TS(), receipt: receipt });
       await log(p.schoolId, "payment", "paid", "$" + p.amount + " unlocked for " + ul.length + " students");

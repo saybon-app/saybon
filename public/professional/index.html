@@ -261,19 +261,10 @@ h1 b{font-weight:700}
   <div class="pills" id="instp">
    <p class="backl" id="bk1">&larr; Back</p>
    <div class="ibox">
-    <h3 class="ih">Professional Hub</h3>
+    <h3 class="ih">For my organisation</h3>
     <div class="keyrow"><b>Do you have an access key from SayBon?</b><small>Key entry opens when your hub is ready.</small></div>
-    <div class="regt"><b>Would you like to arrange this for your company, institution or business?</b><small>Tell us a little and we will send a short partnership proposal and agreement within 48 hours.</small></div>
-    <form id="regf" autocomplete="off">
-     <input id="rg_org" maxlength="120" placeholder="Organisation name" required>
-     <input id="rg_name" maxlength="80" placeholder="Your name" required>
-     <input id="rg_mail" type="email" maxlength="120" placeholder="Work email" required>
-     <input id="rg_tel" maxlength="40" placeholder="Phone (optional)">
-     <input id="rg_n" maxlength="20" placeholder="Number of staff" required>
-     <input id="rg_dep" maxlength="200" placeholder="Departments or fields">
-     <button type="submit" class="pill start" id="rg_go"><span class="lab">Send request</span></button>
-     <p id="rg_msg" class="rgm"></p>
-    </form>
+    <div class="regt"><b>Would you like to arrange this for your company, institution or business?</b><small>See the partnership and pricing, then register and sign on screen. We countersign and email you the signed agreement.</small></div>
+    <a class="pill start" id="rg_go" href="/partner/register.html?kind=company" style="text-decoration:none;margin-top:12px;width:100%;justify-content:center"><span class="lab">Register my organisation</span></a>
    </div>
   </div>
    <p class="backl" id="bk2">&larr; Back</p>
@@ -388,12 +379,6 @@ function paceDrop(){var el=$("ppd");el.innerHTML='<p class="s">How fast do you w
  mode(qs.get("change")||qs.get("tab")||qs.get("go")==="me"?"me":(qs.get("go")==="inst"?"in":"gate"));
  $("gme").onclick=function(){mode("me")};$("gin").onclick=function(){mode("in")};
  $("bk1").onclick=function(){mode("gate")};$("bk2").onclick=function(){mode("gate")};
- $("regf").onsubmit=async function(e){e.preventDefault();var m=$("rg_msg"),b=$("rg_go");m.className="rgm";m.textContent="";b.disabled=true;
-  try{var r=await fetch(API+"/api/pro/org/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({org:$("rg_org").value,name:$("rg_name").value,email:$("rg_mail").value,phone:$("rg_tel").value,staff:$("rg_n").value,departments:$("rg_dep").value})});
-   var d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||"Could not send. Please try again.");
-   m.className="rgm ok";m.textContent="Thank you. We will email "+$("rg_mail").value+" within 48 hours.";$("regf").reset()}
-  catch(x){m.textContent=x.message;b.disabled=false;return}
-  b.disabled=false};
 })();
 var DR={f:fieldDrop,l:levelDrop,t:targetDrop,p:paceDrop};
 function nextOpen(){ // open the first thing still missing, in order
