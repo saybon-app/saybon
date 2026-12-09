@@ -212,6 +212,22 @@ h1 b{font-weight:700}
 .pill .lab.set{color:#bff5d9}
 .oinfo{display:block;font-size:.78rem;line-height:1.5;color:rgba(238,250,242,.85);padding:4px 6px 8px}
 .free .more{display:block;margin-top:2px}
+
+/* gateway: two plainly different doors */
+.pill.gp{height:auto!important;min-height:66px;padding-top:10px!important;padding-bottom:10px!important}.pill.gp .lab{white-space:normal;line-height:1.2}.pill.gp .lab small{white-space:normal;line-height:1.3;display:block;font-weight:500;font-size:.72rem;opacity:.8;margin-top:3px;letter-spacing:0}
+.rcol.m-gate #selp,.rcol.m-gate .free,.rcol.m-gate #instp,.rcol.m-gate #bk2{display:none!important}
+.rcol.m-me #gate,.rcol.m-me #instp,.rcol.m-me #bk1{display:none!important}
+.rcol.m-in #gate,.rcol.m-in #selp,.rcol.m-in .free,.rcol.m-in #bk2{display:none!important}
+@media(max-width:700px){body.mi .tag,body.mi .bar{display:none}body.mi,body.mi .hero{overflow-y:auto!important;height:auto!important;min-height:100%}body.mi .cols{padding-bottom:50px}}
+.backl{cursor:pointer;color:rgba(238,250,242,.85);font:700 .78rem Montserrat,system-ui,sans-serif;letter-spacing:.08em;margin:0 0 10px 4px}
+.ibox{background:rgba(8,40,30,.55);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:12px 16px 10px;color:#eefaf2;font-family:Montserrat,system-ui,sans-serif}
+.ibox .ih{display:block!important;font:700 1.05rem Montserrat,sans-serif;margin:0 0 10px;color:#f4d98a}
+.ibox b{display:block;font-size:.86rem}.ibox small{display:block;font-size:.72rem;opacity:.78;margin-top:3px}
+.keyrow{opacity:.65;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:8px}
+.ibox input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:8px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:500 .86rem Montserrat,sans-serif;outline:0}
+.ibox input::placeholder{color:rgba(238,250,242,.6)}.ibox input:focus{border-color:#6ef0b0}
+.ibox .pill.start{margin-top:10px;width:100%;justify-content:center;min-height:0;padding-top:9px;padding-bottom:9px}
+.rgm{font-size:.78rem;margin:8px 2px 0;min-height:16px;color:#ffd0cc}.rgm.ok{color:#9ff5c6}
 </style></head>
 <body>
 <button class="corner l" id="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 3.5 20.5 11"/><path d="M5.5 9.5V20h4.5v-6h4v6h4.5V9.5"/></svg></button>
@@ -238,7 +254,30 @@ h1 b{font-weight:700}
   </section>
   <i class="vr"></i>
   <section class="rcol">
-   <div class="pills">
+   <div class="pills" id="gate">
+  <button class="pill gp" id="gme"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.700 2 7.500 6"/></svg></span><span class="div"></span><span class="lab">I&rsquo;m a professional<small>Choose your field, level and pace</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button>
+  <button class="pill gp orgp" id="gin"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 43h38"/><rect x="14" y="6" width="20" height="37" rx="1.8"/><path d="M20 14h2M26 14h2M20 21h2M26 21h2M20 28h2M26 28h2"/><path d="M21 43v-6h6v6"/></svg></span><span class="div"></span><span class="lab">For my organisation<small>Enter your access key or register your organisation</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button>
+  </div>
+  <div class="pills" id="instp">
+   <p class="backl" id="bk1">&larr; Back</p>
+   <div class="ibox">
+    <h3 class="ih">Professional Hub</h3>
+    <div class="keyrow"><b>Do you have an access key from SayBon?</b><small>Key entry opens when your hub is ready.</small></div>
+    <div class="regt"><b>Would you like to arrange this for your company, institution or business?</b><small>Tell us a little and we will send a short partnership proposal and agreement within 48 hours.</small></div>
+    <form id="regf" autocomplete="off">
+     <input id="rg_org" maxlength="120" placeholder="Organisation name" required>
+     <input id="rg_name" maxlength="80" placeholder="Your name" required>
+     <input id="rg_mail" type="email" maxlength="120" placeholder="Work email" required>
+     <input id="rg_tel" maxlength="40" placeholder="Phone (optional)">
+     <input id="rg_n" maxlength="20" placeholder="Number of staff" required>
+     <input id="rg_dep" maxlength="200" placeholder="Departments or fields">
+     <button type="submit" class="pill start" id="rg_go"><span class="lab">Send request</span></button>
+     <p id="rg_msg" class="rgm"></p>
+    </form>
+   </div>
+  </div>
+   <p class="backl" id="bk2">&larr; Back</p>
+   <div class="pills" id="selp">
   <button class="pill" id="pf"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5c3 1.5 6 2.2 9 2.2s6-.7 9-2.2"/><rect x="10.6" y="12.6" width="2.8" height="2.6" rx=".6" fill="currentColor" stroke="none"/></svg></span><span class="div"></span><span class="lab" id="pfl">Pick Your Field</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button>
   <div class="drop" id="pfd"></div>
   <button class="pill" id="pl"><span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="14" width="4.6" height="7" rx="1.3"/><rect x="9.7" y="9" width="4.6" height="12" rx="1.3"/><rect x="16.4" y="3" width="4.6" height="18" rx="1.3"/></svg></span><span class="div"></span><span class="lab" id="pll">Select Your Level</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button>
@@ -247,8 +286,6 @@ h1 b{font-weight:700}
   <div class="drop" id="ptd"></div>
   <button class="pill" id="pp"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><span class="div"></span><span class="lab" id="ppl">How Fast</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button>
   <div class="drop" id="ppd"></div>
-  <button class="pill orgp" id="po"><span class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 43h38"/><rect x="14" y="6" width="20" height="37" rx="1.8"/><path d="M20 14h2M26 14h2M20 21h2M26 21h2M20 28h2M26 28h2"/><path d="M21 43v-6h6v6"/></svg></span><span class="div"></span><span class="lab" id="pol">Your Organisation</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button>
-  <div class="drop" id="pod"></div>
   <button class="pill start" id="pgo" hidden><span class="lab">Start my lessons</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button>
  </div>
 
@@ -308,7 +345,7 @@ function fieldName(){if(sel.f==="__other")return (sel.other||"").trim();var p=wi
 
 /* ---------- the pills: each opens downward inside the page ---------- */
 var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 13 10 18 19 7"/></svg>';
-var KEYS=["f","l","t","p","o"];
+var KEYS=["f","l","t","p"];
 function openDrop(w){KEYS.forEach(function(k){$("p"+k+"d").classList.toggle("open",k===w);$("p"+k).classList.toggle("open",k===w)})}
 function closeDrops(){openDrop("")}
 function updatePills(){
@@ -344,12 +381,21 @@ function targetDrop(){var el=$("ptd"),i=idx(sel.lv);
  el.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){chosen("t",{tg:b.dataset.t})}})}
 function paceDrop(){var el=$("ppd");el.innerHTML='<p class="s">How fast do you want to go? We will recommend a routine.</p>'+PACES.map(function(p){return optHtml("data-p",p.k,p.name,p.sub+" - "+p.days,sel.pc===p.k)}).join("");
  el.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){chosen("p",{pc:b.dataset.p})}})}
-function orgDrop(){
- var el=$("pod");
- el.innerHTML='<p class="s">Training your team in French? We set up a hub for your organisation: your own access keys, lessons tailored to your departments, and progress at a glance.</p>'
-  +'<a class="opt2" href="mailto:saybon.fr@gmail.com?subject='+encodeURIComponent("French for Professionals: my organisation")+'" style="text-decoration:none;color:inherit"><span>Ask for an organisation hub<small>We reply with a short partnership proposal</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></a>';
-}
-var DR={f:fieldDrop,l:levelDrop,t:targetDrop,p:paceDrop,o:orgDrop};
+/* ---------- gateway: individual or institution ---------- */
+(function(){
+ var rc=document.querySelector(".rcol"),qs=new URLSearchParams(location.search);
+ function mode(m){rc.classList.remove("m-gate","m-me","m-in");rc.classList.add("m-"+m);document.body.classList.toggle("mi",m==="in")}
+ mode(qs.get("change")||qs.get("tab")||qs.get("go")==="me"?"me":(qs.get("go")==="inst"?"in":"gate"));
+ $("gme").onclick=function(){mode("me")};$("gin").onclick=function(){mode("in")};
+ $("bk1").onclick=function(){mode("gate")};$("bk2").onclick=function(){mode("gate")};
+ $("regf").onsubmit=async function(e){e.preventDefault();var m=$("rg_msg"),b=$("rg_go");m.className="rgm";m.textContent="";b.disabled=true;
+  try{var r=await fetch(API+"/api/pro/org/request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({org:$("rg_org").value,name:$("rg_name").value,email:$("rg_mail").value,phone:$("rg_tel").value,staff:$("rg_n").value,departments:$("rg_dep").value})});
+   var d=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(d.error||"Could not send. Please try again.");
+   m.className="rgm ok";m.textContent="Thank you. We will email "+$("rg_mail").value+" within 48 hours.";$("regf").reset()}
+  catch(x){m.textContent=x.message;b.disabled=false;return}
+  b.disabled=false};
+})();
+var DR={f:fieldDrop,l:levelDrop,t:targetDrop,p:paceDrop};
 function nextOpen(){ // open the first thing still missing, in order
  if(!fieldOk())return"f";if(!level())return"l";if(idx(sel.tg)<idx(sel.lv)||idx(sel.tg)<0)return"t";if(!pace())return"p";return""}
 function chosen(k,v){

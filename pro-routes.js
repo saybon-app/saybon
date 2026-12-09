@@ -5,6 +5,7 @@
 //   GET  /api/pro/access            (Bearer)  -> { packs, free, limit, next }
 //   POST /api/pro/pay/init          (Bearer)  -> { url, reference }
 //   GET  /api/pro/pay/verify?reference=...    -> { paid, packs }
+//   POST /api/pro/org/request       (public)  -> { ok }   an institution asks for a hub (saved to proOrgRequests, emailed to SayBon when SMTP is set)
 module.exports = function (app, ctx) {
   var admin = ctx.admin, db = ctx.db;
   var ADMINS = ["saybon.fr@gmail.com", "adlaideduah@gmail.com"];
@@ -70,5 +71,31 @@ module.exports = function (app, ctx) {
       });
       res.json({ paid: true, packs: await packsOf(me.uid), usd: p.usd });
     } catch (e) { console.error("pro pay verify", e); res.status(500).json({ error: "failed" }); }
+  });
+
+  // ---- institutions ask for a hub (public form on /professional/) ----
+  var orgHits = {};
+  app.post("/api/pro/org/request", json, async function (req, res) {
+    try {
+      var ip = String(req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim(), now = Date.now();
+      orgHits[ip] = (orgHits[ip] || []).filter(function (t) { return now - t < 3600000; });
+      if (orgHits[ip].length >= 5) return res.status(429).json({ error: "Too many requests. Please try again later." });
+      var b = req.body || {}, c = function (v, n) { return String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n); };
+      var o = { org: c(b.org, 120), name: c(b.name, 80), email: c(b.email, 120).toLowerCase(), phone: c(b.phone, 40), staff: c(b.staff, 20), departments: c(b.departments, 200) };
+      if (!o.org || !o.name || !o.staff) return res.status(400).json({ error: "Please fill in the organisation, your name and the number of staff." });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)) return res.status(400).json({ error: "Please enter a valid email address." });
+      orgHits[ip].push(now);
+      o.status = "new"; o.createdAt = TS();
+      var ref = await db.collection("proOrgRequests").add(o);
+      try {
+        var nm = require("nodemailer");
+        if (process.env.SMTP_HOST) {
+          var tr = nm.createTransport({ host: process.env.SMTP_HOST, port: +process.env.SMTP_PORT || 587, secure: +process.env.SMTP_PORT === 465, auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined });
+          await tr.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to: "saybon.fr@gmail.com", replyTo: o.email, subject: "Professional Hub request: " + o.org,
+            text: "Organisation: " + o.org + "\nContact: " + o.name + "\nEmail: " + o.email + "\nPhone: " + o.phone + "\nStaff: " + o.staff + "\nDepartments: " + o.departments + "\nRequest id: " + ref.id });
+        }
+      } catch (e) { console.error("org request mail", e.message); }
+      res.json({ ok: true });
+    } catch (e) { console.error("pro org request", e); res.status(500).json({ error: "Could not send. Please try again." }); }
   });
 };
