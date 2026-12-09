@@ -274,6 +274,7 @@ require("./delf-journey-routes")(app,{admin:admin,db:db,express:express});
 require("./school-routes")(app,{admin:admin,db:db,express:express,ghsRate:function(){return getUsdToGhsRate();}});
 require("./pro-routes")(app,{admin:admin,db:db,express:express,ghsRate:function(){return getUsdToGhsRate();}});
 require("./register-routes")(app,{admin:admin,db:db,express:express});
+require("./bug-routes")(app,{admin:admin,db:db,express:express});
 app.listen(process.env.PORT || 3000,()=>{
 
 console.log("Translator API running")

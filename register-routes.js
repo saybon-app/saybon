@@ -115,7 +115,7 @@ module.exports = function (app, ctx) {
       await mail("saybon.fr@gmail.com", "New " + K.label + " registration: " + r.org, r.org + " (" + kind + ") has registered and signed.\nAdministrator: " + r.adminName + "\nEmail: " + r.email + "\nPhone: " + r.phone + "  WhatsApp: " + r.whatsapp + "\nCount: " + r.count + "\n\nCountersign in the admin: saybonapp.com/partner/admin.html", att);
       await mail(r.email, "SayBon: we have received your signed agreement", "Thank you, " + r.adminName + ".\n\nYour registration and signed agreement for " + K.label + " are attached. SayBon will be in touch very soon: we countersign and email you the fully signed agreement.\n\nSayBon · Easy · Fun · French", att);
       res.json({ ok: true, id: ref.id, pdf: pdf.toString("base64") });
-    } catch (e) { console.error("register submit", e); res.status(500).json({ error: "Could not send. Please try again." }); }
+    } catch (e) { console.error("register submit", e); if (app.locals.reportBug) app.locals.reportBug("register submit: " + (e && e.message), "server", e && e.stack); res.status(500).json({ error: "Could not send. Please try again." }); }
   });
 
   app.get("/api/register/list", async function (req, res) {
@@ -144,6 +144,6 @@ module.exports = function (app, ctx) {
       var body = "Dear " + r.adminName + ",\n\nThank you for partnering with SayBon. Your fully signed agreement is attached." + (passkey ? "\n\nYour administrator passkey is in the attached agreement (last page). Open saybonapp.com/schools, choose \"My school has a passkey\" and enter it." : "\n\nYour hub and administrator access key will follow within 48 hours.") + "\n\nSayBon · Easy · Fun · French";
       var sent = await mail(r.email, "SayBon: your signed partnership agreement", body, att);
       res.json({ ok: true, emailed: sent, passkey: passkey, pdf: pdf.toString("base64") });
-    } catch (e) { console.error("register countersign", e); res.status(500).json({ error: "failed" }); }
+    } catch (e) { console.error("register countersign", e); if (app.locals.reportBug) app.locals.reportBug("register countersign: " + (e && e.message), "server", e && e.stack); res.status(500).json({ error: "failed" }); }
   });
 };

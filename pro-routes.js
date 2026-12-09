@@ -29,7 +29,7 @@ module.exports = function (app, ctx) {
   app.get("/api/pro/access", async function (req, res) {
     var me = await who(req, res); if (!me) return;
     try { res.json(describe(await packsOf(me.uid), ADMINS.indexOf(me.email) >= 0)); }
-    catch (e) { console.error("pro access", e); res.status(500).json({ error: "failed" }); }
+    catch (e) { console.error("pro access", e); if (app.locals.reportBug) app.locals.reportBug("pro access: " + (e && e.message), "server", e && e.stack); res.status(500).json({ error: "failed" }); }
   });
 
   app.post("/api/pro/pay/init", json, async function (req, res) {
@@ -46,7 +46,7 @@ module.exports = function (app, ctx) {
       if (!r.ok || !d.status || !d.data || !d.data.authorization_url) { console.error("pro paystack init", r.status, JSON.stringify(d).slice(0, 200)); return res.status(502).json({ error: "Could not start the payment. Try again." }); }
       await db.collection("proPayments").doc(ref).set({ uid: me.uid, email: me.email, pack: a.next.pack, usd: a.next.price, ghs: ghs, rate: rate, status: "pending", createdAt: TS() });
       res.json({ url: d.data.authorization_url, reference: ref });
-    } catch (e) { console.error("pro pay init", e); res.status(500).json({ error: "failed" }); }
+    } catch (e) { console.error("pro pay init", e); if (app.locals.reportBug) app.locals.reportBug("pro pay init: " + (e && e.message), "server", e && e.stack); res.status(500).json({ error: "failed" }); }
   });
 
   app.get("/api/pro/pay/verify", async function (req, res) {
@@ -69,6 +69,6 @@ module.exports = function (app, ctx) {
         tx.update(pd.ref, { status: "paid", paidAt: TS() });
       });
       res.json({ paid: true, packs: await packsOf(me.uid), usd: p.usd });
-    } catch (e) { console.error("pro pay verify", e); res.status(500).json({ error: "failed" }); }
+    } catch (e) { console.error("pro pay verify", e); if (app.locals.reportBug) app.locals.reportBug("pro pay verify: " + (e && e.message), "server", e && e.stack); res.status(500).json({ error: "failed" }); }
   });
 };
