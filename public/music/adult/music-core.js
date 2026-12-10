@@ -18,7 +18,7 @@ function post(path,body){return fetch(API+path,{method:"POST",headers:{"Content-
 function getAll(){
   if(S.all)return Promise.resolve(S.all);
   if(S.allP)return S.allP;
-  S.allP=fetch(API+"/api/musicVideos?audience=adult").then(function(r){return r.json();}).then(function(a){S.all=Array.isArray(a)?a:[];return S.all;}).catch(function(){S.allP=null;return [];});
+  S.allP=fetch(API+"/api/musicVideos").then(function(r){return r.json();}).then(function(a){S.all=Array.isArray(a)?a:[];return S.all;}).catch(function(){S.allP=null;return [];});
   return S.allP;
 }
 function byId(all){var m={};all.forEach(function(v){m[v.id]=v;});return m;}
@@ -143,7 +143,7 @@ function sbItem(id,ic,label,go,active){
 function buildSidebar(opts){
   var sb=document.getElementById("sidebar");if(!sb)return;
   opts=opts||{};var p=location.pathname,q=new URLSearchParams(location.search);
-  var onIndex=/\/music\/(?:adult|kids)\/(?:index\.html)?$/.test(p),onPl=/playlists\.html$/.test(p);
+  var onIndex=/\/music\/(index\.html)?$/.test(p),onPl=/playlists\.html$/.test(p);
   var view=q.get("view"),genre=q.get("genre");
   sb.innerHTML="";
   function nav(url,fn){return function(){if(onIndex&&fn){fn();var o=document.getElementById("sidebarOverlay");sb.classList.remove("open");if(o)o.classList.remove("open");}else location.href=url;};}

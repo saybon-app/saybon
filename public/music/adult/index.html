@@ -584,7 +584,7 @@ async function loadVideos(){
   document.getElementById("contentArea").innerHTML = "<div class='empty-state'>Loading...</div>";
 
   try{
-    const res = await fetch(API_BASE + "/api/musicVideos?audience=adult");
+    const res = await fetch(API_BASE + "/api/musicVideos");
     allVideos = await res.json();
     renderPillRow();
     const qp = new URLSearchParams(location.search);

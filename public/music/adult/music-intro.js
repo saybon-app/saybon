@@ -1,6 +1,6 @@
 /* First visit to Music: Eryn explains the "language bath" once, then the page carries on. Played only until it has actually started. */
 (function(){
-  var KEY="sb_music_intro_seen",U="/assets/audio/music/adult/intro-eryn.mp3";
+  var KEY="sb_music_intro_seen",U="/assets/audio/music/intro-eryn.mp3";
   try{if(localStorage.getItem(KEY))return}catch(e){}
   fetch(U,{method:"HEAD"}).then(function(r){
     var ct=(r.headers.get("content-type")||"").toLowerCase();

@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Le Petit - Watch</title>
+<title>Watch - SayBon Music</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=optional" rel="stylesheet">
 
@@ -400,7 +400,7 @@ async function showUpNextSuggestion(){
   upNextCancelled = false;
 
   try{
-    const res = await fetch(API_BASE + "/api/musicVideos?audience=kids");
+    const res = await fetch(API_BASE + "/api/musicVideos");
     const allVideos = await res.json();
     const candidates = allVideos.filter(v => v.id !== videoId);
     if(!candidates.length) return;

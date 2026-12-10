@@ -1,18 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SayBon Music</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Manrope,system-ui,sans-serif;color:#F3F0E8}
-body{min-height:100vh;display:grid;place-items:center;padding:28px;background:linear-gradient(160deg,rgba(13,25,22,.78),rgba(17,20,28,.88)),url('/library/bg-desktop.webp') center/cover fixed,linear-gradient(160deg,#262832,#181A20)}
-.shell{width:min(960px,100%);text-align:center}.brand{font:700 42px 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em;margin-bottom:8px}.brand em{font-style:normal;color:#D4AF6A}.sub{color:#C8C9C7;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:42px}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.choice{min-height:250px;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:30px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:inherit;backdrop-filter:blur(14px);transition:transform .25s,border-color .25s,background .25s;box-shadow:0 20px 55px rgba(0,0,0,.25)}.choice:hover{transform:translateY(-5px);border-color:rgba(212,175,106,.7)}.kids{background:linear-gradient(145deg,rgba(244,225,194,.96),rgba(208,174,129,.93));color:#30271F}.adult{background:linear-gradient(145deg,rgba(37,48,48,.95),rgba(23,28,37,.96));color:#F3F0E8}.icon{font-size:42px;margin-bottom:18px}.choice h2{font:700 32px 'Cormorant Garamond',Georgia,serif;margin:0 0 9px}.choice p{font-size:13px;line-height:1.6;max-width:270px;margin:0;opacity:.82}.go{margin-top:22px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#D4AF6A;color:#211D16;font-size:22px;font-weight:800}.kids .go{background:#B88438;color:white}.foot{margin-top:28px;color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.08em}
-@media(max-width:620px){.brand{font-size:34px}.sub{margin-bottom:28px;font-size:11px}.choices{grid-template-columns:1fr;gap:14px}.choice{min-height:190px;padding:22px}.icon{font-size:34px;margin-bottom:10px}.choice h2{font-size:28px}.go{margin-top:14px}}
-</style></head>
-<body><main class="shell"><div class="brand">SayBon <em>Music</em></div><div class="sub">Choose your music space</div><section class="choices">
-<a class="choice kids" href="/music/kids/index.html"><div class="icon">♫</div><h2>Le Petit</h2><p>Children's music and videos</p><span class="go">→</span></a>
-<a class="choice adult" href="/music/adult/index.html"><div class="icon">♫</div><h2>SayBon Music</h2><p>Explore the full SayBon Music experience</p><span class="go">→</span></a>
-</section><div class="foot">SAYBON · FRENCH THROUGH MUSIC</div></main></body></html>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#082d24">
+  <title>SayBon Music</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --gold: #e4b64e;
+      --deep-green: #073b2d;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      font-family: Manrope, "Segoe UI", Arial, sans-serif;
+      background: #082d24;
+      position: relative;
+      isolation: isolate;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: url("/music/assets/music-landing-desktop.webp");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      transform: scale(1.012);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(1,17,14,.08), rgba(1,17,14,.04) 55%, rgba(1,17,14,.12));
+      pointer-events: none;
+    }
+    .nav {
+      position: absolute;
+      z-index: 5;
+      top: max(22px, env(safe-area-inset-top));
+      left: clamp(18px, 5.8vw, 88px);
+      right: clamp(18px, 5.8vw, 88px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .nav-button {
+      width: clamp(58px, 6.9vw, 106px);
+      height: clamp(58px, 6.9vw, 106px);
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      color: #fff;
+      background: rgba(3, 52, 40, .91);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 6px 18px rgba(0,0,0,.26), inset 0 0 0 1px rgba(255,255,255,.08);
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-button:hover {
+      transform: translateY(-2px);
+      background: rgba(7, 73, 55, .98);
+      box-shadow: 0 9px 24px rgba(0,0,0,.32), 0 0 0 4px rgba(228,182,78,.12);
+    }
+    .nav-button:active { transform: scale(.96); }
+    .nav-button svg { width: 48%; height: 48%; display: block; }
+    .choices {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(20px, 2.6vh, 34px);
+      padding: max(112px, calc(env(safe-area-inset-top) + 104px)) 18px max(46px, env(safe-area-inset-bottom));
+    }
+    .choice {
+      display: block;
+      width: min(910px, 61vw);
+      line-height: 0;
+      border-radius: 28px;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      filter: drop-shadow(0 13px 17px rgba(0,0,0,.23));
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .choice img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .choice:hover, .choice:focus-visible {
+      transform: translateY(-4px) scale(1.008);
+      filter: drop-shadow(0 18px 22px rgba(0,0,0,.31));
+    }
+    .choice:active { transform: scale(.985); }
+    .choice:focus-visible { outline: 3px solid rgba(255,255,255,.9); outline-offset: 7px; }
+    @media (max-width: 700px) {
+      body::before {
+        background-image: url("/music/assets/music-landing-mobile.webp");
+        background-position: center center;
+      }
+      .nav {
+        top: max(18px, env(safe-area-inset-top));
+        left: 7.5vw;
+        right: 7.5vw;
+      }
+      .nav-button {
+        width: clamp(58px, 15vw, 78px);
+        height: clamp(58px, 15vw, 78px);
+        border-width: 1.8px;
+      }
+      .choices {
+        gap: clamp(18px, 2.6vh, 25px);
+        padding: max(112px, calc(env(safe-area-inset-top) + 96px)) 12px max(34px, env(safe-area-inset-bottom));
+      }
+      .choice { width: min(78vw, 440px); border-radius: 20px; }
+    }
+    @media (max-width: 360px) {
+      .choice { width: min(84vw, 330px); }
+      .choices { gap: 16px; }
+    }
+    @media (max-height: 680px) and (max-width: 700px) {
+      .choices { padding-top: 92px; gap: 13px; }
+      .choice { width: min(72vw, 370px); }
+      .nav-button { width: 52px; height: 52px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Page navigation">
+    <button class="nav-button" type="button" aria-label="Back to dashboard" title="Back to dashboard" onclick="location.href='/dashboard/'">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M27.5 8.5 12 24l15.5 15.5M13 24h25" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button class="nav-button" type="button" aria-label="Go to SayBon home" title="SayBon home" onclick="location.href='/'">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M5.5 22.2 24 6l18.5 16.2M11.5 20.5v20h10.2V28h4.6v12.5h10.2v-20" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </nav>
+
+  <main class="choices" aria-label="Choose your SayBon music experience">
+    <a class="choice" href="/music/kids/index.html" aria-label="Open Les Petits children's music and videos">
+      <img src="/music/assets/les-petits-card.webp" alt="Les Petits — Children's music and videos" fetchpriority="high">
+    </a>
+    <a class="choice" href="/music/adult/index.html" aria-label="Open SayBon Music">
+      <img src="/music/assets/saybon-music-card.png" alt="SayBon Music — Explore the full SayBon Music experience" fetchpriority="high">
+    </a>
+  </main>
+</body>
+</html>
