@@ -89,7 +89,7 @@ function lvString(){if(D.unsure)return"Not sure yet: employees will take the pla
 function keep(){var g=function(i){var e=$(i);return e?e.value:undefined},set=function(k,i){var v=g(i);if(v!==undefined)D[k]=v};
  ["org","address","city","country","adminName","adminRole","email","phone","whatsapp","notes","signerName","signerTitle"].forEach(function(k){set(k,"f_"+k)});
  document.querySelectorAll(".dd[data-k]").forEach(function(d){D[d.dataset.k]=ddVal(d)});
- if(KIND==="school"){D.levels=[].slice.call(document.querySelectorAll(".lv:checked")).map(function(x){return x.value})}
+ if(KIND==="school"){D.levels=[].slice.call(document.querySelectorAll(".lv:checked")).map(function(x){return x.value});if($("unsure"))D.unsure=$("unsure").checked}
  else{var r=[];document.querySelectorAll(".dep").forEach(function(d){var x=d.querySelectorAll(".dd");r.push({dept:ddVal(x[0]),field:ddVal(x[1]),n:ddVal(x[2]),level:""})});if(r.length)D.rows=r;
   if($("unsure")){D.unsure=$("unsure").checked;document.querySelectorAll(".lvn").forEach(function(s){D.lv[s.dataset.l]=s.value})}}}
 function inp(k,label,ph,type,req){return '<div><label class="f" for="f_'+k+'">'+label+(req?' *':'')+'</label><input id="f_'+k+'" type="'+(type||"text")+'" placeholder="'+esc(ph||"")+'" value="'+esc(D[k]||"")+'" maxlength="140"></div>'}
@@ -108,7 +108,9 @@ function draw(){
    +'<div class="row">'+inp("adminName","Administrator (the person we deal with)","Full name","text",1)+inp("adminRole","Position")+'</div>'
    +'<div class="row">'+inp("email","Email","name@organisation.com","email",1)+'<div><label class="f">'+(school?"Number of students":"Number of employees who will learn")+' *</label>'+dd(NUMS,D.count,"Type the number","data-k=\"count\" id=\"cnt\"")+'</div></div>'
    +'<div class="row">'+inp("phone","Call line","+233...","tel")+inp("whatsapp","WhatsApp line","+233...","tel")+'</div><div style="font-size:12px;opacity:.7;margin-top:3px">Give at least one phone or WhatsApp number.</div>';
-  if(school){h+='<label class="f">Levels you expect to start with</label><div class="chips">'+["A0","A1","A2"].map(function(l){return'<label><input type="checkbox" class="lv" value="'+l+'"'+(D.levels.indexOf(l)>=0?" checked":"")+'> '+l+'</label>'}).join("")+'</div>'}
+  if(school){h+='<label class="f">Levels you expect to start with</label><div class="chips">'+["A0","A1","A2"].map(function(l){return'<label><input type="checkbox" class="lv" value="'+l+'"'+(D.levels.indexOf(l)>=0?" checked":"")+'> '+l+'</label>'}).join("")+'</div>'
+   +'<label class="chk"><input type="checkbox" id="unsure"'+(D.unsure?" checked":"")+'><span>I do not know my students\' levels yet</span></label>'
+   +'<div class="pt'+(D.unsure?"":" hide")+'" id="ptn"><b>No problem. SayBon has a placement test for your students.</b> Once your school is registered, you add your students in your school hub and each one receives a personal key. Open the <b>Placement</b> tab in your hub, and every student takes the test on their own the first time they sign in. Their result is saved against their own key, so you see it in your hub with no screenshots and no one can claim a level they have not earned. One tap then starts each student at the level the test found.</div>'}
   else{
    h+='<label class="f">How many people at each level?</label><div class="lvgrid" id="lvg"'+(D.unsure?' style="display:none"':'')+'>'+LVS.map(function(l){return'<div><label class="f" style="margin:0 0 3px">'+l+'</label><select class="lvn" data-l="'+l+'"><option value="0">0</option>'+NUMS.map(function(n){return'<option'+(String(D.lv[l])===n?" selected":"")+'>'+n+'</option>'}).join("")+'</select></div>'}).join("")+'</div>'
    +'<div class="tot" id="lvtot"></div>'
@@ -135,7 +137,7 @@ function wireStep1(){
  bd.onchange=function(e){var t=e.target;
   if(t.classList.contains("ds")){var x=t.parentNode.querySelector(".dt");if(t.value==="__o"){x.classList.remove("hide");x.focus()}else x.classList.add("hide")}
   if(t.classList.contains("lvn")){D.lv[t.dataset.l]=t.value;var n=sumLv();if(n>0)ddSet($("cnt"),String(n));showTot()}
-  if(t.id==="unsure"){D.unsure=t.checked;$("lvg").style.display=t.checked?"none":"";$("ptn").classList.toggle("hide",!t.checked);showTot()}};
+  if(t.id==="unsure"){D.unsure=t.checked;var g=$("lvg");if(g)g.style.display=t.checked?"none":"";var c=document.querySelector(".chips");if(c&&KIND==="school")c.style.display=t.checked?"none":"";$("ptn").classList.toggle("hide",!t.checked);showTot()}};
  bd.onclick=function(e){var b=e.target.closest(".rm");if(!b)return;keep();if(D.rows.length>1)D.rows.splice(+b.dataset.rm,1);else D.rows=[{dept:"",field:"",n:"",level:""}];draw()};
  showTot()}
 function showTot(){var e=$("lvtot");if(!e)return;var n=sumLv();e.textContent=(D.unsure||!n)?"":"Levels add up to "+n+" people."}
@@ -163,7 +165,7 @@ async function send(){keep();D.agreed=$("agree").checked;
  if(!hasInk)return err("Please sign in the box.");
  var b=$("go");b.disabled=true;b.textContent="Sending...";err("");
  try{
-  var body={kind:KIND,org:D.org,orgType:D.orgType,address:D.address,city:D.city,country:D.country,adminName:D.adminName,adminRole:D.adminRole,email:D.email,phone:D.phone,whatsapp:D.whatsapp,count:D.count,levels:KIND==="school"?(D.levels||[]).join(", "):lvString(),rows:KIND==="school"?[]:D.rows,notes:D.notes,agreed:true,signerName:D.signerName,signerTitle:D.signerTitle,signature:$("cv").toDataURL("image/png")};
+  var body={kind:KIND,org:D.org,orgType:D.orgType,address:D.address,city:D.city,country:D.country,adminName:D.adminName,adminRole:D.adminRole,email:D.email,phone:D.phone,whatsapp:D.whatsapp,count:D.count,levels:KIND==="school"?(D.unsure?"Not sure yet: students will take the placement test":(D.levels||[]).join(", ")):lvString(),rows:KIND==="school"?[]:D.rows,notes:D.notes,agreed:true,signerName:D.signerName,signerTitle:D.signerTitle,signature:$("cv").toDataURL("image/png")};
   var r=await fetch(API+"/api/register/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}),d=await r.json().catch(function(){return{}});
   if(!r.ok)throw new Error(d.error||"Could not send. Please try again.");
   pdf64=d.pdf||"";done()
@@ -180,5 +182,7 @@ function done(){
  if($("dl"))$("dl").onclick=function(){var a=document.createElement("a");a.href="data:application/pdf;base64,"+pdf64;a.download="SayBon-agreement-signed.pdf";document.body.appendChild(a);a.click();a.remove()};
 }
 </script></body></html>
+
+
 
 
