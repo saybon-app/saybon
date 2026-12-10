@@ -71,6 +71,18 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Lyric Video Studio background library: metadata is private to SayBon admins.
+    match /lyricVideoBackgrounds/{category}/images/{imageId} {
+      allow read, create, update, delete: if isAdmin()
+        && category in ['tout-public', 'les-petits'];
+    }
+
+    // Lyric Video Studio background library: metadata is private to SayBon admins.
+    match /lyricVideoBackgrounds/{category}/images/{imageId} {
+      allow read, create, update, delete: if isAdmin()
+        && category in ['tout-public', 'les-petits'];
+    }
+
     // Lyric Video Studio background library: private admin-managed collections.
     match /lyricVideoBackgrounds/{collection}/images/{imageId} {
       allow read, write: if isAdmin()

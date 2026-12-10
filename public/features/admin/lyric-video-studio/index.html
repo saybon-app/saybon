@@ -206,7 +206,7 @@ window.lyricCloudReady=new Promise((resolve,reject)=>{
 });
 </script>
 
-<script>
+<script type="module">
 const $=id=>document.getElementById(id);
 const cv=$('c'),ctx=cv.getContext('2d'),au=$('a'),msg=$('msg');
 let cues=[],hasAudio=false,recorder=null,chunks=[],acx,dest,srcNode;

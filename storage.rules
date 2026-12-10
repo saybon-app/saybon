@@ -91,6 +91,26 @@ service firebase.storage {
       allow write: if isAdmin() && request.resource.size < 50 * 1024 * 1024;
     }
 
+    // Lyric Video Studio background images: separate banks, admin-only access.
+    match /lyricVideoBackgrounds/{category}/{fileName} {
+      allow read: if isAdmin() && category in ['tout-public', 'les-petits'];
+      allow create, update: if isAdmin()
+        && category in ['tout-public', 'les-petits']
+        && request.resource.size < 20 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin() && category in ['tout-public', 'les-petits'];
+    }
+
+    // Lyric Video Studio background images: separate banks, admin-only access.
+    match /lyricVideoBackgrounds/{category}/{fileName} {
+      allow read: if isAdmin() && category in ['tout-public', 'les-petits'];
+      allow create, update: if isAdmin()
+        && category in ['tout-public', 'les-petits']
+        && request.resource.size < 20 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin() && category in ['tout-public', 'les-petits'];
+    }
+
     // ---- Business files: ADMINS only (read and write) ----
     match /financeReceipts/{category}/{fileName} {
       allow read: if isAdmin();
