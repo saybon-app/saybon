@@ -38,6 +38,7 @@ service firebase.storage {
     }
 
     // ---- Learner-facing content: signed-in users read, ADMINS write ----
+    // Legacy two-segment paths are retained so older uploaded assets keep working.
     match /musicVideos/{genre}/{fileName} {
       allow read: if signedIn();
       allow write: if isAdmin() && request.resource.size < 300 * 1024 * 1024;
@@ -45,6 +46,23 @@ service firebase.storage {
     match /musicThumbnails/{genre}/{fileName} {
       allow read: if signedIn();
       allow write: if isAdmin() && request.resource.size < 5 * 1024 * 1024;
+    }
+
+    // Current uploader paths: musicVideos/{audience}/{genre}/{fileName}
+    // and musicThumbnails/{audience}/{genre}/{fileName}.
+    match /musicVideos/{audience}/{genre}/{fileName} {
+      allow read: if signedIn();
+      allow write: if isAdmin()
+                   && audience in ['adult', 'kids']
+                   && request.resource.size < 300 * 1024 * 1024
+                   && request.resource.contentType.matches('video/.*');
+    }
+    match /musicThumbnails/{audience}/{genre}/{fileName} {
+      allow read: if signedIn();
+      allow write: if isAdmin()
+                   && audience in ['adult', 'kids']
+                   && request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
     }
     match /delfAssets/{fileName} {
       allow read: if signedIn();

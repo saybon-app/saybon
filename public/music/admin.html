@@ -224,22 +224,22 @@ th{ font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:#786
 
 <script type="module" src="/features/admin/auth/admin-guard.js"></script><script type="module">
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { app, auth } from "/js/firebase-core.js";
 import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-const firebaseConfig = {
-apiKey:"AIzaSyB2aKUdE1NSt0kN332BwTYSX52D0lxj1g0",
-authDomain:"saybon-3e3c2.firebaseapp.com",
-projectId:"saybon-3e3c2",
-storageBucket:"saybon-3e3c2.firebasestorage.app",
-messagingSenderId:"75085012344",
-appId:"1:75085012344:web:0b18581cb0a30c3df47c8d"
-};
+// Use the same Firebase app and Google-authenticated user as the admin guard.
+// Do not create a second Firebase app or silently switch the uploader to anonymous auth.
+const storage = getStorage(app);
+const MUSIC_ADMIN_EMAILS = ["adlaideduah@gmail.com", "saybon.fr@gmail.com"];
 
-const fbApp = initializeApp(firebaseConfig);
-const storage = getStorage(fbApp);
-const auth = getAuth(fbApp);
+function requireMusicAdmin() {
+  const user = auth.currentUser;
+  const email = (user && user.email ? user.email : "").toLowerCase();
+  if (!user || user.isAnonymous || !MUSIC_ADMIN_EMAILS.includes(email)) {
+    throw new Error("Your SayBon admin Google session is not active. Sign in again, then retry the upload.");
+  }
+  return user;
+}
 
 
 
@@ -387,11 +387,8 @@ window.addVideo = async function(){
 
   if(thumbnailFile){
 
-    if(!auth.currentUser){
-      await signInAnonymously(auth);
-    }
-
     try{
+      requireMusicAdmin();
       const thumbSrc = await window.compressImageFile(thumbnailFile);
       const thumbRef = ref(storage, "musicThumbnails/" + audience + "/" + genre + "/" + Date.now() + "_" + thumbSrc.name);
       await uploadBytesResumable(thumbRef, thumbSrc);
@@ -427,10 +424,7 @@ window.addVideo = async function(){
 
     try{
 
-      if(!auth.currentUser){
-        await signInAnonymously(auth);
-      }
-
+      requireMusicAdmin();
       const fileRef = ref(storage, "musicVideos/" + audience + "/" + genre + "/" + Date.now() + "_" + file.name);
       const uploadTask = uploadBytesResumable(fileRef, file);
 
@@ -448,7 +442,9 @@ window.addVideo = async function(){
       progressEl.innerText = "Upload complete.";
 
     }catch(err){
-      alert("Video upload failed. Please try again.");
+      console.error("SayBon music video upload failed:", err);
+      const reason = err && err.code ? err.code : (err && err.message ? err.message : "Unknown upload error");
+      alert("Video upload failed: " + reason + ". Check your admin sign-in and Firebase Storage rules, then try again.");
       btn.disabled = false;
       btn.innerText = "Add Video";
       return;
@@ -507,12 +503,9 @@ window.handleThumbnailEdit = async function(videoId, genre){
 
   if(!file) return;
 
-  if(!auth.currentUser){
-    await signInAnonymously(auth);
-  }
-
   try{
 
+    requireMusicAdmin();
     const thumbSrc = await window.compressImageFile(file);
     const thumbRef = ref(storage, "musicThumbnails/" + audience + "/" + genre + "/" + Date.now() + "_" + thumbSrc.name);
     await uploadBytesResumable(thumbRef, thumbSrc);
@@ -531,7 +524,9 @@ window.handleThumbnailEdit = async function(videoId, genre){
     }
 
   }catch(err){
-    alert("Thumbnail upload failed. Please try again.");
+    console.error("SayBon music thumbnail upload failed:", err);
+    const reason = err && err.code ? err.code : (err && err.message ? err.message : "Unknown upload error");
+    alert("Thumbnail upload failed: " + reason + ". Check your admin sign-in and Firebase Storage rules, then try again.");
   }
 
 }
