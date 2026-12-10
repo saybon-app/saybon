@@ -1,3 +1,4 @@
+
 // SayBon teacher audio. Usage:
 //   node make-audio.mjs --level a0-les-petits --lesson 1 --script lesson1.txt [--dry]
 // Key: environment variable ELEVENLABS_API_KEY (never stored in the project).
@@ -35,10 +36,10 @@ export function parse(text) {
 if (level !== "a0-les-petits" && cfg.upperChildGapSeconds) cfg.childGapSeconds = cfg.upperChildGapSeconds;
 if (a.gap) cfg.childGapSeconds = +a.gap;
 const items = parse(fs.readFileSync(a.script, "utf8"));
-for (const it of items) if (it.say && cfg.alwaysTag && level === "a0-les-petits" && !it.say.toLowerCase().includes(cfg.alwaysTag)) it.say = cfg.alwaysTag + " " + it.say;
+for (const it of items) if (it.say && cfg.alwaysTag && !a.notag && level === "a0-les-petits" && !it.say.toLowerCase().includes(cfg.alwaysTag)) it.say = cfg.alwaysTag + " " + it.say;
 // a silence right after the child's cue (a drilled word, or "you will say...") is the child's turn: make sure it is long enough
 const CUE = /(bonjour|salut|au revoir)[\s?!.\u2026,]*$/i, CUE2 = /you will say[\s?!.\u2026,]*$/i;
-for (let i = 1; i < items.length; i++) if (items[i].sil && items[i - 1].say) { const bare = items[i - 1].say.replace(/\[[^\]]*\]/g, "").trim(); if (CUE.test(bare) || CUE2.test(bare)) { items[i].child = true; items[i].sil = Math.max(items[i].sil, cfg.childGapSeconds || 2); } }
+for (let i = 1; i < items.length; i++) if (items[i].sil && items[i - 1].say && (items[i].child || items[i].sil >= 0.3)) { const bare = items[i - 1].say.replace(/\[[^\]]*\]/g, "").trim(); if (CUE.test(bare) || CUE2.test(bare)) { items[i].child = true; items[i].sil = Math.max(items[i].sil, cfg.childGapSeconds || 2); } }
 console.log(`${items.filter(i => i.say).length} spoken pieces, voice: ${a.dry ? "(dry run)" : voiceName}`);
 
 const key = process.env.ELEVENLABS_API_KEY;
@@ -90,3 +91,5 @@ run(["-f", "concat", "-safe", "0", "-i", list, "-codec:a", "libmp3lame", "-q:a",
 fs.rmSync(tmp, { recursive: true, force: true });
 if (gaps.length) { fs.writeFileSync(path.join(outDir, outName + ".json"), JSON.stringify({ dur: +cur.toFixed(2), gaps })); console.log(`\n${gaps.length} child turns marked`); }
 console.log(`\nDone: ${out}`);
+
+
