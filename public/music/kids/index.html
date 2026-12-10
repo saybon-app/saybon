@@ -219,6 +219,123 @@ display:flex; align-items:center; justify-content:center;
 
 .empty-state{ text-align:center; padding:60px 20px; color:#5F6270; font-size:13px; }
 
+
+/* ===== LES PETITS: bright music-world layout ===== */
+body{
+  color:#f7fbff;
+  background:linear-gradient(145deg,#061b49 0%,#073c86 52%,#071a43 100%);
+  scrollbar-color:#29d9f1 #071b45;
+}
+.topbar{
+  background:rgba(4,25,69,.94);
+  border-bottom:1px solid rgba(91,221,255,.28);
+  box-shadow:0 8px 28px rgba(0,12,48,.22);
+}
+.topbar-logo-icon{background:linear-gradient(145deg,#ffe45b,#ffb900);color:#071b45;border-radius:50%}
+.topbar-logo-title{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-.04em}
+.topbar-logo-title em{color:#42e8ff}
+.search-wrap input{
+  border:1.5px solid rgba(106,224,255,.78);border-right:0;
+  background:rgba(3,35,91,.82);color:#fff;font-size:13px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 0 18px rgba(30,190,255,.12);
+}
+.search-wrap input::placeholder{color:#d6eaff}
+.search-wrap button{
+  border:1.5px solid rgba(106,224,255,.78);border-left:0;
+  background:rgba(3,35,91,.9);color:#fff;
+}
+.user-avatar{border:2px solid #ffd94d}
+.sidebar{
+  background:linear-gradient(180deg,rgba(5,27,73,.98),rgba(6,38,88,.97));
+  border-right:1px solid rgba(83,207,255,.22);
+  box-shadow:8px 0 28px rgba(0,12,45,.18);
+}
+.sb-item{color:#e4f2ff;font-size:14px;font-weight:650;padding:13px 20px}
+.sb-item:hover{background:rgba(66,211,255,.12)}
+.sb-item.active{background:linear-gradient(90deg,#ffe04b,#ffbd19);color:#071b45;border-radius:999px;margin:6px 12px;padding-left:16px;box-shadow:0 4px 15px rgba(255,194,27,.28)}
+.sb-section-label{color:#7edcff}
+.sb-divider{background:rgba(128,218,255,.18)}
+.main-content{
+  padding:18px 28px 56px;
+  background:linear-gradient(180deg,rgba(5,35,93,.18),rgba(4,19,56,.7));
+  min-height:calc(100vh - 68px);
+}
+.hero{
+  display:block!important;
+  height:clamp(250px,31vw,390px);
+  border:0;border-radius:0 0 24px 24px;
+  margin:-18px -28px 28px;
+  width:calc(100% + 56px);
+  background:#087bd9 url('/music/assets/kids-music-banner.webp') center 43%/cover no-repeat;
+  box-shadow:0 14px 32px rgba(0,10,48,.28);
+  cursor:default;
+}
+.hero:after{
+  content:"";position:absolute;inset:auto 0 0;height:28%;
+  background:linear-gradient(180deg,transparent,rgba(3,29,79,.28));
+  pointer-events:none;
+}
+.hero-slide,.hero-dots{display:none!important}
+.pill-row-wrap{margin-bottom:24px}
+.pill-row{gap:10px}
+.genre-pill-card{
+  background:rgba(11,74,143,.72);border:1px solid rgba(104,224,255,.3);
+  border-radius:999px;color:#fff;
+}
+.genre-pill-card:hover{background:rgba(27,139,204,.6);border-color:#58e7ff}
+.pill-icon{background:linear-gradient(145deg,#ffe65a,#ffb51d);color:#09275c}
+.pill-name{color:#fff}.pill-count{color:#c1eaff}
+.section-header{margin:4px 0 15px}
+.section-title{font-family:'Manrope',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.section-viewall{color:#6eeaff}
+.shelf{margin-bottom:30px}
+.shelf-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.shelf-card,.video-card{width:auto;min-width:0;position:relative}
+.thumb,.thumb-fallback{
+  aspect-ratio:16/9;border-radius:20px;background:#0b4b94;
+  box-shadow:0 7px 22px rgba(0,10,45,.28),0 0 0 1px rgba(118,223,255,.28);
+}
+.shelf-card:before,.video-card:before{
+  content:"▶";position:absolute;z-index:3;left:50%;top:34%;
+  transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;padding-left:3px;
+  color:#fff;font-size:19px;background:rgba(3,37,83,.58);
+  border:2px solid rgba(255,255,255,.9);pointer-events:none;
+  box-shadow:0 3px 12px rgba(0,0,0,.2);
+}
+.shelf-card:hover .thumb,.video-card:hover .thumb{transform:translateY(-3px) scale(1.015)}
+.card-info{margin-top:10px;gap:10px}
+.channel-avatar{background:linear-gradient(145deg,#ffe45b,#ffb51d);color:#09275c}
+.card-title{font-size:13px;color:#fff}
+.card-channel{color:#c2e8ff}
+.card-meta{color:#91c7ef}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
+.empty-state{color:#c1e4ff;background:rgba(7,53,115,.55);border:1px solid rgba(110,220,255,.2);border-radius:18px}
+@media(max-width:860px){
+  .main-content{padding:14px 16px 44px}
+  .hero{margin:-14px -16px 22px;width:calc(100% + 32px);height:clamp(210px,42vw,320px)}
+  .shelf-row,.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .topbar{height:64px}
+  .sidebar{top:64px}
+  .main-content{margin-top:64px}
+}
+@media(max-width:520px){
+  .topbar{gap:7px;padding:0 9px}
+  .topbar-logo-icon{width:32px;height:32px}
+  .search-wrap{max-width:none;min-width:0}
+  .search-wrap input{padding:8px 10px;font-size:11px}
+  .search-wrap button{padding:8px 10px}
+  .main-content{padding:10px 12px 38px}
+  .hero{margin:-10px -12px 18px;width:calc(100% + 24px);height:220px;border-radius:0 0 18px 18px;background-position:center 42%}
+  .shelf-row,.grid{grid-template-columns:1fr 1fr;gap:12px}
+  .thumb,.thumb-fallback{border-radius:14px}
+  .shelf-card:before,.video-card:before{width:40px;height:40px;font-size:16px;top:32%}
+  .card-info{gap:7px}
+  .channel-avatar{width:25px;height:25px}
+  .card-title{font-size:11px}
+  .card-channel{font-size:10px}
+  .card-meta{font-size:9px}
+}
 </style>
 <script src="/js/admin-fetch.js"></script></head>
 
@@ -350,32 +467,10 @@ function renderHeroSlide(v, i){
 }
 
 function buildHero(){
-
   const heroEl = document.getElementById("heroSection");
-
-  if(!heroVideos.length){
-    heroEl.style.display = "none";
-    return;
-  }
-
   heroEl.style.display = "block";
-  heroEl.innerHTML = heroVideos.map((v,i) => renderHeroSlide(v,i)).join("");
-
-  if(heroVideos.length > 1){
-    const dots = document.createElement("div");
-    dots.className = "hero-dots";
-    heroVideos.forEach((v, i) => {
-      const dot = document.createElement("div");
-      dot.className = "hero-dot" + (i === 0 ? " active" : "");
-      dot.onclick = (e) => { e.stopPropagation(); goToHeroSlide(i); };
-      dots.appendChild(dot);
-    });
-    heroEl.appendChild(dots);
-  }
-
-  heroIndex = 0;
-  startHeroTimer();
-
+  heroEl.setAttribute("aria-label","Les Petits music banner");
+  heroEl.innerHTML = "";
 }
 
 function goToHeroSlide(i){
@@ -509,75 +604,24 @@ window.sbmRefresh = function(){
 
 function renderContent(){
   sbmCurrentView = null;
-
   const area = document.getElementById("contentArea");
-
-  if(!allVideos.length){
-    area.innerHTML = "<div class='empty-state'>No videos yet - check back soon.</div>";
-    heroVideos = [];
-    buildHero();
-    return;
-  }
-
-  const sorted = [...allVideos].sort((a,b) => b.views - a.views);
-
-  if(currentGenre === "All"){
-    heroVideos = sorted.slice(0, 3);
-  }else{
-    heroVideos = sorted.filter(v => v.genre === currentGenre).slice(0, 1);
-  }
   buildHero();
 
-  if(currentGenre !== "All"){
-
-    const genreVideos = sorted.filter(v => v.genre === currentGenre);
-    const heroIds = heroVideos.map(v => v.id);
-    const rest = genreVideos.filter(v => !heroIds.includes(v.id));
-
-    area.innerHTML = "<div class='section-header'><div class='section-title'>" + currentGenre + "</div></div><div class='grid' id='flatGrid'></div>";
-    const grid = document.getElementById("flatGrid");
-
-    if(!rest.length){
-      grid.innerHTML = "<div class='empty-state'>That is the only video in this genre so far.</div>";
-      return;
-    }
-
-    grid.innerHTML = rest.map((v,i) => cardHtml(v, true, i)).join("");
+  if(!allVideos.length){
+    area.innerHTML = "<div class='section-header'><div class='section-title'>Our music videos</div></div><div class='empty-state'>Your first music video will appear here as soon as it is uploaded.</div>";
     return;
-
   }
 
-  area.innerHTML = "";
-  sbmPersonal(area);
-
-  const heroIds = heroVideos.map(v => v.id);
-  const trending = sorted.filter(v => !heroIds.includes(v.id)).slice(0, 8);
-
-  if(trending.length){
-    const trendingShelf = document.createElement("div");
-    trendingShelf.className = "shelf";
-    trendingShelf.innerHTML =
-      "<div class='section-header'><div class='section-title'>Trending</div></div>" +
-      "<div class='shelf-row'>" + trending.map((v,i) => cardHtml(v, false, i)).join("") + "</div>";
-    area.appendChild(trendingShelf);
+  const sorted = [...allVideos].sort((a,b) => (b.views||0) - (a.views||0));
+  const shown = currentGenre === "All" ? sorted : sorted.filter(v => v.genre === currentGenre);
+  const heading = currentGenre === "All" ? "Music videos" : currentGenre;
+  area.innerHTML = "<div class='section-header'><div class='section-title'>" + heading + "</div><div class='section-viewall'>" + shown.length + " video" + (shown.length===1?"":"s") + "</div></div><div class='grid' id='flatGrid'></div>";
+  const grid = document.getElementById("flatGrid");
+  if(!shown.length){
+    grid.innerHTML = "<div class='empty-state'>No videos in this genre yet.</div>";
+    return;
   }
-
-  const byGenre = {};
-  allVideos.forEach(v => {
-    if(!byGenre[v.genre]) byGenre[v.genre] = [];
-    byGenre[v.genre].push(v);
-  });
-
-  genres.forEach(g => {
-    if(!byGenre[g] || !byGenre[g].length) return;
-    const shelf = document.createElement("div");
-    shelf.className = "shelf";
-    shelf.innerHTML =
-      "<div class='section-header'><div class='section-title'>" + g + "</div><div class='section-viewall' onclick=\"selectGenre('" + g + "')\">View All</div></div>" +
-      "<div class='shelf-row'>" + byGenre[g].map((v,i) => cardHtml(v, false, i)).join("") + "</div>";
-    area.appendChild(shelf);
-  });
-
+  grid.innerHTML = shown.map((v,i) => cardHtml(v, true, i)).join("");
 }
 
 async function loadVideos(){
