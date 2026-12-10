@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Partner registrations - SayBon admin</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111315;color:#eceff1;font:14px/1.5 system-ui,Segoe UI,Arial,sans-serif;padding:20px}
+*{box-sizing:border-box}body{margin:0;background:#111315;color:#eceff1;font:500 14px/1.5 "Quicksand","Nunito",system-ui,sans-serif;padding:20px}
 h1{font-size:20px;margin:0 0 4px}.sub{color:#9aa4ab;margin:0 0 16px}
 .card{background:#1a1d20;border:1px solid #2b3035;border-radius:14px;padding:14px 16px;margin-bottom:12px}
 .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
@@ -11,7 +12,9 @@ h1{font-size:20px;margin:0 0 4px}.sub{color:#9aa4ab;margin:0 0 16px}
 .g{color:#9aa4ab;font-size:13px;margin-top:6px}.g b{color:#cfd6da;font-weight:600}
 button{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;background:#6ef0b0;color:#0b2418}button.s{background:#2b3035;color:#eceff1}button:disabled{opacity:.5}
 pre{background:#0d0f10;border:1px solid #2b3035;border-radius:10px;padding:10px;overflow:auto;font-size:12.5px;margin:8px 0 0}
-</style></head><body>
+button,input,select,textarea{font-family:inherit}
+</style><link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head><body>
 <h1>Partner registrations</h1><p class="sub">Schools and organisations that registered and signed. Countersign to send them the fully signed agreement.</p>
 <div id="o">Signing in...</div>
 <script type="module">
@@ -40,3 +43,5 @@ async function load(){
 }
 onAuthStateChanged(auth,function(u){if(!u){o.innerHTML='Please <a style="color:#6ef0b0" href="/auth/">sign in</a> with the SayBon admin account.';return}load()});
 </script></body></html>
+
+

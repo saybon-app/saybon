@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Register your organisation - SayBon</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--serif:"Source Serif 4",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--gold:#f4d98a}
+:root{--serif:"Quicksand","Nunito",system-ui,sans-serif;--sans:"Quicksand","Nunito",system-ui,sans-serif;--gold:#f4d98a}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:#0a0a0b;font-family:var(--sans);color:#fff}
 .bg{position:fixed;top:0;left:0;height:100%;width:135%;background:url(/assets/levels/bg/bg-b1.webp) center/cover no-repeat;animation:pan 70s ease-in-out infinite alternate}
@@ -15,15 +15,15 @@ html,body{height:100%;margin:0;background:#0a0a0b;font-family:var(--sans);color:
 .wrap{position:fixed;inset:0;display:grid;place-items:center;padding:64px 14px 14px}
 .card{width:min(720px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:26px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(24px) saturate(150%);box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:hidden}
 .hd{padding:20px 26px 10px;text-align:center}
-.hd h1{font:600 24px/1.15 var(--serif);margin:0}.hd p{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,.75)}
+.hd h1{font:700 24px/1.15 var(--serif);margin:0}.hd p{margin:4px 0 0;font-size:13px;color:rgba(255,255,255,.75)}
 .steps{display:flex;gap:6px;justify-content:center;margin-top:12px}
 .steps i{width:34px;height:4px;border-radius:4px;background:rgba(255,255,255,.25)}.steps i.on{background:var(--gold)}
 .bd{padding:6px 26px 10px;overflow:auto;flex:1;min-height:0}
 .ft{display:flex;gap:10px;padding:12px 26px 18px;justify-content:space-between}
-button.b{border:0;border-radius:14px;padding:13px 22px;font:700 15px var(--sans);cursor:pointer}
+button.b{border:0;border-radius:14px;padding:13px 22px;font:600 15px var(--sans);cursor:pointer}
 .b.p{background:#fff;color:#0d1f17;flex:1}.b.g{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
 .b:disabled{opacity:.55}
-.sec h3{font:700 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:14px 0 4px}
+.sec h3{font:600 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:14px 0 4px}
 .sec p{margin:0 0 4px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.92)}
 table{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:13px}
 th{background:rgba(255,255,255,.16);text-align:left;padding:8px 10px;font-weight:600}td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.18)}
@@ -55,7 +55,7 @@ canvas{display:block;width:100%;height:104px;border-radius:14px;background:#fff;
 .chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0 2px;font-size:13.5px;line-height:1.45}.chk input{margin-top:3px;width:18px;height:18px}
 .err{min-height:18px;color:#ffc3b8;font-size:13px;font-weight:500;padding:0 26px}
 .done{text-align:center;padding:30px 26px 26px}
-.done h2{font:600 26px var(--serif);margin:10px 0 6px}.done p{margin:0 auto 10px;max-width:480px;line-height:1.55;color:rgba(255,255,255,.88);font-size:14.5px}
+.done h2{font:700 26px var(--serif);margin:10px 0 6px}.done p{margin:0 auto 10px;max-width:480px;line-height:1.55;color:rgba(255,255,255,.88);font-size:14.5px}
 .tick{width:64px;height:64px;border-radius:50%;background:rgba(110,240,176,.2);border:2px solid #6ef0b0;display:grid;place-items:center;margin:0 auto}
 </style></head><body>
 <div class="bg"></div><div class="shade"></div>
