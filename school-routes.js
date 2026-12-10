@@ -1,3 +1,4 @@
+
 // French for Schools: school keys, student registration and school sessions.
 //   PUBLIC     POST /api/schools/redeem            { key }                  -> { token, role, ... }   (master key or student key)
 //   ANY SCHOOL GET  /api/schools/me                (Bearer)                 -> who you are + the school's term status
@@ -104,7 +105,7 @@ module.exports = function (app, ctx) {
         var s = await db.collection("schools").doc(me.school).collection("students").doc(me.student).get();
         if (!s.exists || s.data().status !== "active") return res.status(403).json({ error: "key switched off", code: "revoked" });
         out.name = s.data().name; out.className = s.data().className || ""; out.level = s.data().level || "a0"; out.access = accessOf(s.data());
-        out.placement = { open: !!sd.data().placementOpen, taken: !!s.data().placement };
+        out.placement = { open: true, taken: !!s.data().placement };
       }
       res.json(out);
     } catch (e) { console.error("schools me", e); res.status(500).json({ error: "failed" }); }
@@ -318,13 +319,13 @@ module.exports = function (app, ctx) {
         var sd = await db.collection("schools").doc(me.school).get(), st = await db.collection("schools").doc(me.school).collection("students").doc(me.student).get();
         if (!sd.exists || !st.exists) return res.status(404).json({ error: "not found" });
         var pl = st.data().placement || null;
-        return res.json({ open: !!sd.data().placementOpen, taken: !!pl, level: pl ? pl.level : null });
+        return res.json({ open: true, taken: !!pl, level: pl ? pl.level : null });
       }
       var sc = await schoolOf(req, res, me, true); if (!sc) return;
       var snap = await sc.ref.collection("students").get(), rows = [];
       snap.forEach(function (d) { var x = d.data(); if (x.status !== "active") return; rows.push({ id: d.id, name: x.name, className: x.className || "", level: x.level || "a0", placement: x.placement || null }); });
       rows.sort(function (a, b) { return (a.className + a.name).localeCompare(b.className + b.name); });
-      res.json({ open: !!sc.data.placementOpen, students: rows });
+      res.json({ open: true, students: rows });
     } catch (e) { console.error("placement get", e); res.status(500).json({ error: "failed" }); }
   });
   app.post("/api/schools/placement", json, async function (req, res) {
@@ -333,7 +334,6 @@ module.exports = function (app, ctx) {
     try {
       var sref = db.collection("schools").doc(me.school), sd = await sref.get();
       if (!sd.exists || sd.data().disabled) return res.status(403).json({ error: "school not active", code: "disabled" });
-      if (!sd.data().placementOpen) return res.status(403).json({ error: "the placement test is not open", code: "closed" });
       var stRef = sref.collection("students").doc(me.student), st = await stRef.get();
       if (!st.exists || st.data().status !== "active") return res.status(403).json({ error: "key switched off" });
       if (st.data().placement) return res.status(409).json({ error: "already taken", code: "taken" });
@@ -494,5 +494,7 @@ module.exports = function (app, ctx) {
     } catch (e) { console.error("schools history", e); res.status(500).json({ error: "failed" }); }
   });
 };
+
+
 
 

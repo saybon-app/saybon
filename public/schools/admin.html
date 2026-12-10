@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>School administration - French for Schools</title>
@@ -553,12 +554,12 @@ async function renderPlacement() {
       '<td class="nr">' + (p.applied ? '<span class="pl-ok">Applied &#10003;</span>' : '<button class="ab pri" data-apply="' + x.id + '">Use this level</button>') + ibtn("refresh", "Let them retake", 'data-reset="' + x.id + '"') + '</td>'
       : '<td colspan="4" class="pm">Not taken yet</td><td>&ndash;</td><td></td>') + '</tr>'; }).join("");
   $("body").innerHTML = ph("clip", "Placement test", "Find out where each learner should start.") +
-    '<div class="pl-top"><span class="pl-st ' + (r.open ? "on" : "") + '"><i></i>' + (r.open ? "Open for learners" : "Closed") + '</span><div><b>' + (r.open ? "Learners can take the test now" : "Learners cannot see the test yet") + '</b><small>About 10 minutes: they listen and speak, read aloud and type.</small></div><div class="sp"></div>' + abtn(r.open ? "x" : "check", r.open ? "Close the test" : "Open the test", 'id="plOpen"', r.open ? "" : "pri") + '</div>' +
+    '<div class="pl-top"><span class="pl-st ' + (r.open ? "on" : "") + '"><i></i>' + (r.open ? "Open for learners" : "Closed") + '</span><div><b>' + (r.open ? "Every learner takes this test first" : "Learners cannot see the test yet") + '</b><small>About 10 minutes: they listen and speak, read aloud and type.</small></div><div class="sp"></div>' + '' + '</div>' +
     '<div class="kpis"><div class="kp live"><i>' + S.users + '</i><b>' + tested.length + ' of ' + rows.length + '</b><span>Tested</span></div><div class="kp quiet"><i>' + S.clock + '</i><b>' + wait + '</b><span>Waiting</span></div><div class="kp"><i>' + S.chart + '</i><b>' + (top ? LVN[top] : "&ndash;") + '</b><span>Most common start</span></div></div>' +
-    '<div class="pl-how"><div><b>1</b><span>Open the test. Learners see a <em>Placement test</em> button on their lessons page.</span></div><div><b>2</b><span>Each learner takes it once. Their four skills appear here.</span></div><div><b>3</b><span>Tap <em>Use this level</em> to start them there. You can always change the level.</span></div></div>' +
+    '<div class="pl-how"><div><b>1</b><span>The placement test is required. Every learner takes it the first time they use their key.</span></div><div><b>2</b><span>Each learner takes it once. Their four skills appear here.</span></div><div><b>3</b><span>The test decides the starting level. If you think it got a level wrong, change it here: tap <em>Use this level</em> or pick another level.</span></div></div>' +
     (rows.length ? '<div class="lscroll" style="max-height:none"><table class="kt pl-t"><thead><tr><th>LEARNER</th><th>SPEAKING</th><th>READING</th><th>LISTENING</th><th>WRITING</th><th>STARTS AT</th><th></th></tr></thead><tbody>' + body + '</tbody></table></div>' : '<p class="lead">Register your learners first.</p>') +
     '<p class="pl-note">Scoring is strict on purpose: a level only counts when the learner passes it, spelling and accents in the typed part must be exact, and the start level never goes more than one above their weakest skill.</p>';
-  $("plOpen").onclick = async () => { try { await api("/api/schools/placement/open", { method: "POST", body: { open: !r.open } }); toast(r.open ? "Test closed" : "Test opened"); renderPlacement(); } catch (e) { toast(e.message || "Failed"); } };
+  if ($("plOpen")) $("plOpen").onclick = async () => { try { await api("/api/schools/placement/open", { method: "POST", body: { open: !r.open } }); toast(r.open ? "Test closed" : "Test opened"); renderPlacement(); } catch (e) { toast(e.message || "Failed"); } };
   document.querySelectorAll("[data-apply]").forEach(b => b.onclick = async () => { const id = b.dataset.apply, sel = document.querySelector('.pl-sel[data-id="' + id + '"]'); try { await api("/api/schools/placement/apply", { method: "POST", body: { id, level: sel.value } }); toast("Level set"); renderPlacement(); } catch (e) { toast(e.message || "Failed"); } });
   document.querySelectorAll("[data-reset]").forEach(b => b.onclick = async () => { if (!confirm("Let this learner take the test again? Their result will be cleared.")) return; try { await api("/api/schools/placement/reset", { method: "POST", body: { id: b.dataset.reset } }); toast("They can retake it"); renderPlacement(); } catch (e) { toast(e.message || "Failed"); } });
 }
@@ -725,3 +726,5 @@ function renderHome() {
 }
 boot();
 </script></body></html>
+
+

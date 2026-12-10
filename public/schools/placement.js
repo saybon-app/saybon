@@ -1,3 +1,4 @@
+
 // French for Schools: the placement test. Speaking (audio only), reading aloud, then typed gap questions.
 // Scoring is strict; the learner only ever sees a friendly result. The teacher sees the four skills in the admin page.
 import { schoolsReady } from "/schools/schools-guard.js";
@@ -132,8 +133,7 @@ function intro() {
     '<div class="pi-ok"><img src="' + A + 'check.png" alt="" /><i></i><span>It only helps us <b>place you accurately</b> at the right level.</span></div>' +
     (role !== "student" ? '<p class="pi-pv">Preview only: nothing is saved.</p>' : "") +
     '<button class="pi-go" id="go">Start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>' +
-    '<button class="skip pi-later" id="later">Not now</button></div></div>';
-  document.getElementById("later").onclick = () => { try { sessionStorage.setItem("sfs_skip_pl", "1"); } catch (e) {} location.href = "/schools/home.html"; };
+    '</div></div>';
   document.getElementById("go").onclick = async () => {
     document.body.classList.remove("pi-on");
     if (!canRecord() && !T.record) micOn = false;
@@ -319,3 +319,5 @@ async function boot() {
   intro();
 }
 boot();
+
+

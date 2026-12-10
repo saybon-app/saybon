@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My lessons - French for Schools</title>
@@ -82,8 +83,8 @@ const top = acc.unlocked.reduce((m, l) => Math.max(m, ORDER.indexOf(l)), ORDER.i
 let done = {};
 if (!viewer) { try { done = (await api("/api/schools/progress")).done || {}; } catch (e) { if (e.status === 401) location.replace("/schools/"); } }
 const qs = new URLSearchParams(location.search);
-// a learner whose school has opened the placement test goes straight to it until they have taken it
-if (!viewer && me.placement && me.placement.open && !me.placement.taken) { let skip = false; try { skip = sessionStorage.getItem("sfs_skip_pl") === "1"; } catch (e) {} if (!skip) { location.replace("/schools/placement.html"); await new Promise(() => {}); } }
+// every learner goes straight to the placement test the first time their key is used, and cannot reach the lessons until it is taken
+if (!viewer && me.placement && me.placement.open && !me.placement.taken) { location.replace("/schools/placement.html"); await new Promise(() => {}); }
 let level = qs.get("level") || qs.get("done") || (viewer ? "a0" : ORDER[top]);
 if (!viewer && !(hasFull(level) || level === acc.start)) level = ORDER[top];
 const cache = {};
@@ -132,3 +133,5 @@ async function render() {
 await render();
 if (qs.get("locked") === "lesson") paywall(level, "lessons");
 </script></body></html>
+
+
