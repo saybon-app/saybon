@@ -18,7 +18,7 @@ function post(path,body){return fetch(API+path,{method:"POST",headers:{"Content-
 function getAll(){
   if(S.all)return Promise.resolve(S.all);
   if(S.allP)return S.allP;
-  S.allP=fetch(API+"/api/musicVideos?audience=kids").then(function(r){return r.json();}).then(function(a){S.all=Array.isArray(a)?a:[];return S.all;}).catch(function(){S.allP=null;return [];});
+  S.allP=fetch(API+"/api/musicVideos?audience=kids").then(function(r){return r.json();}).then(function(a){S.all=Array.isArray(a)?a.filter(function(v){return String(v&&v.audience||"").toLowerCase()==="kids";}):[];return S.all;}).catch(function(){S.allP=null;return [];});
   return S.allP;
 }
 function byId(all){var m={};all.forEach(function(v){m[v.id]=v;});return m;}
