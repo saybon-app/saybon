@@ -78,14 +78,14 @@ module.exports = function (app, ctx) {
   app.locals.buildAgreementPdf = buildPdf;
 
   // ---------- email ----------
+  // Goes through ./mailer.js (HTTPS, not SMTP). Returns { ok, via, why } and never throws; failures are logged loudly and kept on the request.
+  var sendMail = require("./mailer.js");
   async function mail(to, subject, text, att) {
-    try {
-      var nm = require("nodemailer"); if (!process.env.SMTP_HOST || !to) return false;
-      var tr = nm.createTransport({ host: process.env.SMTP_HOST, port: +process.env.SMTP_PORT || 587, secure: +process.env.SMTP_PORT === 465, auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined });
-      await tr.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to: to, subject: subject, text: text, attachments: att ? [att] : [] });
-      return true;
-    } catch (e) { console.error("register mail", e && e.message); return false; }
+    var r = await sendMail({ to: to, subject: subject, text: text, attachments: att ? [att] : [] });
+    if (!r.ok) console.error("REGISTER MAIL FAILED to " + to + " (" + subject + "): " + r.why);
+    return r;
   }
+  function brief(r) { return { ok: !!r.ok, via: r.via || "", why: r.why || "" }; }
 
   app.get("/api/register/content", function (req, res) {
     var K = AG.KINDS[String(req.query.kind || "")]; if (!K) return res.status(400).json({ error: "unknown kind" });
@@ -110,11 +110,14 @@ module.exports = function (app, ctx) {
       var sig = String(b.signature || ""); if (!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(sig) || sig.length > 400000 || sig.length < 1500) return res.status(400).json({ error: "Please sign in the box." });
       hits[ip].push(now);
       r.signature = sig; r.signedDate = new Date().toISOString().slice(0, 10); r.version = AG.VERSION; r.status = "signed"; r.ip = ip; r.createdAt = TS();
-      var ref = await db.collection("partnerRequests").add(r), pdf = await buildPdf(r, null);
-      var K = AG.KINDS[kind], att = { filename: "SayBon-" + kind + "-agreement-signed-by-" + r.org.replace(/[^A-Za-z0-9]+/g, "-").slice(0, 30) + ".pdf", content: pdf };
-      await mail("saybon.fr@gmail.com", "New " + K.label + " registration: " + r.org, r.org + " (" + kind + ") has registered and signed.\nAdministrator: " + r.adminName + "\nEmail: " + r.email + "\nPhone: " + r.phone + "  WhatsApp: " + r.whatsapp + "\nCount: " + r.count + "\n\nCountersign in the admin: saybonapp.com/partner/admin.html", att);
-      await mail(r.email, "SayBon: we have received your signed agreement", "Thank you, " + r.adminName + ".\n\nYour registration and signed agreement for " + K.label + " are attached. SayBon will be in touch very soon: we countersign and email you the fully signed agreement.\n\nSayBon · Easy · Fun · French", att);
-      res.json({ ok: true, id: ref.id, pdf: pdf.toString("base64") });
+      var ref = await db.collection("partnerRequests").add(r), pdf = null;
+      try { pdf = await buildPdf(r, null); } catch (pe) { console.error("register pdf failed", pe); if (app.locals.reportBug) app.locals.reportBug("register pdf: " + (pe && pe.message), "server", pe && pe.stack); }
+      var K = AG.KINDS[kind], att = pdf ? { filename: "SayBon-" + kind + "-agreement-signed-by-" + r.org.replace(/[^A-Za-z0-9]+/g, "-").slice(0, 30) + ".pdf", content: pdf } : null;
+      var ownerText = r.org + " (" + kind + ") has registered and signed.\nAdministrator: " + r.adminName + "\nEmail: " + r.email + "\nPhone: " + r.phone + "  WhatsApp: " + r.whatsapp + "\nCount: " + r.count + (pdf ? "" : "\n\n(The PDF could not be built. The registration is saved.)") + "\n\nCountersign in the admin: saybonapp.com/partner/admin.html";
+      var clientText = "Thank you, " + r.adminName + ".\n\nYour registration and signed agreement for " + K.label + " are " + (pdf ? "attached" : "received") + ". SayBon will be in touch very soon: we countersign and email you the fully signed agreement.\n\nSayBon · Easy · Fun · French";
+      var sent = await Promise.all([mail("saybon.fr@gmail.com", "New " + K.label + " registration: " + r.org, ownerText, att), mail(r.email, "SayBon: we have received your signed agreement", clientText, att)]);
+      try { await ref.update({ mail: { owner: brief(sent[0]), client: brief(sent[1]), at: Date.now() }, pdfOk: !!pdf }); } catch (ue) { console.error("register mail status", ue && ue.message); }
+      res.json({ ok: true, id: ref.id, pdf: pdf ? pdf.toString("base64") : "", emailed: !!sent[1].ok });
     } catch (e) { console.error("register submit", e); if (app.locals.reportBug) app.locals.reportBug("register submit: " + (e && e.message), "server", e && e.stack); res.status(500).json({ error: "Could not send. Please try again." }); }
   });
 
@@ -125,6 +128,31 @@ module.exports = function (app, ctx) {
       snap.forEach(function (d) { var x = d.data(); delete x.signature; delete x.ip; x.id = d.id; x.createdAt = x.createdAt && x.createdAt.toDate ? x.createdAt.toDate().toISOString() : ""; x.countersignedAt = x.countersignedAt && x.countersignedAt.toDate ? x.countersignedAt.toDate().toISOString() : ""; out.push(x); });
       res.json({ requests: out });
     } catch (e) { console.error("register list", e); res.status(500).json({ error: "failed" }); }
+  });
+
+  // Re-send the two "signed" emails for a registration whose emails failed (not for countersigned ones: the passkey is only shown once).
+  app.post("/api/register/resend", json, async function (req, res) {
+    if (!(await staffOnly(req, res))) return;
+    try {
+      var ref = db.collection("partnerRequests").doc(String((req.body && req.body.id) || "")), d = await ref.get();
+      if (!d.exists) return res.status(404).json({ error: "not found" });
+      var r = d.data(); if (r.status === "countersigned") return res.status(400).json({ error: "Already countersigned." });
+      var K = AG.KINDS[r.kind], pdf = null; try { pdf = await buildPdf(r, null); } catch (pe) { console.error("resend pdf", pe); }
+      var att = pdf ? { filename: "SayBon-" + r.kind + "-agreement-signed-by-" + String(r.org).replace(/[^A-Za-z0-9]+/g, "-").slice(0, 30) + ".pdf", content: pdf } : null;
+      var sent = await Promise.all([
+        mail("saybon.fr@gmail.com", "New " + K.label + " registration: " + r.org, r.org + " (" + r.kind + ") has registered and signed.\nAdministrator: " + r.adminName + "\nEmail: " + r.email + "\nPhone: " + r.phone + "  WhatsApp: " + r.whatsapp + "\nCount: " + r.count + "\n\nCountersign in the admin: saybonapp.com/partner/admin.html", att),
+        mail(r.email, "SayBon: we have received your signed agreement", "Thank you, " + r.adminName + ".\n\nYour registration and signed agreement for " + K.label + " are " + (pdf ? "attached" : "received") + ". SayBon will be in touch very soon: we countersign and email you the fully signed agreement.\n\nSayBon · Easy · Fun · French", att)]);
+      await ref.update({ mail: { owner: brief(sent[0]), client: brief(sent[1]), at: Date.now() }, pdfOk: !!pdf });
+      res.json({ ok: true, owner: brief(sent[0]), client: brief(sent[1]) });
+    } catch (e) { console.error("register resend", e); res.status(500).json({ error: "failed" }); }
+  });
+
+  // Sends a test email to the signed-in staff member and says exactly what is (not) configured.
+  app.post("/api/register/mailtest", json, async function (req, res) {
+    var me = await staffOnly(req, res); if (!me) return;
+    var cfg = { brevo: !!process.env.BREVO_API_KEY, resend: !!process.env.RESEND_API_KEY, smtp: !!process.env.SMTP_HOST, from: !!(process.env.MAIL_FROM || process.env.SMTP_FROM || process.env.SMTP_USER) };
+    var r = await sendMail({ to: me.email, subject: "SayBon email test", text: "If you can read this, the SayBon server can send email. Sent " + new Date().toISOString() });
+    res.json({ configured: cfg, sentTo: me.email, result: brief(r) });
   });
 
   app.post("/api/register/countersign", json, async function (req, res) {
@@ -147,7 +175,11 @@ module.exports = function (app, ctx) {
       var att = { filename: "SayBon-" + r.kind + "-agreement-fully-signed.pdf", content: pdf };
       var body = "Dear " + r.adminName + ",\n\nThank you for partnering with SayBon. Your fully signed agreement is attached." + (passkey ? "\n\nYour administrator " + (r.kind === "company" ? "access key" : "passkey") + " is in the attached agreement (last page). " + (r.kind === "company" ? "Open saybonapp.com/professional, choose \"For my organisation\" and enter it in the access key box." : "Open saybonapp.com/schools, choose \"My school has a passkey\" and enter it.") : "\n\nYour hub and administrator access key will follow within 48 hours.") + "\n\nSayBon · Easy · Fun · French";
       var sent = await mail(r.email, "SayBon: your signed partnership agreement", body, att);
-      res.json({ ok: true, emailed: sent, passkey: passkey, pdf: pdf.toString("base64") });
+      var sentOwn = await mail("saybon.fr@gmail.com", "Countersigned: " + r.org, "You countersigned the " + r.kind + " agreement for " + r.org + ". The fully signed copy is attached" + (passkey ? "; the administrator passkey is on its last page." : "."), att);
+      await ref.update({ mailCountersign: { client: brief(sent), owner: brief(sentOwn), at: Date.now() } }).catch(function () {});
+      res.json({ ok: true, emailed: !!sent.ok, emailError: sent.ok ? "" : sent.why, passkey: passkey, pdf: pdf.toString("base64") });
     } catch (e) { console.error("register countersign", e); if (app.locals.reportBug) app.locals.reportBug("register countersign: " + (e && e.message), "server", e && e.stack); res.status(500).json({ error: "failed" }); }
   });
 };
+
+

@@ -15,7 +15,7 @@ pre{background:#0d0f10;border:1px solid #2b3035;border-radius:10px;padding:10px;
 button,input,select,textarea{font-family:inherit}
 </style><link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head><body>
-<h1>Partner registrations</h1><p class="sub">Schools and organisations that registered and signed. Countersign to send them the fully signed agreement.</p>
+<h1>Partner registrations</h1><p><button class="s" onclick="mailTest()">Send me a test email</button></p><p class="sub">Schools and organisations that registered and signed. Countersign to send them the fully signed agreement.</p>
 <div id="o">Signing in...</div>
 <script type="module">
 import { auth } from "/js/firebase-core.js";
@@ -31,17 +31,24 @@ async function load(){
     +'<div class="g"><b>'+E(r.adminName)+'</b>'+(r.adminRole?', '+E(r.adminRole):'')+' · '+E(r.email)+' · call '+E(r.phone||"-")+' · WhatsApp '+E(r.whatsapp||"-")+'</div>'
     +'<div class="g">'+E(r.count)+' '+(r.kind==="school"?'students':'employees')+(r.levels?' · levels '+E(r.levels):'')+' · signed by '+E(r.signerName)+', '+E(r.signerTitle)+' on '+E(r.signedDate)+' · '+E((r.city||"")+(r.country?", "+r.country:""))+'</div>'
     +((r.rows||[]).length?'<div class="g">'+r.rows.map(function(x){return E(x.dept)+': '+E(x.field)+' ('+E(x.n)+', '+E(x.level)+')'}).join(' · ')+'</div>':'')
-    +(r.notes?'<div class="g">Notes: '+E(r.notes)+'</div>':'')+'<div id="m'+r.id+'"></div></div>'}).join(""):'<div class="card">No registrations yet.</div>';
+    +(r.notes?'<div class="g">Notes: '+E(r.notes)+'</div>':'')+(r.mail&&r.mail.owner&&r.mail.owner.ok&&r.mail.client&&r.mail.client.ok?'<div class="g">Emails: sent to you and to them.</div>':(done?'':'<div class="g" style="color:#ffb86b">Emails did not go: '+E(r.mail?((r.mail.owner&&!r.mail.owner.ok?'to you ('+r.mail.owner.why+') ':'')+(r.mail.client&&!r.mail.client.ok?'to them ('+r.mail.client.why+')':'')):'no record of any email being sent')+' <button class="s" data-resend="'+r.id+'">Send both emails again</button></div>'))+'<div id="m'+r.id+'"></div></div>'}).join(""):'<div class="card">No registrations yet.</div>';
+  o.querySelectorAll("button[data-resend]").forEach(function(b){b.onclick=async function(){b.disabled=true;b.textContent="Sending...";
+   try{var d=await call("/api/register/resend",{method:"POST",body:JSON.stringify({id:b.dataset.resend})});
+    alert((d.owner.ok?"Sent to you. ":"Not sent to you: "+d.owner.why+". ")+(d.client.ok?"Sent to them.":"Not sent to them: "+d.client.why));load()}
+   catch(e){alert(e.message);b.disabled=false;b.textContent="Send both emails again"}}});
   o.querySelectorAll("button[data-id]").forEach(function(b){b.onclick=async function(){
    if(!confirm("Countersign with your signature and email the signed agreement to the "+"client?"))return;
    b.disabled=true;b.textContent="Working...";var m=document.getElementById("m"+b.dataset.id);
    try{var d=await call("/api/register/countersign",{method:"POST",body:JSON.stringify({id:b.dataset.id})});
-    m.innerHTML='<pre>'+(d.emailed?'Signed agreement emailed to the client.':'Email is not set up on the server: download the PDF below and send it yourself.')+(d.passkey?'\nSchool administrator passkey (shown once, also inside the PDF): '+E(d.passkey):'')+'</pre><button class="s" id="d'+b.dataset.id+'" style="margin-top:8px">Download signed PDF</button>';
+    m.innerHTML='<pre>'+(d.emailed?'Signed agreement emailed to the client.':'Email did not go ('+E(d.emailError||'not set up')+'): download the PDF below and send it yourself.')+(d.passkey?'\nSchool administrator passkey (shown once, also inside the PDF): '+E(d.passkey):'')+'</pre><button class="s" id="d'+b.dataset.id+'" style="margin-top:8px">Download signed PDF</button>';
     document.getElementById("d"+b.dataset.id).onclick=function(){dl(d.pdf,"SayBon-agreement-fully-signed.pdf")};b.remove()}
    catch(e){m.innerHTML='<pre>'+E(e.message)+'</pre>';b.disabled=false;b.textContent="Countersign and email"}}});
  }catch(e){o.textContent=e.message}
 }
+window.mailTest=async function(){try{var d=await call("/api/register/mailtest",{method:"POST",body:"{}"});alert("Sent to "+d.sentTo+": "+(d.result.ok?"OK via "+d.result.via:"FAILED - "+d.result.why)+"\nConfigured: brevo="+d.configured.brevo+", resend="+d.configured.resend+", smtp="+d.configured.smtp+", from="+d.configured.from)}catch(e){alert(e.message)}};
 onAuthStateChanged(auth,function(u){if(!u){o.innerHTML='Please <a style="color:#6ef0b0" href="/auth/">sign in</a> with the SayBon admin account.';return}load()});
 </script></body></html>
+
+
 
 

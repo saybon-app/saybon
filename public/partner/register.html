@@ -167,20 +167,23 @@ async function send(){keep();D.agreed=$("agree").checked;
   var body={kind:KIND,org:D.org,orgType:D.orgType,address:D.address,city:D.city,country:D.country,adminName:D.adminName,adminRole:D.adminRole,email:D.email,phone:D.phone,whatsapp:D.whatsapp,count:D.count,levels:KIND==="school"?(D.unsure?"Not sure yet: students will take the placement test":(D.levels||[]).join(", ")):lvString(),rows:KIND==="school"?[]:D.rows,notes:D.notes,agreed:true,signerName:D.signerName,signerTitle:D.signerTitle,signature:$("cv").toDataURL("image/png")};
   var r=await fetch(API+"/api/register/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}),d=await r.json().catch(function(){return{}});
   if(!r.ok)throw new Error(d.error||"Could not send. Please try again.");
-  pdf64=d.pdf||"";done()
+  pdf64=d.pdf||"";EMAILED=d.emailed!==false;done()
  }catch(e){err(e.message);b.disabled=false;b.textContent="Sign and send"}
 }
+var EMAILED=true;
 function done(){
  $("steps").style.display="none";$("ttl").textContent="";$("sub").textContent="";$("err").textContent="";
  $("bd").innerHTML='<div class="done"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6ef0b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 13 10 18 19 7"/></svg></div><h2>Thank you</h2>'
   +'<p>Your registration and signed agreement have been received. <b>SayBon will be in touch very soon.</b></p>'
   +'<p>We will countersign and email the fully signed agreement to <b>'+esc(D.email)+'</b>'+(KIND==="school"?', together with your administrator passkey':'')+'.</p>'
-  +'<p style="font-size:13px;opacity:.8">A copy of what you signed has been emailed to you, and you can keep one here.</p>'
+  +'<p style="font-size:13px;opacity:.8">'+(EMAILED?'A copy of what you signed has been emailed to you, and you can keep one here.':'We could not email you a copy just now, so please keep the copy below. SayBon has your registration and will contact you.')+'</p>'
   +(pdf64?'<button class="b p" id="dl" style="margin-top:8px;flex:none;width:auto">Download your signed copy</button>':'')+'</div>';
  $("ft").innerHTML='';
  if($("dl"))$("dl").onclick=function(){var a=document.createElement("a");a.href="data:application/pdf;base64,"+pdf64;a.download="SayBon-agreement-signed.pdf";document.body.appendChild(a);a.click();a.remove()};
 }
 </script></body></html>
+
+
 
 
 

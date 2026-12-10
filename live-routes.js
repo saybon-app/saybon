@@ -228,16 +228,31 @@ module.exports = function (app, ctx) {
     return { totals: totals, schools: out, events: events, deviceCap: DEVICE_CAP };
   }
 
+  // New school / organisation registrations (from /partner/register.html). They are NOT schools yet: a school only exists after you countersign.
+  async function registrations() {
+    var sn = await db.collection("partnerRequests").orderBy("createdAt", "desc").limit(30).get(), rows = [], waiting = 0, noMail = 0;
+    sn.forEach(function (d) {
+      var x = d.data(), done = x.status === "countersigned", m = x.mail || null, mailOk = !!(m && m.owner && m.owner.ok && m.client && m.client.ok);
+      if (!done) waiting++; if (!mailOk) noMail++;
+      rows.push({ id: d.id, kind: x.kind, org: x.org, adminName: x.adminName, adminRole: x.adminRole || "", email: x.email, phone: x.phone || "", whatsapp: x.whatsapp || "", count: x.count, city: x.city || "", country: x.country || "",
+        status: done ? "countersigned" : "needs countersigning", at: ms(x.createdAt), signedDate: x.signedDate || "", mailOk: mailOk, mailWhy: m ? ((m.owner && !m.owner.ok ? "to you: " + m.owner.why : "") + (m.client && !m.client.ok ? " to them: " + m.client.why : "")).trim() : "no record of any email being sent" });
+    });
+    return { waiting: waiting, noMail: noMail, rows: rows };
+  }
+
   app.get("/api/live/snapshot", async function (req, res) {
     if (!(await adminOnly(req, res))) return;
     var now = Date.now(), r = { now: now }, errs = [];
     async function part(k, fn) { try { r[k] = await fn(now); } catch (e) { console.error("live " + k, e); errs.push(k + ": " + (e && e.message || e)); r[k] = null; } }
     await Promise.all([part("platform", platform), part("translation", translation), part("schools", schools)]);
+    await part("registrations", registrations);
     await part("bugs", bugs);
     await part("products", function (n) { return products(n, r.platform); });
     await part("talkletics", function (n) { return talkletics(n, r.platform); });
     r.errors = errs; res.json(r);
   });
 };
+
+
 
 

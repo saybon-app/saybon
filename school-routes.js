@@ -408,14 +408,11 @@ module.exports = function (app, ctx) {
     return { students: n, items: items, total: total, unlocks: unlocks, maxed: maxed };
   }
   async function mailReceipt(to, r) {
-    try {
-      var nm = require("nodemailer"); if (!process.env.SMTP_HOST || !to) return false;
-      var tr = nm.createTransport({ host: process.env.SMTP_HOST, port: +process.env.SMTP_PORT || 587, secure: +process.env.SMTP_PORT === 465, auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined });
-      var lines = (r.items || []).map(function (i) { return i.count + " x " + i.label + " @ $"  + i.unit + " = $" + i.subtotal; }).join("\n");
-      await tr.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to: to, subject: "SayBon French for Schools: receipt " + r.number,
-        text: "Thank you. Receipt " + r.number + "\nSchool: " + r.school + "\n" + lines + "\nTotal: $" + r.amount + "\nReference: " + r.reference });
-      return true;
-    } catch (e) { console.error("receipt mail", e && e.message); return false; }
+    var lines = (r.items || []).map(function (i) { return i.count + " x " + i.label + " @ $" + i.unit + " = $" + i.subtotal; }).join("\n");
+    var x = await require("./mailer.js")({ to: to, subject: "SayBon French for Schools: receipt " + r.number,
+      text: "Thank you. Receipt " + r.number + "\nSchool: " + r.school + "\n" + lines + "\nTotal: $" + r.amount + "\nReference: " + r.reference });
+    if (!x.ok) console.error("RECEIPT MAIL FAILED to " + to + ": " + x.why);
+    return !!x.ok;
   }
   function label(i) { return i.kind === "balance" ? i.level.toUpperCase() + ": lessons 11 to 25" : i.level.toUpperCase() + ": all 25 lessons"; }
   app.get("/api/schools/pay/quote", async function (req, res) {
@@ -494,6 +491,8 @@ module.exports = function (app, ctx) {
     } catch (e) { console.error("schools history", e); res.status(500).json({ error: "failed" }); }
   });
 };
+
+
 
 
 

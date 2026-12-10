@@ -107,13 +107,14 @@ function clock(t) { return t ? new Date(t).toLocaleString("en-GB", { day: "2-dig
 var AREAS = { hub: "Hub", library: "Library", music: "Music", chat: "Chat", lapause: "La Pause", talkletics: "Talkletics",  lessons: "Lessons and placement", professional: "French for Professionals", delf: "DELF", translation: "Translation", schools: "French for Schools (pages)", front: "Home and sign-in", admin: "Admin", other: "Other pages" };
 var open = {}, gopen = {}, ropen = {}, snap = null, capList = [], capI = 0;
 
-var TL = { online: ["#e8821a", '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'], talk: ["#2f6df0", '<rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/>'], orders: ["#1fb76a", '<path d="M4 5h16M4 12h16M4 19h10"/>'], workers: ["#12a39a", '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'], bugs: ["#d9aa1f", '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>'], alerts: ["#d6354a", '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>'], near: ["#8a5cf0", '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>'], keys: ["#d6354a", '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>'] };
+var TL = { regs: ["#1f9d6b", '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>'], online: ["#e8821a", '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'], talk: ["#2f6df0", '<rect x="2" y="7" width="20" height="12" rx="4"/><path d="M7 11v4M5 13h4M16 12h.01M18 14h.01"/>'], orders: ["#1fb76a", '<path d="M4 5h16M4 12h16M4 19h10"/>'], workers: ["#12a39a", '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'], bugs: ["#d9aa1f", '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>'], alerts: ["#d6354a", '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>'], near: ["#8a5cf0", '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>'], keys: ["#d6354a", '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>'] };
 var SECS = [
   { id: "online", col: "c1", title: "Who is on the platform now", build: sOnline },
   { id: "talk", col: "c1", title: "Talkletics: who is playing", build: sTalk },
   { id: "orders", col: "c1", title: "Translation orders", build: sOrders },
   { id: "workers", col: "c1", title: "Translators at work", build: sWorkers },
   { id: "bugs", col: "c1", title: "Bugs and load problems", build: sBugs },
+  { id: "regs", col: "c2", title: "New registrations", build: sRegs },
   { id: "alerts", col: "c2", title: "Key alerts", build: sAlerts },
   { id: "near", col: "c2", title: "Learners nearing the end", build: sNear },
   { id: "keys", col: "c2", title: "Schools, keys and emails", build: sKeys }
@@ -186,6 +187,18 @@ function sBugs(d, now) {
   if (!b.rows.length) html += '<div class="em">No problems reported in the last 3 days.</div>';
   return { n: b.open, sub: b.open ? b.hits + " reports" : "all clear", html: html };
 }
+function sRegs(d, now) {
+  var g = d.registrations; if (!g) return { n: "-", sub: "unavailable", html: '<div class="em">Could not load.</div>' };
+  var html = '<div class="em">Schools and organisations that registered and signed. Open <a style="color:#6ef0b0" href="/partner/admin.html">Partner registrations</a> to countersign.</div>';
+  g.rows.forEach(function (r) {
+    var k = "reg:" + r.id;
+    html += '<div class="rr ' + (r.status === "countersigned" ? "ok" : "alert") + (ropen[k] ? " open" : "") + '" data-r="' + k + '" data-s="regs"><div class="top"><b>' + esc(r.org) + '</b><span class="m">' + (r.kind === "school" ? "school" : "organisation") + '</span><span class="chip ' + (r.status === "countersigned" ? "g" : "y") + '">' + esc(r.status) + '</span>' + (r.mailOk ? "" : '<span class="chip y">email problem</span>') + '</div>' +
+      '<div class="more"><div>Registered ' + clock(r.at) + ' (' + ago(r.at, now) + '), ' + esc(r.count) + ' ' + (r.kind === "school" ? "students" : "employees") + '</div><div>' + esc(r.adminName) + (r.adminRole ? ", " + esc(r.adminRole) : "") + ' · ' + esc(r.email) + '</div><div>Phone ' + esc(r.phone || "-") + ' · WhatsApp ' + esc(r.whatsapp || "-") + '</div>' +
+      (r.mailOk ? "<div>Both emails were sent.</div>" : "<div>Email did not go: " + esc(r.mailWhy) + "</div>") + '</div></div>';
+  });
+  if (!g.rows.length) html += '<div class="em">No registrations yet.</div>';
+  return { n: g.waiting, sub: g.waiting + " waiting for you" + (g.noMail ? ", " + g.noMail + " with email problems" : ""), html: html };
+}
 function sAlerts(d, now) {
   var s = d.schools; if (!s) return { n: "-", sub: "unavailable", html: '<div class="em">Could not load.</div>' };
   var open_ = s.events.filter(function (e) { return e.flags.length && !e.ack; });
@@ -250,6 +263,7 @@ function caption() {
   if (!snap) return; var now = snap.now, L = [], p = snap.platform, t = snap.translation, s = snap.schools;
   if (p) { L.push("<b>" + p.online.length + "</b> on the platform now, <b>" + p.opensToday + "</b> logins and <b>" + p.emailsToday + "</b> emails typed today"); p.online.slice(0, 4).forEach(function (x) { L.push("<b>" + esc(x.email || x.kind) + "</b> has been on <b>" + esc(x.page) + "</b> for " + dur(x.onPageSec)); }); }
   if (snap.talkletics && snap.talkletics.players.length) L.push("<b>" + snap.talkletics.players.length + "</b> playing Talkletics now, <b>" + snap.talkletics.visitsToday + "</b> place visits today");
+  if (snap.registrations && snap.registrations.waiting) L.push("<b>" + snap.registrations.waiting + "</b> new registration" + (snap.registrations.waiting === 1 ? "" : "s") + " waiting for your countersignature");
   if (snap.bugs && snap.bugs.open) L.push("<b>" + snap.bugs.open + "</b> open bug" + (snap.bugs.open === 1 ? "" : "s") + ", " + snap.bugs.hits + " reports");
   if (t) L.push("<b>" + t.counts.inProgress + "</b> translation orders being worked on, <b>" + t.counts.open + "</b> waiting for a translator, <b>" + t.awaitingReview + "</b> to review");
   if (s) { var al = s.events.filter(function (e) { return e.flags.length && !e.ack; }); if (al.length) L.push("<b>" + al.length + "</b> unseen key alerts. Latest: " + esc(al[0].name) + " - " + esc(al[0].flags.join("; "))); L.push("<b>" + s.totals.nearEnd + "</b> learners nearing the end of a level, <b>" + s.totals.finished + "</b> finished"); }
@@ -316,5 +330,7 @@ function copyText(t, btn) {
 </script>
 </body>
 </html>
+
+
 
 
