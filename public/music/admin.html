@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head><!--sbskin--><link rel="stylesheet" href="/features/admin/skin/admin-skin-lite.css"><script src="/features/admin/skin/admin-skin.js"></script><script src="/js/image-compress.js"></script><script src="/js/admin-fetch.js"></script>
@@ -171,9 +171,9 @@ th{ font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:#786
 <div><label>Title</label><input id="addTitle" /></div>
 <div><label>Artist</label><input id="addArtist" value="A SayBon Original" readonly aria-readonly="true" /></div>
 <div><label>Destination</label>
-<select id="addAudience"><option value="adult">SayBon Music</option><option value="kids">Le Petit (Children)</option></select>
+<select id="addAudience" onchange="updateAudienceFields()"><option value="adult">SayBon Music</option><option value="kids">Le Petit (Children)</option></select>
 </div>
-<div><label>Genre</label>
+<div id="genreField"><label>Genre</label>
 <select id="addGenre">
 <option>Afro</option><option>Latin</option><option>Soul</option><option>Pop</option>
 <option>Jazz</option><option>Country</option><option>Reggae</option><option>Classical</option>
@@ -246,6 +246,12 @@ function requireMusicAdmin() {
 const API_BASE = "https://saybonapp-server.onrender.com";
 
 let uploadMode = "youtube";
+
+window.updateAudienceFields = function(){
+  const kids = document.getElementById("addAudience").value === "kids";
+  document.getElementById("genreField").style.display = kids ? "none" : "block";
+};
+window.updateAudienceFields();
 
 window.setUploadMode = function(mode){
   uploadMode = mode;
@@ -352,13 +358,13 @@ async function loadVideos(){
       "<td>" + (v.thumbnailUrl ? "<img class='thumb-sm' src='" + v.thumbnailUrl + "'>" : v.youtubeId ? "<img class='thumb-sm' src='https://img.youtube.com/vi/" + v.youtubeId + "/hqdefault.jpg'>" : "<div class='thumb-sm' style='display:flex;align-items:center;justify-content:center;background:rgba(183,110,121,.15);color:#C9A0A5;font-size:10px;'>File</div>") + "</td>" +
       "<td>" + v.title + "<br><span style='color:#786367;font-size:10.5px;'>" + (v.artist||"") + "</span></td>" +
       "<td>" + (v.audience === "kids" ? "Le Petit" : v.audience === "adult" ? "SayBon Music" : "Both (existing)") + "</td>" +
-      "<td>" + v.genre + "</td>" +
+      "<td>" + (v.audience === "kids" ? "—" : (v.genre || "—")) + "</td>" +
       "<td>" + v.views + "</td>" +
       "<td>" + v.likeCount + "</td>" +
       "<td>" +
-      "<button onclick=\"triggerThumbnailEdit('" + v.id + "', '" + v.genre + "')\">Edit Thumbnail</button> " +
+      "<button onclick=\"triggerThumbnailEdit('" + v.id + "', '" + v.genre + "', '" + (v.audience || "adult") + "')\">Edit Thumbnail</button> " +
       "<button class='btn-delete' onclick=\"deleteVideo('" + v.id + "')\">Delete</button>" +
-      "<input type='file' accept='image/*' style='display:none;' id='thumbEdit-" + v.id + "' onchange=\"handleThumbnailEdit('" + v.id + "', '" + v.genre + "')\" />" +
+      "<input type='file' accept='image/*' style='display:none;' id='thumbEdit-" + v.id + "' onchange=\"handleThumbnailEdit('" + v.id + "', '" + v.genre + "', '" + (v.audience || "adult") + "')\" />" +
       "</td>";
     table.appendChild(row);
   });
@@ -369,8 +375,8 @@ window.addVideo = async function(){
 
   const title = document.getElementById("addTitle").value.trim();
   const artist = "A SayBon Original";
-  const genre = document.getElementById("addGenre").value;
   const audience = document.getElementById("addAudience").value;
+  const genre = audience === "kids" ? "Kids" : document.getElementById("addGenre").value;
   const description = document.getElementById("addDescription").value.trim();
   const btn = document.getElementById("addVideoBtn");
   const progressEl = document.getElementById("uploadProgress");
@@ -390,7 +396,7 @@ window.addVideo = async function(){
     try{
       requireMusicAdmin();
       const thumbSrc = await window.compressImageFile(thumbnailFile);
-      const thumbRef = ref(storage, "musicThumbnails/" + audience + "/" + genre + "/" + Date.now() + "_" + thumbSrc.name);
+      const thumbRef = ref(storage, audience === "kids" ? "musicThumbnails/kids/all/" + Date.now() + "_" + thumbSrc.name : "musicThumbnails/adult/" + genre + "/" + Date.now() + "_" + thumbSrc.name);
       await uploadBytesResumable(thumbRef, thumbSrc);
       thumbnailUrl = await getDownloadURL(thumbRef);
     }catch(err){
@@ -425,7 +431,7 @@ window.addVideo = async function(){
     try{
 
       requireMusicAdmin();
-      const fileRef = ref(storage, "musicVideos/" + audience + "/" + genre + "/" + Date.now() + "_" + file.name);
+      const fileRef = ref(storage, audience === "kids" ? "musicVideos/kids/all/" + Date.now() + "_" + file.name : "musicVideos/adult/" + genre + "/" + Date.now() + "_" + file.name);
       const uploadTask = uploadBytesResumable(fileRef, file);
 
       fileUrl = await new Promise((resolve, reject) => {
@@ -492,11 +498,11 @@ window.deleteVideo = async function(videoId){
 
 }
 
-window.triggerThumbnailEdit = function(videoId, genre){
+window.triggerThumbnailEdit = function(videoId, genre, audience){
   document.getElementById("thumbEdit-" + videoId).click();
 }
 
-window.handleThumbnailEdit = async function(videoId, genre){
+window.handleThumbnailEdit = async function(videoId, genre, audience){
 
   const input = document.getElementById("thumbEdit-" + videoId);
   const file = input.files[0];
@@ -507,7 +513,7 @@ window.handleThumbnailEdit = async function(videoId, genre){
 
     requireMusicAdmin();
     const thumbSrc = await window.compressImageFile(file);
-    const thumbRef = ref(storage, "musicThumbnails/" + audience + "/" + genre + "/" + Date.now() + "_" + thumbSrc.name);
+    const thumbRef = ref(storage, audience === "kids" ? "musicThumbnails/kids/all/" + Date.now() + "_" + thumbSrc.name : "musicThumbnails/adult/" + genre + "/" + Date.now() + "_" + thumbSrc.name);
     await uploadBytesResumable(thumbRef, thumbSrc);
     const thumbnailUrl = await getDownloadURL(thumbRef);
 
@@ -585,4 +591,3 @@ window.deleteComment = async function(commentId){
 
 </body>
 </html>
-

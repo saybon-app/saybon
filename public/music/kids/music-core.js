@@ -4,7 +4,7 @@
 (function(){
 var API="https://saybonapp-server.onrender.com";
 var S={uid:null,hist:[],liked:{},all:null,allP:null};
-var GENRES=["Afro","Latin","Soul","Pop","Jazz","Country","Reggae","Classical","Gospel"];
+var GENRES=[];
 
 function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
@@ -18,7 +18,7 @@ function post(path,body){return fetch(API+path,{method:"POST",headers:{"Content-
 function getAll(){
   if(S.all)return Promise.resolve(S.all);
   if(S.allP)return S.allP;
-  S.allP=fetch(API+"/api/musicVideos").then(function(r){return r.json();}).then(function(a){S.all=Array.isArray(a)?a:[];return S.all;}).catch(function(){S.allP=null;return [];});
+  S.allP=fetch(API+"/api/musicVideos?audience=kids").then(function(r){return r.json();}).then(function(a){S.all=Array.isArray(a)?a:[];return S.all;}).catch(function(){S.allP=null;return [];});
   return S.allP;
 }
 function byId(all){var m={};all.forEach(function(v){m[v.id]=v;});return m;}
@@ -143,21 +143,16 @@ function sbItem(id,ic,label,go,active){
 function buildSidebar(opts){
   var sb=document.getElementById("sidebar");if(!sb)return;
   opts=opts||{};var p=location.pathname,q=new URLSearchParams(location.search);
-  var onIndex=/\/music\/(index\.html)?$/.test(p),onPl=/playlists\.html$/.test(p);
-  var view=q.get("view"),genre=q.get("genre");
+  var onIndex=/\/music\/kids\/(index\.html)?$/.test(p),onPl=/playlists\.html$/.test(p);
+  var view=q.get("view");
   sb.innerHTML="";
-  function nav(url,fn){return function(){if(onIndex&&fn){fn();var o=document.getElementById("sidebarOverlay");sb.classList.remove("open");if(o)o.classList.remove("open");}else location.href=url;};}
-  sb.appendChild(sbItem("sb-home","home","Home",nav("/music/kids/index.html",function(){window.selectGenre("All");}),onIndex&&!view&&!genre));
-  sb.appendChild(sbItem("sb-foryou","foryou","Made for you",nav("/music/kids/index.html?view=foryou",function(){window.sbmView("foryou");}),onIndex&&view==="foryou"));
+  function close(){var o=document.getElementById("sidebarOverlay");sb.classList.remove("open");if(o)o.classList.remove("open");}
+  function nav(url,fn){return function(){if(onIndex&&fn){fn();close();}else location.href=url;};}
+  sb.appendChild(sbItem("sb-home","home","Kids Music",nav("/music/kids/index.html",function(){window.selectGenre("All");}),onIndex&&!view));
   sb.appendChild(sbItem("sb-history","history","History",nav("/music/kids/index.html?view=history",function(){window.sbmView("history");}),onIndex&&view==="history"));
-  sb.appendChild(sbItem("sb-liked","liked","Liked videos",nav("/music/kids/index.html?view=liked",function(){window.sbmView("liked");}),onIndex&&view==="liked"));
   sb.appendChild(sbItem("sb-pl","pl","My Playlists",function(){location.href="/music/kids/playlists.html";},onPl));
-  var dv=document.createElement("div");dv.className="sb-divider";sb.appendChild(dv);
-  var lb=document.createElement("div");lb.className="sb-section-label";lb.textContent="Genres";sb.appendChild(lb);
-  GENRES.forEach(function(g){
-    sb.appendChild(sbItem("sb-genre-"+g,"g",g,nav("/music/kids/index.html?genre="+encodeURIComponent(g),function(){window.selectGenre(g);}),onIndex&&genre===g));
-  });
 }
+
 function whenDom(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn();}
 whenDom(function(){buildSidebar();});
 

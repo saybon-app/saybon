@@ -69,5 +69,11 @@ service cloud.firestore {
     match /libraryImages/{imgId} {
       allow read: if true;
       allow write: if isAdmin();
+    }
+
+    // Lyric Video Studio background library: private admin-managed collections.
+    match /lyricVideoBackgrounds/{collection}/images/{imageId} {
+      allow read, write: if isAdmin()
+        && collection in ['tout-public', 'les-petits'];
     }  }
 }

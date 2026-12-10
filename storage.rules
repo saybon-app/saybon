@@ -64,6 +64,16 @@ service firebase.storage {
                    && request.resource.size < 5 * 1024 * 1024
                    && request.resource.contentType.matches('image/.*');
     }
+    // Lyric Video Studio background images are private to SayBon admins.
+    match /lyricVideoBackgrounds/{collection}/{fileName} {
+      allow read: if isAdmin() && collection in ['tout-public', 'les-petits'];
+      allow create, update: if isAdmin()
+                            && collection in ['tout-public', 'les-petits']
+                            && request.resource.size < 20 * 1024 * 1024
+                            && request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin() && collection in ['tout-public', 'les-petits'];
+    }
+
     match /delfAssets/{fileName} {
       allow read: if signedIn();
       allow write: if isAdmin() && request.resource.size < 50 * 1024 * 1024;
