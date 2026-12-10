@@ -30,7 +30,17 @@
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
-      transform: scale(1.012);
+      transform: translate3d(-1.1%, .2%, 0) scale(1.07);
+      transform-origin: center center;
+      will-change: transform;
+      animation: slowCameraDrift 48s ease-in-out infinite;
+    }
+    @keyframes slowCameraDrift {
+      0%   { transform: translate3d(-1.1%, .2%, 0) scale(1.07); }
+      22%  { transform: translate3d(.7%, -1.0%, 0) scale(1.105); }
+      48%  { transform: translate3d(1.0%, .8%, 0) scale(1.065); }
+      74%  { transform: translate3d(-.7%, 1.0%, 0) scale(1.11); }
+      100% { transform: translate3d(-1.1%, .2%, 0) scale(1.07); }
     }
     body::after {
       content: "";
@@ -52,8 +62,8 @@
       pointer-events: none;
     }
     .nav-button {
-      width: clamp(58px, 6.9vw, 106px);
-      height: clamp(58px, 6.9vw, 106px);
+      width: clamp(54px, 5.2vw, 76px);
+      height: clamp(54px, 5.2vw, 76px);
       border-radius: 50%;
       border: 2px solid var(--gold);
       color: #fff;
@@ -82,12 +92,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(20px, 2.6vh, 34px);
-      padding: max(112px, calc(env(safe-area-inset-top) + 104px)) 18px max(46px, env(safe-area-inset-bottom));
+      gap: clamp(14px, 2.2vh, 22px);
+      padding: max(104px, calc(env(safe-area-inset-top) + 92px)) 18px max(24px, env(safe-area-inset-bottom));
     }
     .choice {
       display: block;
-      width: min(910px, 61vw);
+      width: min(540px, 42vw, calc((100svh - 150px) * 1.25));
       line-height: 0;
       border-radius: 28px;
       outline: none;
@@ -128,7 +138,7 @@
         gap: clamp(18px, 2.6vh, 25px);
         padding: max(112px, calc(env(safe-area-inset-top) + 96px)) 12px max(34px, env(safe-area-inset-bottom));
       }
-      .choice { width: min(78vw, 440px); border-radius: 20px; }
+      .choice { width: min(78vw, 440px, calc((100svh - 190px) * 1.15)); border-radius: 20px; }
     }
     @media (max-width: 360px) {
       .choice { width: min(84vw, 330px); }
@@ -140,6 +150,7 @@
       .nav-button { width: 52px; height: 52px; }
     }
     @media (prefers-reduced-motion: reduce) {
+      body::before { animation: none !important; transform: scale(1.07); }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
