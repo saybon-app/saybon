@@ -230,7 +230,7 @@ module.exports = function (app, ctx) {
 
   // New school / organisation registrations (from /partner/register.html). They are NOT schools yet: a school only exists after you countersign.
   async function registrations() {
-    var sn = await db.collection("partnerRequests").orderBy("createdAt", "desc").limit(30).get(), rows = [], waiting = 0, noMail = 0;
+    var sn = await db.collection("partnerRequests").orderBy("createdAt", "desc").limit(100).get(), rows = [], waiting = 0, noMail = 0;
     sn.forEach(function (d) {
       var x = d.data(), done = x.status === "countersigned", m = x.mail || null, mailOk = !!(m && m.owner && m.owner.ok && m.client && m.client.ok);
       if (!done) waiting++; if (!mailOk) noMail++;
@@ -242,6 +242,8 @@ module.exports = function (app, ctx) {
 
   app.get("/api/live/snapshot", async function (req, res) {
     if (!(await adminOnly(req, res))) return;
+    res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+    res.set("Pragma", "no-cache");
     var now = Date.now(), r = { now: now }, errs = [];
     async function part(k, fn) { try { r[k] = await fn(now); } catch (e) { console.error("live " + k, e); errs.push(k + ": " + (e && e.message || e)); r[k] = null; } }
     await Promise.all([part("platform", platform), part("translation", translation), part("schools", schools)]);
