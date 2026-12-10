@@ -606,7 +606,7 @@ if(english.includes(k)) accuracy+=8
 accuracy=Math.min(accuracy,40)
 
 const frenchKeywords=[
-"systÃ¨me",
+"systÃƒÂ¨me",
 "chiffre",
 "informations",
 "sensibles",
@@ -1537,7 +1537,7 @@ res.status(500).json({error:"could not mark payout as paid"})
 const TRANSLATOR_TEST_PASSAGES={
 
 frToEn:{
-source:"Toute utilisation non autorisÃ©e de ce document est strictement interdite et peut entraÃ®ner des poursuites judiciaires conformÃ©ment Ã  la lÃ©gislation en vigueur. Les informations contenues dans ce rapport sont confidentielles et ne doivent Ãªtre divulguÃ©es Ã  aucun tiers sans le consentement Ã©crit prÃ©alable de l'entreprise.",
+source:"Toute utilisation non autorisÃƒÂ©e de ce document est strictement interdite et peut entraÃƒÂ®ner des poursuites judiciaires conformÃƒÂ©ment ÃƒÂ  la lÃƒÂ©gislation en vigueur. Les informations contenues dans ce rapport sont confidentielles et ne doivent ÃƒÂªtre divulguÃƒÂ©es ÃƒÂ  aucun tiers sans le consentement ÃƒÂ©crit prÃƒÂ©alable de l'entreprise.",
 sourceLang:"fr",
 targetLang:"en"
 },
@@ -1554,7 +1554,7 @@ function normalizeWords(text){
 
 return (text||"")
 .toLowerCase()
-.replace(/[.,;:!?"'""Â«Â»]/g,"")
+.replace(/[.,;:!?"'""Ã‚Â«Ã‚Â»]/g,"")
 .split(/\s+/)
 .filter(w=>w.length>2)
 
@@ -2150,6 +2150,7 @@ app.get("/api/musicVideos", async(req,res)=>{
 try{
 
 const genre=req.query.genre
+const audience=req.query.audience
 
 let query=db.collection("musicVideos").orderBy("createdAt","desc")
 
@@ -2163,11 +2164,14 @@ const videos=[]
 
 snapshot.forEach(doc=>{
 const d=doc.data()
+if(audience==="kids" && d.audience && d.audience!=="kids") return
+if(audience==="adult" && d.audience==="kids") return
 videos.push({
 id:doc.id,
 title:d.title,
 artist:d.artist,
 genre:d.genre,
+audience:d.audience||"shared",
 youtubeId:d.youtubeId||null,
 fileUrl:d.fileUrl||null,
 thumbnailUrl:d.thumbnailUrl||null,
@@ -2696,7 +2700,8 @@ app.post("/api/adminAddMusicVideo", requireAdminAuth, async(req,res)=>{
 
 try{
 
-const {title,artist,genre,youtubeId,fileUrl,thumbnailUrl,description}=req.body
+const {title,artist,genre,audience,youtubeId,fileUrl,thumbnailUrl,description}=req.body
+const targetAudience=audience==="kids"?"kids":"adult"
 
 if(!title || !genre || (!youtubeId && !fileUrl)){
 return res.status(400).json({error:"Title, genre, and either a YouTube ID or an uploaded file are required"})
@@ -2707,6 +2712,7 @@ const ref=await db.collection("musicVideos").add({
 title,
 artist:artist||"",
 genre,
+audience:targetAudience,
 youtubeId:youtubeId||null,
 fileUrl:fileUrl||null,
 thumbnailUrl:thumbnailUrl||null,
@@ -4415,7 +4421,7 @@ exam,
 examLabel: DELF_LABELS[exam],
 currency: "GHS",
 priceMainUnit: ghsAmount,
-priceDisplay: "GHâ‚µ" + ghsAmount
+priceDisplay: "GHÃ¢â€šÂµ" + ghsAmount
 });
 }
 

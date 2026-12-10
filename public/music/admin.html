@@ -170,6 +170,9 @@ th{ font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:#786
 <div class="add-form">
 <div><label>Title</label><input id="addTitle" /></div>
 <div><label>Artist</label><input id="addArtist" /></div>
+<div><label>Destination</label>
+<select id="addAudience"><option value="adult">SayBon Music</option><option value="kids">Le Petit (Children)</option></select>
+</div>
 <div><label>Genre</label>
 <select id="addGenre">
 <option>Afro</option><option>Latin</option><option>Soul</option><option>Pop</option>
@@ -199,7 +202,7 @@ th{ font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:#786
 
 <div class="table-wrap">
 <table>
-<tr><th>Thumbnail</th><th>Title</th><th>Genre</th><th>Views</th><th>Likes</th><th>Action</th></tr>
+<tr><th>Thumbnail</th><th>Title</th><th>Destination</th><th>Genre</th><th>Views</th><th>Likes</th><th>Action</th></tr>
 <tbody id="videosTable"></tbody>
 </table>
 </div>
@@ -337,7 +340,7 @@ async function loadVideos(){
   const table = document.getElementById("videosTable");
 
   if(!videos.length){
-    table.innerHTML = "<tr><td colspan='6' class='empty-note'>No videos yet. Add one above.</td></tr>";
+    table.innerHTML = "<tr><td colspan='7' class='empty-note'>No videos yet. Add one above.</td></tr>";
     return;
   }
 
@@ -348,6 +351,7 @@ async function loadVideos(){
     row.innerHTML =
       "<td>" + (v.thumbnailUrl ? "<img class='thumb-sm' src='" + v.thumbnailUrl + "'>" : v.youtubeId ? "<img class='thumb-sm' src='https://img.youtube.com/vi/" + v.youtubeId + "/hqdefault.jpg'>" : "<div class='thumb-sm' style='display:flex;align-items:center;justify-content:center;background:rgba(183,110,121,.15);color:#C9A0A5;font-size:10px;'>File</div>") + "</td>" +
       "<td>" + v.title + "<br><span style='color:#786367;font-size:10.5px;'>" + (v.artist||"") + "</span></td>" +
+      "<td>" + (v.audience === "kids" ? "Le Petit" : v.audience === "adult" ? "SayBon Music" : "Both (existing)") + "</td>" +
       "<td>" + v.genre + "</td>" +
       "<td>" + v.views + "</td>" +
       "<td>" + v.likeCount + "</td>" +
@@ -366,6 +370,7 @@ window.addVideo = async function(){
   const title = document.getElementById("addTitle").value.trim();
   const artist = document.getElementById("addArtist").value.trim();
   const genre = document.getElementById("addGenre").value;
+  const audience = document.getElementById("addAudience").value;
   const description = document.getElementById("addDescription").value.trim();
   const btn = document.getElementById("addVideoBtn");
   const progressEl = document.getElementById("uploadProgress");
@@ -388,7 +393,7 @@ window.addVideo = async function(){
 
     try{
       const thumbSrc = await window.compressImageFile(thumbnailFile);
-      const thumbRef = ref(storage, "musicThumbnails/" + genre + "/" + Date.now() + "_" + thumbSrc.name);
+      const thumbRef = ref(storage, "musicThumbnails/" + audience + "/" + genre + "/" + Date.now() + "_" + thumbSrc.name);
       await uploadBytesResumable(thumbRef, thumbSrc);
       thumbnailUrl = await getDownloadURL(thumbRef);
     }catch(err){
@@ -426,7 +431,7 @@ window.addVideo = async function(){
         await signInAnonymously(auth);
       }
 
-      const fileRef = ref(storage, "musicVideos/" + genre + "/" + Date.now() + "_" + file.name);
+      const fileRef = ref(storage, "musicVideos/" + audience + "/" + genre + "/" + Date.now() + "_" + file.name);
       const uploadTask = uploadBytesResumable(fileRef, file);
 
       fileUrl = await new Promise((resolve, reject) => {
@@ -454,7 +459,7 @@ window.addVideo = async function(){
   const res = await fetch(API_BASE + "/api/adminAddMusicVideo", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ title, artist, genre, youtubeId, fileUrl, thumbnailUrl, description })
+    body: JSON.stringify({ title, artist, genre, audience, youtubeId, fileUrl, thumbnailUrl, description })
   });
 
   btn.disabled = false;
@@ -509,7 +514,7 @@ window.handleThumbnailEdit = async function(videoId, genre){
   try{
 
     const thumbSrc = await window.compressImageFile(file);
-    const thumbRef = ref(storage, "musicThumbnails/" + genre + "/" + Date.now() + "_" + thumbSrc.name);
+    const thumbRef = ref(storage, "musicThumbnails/" + audience + "/" + genre + "/" + Date.now() + "_" + thumbSrc.name);
     await uploadBytesResumable(thumbRef, thumbSrc);
     const thumbnailUrl = await getDownloadURL(thumbRef);
 
@@ -585,7 +590,3 @@ window.deleteComment = async function(commentId){
 
 </body>
 </html>
-
-
-
-
