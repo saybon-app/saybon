@@ -1,10 +1,14 @@
+
 /* SayBon lesson background music: one soothing track under every lesson.
    Quiet, ducks under the teacher / any voice / the learner's recording, remembers its place between lessons,
    and has a small on/off button. File: /audio/music/lesson-bed.mp3 (the path contains "music" so SBPOLITE ignores it). */
 (function () {
-  if (window.__sbBed) return; window.__sbBed = 1;
+  if (window.__sbBed) return;
+  /* No lesson music in Les Petits (Mira\'s lessons, here and in the schools), none on pages that already have their own music, and learners / pages can opt out. */
+  if (window.__sbCueVoice === "mira" || window.LessonBed || window.__NO_LESSON_BED || /les-petits|petits/i.test(location.pathname)) return;
+  window.__sbBed = 1;
   var SRC = "/audio/music/lesson-bed.mp3?v=1", HI = 0.13, LO = 0.045, KEY = "sbBedPos", OFF = "sbBedOff";
-  var a = new Audio(SRC), want = 0, cur = 0, started = false, off = false, voices = new Set(), tmr = 0;
+  var a = new Audio(SRC), want = 0, cur = 0, started = false, off = false, voices = new Set(), tmr = 0, introSeen = false, introEndAt = 0, watchUntil = 0;
   a.loop = false; a.preload = "auto"; a.volume = 0; a.__bed = 1;
   try { off = localStorage.getItem(OFF) === "1"; } catch (e) {}
   try { var p = parseFloat(sessionStorage.getItem(KEY)); if (p > 0) a.currentTime = p; } catch (e) {}
@@ -19,9 +23,19 @@
     try { if (document.querySelector(".recording,.rec-on,[data-recording='1']")) t = true; } catch (e) {}
     return t;
   }
+  /* The lesson intro is never played over music: silent while an intro is playing, and for a moment after it ends. */
+  function introOn() {
+    var on = false;
+    voices.forEach(function (e) { try { if (!e.paused && !e.ended && /intro/i.test(e.currentSrc || e.src || "")) on = true; } catch (x) {} });
+    var now = Date.now();
+    if (on) { introSeen = true; introEndAt = now + 700; return true; }
+    if (now < introEndAt) return true;
+    if (!introSeen && now < watchUntil) return true;   /* wait a few seconds for an intro to start before bringing the music in */
+    return false;
+  }
   function tick() {
     if (!started) return;
-    var target = off || document.hidden ? 0 : (talking() ? LO : HI);
+    var target = off || document.hidden || introOn() ? 0 : (talking() ? LO : HI);
     cur += (target - cur) * (target === 0 ? 0.25 : 0.12);
     if (Math.abs(target - cur) < 0.002) cur = target;
     /* soften the loop point */
@@ -32,7 +46,7 @@
   }
   a.addEventListener("ended", function () { try { a.currentTime = 0; } catch (e) {} cur = 0; if (!off) { var q = a.play(); if (q && q.catch) q.catch(function () {}); } });
   function begin() {
-    if (started) return; started = true;
+    if (started) return; started = true; watchUntil = Date.now() + 4000;
     var q = a.play(); if (q && q.catch) q.catch(function () { started = false; arm(); });
     if (!tmr) tmr = setInterval(tick, 120);
   }
@@ -52,3 +66,5 @@
   function init() { button(); if (!off) begin(); arm(); }
   if (document.body) init(); else document.addEventListener("DOMContentLoaded", init);
 })();
+
+

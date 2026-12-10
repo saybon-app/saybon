@@ -1,3 +1,4 @@
+
 import * as SCH from "/schools/sch-lesson.js";
 import { auth } from "/js/firebase-core.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -423,4 +424,6 @@ SCH.buildAssets().then(function(assets){
   render('<div class="ls-card" style="text-align:center;"><p style="color:#ff8a8a;">Could not load this lesson.</p></div>');
 });
 
-;(function(){try{if(!window.__sbXLoad){window.__sbXLoad=1;window.__sbCueVoice='mira';['lesson-cue.js','lesson-bed.js'].forEach(function(n){var s=document.createElement('script');s.src='/levels/'+n+'?v=1';document.head.appendChild(s);});}}catch(e){}})();
+;(function(){try{if(!window.__sbXLoad){window.__sbXLoad=1;window.__sbCueVoice='mira';['lesson-cue.js'].forEach(function(n){var s=document.createElement('script');s.src='/levels/'+n+'?v=1';document.head.appendChild(s);});}}catch(e){}})();
+
+
