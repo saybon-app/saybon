@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head><!--sbskin--><link rel="stylesheet" href="/features/admin/skin/admin-skin-lite.css"><script src="/features/admin/skin/admin-skin.js"></script><script src="/js/image-compress.js"></script><script src="/js/admin-fetch.js"></script>
@@ -169,7 +169,7 @@ th{ font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:#786
 
 <div class="add-form">
 <div><label>Title</label><input id="addTitle" /></div>
-<div><label>Artist</label><input id="addArtist" /></div>
+<div><label>Artist</label><input id="addArtist" value="A SayBon Original" readonly aria-readonly="true" /></div>
 <div><label>Destination</label>
 <select id="addAudience"><option value="adult">SayBon Music</option><option value="kids">Le Petit (Children)</option></select>
 </div>
@@ -368,7 +368,7 @@ async function loadVideos(){
 window.addVideo = async function(){
 
   const title = document.getElementById("addTitle").value.trim();
-  const artist = document.getElementById("addArtist").value.trim();
+  const artist = "A SayBon Original";
   const genre = document.getElementById("addGenre").value;
   const audience = document.getElementById("addAudience").value;
   const description = document.getElementById("addDescription").value.trim();
@@ -537,7 +537,7 @@ async function loadCommentsTab(){
   const videos = await videosRes.json();
 
   const table = document.getElementById("commentsTable");
-  table.innerHTML = "<tr><td colspan='4' class='empty-note'>Loading…</td></tr>";
+  table.innerHTML = "<tr><td colspan='4' class='empty-note'>Loadingâ€¦</td></tr>";
 
   let allComments = [];
 
@@ -585,3 +585,4 @@ window.deleteComment = async function(commentId){
 
 </body>
 </html>
+
