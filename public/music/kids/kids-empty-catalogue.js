@@ -1,7 +1,7 @@
-/* Le Petit catalogue guard.
-   Loads only videos explicitly assigned to the Kids audience and hides the
-   old "C'est normal" upload from the Kids experience while it is re-uploaded.
-   The Firestore video record and Storage media are intentionally untouched.
+/* Le Petit catalogue recovery.
+   Show every video explicitly assigned to Kids, while hiding only the old
+   "C'est normal" entry that is being replaced. The new "Say Normal" upload
+   remains eligible. No Firestore records or Storage files are deleted.
 */
 (function () {
   "use strict";
@@ -11,7 +11,10 @@
   function jsonResponse(data, status) {
     return new Response(JSON.stringify(data), {
       status: status || 200,
-      headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store"
+      }
     });
   }
 
@@ -25,7 +28,11 @@
   }
 
   function isOldTrack(video) {
-    return video && normalizedTitle(video.title) === "c est normal";
+    return !!video && normalizedTitle(video.title) === "c est normal";
+  }
+
+  function isKidsVideo(video) {
+    return !!video && String(video.audience || "").toLowerCase() === "kids";
   }
 
   window.fetch = function (input, init) {
@@ -36,15 +43,14 @@
 
     if (parsed.hostname !== API_HOST) return originalFetch(input, init);
 
-    // Keep the Kids catalogue limited to videos explicitly assigned to kids,
-    // then hide only the old C'est normal listing while it is being replaced.
     if (parsed.pathname === "/api/musicVideos") {
       parsed.searchParams.set("audience", "kids");
       return originalFetch(parsed.toString(), init).then(function (response) {
+        if (!response.ok) return response;
         return response.clone().json().then(function (rows) {
           if (!Array.isArray(rows)) return jsonResponse([]);
           return jsonResponse(rows.filter(function (video) {
-            return video && video.audience === "kids" && !isOldTrack(video);
+            return isKidsVideo(video) && !isOldTrack(video);
           }), response.status);
         }).catch(function () {
           return jsonResponse({ error: "Could not load the Kids music catalogue." }, response.status || 500);
@@ -52,13 +58,11 @@
       });
     }
 
-    // Prevent an old direct link or saved history item from opening this track
-    // inside Le Petit. The list endpoint already enforces audience=kids.
     if (parsed.pathname === "/api/musicVideo") {
       return originalFetch(input, init).then(function (response) {
         if (!response.ok) return response;
         return response.clone().json().then(function (video) {
-          if (isOldTrack(video)) {
+          if (!isKidsVideo(video) || isOldTrack(video)) {
             return jsonResponse({ error: "This video is not available in the Kids catalogue." }, 404);
           }
           return response;
@@ -66,7 +70,6 @@
       });
     }
 
-    // Preserve the existing Kids playlist isolation behaviour.
     if (parsed.pathname === "/api/musicPlaylists" && (!init || !init.method || init.method.toUpperCase() === "GET")) {
       return originalFetch(input, init).then(function (response) {
         return response.clone().json().then(function (rows) {
