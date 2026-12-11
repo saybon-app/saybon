@@ -2221,37 +2221,29 @@ res.status(500).json({error:"could not load videos"})
 })
 
 app.get("/api/musicVideo", async(req,res)=>{
-
 try{
-
 const id=req.query.id
 const userId=req.query.userId
-
+const audience=req.query.audience
+if(!id){return res.status(400).json({error:"Video ID is required"})}
 const doc=await db.collection("musicVideos").doc(id).get()
-
-if(!doc.exists){
-
-return res.status(404).json({error:"Video not found"})
-
-}
-
+if(!doc.exists){return res.status(404).json({error:"Video not found"})}
 const d=doc.data()
-
+// Enforce Kids audience on the server, and return it so the client can validate the response.
+if(audience==="kids" && d.audience!=="kids"){
+return res.status(404).json({error:"This video is not available in the Kids catalogue."})
+}
 let userHasLiked=false
-
 if(userId){
-
 const reactionDoc=await db.collection("musicReactions").doc(id+"_"+userId).get()
 userHasLiked=reactionDoc.exists
-
 }
-
 res.json({
-
 id:doc.id,
 title:d.title,
 artist:d.artist,
 genre:d.genre,
+audience:d.audience||"shared",
 youtubeId:d.youtubeId||null,
 fileUrl:d.fileUrl||null,
 thumbnailUrl:d.thumbnailUrl||null,
@@ -2259,17 +2251,11 @@ description:d.description||"",
 views:d.views||0,
 likeCount:d.likeCount||0,
 userHasLiked
-
 })
-
 }catch(err){
-
-console.error(err);
-
+console.error(err)
 res.status(500).json({error:"could not load video"})
-
 }
-
 })
 
 app.post("/api/musicIncrementView", async(req,res)=>{
