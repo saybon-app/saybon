@@ -138,6 +138,8 @@ button:disabled{opacity:.42}
 button.is-busy,.file-button.is-busy{opacity:.72;cursor:progress}
 #publishToMusicBlock{border:1px solid rgba(213,177,111,.18)}
 #publishToMusicBlock .tool-card-heading{margin-bottom:12px}
+.upload-confirmation{margin:0 0 8px 37px;color:#b9c9bf;font-size:11px;min-height:16px}
+.upload-confirmation.uploaded{color:#78c99a;font-weight:800}
 #publishStatus,#bgStatus,#pendingBgStatus{min-height:16px}
 .admin-back{border-color:rgba(232,225,210,.14);background:#2b303a;color:#e8e3d9}
 .admin-back:hover{background:#363c47}
@@ -186,7 +188,7 @@ button.is-busy,.file-button.is-busy{opacity:.72;cursor:progress}
       </details>
       <section class="tool-card">
         <div class="tool-card-heading"><span class="section-index">01</span><div><strong>Lyrics and collection</strong><small>Choose the subtitles and where this video belongs.</small></div></div>
-        <div class="step"><span class="step-no">1</span><label class="file-button">Choose SRT lyrics<input id="srt" type="file" accept=".srt,.txt"></label></div>
+        <div class="step"><span class="step-no">1</span><label class="file-button">Choose SRT lyrics<input id="srt" type="file" accept=".srt,.txt"></label></div><div class="setting-note upload-confirmation" id="srtUploadStatus" role="status" aria-live="polite">No lyrics file uploaded yet.</div>
       <div class="setting-block">
         <label class="setting-label" for="collection">Which collection is this video for?</label>
         <select id="collection" class="studio-select">
@@ -199,7 +201,7 @@ button.is-busy,.file-button.is-busy{opacity:.72;cursor:progress}
       </section>
       <section class="tool-card">
         <div class="tool-card-heading"><span class="section-index">02</span><div><strong>Audio and appearance</strong><small>Add your music and set the lyric card style.</small></div></div>
-        <div class="step"><span class="step-no">2</span><label class="file-button">Choose audio track<input id="aud" type="file" accept=".mp3,.wav,.m4a,.aac,.ogg,.oga,.flac,.aiff,.aif,.opus,audio/*"></label></div>
+        <div class="step"><span class="step-no">2</span><label class="file-button">Choose audio track<input id="aud" type="file" accept=".mp3,.wav,.m4a,.aac,.ogg,.oga,.flac,.aiff,.aif,.opus,audio/*"></label></div><div class="setting-note upload-confirmation" id="audioUploadStatus" role="status" aria-live="polite">No audio file uploaded yet.</div>
       <div class="setting-block colour-settings">
         <div class="setting-heading">Lyric card colours</div>
         <label class="colour-row">Card colour <input id="cardColor" type="color" value="#172b3d"></label>
@@ -304,7 +306,7 @@ const $=id=>document.getElementById(id);
 const cv=$('c'),ctx=cv.getContext('2d'),au=$('a'),msg=$('msg');
 let cues=[],hasAudio=false,recorder=null,chunks=[],acx,dest,srcNode;
 let openingImage=null,endingImage=null,openingUrl=null,endingUrl=null;
-let customBackgroundImage=null,customBackgroundUrl=null,backgroundItems=[],backgroundThumbUrls=[],videoBackgroundItems=[],selectedVideoBackgroundId=null;
+let customBackgroundImage=null,customBackgroundUrl=null,backgroundItems=[],backgroundThumbUrls=[],videoBackgroundItems=[],selectedVideoBackgroundId=null,selectedVideoBackgroundName="",backgroundLoadPromise=Promise.resolve(false);
 let cardFill='#172b3d',cardBorder='#78b7d8',activeWordColor='#ffd166';
 let currentCollection='tout-public',backgroundCollection='tout-public',pendingBackgroundFiles=[];
 const FONT=s=>`800 ${s}px Nunito,"Varela Round",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif`;
@@ -323,28 +325,42 @@ function collectionLabel(value){return value==='les-petits'?'Les Petits':'Tout P
 let customBackgroundObjectUrl=null;
 async function setCustomBackground(item){
   customBackgroundImage=null;
+  selectedVideoBackgroundName="";
   if(customBackgroundObjectUrl){URL.revokeObjectURL(customBackgroundObjectUrl);customBackgroundObjectUrl=null;}
-  try{
-    const user=auth.currentUser;
-    if(!user) throw new Error('Your admin session has expired. Sign in again.');
-    if(!item || !item.storagePath) throw new Error('The selected background has no storage path.');
-    msg.textContent='Loading background safely for preview and export…';
-    const token=await user.getIdToken();
-    const endpoint='/api/lyricVideoBackgroundProxy?path='+encodeURIComponent(item.storagePath);
-    const response=await fetch(endpoint,{headers:{Authorization:'Bearer '+token}});
-    if(!response.ok) throw new Error('Background image request failed ('+response.status+').');
-    const blob=await response.blob();
-    if(!blob.type.startsWith('image/')) throw new Error('The saved background is not a valid image.');
-    customBackgroundObjectUrl=URL.createObjectURL(blob);
-    const img=new Image();
-    await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('The background image could not be decoded.'));img.src=customBackgroundObjectUrl;});
-    customBackgroundImage=img;draw();
-    msg.textContent='Background ready. Preview and export can use this image.';
-  }catch(err){
-    customBackgroundImage=null;
-    msg.textContent='Could not load saved background: '+(err.message||'Please try again.');
-    draw();
-  }
+  draw();
+  const task=(async()=>{
+    try{
+      const user=auth.currentUser;
+      if(!user) throw new Error('Your admin session has expired. Sign in again.');
+      if(!item || !item.storagePath) throw new Error('The selected background has no storage path.');
+      msg.textContent='Loading background safely for preview and export…';
+      const token=await user.getIdToken();
+      const endpoint='/api/lyricVideoBackgroundProxy?path='+encodeURIComponent(item.storagePath);
+      const response=await fetch(endpoint,{headers:{Authorization:'Bearer '+token}});
+      if(!response.ok) throw new Error('Background image request failed ('+response.status+').');
+      const blob=await response.blob();
+      if(!blob.type.startsWith('image/')) throw new Error('The saved background is not a valid image.');
+      const objectUrl=URL.createObjectURL(blob);
+      const img=new Image();
+      try{
+        await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('The background image could not be decoded.'));img.src=objectUrl;});
+      }catch(err){URL.revokeObjectURL(objectUrl);throw err;}
+      customBackgroundObjectUrl=objectUrl;
+      customBackgroundImage=img;
+      selectedVideoBackgroundName=item.name||'Selected background';
+      draw();
+      msg.textContent='Background selected: '+selectedVideoBackgroundName+'. It will be used in preview and download.';
+      return true;
+    }catch(err){
+      customBackgroundImage=null;
+      selectedVideoBackgroundName="";
+      msg.textContent='Could not load saved background: '+(err.message||'Please try again.');
+      draw();
+      return false;
+    }
+  })();
+  backgroundLoadPromise=task;
+  return await task;
 }
 function renderBackgroundGallery(){
   const gallery=$('backgroundGallery');
@@ -378,12 +394,13 @@ function renderVideoBackgroundGallery(){
     const img=document.createElement('img');img.src=item.downloadURL;img.alt=item.name||'Video background';
     const name=document.createElement('span');name.className='bg-name';name.textContent=item.name||'Untitled background';
     const choose=document.createElement('button');choose.type='button';choose.className='secondary';choose.textContent=item.id===selectedVideoBackgroundId?'Selected':'Use for this video';
-    choose.onclick=async()=>{selectedVideoBackgroundId=item.id;choose.disabled=true;choose.textContent='Loading…';await setCustomBackground(item);renderVideoBackgroundGallery();};
+    choose.onclick=async()=>{choose.disabled=true;choose.textContent='Loading…';const ok=await setCustomBackground(item);selectedVideoBackgroundId=ok?item.id:null;renderVideoBackgroundGallery();};
     card.append(img,name,choose);gallery.append(card);
   });
 }
 async function loadCollectionBackground(){
-  customBackgroundImage=null;selectedVideoBackgroundId=null;
+  customBackgroundImage=null;selectedVideoBackgroundId=null;selectedVideoBackgroundName="";
+  if(customBackgroundObjectUrl){URL.revokeObjectURL(customBackgroundObjectUrl);customBackgroundObjectUrl=null;}
   videoBackgroundItems=[];draw();
   try{videoBackgroundItems=await readCollectionBackgrounds(currentCollection);renderVideoBackgroundGallery();}
   catch(err){$('videoBackgroundGallery').textContent='Could not load saved backgrounds. '+(err.message||'Please refresh.');}
@@ -473,7 +490,7 @@ function ready(){
   $('prev').disabled=!ok;$('exp').disabled=!ok;
   if(ok){msg.textContent=cues.length+' lyric lines loaded. Ready.';$('actionStatus').dataset.state='success';$('actionStatus').textContent='Ready to preview. Check your background and timing before downloading.';}
 }
-$('srt').onchange=async e=>{cues=parseSRT(await e.target.files[0].text());ready()};
+$('srt').onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const parsed=parseSRT(await file.text());if(!parsed.length)throw new Error('No timed lyric lines were found in this file.');cues=parsed;$('srtUploadStatus').textContent='✓ File uploaded: '+file.name+' ('+cues.length+' lyric lines).';$('srtUploadStatus').classList.add('uploaded');ready();}catch(err){cues=[];$('srtUploadStatus').textContent='Could not use '+file.name+': '+err.message;$('srtUploadStatus').classList.remove('uploaded');ready();}};
 function loadCover(file, which){
   if(!file)return;
   if(!file.type.startsWith('image/')){
@@ -507,12 +524,14 @@ $('aud').onchange=e=>{
     e.target.value='';
     hasAudio=false;
     ready();
-    msg.textContent='Please choose an audio file (MP3, WAV, M4A, AAC, OGG or FLAC), not a video.';
+    $('audioUploadStatus').textContent='Please choose an audio file (MP3, WAV, M4A, AAC, OGG or FLAC), not a video.';$('audioUploadStatus').classList.remove('uploaded');msg.textContent='Please choose an audio file (MP3, WAV, M4A, AAC, OGG or FLAC), not a video.';
     return;
   }
   if(au.src)URL.revokeObjectURL(au.src);
   au.src=URL.createObjectURL(file);
   hasAudio=true;
+  $('audioUploadStatus').textContent='✓ File uploaded: '+file.name;
+  $('audioUploadStatus').classList.add('uploaded');
   msg.textContent='Audio loaded: '+file.name;
   ready();
 };
@@ -586,7 +605,7 @@ bg.src="data:image/webp;base64,UklGRrpHAQBXRUJQVlA4IK5HAQAwggedASoABmADPp1Gnkwlo
 let analyser=null, freqData=null, waveformPhase=0;
 function rounded(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 function drawBackground(){
-  const source=customBackgroundImage&&customBackgroundImage.complete&&customBackgroundImage.naturalWidth?customBackgroundImage:bg;
+  const source=(customBackgroundImage&&customBackgroundImage.complete&&customBackgroundImage.naturalWidth>0)?customBackgroundImage:bg;
   if(source.complete&&source.naturalWidth){
     const scale=Math.max(1280/source.width,720/source.height),w=source.width*scale,h=source.height*scale;
     ctx.drawImage(source,(1280-w)/2,(720-h)/2,w,h);
@@ -735,7 +754,9 @@ $('prev').onclick=async()=>{
     $('prev').disabled=true;$('prev').classList.add('is-busy');status.dataset.state='working';status.textContent='Preparing your preview…';
     await document.fonts.load(FONT(52));
     au.pause();au.currentTime=0;draw();
+    draw();
     await au.play();
+    draw();
     msg.textContent='Preview is playing.';status.textContent='Preview playing. Listen through and check the lyric timing.';
   }catch(err){status.dataset.state='error';status.textContent='Preview could not start: '+(err&&err.message?err.message:'Check that the audio file is supported.');}
   finally{$('prev').disabled=false;$('prev').classList.remove('is-busy');}
@@ -746,6 +767,8 @@ $('exp').onclick=async()=>{
   if(!cues.length||!hasAudio){status.dataset.state='error';status.textContent='Add both an SRT lyrics file and an audio track before downloading.';return}
   if(!window.MediaRecorder || typeof cv.captureStream!=='function'){status.dataset.state='error';msg.textContent='Video export is not supported by this browser. Please update Safari or use a recent version of Chrome.';status.textContent=msg.textContent;return}
   $('exp').disabled=true;$('exp').classList.add('is-busy');$('prev').disabled=true;status.dataset.state='working';status.textContent='Preparing HD video export… Keep this page open.';
+  await backgroundLoadPromise;
+  if(selectedVideoBackgroundId&&!customBackgroundImage){status.dataset.state='error';status.textContent='The selected background is not ready. Select it again before exporting.';$('exp').disabled=false;$('exp').classList.remove('is-busy');$('prev').disabled=false;return;}
   try{await document.fonts.load(FONT(52));}catch(e){}
   try{if(!acx){
     acx=new AudioContext();dest=acx.createMediaStreamDestination();
@@ -753,6 +776,7 @@ $('exp').onclick=async()=>{
     analyser=acx.createAnalyser();analyser.fftSize=128;srcNode.connect(analyser);freqData=new Uint8Array(analyser.frequencyBinCount);
   }
   await acx.resume();
+  draw();
   const stream=cv.captureStream(30);
   dest.stream.getAudioTracks().forEach(x=>stream.addTrack(x));
   const types=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
