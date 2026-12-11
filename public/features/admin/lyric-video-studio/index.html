@@ -85,6 +85,66 @@ button:disabled{opacity:.35;cursor:default;transform:none;filter:none}
 #pendingBackgrounds:empty{display:none}
 #pendingBackgrounds{margin:10px 0}
 </style>
+
+<style id="saybon-studio-refresh">
+:root{--ink:#f1eee5;--mint:#9bb5a7;--panel:#20242d;--muted:#a8a9ad;--gold:#d5b16f;--line:rgba(232,225,210,.12)}
+html,body{background:#1b1e26;color:var(--ink)}
+body{padding:clamp(14px,2.5vw,30px) clamp(12px,3vw,34px) 42px;background:linear-gradient(160deg,#222630 0%,#1a1d25 55%,#171a21 100%)}
+.studio{max-width:1180px}
+.topline{margin-bottom:18px;align-items:center}
+.brand-mark{border-color:rgba(213,177,111,.38);color:var(--gold);background:rgba(213,177,111,.08);box-shadow:none}
+.kicker,.top-note{color:#a8a9ad}
+.workspace{grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:18px}
+.preview-shell,.panel{background:#222630;border:1px solid var(--line);border-radius:18px;box-shadow:none}
+.preview-shell{padding:14px}
+.live-pill{color:#b8c7bd}.live-pill:before{background:#9bb5a7;box-shadow:none}
+.canvas-wrap{background:#141820;box-shadow:none;border:1px solid rgba(255,255,255,.06)}
+#msg{color:#c2c1bb;font-size:12px;min-height:22px}
+.panel{padding:14px;display:flex;flex-direction:column;gap:12px}
+.panel>h2{margin:2px 2px 0;color:#e9e4d9;font-size:13px;letter-spacing:.14em}
+.background-library-manager,.tool-card{margin:0;padding:14px;background:#292e39;border:1px solid var(--line);border-radius:15px;box-shadow:none}
+.background-library-manager>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.background-library-manager>summary::-webkit-details-marker{display:none}
+.background-library-manager>summary strong{display:block;font-size:14px;color:#f0ece3;letter-spacing:.02em}
+.background-library-manager>summary small,.tool-card-heading small{display:block;margin-top:4px;color:#a8a9ad;font-size:11px;line-height:1.45;font-weight:500}
+.disclosure-mark{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#353b47;color:#d5b16f;font-size:17px;flex:0 0 auto}
+.background-library-manager[open] .disclosure-mark{transform:rotate(45deg)}
+.library-content{padding-top:10px}
+.tool-card{display:block}
+.tool-card-heading{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.section-index{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:#353b47;color:#d5b16f;font-size:10px;font-weight:900;letter-spacing:.04em;flex:0 0 auto}
+.tool-card-heading strong{display:block;color:#f0ece3;font-size:13px}
+.tool-card .setting-block{border-bottom:0;padding:10px 0 2px}
+.setting-label,.setting-heading{font-size:11px;color:#d9d6cd}
+.setting-note,.help{color:#a8a9ad;font-size:11px;line-height:1.55}
+.studio-select{background:#1c212b;border:1px solid rgba(232,225,210,.16);border-radius:10px;color:#f1eee5;padding:12px;font-size:12px}
+.step{border-bottom:1px solid rgba(232,225,210,.08);padding:10px 0}
+.step-no{background:#353b47;color:#d5b16f}
+button,.file-button{background:#d5b16f;color:#25232a;border:1px solid #c8a35e;box-shadow:none;border-radius:10px;padding:12px 13px;font-size:12px;transition:background .15s,border-color .15s}
+button:hover,.file-button:hover{transform:none;filter:none;background:#e0c184}
+button.secondary{background:#343a46;color:#eee9df;border:1px solid rgba(232,225,210,.14);box-shadow:none}
+button:disabled{opacity:.42}
+.actions{margin-top:12px;gap:8px}
+#saveBackgrounds{margin:10px 0}
+.background-gallery{background:#202530;border:1px solid rgba(232,225,210,.1);border-radius:12px}
+.bg-choice,.bg-choice.selected{background:#303643;border-color:rgba(232,225,210,.16);outline:none}
+.bg-choice.selected{border:2px solid #d5b16f}
+.colour-row{color:#d9d6cd}
+.colour-row input[type=color]{border-color:rgba(232,225,210,.2)}
+.action-status{margin-top:9px;min-height:18px;color:#bdbab1;font-size:11px;line-height:1.5}
+.action-status[data-state="working"]{color:#d5b16f}
+.action-status[data-state="success"]{color:#b9cbbb}
+.action-status[data-state="error"]{color:#e3a49b}
+button.is-busy,.file-button.is-busy{opacity:.72;cursor:progress}
+#publishToMusicBlock{border:1px solid rgba(213,177,111,.18)}
+#publishToMusicBlock .tool-card-heading{margin-bottom:12px}
+#publishStatus,#bgStatus,#pendingBgStatus{min-height:16px}
+.admin-back{border-color:rgba(232,225,210,.14);background:#2b303a;color:#e8e3d9}
+.admin-back:hover{background:#363c47}
+@media(max-width:820px){.workspace{grid-template-columns:1fr}.panel{display:flex;gap:11px}.preview-shell{order:0}}
+@media(max-width:560px){body{padding:14px 11px 28px}.topline{flex-direction:row;align-items:center;flex-wrap:wrap}.admin-back{font-size:11px}.preview-shell{padding:10px;border-radius:15px}.panel{padding:0;background:transparent;border:0}.background-library-manager,.tool-card{padding:13px;border-radius:14px}.tool-card-heading{margin-bottom:7px}.background-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}.bg-choice img{height:88px}.actions{grid-template-columns:1fr}.file-button{min-height:42px}}
+</style>
+
 </head>
 <body>
 <main class="studio">
@@ -104,26 +164,29 @@ button:disabled{opacity:.35;cursor:default;transform:none;filter:none}
     </div>
     <aside class="panel">
       <h2>Build your video</h2>
-      <section class="background-library-manager">
-        <h2>Background library</h2>
-        <p class="setting-note">Manage and save backgrounds at any time. This section is independent of creating a video.</p>
-      <div class="setting-block">
-        <label class="setting-label" for="backgroundCollection">Which background bank are you managing?</label>
-        <select id="backgroundCollection" class="studio-select">
-          <option value="tout-public">Tout Public backgrounds</option>
-          <option value="les-petits">Les Petits backgrounds</option>
-        </select>
-        <div class="setting-note">This selector controls where new background images are saved. It is separate from the collection selector above, which controls the video you are making.</div>
-        <label class="setting-label" for="categoryBg">Upload into <span id="bgCategoryName">Tout Public</span> background bank</label>
-        <label class="file-button upload-bg">Choose background images (select multiple)<input id="categoryBg" type="file" accept="image/*" multiple></label>
-        <div class="setting-note" id="pendingBgStatus">Choose images whenever you like. They will not be added to your bank until you press Save backgrounds.</div>
-        <div id="pendingBackgrounds" class="background-gallery" aria-live="polite"></div>
-        <button type="button" id="saveBackgrounds" class="primary">Save backgrounds to this bank</button>
-        <div class="setting-note" id="bgStatus">Your saved background library will appear below. You can manage it without loading a video or audio track.</div>
-        <div id="backgroundGallery" class="background-gallery" aria-live="polite"></div>
-      </div>
-      </section>
-      <div class="step"><span class="step-no">1</span><label class="file-button">Choose SRT lyrics<input id="srt" type="file" accept=".srt,.txt"></label></div>
+      <details class="background-library-manager">
+        <summary><span><strong>Background library</strong><small>Upload and manage your saved background images</small></span><span class="disclosure-mark" aria-hidden="true">＋</span></summary>
+        <div class="library-content">
+          <div class="setting-block">
+            <label class="setting-label" for="backgroundCollection">Which background bank are you managing?</label>
+            <select id="backgroundCollection" class="studio-select">
+              <option value="tout-public">Tout Public backgrounds</option>
+              <option value="les-petits">Les Petits backgrounds</option>
+            </select>
+            <div class="setting-note">This controls where new images are saved. It is separate from the collection selected for the video below.</div>
+            <label class="setting-label" for="categoryBg">Upload into <span id="bgCategoryName">Tout Public</span> background bank</label>
+            <label class="file-button upload-bg">Choose background images (select multiple)<input id="categoryBg" type="file" accept="image/*" multiple></label>
+            <div class="setting-note" id="pendingBgStatus" role="status" aria-live="polite">Choose images whenever you like. They will not be added until you press Save backgrounds.</div>
+            <div id="pendingBackgrounds" class="background-gallery" aria-live="polite"></div>
+            <button type="button" id="saveBackgrounds" class="primary">Save backgrounds to this bank</button>
+            <div class="setting-note" id="bgStatus" role="status" aria-live="polite">Your saved background library will appear below. You can manage it without loading a video or audio track.</div>
+            <div id="backgroundGallery" class="background-gallery" aria-live="polite"></div>
+          </div>
+        </div>
+      </details>
+      <section class="tool-card">
+        <div class="tool-card-heading"><span class="section-index">01</span><div><strong>Lyrics and collection</strong><small>Choose the subtitles and where this video belongs.</small></div></div>
+        <div class="step"><span class="step-no">1</span><label class="file-button">Choose SRT lyrics<input id="srt" type="file" accept=".srt,.txt"></label></div>
       <div class="setting-block">
         <label class="setting-label" for="collection">Which collection is this video for?</label>
         <select id="collection" class="studio-select">
@@ -133,7 +196,10 @@ button:disabled{opacity:.35;cursor:default;transform:none;filter:none}
         <div class="setting-note">Choose one saved image from this collection. Nothing is selected automatically.</div>
         <div id="videoBackgroundGallery" class="background-gallery" aria-live="polite"></div>
       </div>
-      <div class="step"><span class="step-no">2</span><label class="file-button">Choose audio track<input id="aud" type="file" accept=".mp3,.wav,.m4a,.aac,.ogg,.oga,.flac,.aiff,.aif,.opus,audio/*"></label></div>
+      </section>
+      <section class="tool-card">
+        <div class="tool-card-heading"><span class="section-index">02</span><div><strong>Audio and appearance</strong><small>Add your music and set the lyric card style.</small></div></div>
+        <div class="step"><span class="step-no">2</span><label class="file-button">Choose audio track<input id="aud" type="file" accept=".mp3,.wav,.m4a,.aac,.ogg,.oga,.flac,.aiff,.aif,.opus,audio/*"></label></div>
       <div class="setting-block colour-settings">
         <div class="setting-heading">Lyric card colours</div>
         <label class="colour-row">Card colour <input id="cardColor" type="color" value="#172b3d"></label>
@@ -141,13 +207,22 @@ button:disabled{opacity:.35;cursor:default;transform:none;filter:none}
         <label class="colour-row">Active word <input id="wordColor" type="color" value="#ffd166"></label>
         <button type="button" id="resetColors" class="secondary reset-colors">Reset colours</button>
       </div>
-      <div class="step"><span class="step-no">3</span><label class="file-button">Upload opening cover art<input id="openingArt" type="file" accept="image/*"></label></div>
-      <div class="step"><span class="step-no">4</span><label class="file-button">Upload ending cover art<input id="endingArt" type="file" accept="image/*"></label></div>
+      </section>
+      <section class="tool-card">
+        <div class="tool-card-heading"><span class="section-index">03</span><div><strong>Cover artwork</strong><small>Opening and ending artwork are optional.</small></div></div>
+        <div class="step"><span class="step-no">3</span><label class="file-button">Upload opening cover art<input id="openingArt" type="file" accept="image/*"></label></div>
+        <div class="step"><span class="step-no">4</span><label class="file-button">Upload ending cover art<input id="endingArt" type="file" accept="image/*"></label></div>
+      </section>
+      <section class="tool-card export-card">
+        <div class="tool-card-heading"><span class="section-index">04</span><div><strong>Preview and download</strong><small>Check the timing, then export your finished video.</small></div></div>
       <div class="actions">
         <button id="prev" class="secondary" disabled>▶ Preview video</button>
-        <button id="exp" disabled>↓ Make &amp; download video</button>
+        <button id="exp" disabled>↓ Download finished video</button>
       </div>
-      <section class="setting-block" id="publishToMusicBlock">
+      <div id="actionStatus" class="action-status" role="status" aria-live="polite">Choose your SRT lyrics and audio track to enable preview and download.</div>
+      </section>
+      <section class="tool-card" id="publishToMusicBlock">
+        <div class="tool-card-heading"><span class="section-index">05</span><div><strong>Publish to SayBon Music</strong><small>Send the finished video to the selected collection.</small></div></div>
         <div class="setting-heading">Publish finished video to SayBon Music</div>
         <label class="setting-label" for="publishTitle">Video title</label>
         <input id="publishTitle" class="studio-select" type="text" maxlength="120" placeholder="Enter the video title">
@@ -165,7 +240,7 @@ button:disabled{opacity:.35;cursor:default;transform:none;filter:none}
         <button type="button" id="publishMusic" class="primary" disabled>Publish to selected collection</button>
         <div class="setting-note" id="publishStatus" aria-live="polite">Export the video first. Then publish it directly to SayBon Music.</div>
       </section>
-      <p class="help">Choose the collection before loading your track. Each collection has its own saved background, which is remembered in this browser for future videos. Choose your lyric card colours too. Opening and ending artwork remain optional.</p>
+      <p class="help">Choose the video collection before selecting a background. Saved background banks are shared across devices. Your opening cover art is used as the published thumbnail.</p>
     </aside>
   </section>
 </main>
@@ -344,7 +419,7 @@ $('saveBackgrounds').disabled=true;
 $('saveBackgrounds').addEventListener('click',async()=>{
   const files=getSelectedBackgroundFiles();
   if(!files.length){$('pendingBgStatus').textContent='Choose one or more images first, then press Save backgrounds.';return;}
-  const targetBank=backgroundCollection;$('saveBackgrounds').disabled=true;
+  const targetBank=backgroundCollection;$('saveBackgrounds').disabled=true;$('saveBackgrounds').classList.add('is-busy');$('saveBackgrounds').textContent='Saving backgrounds…';
   $('pendingBgStatus').textContent='Saving '+files.length+' image(s) to '+collectionLabel(targetBank)+'…';
   try{
     const api=await cloud();
@@ -355,7 +430,7 @@ $('saveBackgrounds').addEventListener('click',async()=>{
     $('bgStatus').textContent=saved+' image(s) saved to '+collectionLabel(targetBank)+'. Available across devices.';
     $('pendingBgStatus').textContent='Saved successfully. You can add more backgrounds whenever you like.';
   }catch(err){$('pendingBgStatus').textContent='Could not save images: '+(err&&err.message?err.message:'storage error')+'. Please try again.';}
-  finally{$('saveBackgrounds').disabled=false;}
+  finally{$('saveBackgrounds').disabled=false;$('saveBackgrounds').classList.remove('is-busy');$('saveBackgrounds').textContent='Save backgrounds to this bank';}
 });
 function applyColourSettings(){
   cardFill=$('cardColor').value;cardBorder=$('borderColor').value;activeWordColor=$('wordColor').value;draw();
@@ -377,7 +452,7 @@ function parseSRT(t){
 function ready(){
   const ok=cues.length&&hasAudio;
   $('prev').disabled=!ok;$('exp').disabled=!ok;
-  if(ok)msg.textContent=cues.length+' lyric lines loaded. Ready.';
+  if(ok){msg.textContent=cues.length+' lyric lines loaded. Ready.';$('actionStatus').dataset.state='success';$('actionStatus').textContent='Ready to preview. Check your background and timing before downloading.';}
 }
 $('srt').onchange=async e=>{cues=parseSRT(await e.target.files[0].text());ready()};
 function loadCover(file, which){
@@ -634,12 +709,26 @@ au.onplay=()=>requestAnimationFrame(draw);
 au.onseeked=draw;
 au.onloadedmetadata=draw;
 
-$('prev').onclick=async()=>{await document.fonts.load(FONT(52));au.currentTime=0;au.play();msg.textContent='Previewing...'};
+$('prev').onclick=async()=>{
+  const status=$('actionStatus');
+  if(!cues.length||!hasAudio){status.dataset.state='error';status.textContent='Add both an SRT lyrics file and an audio track first.';return;}
+  try{
+    $('prev').disabled=true;$('prev').classList.add('is-busy');status.dataset.state='working';status.textContent='Preparing your preview…';
+    await document.fonts.load(FONT(52));
+    au.pause();au.currentTime=0;draw();
+    await au.play();
+    msg.textContent='Preview is playing.';status.textContent='Preview playing. Listen through and check the lyric timing.';
+  }catch(err){status.dataset.state='error';status.textContent='Preview could not start: '+(err&&err.message?err.message:'Check that the audio file is supported.');}
+  finally{$('prev').disabled=false;$('prev').classList.remove('is-busy');}
+};
 
 $('exp').onclick=async()=>{
-  if(!window.MediaRecorder || typeof cv.captureStream!=='function'){msg.textContent='Video export is not supported by this browser. Please update Safari or try a recent version of Chrome.';return}
-  await document.fonts.load(FONT(52));
-  if(!acx){
+  const status=$('actionStatus');
+  if(!cues.length||!hasAudio){status.dataset.state='error';status.textContent='Add both an SRT lyrics file and an audio track before downloading.';return}
+  if(!window.MediaRecorder || typeof cv.captureStream!=='function'){status.dataset.state='error';msg.textContent='Video export is not supported by this browser. Please update Safari or use a recent version of Chrome.';status.textContent=msg.textContent;return}
+  $('exp').disabled=true;$('exp').classList.add('is-busy');$('prev').disabled=true;status.dataset.state='working';status.textContent='Preparing HD video export… Keep this page open.';
+  try{await document.fonts.load(FONT(52));}catch(e){}
+  try{if(!acx){
     acx=new AudioContext();dest=acx.createMediaStreamDestination();
     srcNode=acx.createMediaElementSource(au);srcNode.connect(dest);srcNode.connect(acx.destination);
     analyser=acx.createAnalyser();analyser.fftSize=128;srcNode.connect(analyser);freqData=new Uint8Array(analyser.frequencyBinCount);
@@ -650,12 +739,13 @@ $('exp').onclick=async()=>{
   const types=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
   const mime=types.find(t=>MediaRecorder.isTypeSupported(t))||'';
   try{recorder=mime?new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000}):new MediaRecorder(stream,{videoBitsPerSecond:6000000});}
-  catch(err){msg.textContent='This browser cannot create a video file. Try updating Safari or using a recent version of Chrome.';return;}
+  catch(err){msg.textContent='This browser cannot create a video file. Try updating Safari or using a recent version of Chrome.';status.dataset.state='error';status.textContent=msg.textContent;$('exp').disabled=false;$('exp').classList.remove('is-busy');$('prev').disabled=false;return;}
   chunks=[];
   recorder.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   recorder.onstop=()=>{
     const ext=mime.includes('mp4')?'mp4':'webm';
     const blob=new Blob(chunks,{type:mime||'video/webm'});
+    if(!blob.size){status.dataset.state='error';status.textContent='The export produced an empty file. Please try again and keep this tab open.';$('exp').disabled=false;$('exp').classList.remove('is-busy');$('prev').disabled=false;return;}
     window.latestLyricExportBlob=blob;
     window.latestLyricExportMime=blob.type||mime||'video/webm';
     $('publishMusic').disabled=false;
@@ -663,18 +753,21 @@ $('exp').onclick=async()=>{
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob);a.download='lyric-video.'+ext;
     document.body.appendChild(a);a.click();a.remove();
-    msg.textContent='Your video is ready ('+ext+'). If it opens in a new view, use Share, then Save to Files.';
+    msg.textContent='Your video is ready ('+ext+').';status.dataset.state='success';status.textContent='Download started. On iPhone, if the video opens instead, tap Share → Save to Files.';
     setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-    $('exp').disabled=false;$('prev').disabled=false;
+    $('exp').disabled=false;$('exp').classList.remove('is-busy');$('prev').disabled=false;
   };
-  $('exp').disabled=true;$('prev').disabled=true;
+  $('prev').disabled=true;
   au.currentTime=0;
   recorder.start(500);
-  await au.play();
-  msg.textContent='Recording... keep this Safari tab open and visible until the song ends. Do not lock your phone.';
-  au.onended=()=>{setTimeout(()=>recorder.state!=='inactive'&&recorder.stop(),500)};
+  try{await au.play();}catch(err){recorder.stop();status.dataset.state='error';status.textContent='Audio playback could not start: '+(err.message||'Please reselect the audio file.');$('exp').disabled=false;$('exp').classList.remove('is-busy');$('prev').disabled=false;return;}
+  msg.textContent='Recording your video…';status.textContent='Recording in progress. Keep this tab open and visible until the track finishes.';
+  au.onended=()=>{setTimeout(()=>recorder&&recorder.state!=='inactive'&&recorder.stop(),500)};
+  }catch(err){status.dataset.state='error';status.textContent='Export failed: '+(err&&err.message?err.message:'Please try again.');$('exp').disabled=false;$('exp').classList.remove('is-busy');$('prev').disabled=false;}
 };
-au.addEventListener('ended',()=>{if(!recorder||recorder.state==='inactive')msg.textContent='Preview finished.'});
+au.addEventListener('ended',()=>{if(!recorder||recorder.state==='inactive'){msg.textContent='Preview finished.';const st=$('actionStatus');st.dataset.state='success';st.textContent='Preview finished. You can adjust your video or download it now.';}});
+au.addEventListener('error',()=>{const st=$('actionStatus');st.dataset.state='error';st.textContent='The selected audio could not be played. Try an MP3, WAV or M4A file.';});
+au.addEventListener('timeupdate',()=>{if(recorder&&recorder.state==='recording'&&au.duration){const pct=Math.round(au.currentTime/au.duration*100);$('actionStatus').textContent='Recording your video… '+pct+'% complete. Keep this tab open.';}});
 loadCollectionBackground();
 $('bgCategoryName').textContent=collectionLabel(backgroundCollection);
 loadBackgroundBank();
