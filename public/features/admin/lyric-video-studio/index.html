@@ -302,6 +302,7 @@ window.lyricCloudReady=new Promise((resolve,reject)=>{
 </script>
 
 <script type="module">
+import { auth } from "/js/firebase-core.js";
 const $=id=>document.getElementById(id);
 const cv=$('c'),ctx=cv.getContext('2d'),au=$('a'),msg=$('msg');
 let cues=[],hasAudio=false,recorder=null,chunks=[],acx,dest,srcNode;
@@ -394,7 +395,15 @@ function renderVideoBackgroundGallery(){
     const img=document.createElement('img');img.src=item.downloadURL;img.alt=item.name||'Video background';
     const name=document.createElement('span');name.className='bg-name';name.textContent=item.name||'Untitled background';
     const choose=document.createElement('button');choose.type='button';choose.className='secondary';choose.textContent=item.id===selectedVideoBackgroundId?'Selected':'Use for this video';
-    choose.onclick=async()=>{choose.disabled=true;choose.textContent='Loading…';const ok=await setCustomBackground(item);selectedVideoBackgroundId=ok?item.id:null;renderVideoBackgroundGallery();};
+    choose.setAttribute('aria-label','Use '+(item.name||'this background')+' for this video');
+    choose.addEventListener('click',async()=>{
+      if(choose.disabled)return;
+      choose.disabled=true;choose.textContent='Loading background…';
+      const ok=await setCustomBackground(item);
+      selectedVideoBackgroundId=ok?item.id:null;
+      renderVideoBackgroundGallery();
+      if(!ok){const status=$('actionStatus');if(status){status.dataset.state='error';status.textContent='Background was not selected. Check the message below the preview and try again.';}}
+    });
     card.append(img,name,choose);gallery.append(card);
   });
 }
