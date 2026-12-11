@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script src="/music/kids/kids-empty-catalogue.js?v=1"></script>
+<script src="/music/kids/kids-empty-catalogue.js?v=2"></script>
 <script src="/js/auth-gate.js"></script>
 <script type="module" src="/js/auth-guard.js"></script>
 
@@ -174,7 +174,7 @@ opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s eas
 
 <header>
 <h1>My Playlists</h1>
-<div class="subtitle">Build your own music collection</div>
+<div class="subtitle">Build your own collection from any genre</div>
 </header>
 
 <div id="autoSection"></div>
@@ -193,8 +193,8 @@ opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s eas
 
 <div class="toast" id="toast"></div>
 
-<script type="module" src="/music/kids/music-auth.js?v=2"></script>
-<script src="/music/kids/music-core.js?v=3"></script>
+<script type="module" src="/music/kids/music-auth.js?v=1"></script>
+<script src="/music/kids/music-core.js?v=1"></script>
 <script type="module">
 
 import { auth } from "/js/firebase-core.js";
@@ -367,12 +367,6 @@ async function loadPlaylists(){
         const detailRes = await fetch(API_BASE + "/api/musicPlaylistDetail?id=" + p.id);
         detail = await detailRes.json();
         if(!detail.videos) detail.videos = [];
-        // Les Petits playlists are a separate catalogue: never render adult/shared legacy items.
-        const kidsCatalogue = await SBM.getAll();
-        const allowedKidsIds = new Set(kidsCatalogue.map(v => String(v.id)));
-        detail.videos = detail.videos.filter(v => allowedKidsIds.has(String(v.id)));
-        count = detail.videos.length;
-        paintHeader();
         return detail;
       }
 
@@ -466,12 +460,24 @@ Home
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15V6M18.5 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM12.5 20.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM9.5 6.5v14M21 6l-11.5.5"/></svg>
 My Playlists
 </div>
-
+<div class="sb-divider"></div>
+<div class="sb-section-label">Genres</div>
+<div id="genreItems"></div>
 </div>
 
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <script>
+const wSidebarGenres = ["Afro","Latin","Soul","Pop","Jazz","Country","Reggae","Classical","Gospel"];
+const wGenreItemsEl = document.getElementById("genreItems");
+wSidebarGenres.forEach(function(g){
+  var item = document.createElement("div");
+  item.className = "sb-item";
+  item.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>" + g;
+  item.onclick = function(){ location.href = "/music/kids/index.html?genre=" + encodeURIComponent(g); };
+  wGenreItemsEl.appendChild(item);
+});
+
 const wSidebarToggleBtn = document.getElementById("sidebarToggleBtn");
 const wSidebarEl = document.getElementById("sidebar");
 const wSidebarOverlay = document.getElementById("sidebarOverlay");
