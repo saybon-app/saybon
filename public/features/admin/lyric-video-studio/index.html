@@ -320,12 +320,31 @@ async function readCollectionBackgrounds(category){
   return api.list(category);
 }
 function collectionLabel(value){return value==='les-petits'?'Les Petits':'Tout Public'}
-function setCustomBackground(url){
+let customBackgroundObjectUrl=null;
+async function setCustomBackground(item){
   customBackgroundImage=null;
-  const img=new Image();
-  img.onload=()=>{customBackgroundImage=img;draw()};
-  img.onerror=()=>{customBackgroundImage=null;msg.textContent='The selected saved background could not be displayed.';draw()};
-  img.src=url;
+  if(customBackgroundObjectUrl){URL.revokeObjectURL(customBackgroundObjectUrl);customBackgroundObjectUrl=null;}
+  try{
+    const user=auth.currentUser;
+    if(!user) throw new Error('Your admin session has expired. Sign in again.');
+    if(!item || !item.storagePath) throw new Error('The selected background has no storage path.');
+    msg.textContent='Loading background safely for preview and export…';
+    const token=await user.getIdToken();
+    const endpoint='/api/lyricVideoBackgroundProxy?path='+encodeURIComponent(item.storagePath);
+    const response=await fetch(endpoint,{headers:{Authorization:'Bearer '+token}});
+    if(!response.ok) throw new Error('Background image request failed ('+response.status+').');
+    const blob=await response.blob();
+    if(!blob.type.startsWith('image/')) throw new Error('The saved background is not a valid image.');
+    customBackgroundObjectUrl=URL.createObjectURL(blob);
+    const img=new Image();
+    await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('The background image could not be decoded.'));img.src=customBackgroundObjectUrl;});
+    customBackgroundImage=img;draw();
+    msg.textContent='Background ready. Preview and export can use this image.';
+  }catch(err){
+    customBackgroundImage=null;
+    msg.textContent='Could not load saved background: '+(err.message||'Please try again.');
+    draw();
+  }
 }
 function renderBackgroundGallery(){
   const gallery=$('backgroundGallery');
@@ -359,7 +378,7 @@ function renderVideoBackgroundGallery(){
     const img=document.createElement('img');img.src=item.downloadURL;img.alt=item.name||'Video background';
     const name=document.createElement('span');name.className='bg-name';name.textContent=item.name||'Untitled background';
     const choose=document.createElement('button');choose.type='button';choose.className='secondary';choose.textContent=item.id===selectedVideoBackgroundId?'Selected':'Use for this video';
-    choose.onclick=()=>{selectedVideoBackgroundId=item.id;setCustomBackground(item.downloadURL);renderVideoBackgroundGallery();msg.textContent='Background selected: '+(item.name||'Untitled background')+'. The preview and export will use this image.';};
+    choose.onclick=async()=>{selectedVideoBackgroundId=item.id;choose.disabled=true;choose.textContent='Loading…';await setCustomBackground(item);renderVideoBackgroundGallery();};
     card.append(img,name,choose);gallery.append(card);
   });
 }

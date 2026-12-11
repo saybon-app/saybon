@@ -279,6 +279,33 @@ require("./costs-routes")(app,{admin:admin,db:db,express:express,ghsRate:functio
 require("./owner-routes")(app,{admin:admin,db:db,express:express,confirmTranslation:confirmTranslationJobPaid});
 try{ require("./company-routes")(app,{admin:admin,db:db,express:express,ghsRate:function(){return getUsdToGhsRate();}}); }catch(e){ if(!e||e.code!=="MODULE_NOT_FOUND") throw e; }
 require("./investor-routes")(app,{admin:admin,db:db,express:express});
+
+// Secure same-origin canvas image proxy for SayBon Lyric Video Studio.
+// Only authenticated SayBon admins may read images under the dedicated background prefix.
+app.get("/api/lyricVideoBackgroundProxy", requireAdminAuth, async (req,res)=>{
+  try {
+    const storagePath=String(req.query.path||"");
+    if(!storagePath || storagePath.length>700 || !storagePath.startsWith("lyricVideoBackgrounds/") || storagePath.includes("..") || storagePath.startsWith("/")){
+      return res.status(400).json({error:"Invalid background path"});
+    }
+    const bucket=admin.storage().bucket("saybon-3e3c2.firebasestorage.app");
+    const file=bucket.file(storagePath);
+    const [exists]=await file.exists();
+    if(!exists) return res.status(404).json({error:"Background image not found"});
+    const [metadata]=await file.getMetadata();
+    const contentType=String(metadata.contentType||"image/jpeg");
+    if(!contentType.startsWith("image/")) return res.status(415).json({error:"Only image backgrounds are supported"});
+    res.set("Content-Type",contentType);
+    res.set("Cache-Control","private, max-age=300");
+    res.set("X-Content-Type-Options","nosniff");
+    const [bytes]=await file.download();
+    return res.status(200).send(bytes);
+  } catch(err) {
+    console.error("LYRIC BACKGROUND PROXY ERROR:",err);
+    return res.status(500).json({error:"Could not load background image"});
+  }
+});
+
 app.listen(process.env.PORT || 3000,()=>{
 
 console.log("Translator API running")
@@ -5258,15 +5285,3 @@ app.get("/api/listGeneratedAudio", requireAdminAuth, async(req,res)=>{ try{ var 
 
 
 app.get("/api/downloadAudio", function(req,res){ try{ var fileUrl = req.query.url || ""; if(!fileUrl.startsWith("https://storage.googleapis.com/saybon-3e3c2.firebasestorage.app/")){ return res.status(400).json({error:"invalid audio URL"}); } https.get(fileUrl, function(proxyRes){ res.set("Content-Type", "audio/mpeg"); res.set("Content-Disposition", "attachment; filename=lesson-audio.mp3"); proxyRes.pipe(res); }).on("error", function(err){ console.error(err); res.status(500).json({error:"could not download file"}); }); }catch(err){ console.error(err); res.status(500).json({error:"could not download file"}); } });
-
-
-
-
-
-
-
-
-
-
-
-
