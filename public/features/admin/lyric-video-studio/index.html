@@ -147,6 +147,24 @@ button:disabled{opacity:.35;cursor:default;transform:none;filter:none}
         <button id="prev" class="secondary" disabled>▶ Preview video</button>
         <button id="exp" disabled>↓ Make &amp; download video</button>
       </div>
+      <section class="setting-block" id="publishToMusicBlock">
+        <div class="setting-heading">Publish finished video to SayBon Music</div>
+        <label class="setting-label" for="publishTitle">Video title</label>
+        <input id="publishTitle" class="studio-select" type="text" maxlength="120" placeholder="Enter the video title">
+        <label class="setting-label" for="publishArtist" style="margin-top:10px">Artist / creator</label>
+        <input id="publishArtist" class="studio-select" type="text" maxlength="100" value="A SayBon Original">
+        <div id="publishGenreWrap" style="margin-top:10px">
+          <label class="setting-label" for="publishGenre">Adult music genre</label>
+          <select id="publishGenre" class="studio-select">
+            <option value="Afro">Afro</option><option value="Latin">Latin</option><option value="Soul">Soul</option><option value="Pop">Pop</option><option value="Jazz">Jazz</option><option value="Country">Country</option><option value="Reggae">Reggae</option><option value="Classical">Classical</option><option value="Gospel">Gospel</option>
+          </select>
+        </div>
+        <label class="setting-label" for="publishDescription" style="margin-top:10px">Description (optional)</label>
+        <textarea id="publishDescription" class="studio-select" rows="2" maxlength="500" placeholder="A short description"></textarea>
+        <p class="setting-note">The opening cover art will automatically become the video's thumbnail. Choose Les Petits or Tout Public above before publishing.</p>
+        <button type="button" id="publishMusic" class="primary" disabled>Publish to selected collection</button>
+        <div class="setting-note" id="publishStatus" aria-live="polite">Export the video first. Then publish it directly to SayBon Music.</div>
+      </section>
       <p class="help">Choose the collection before loading your track. Each collection has its own saved background, which is remembered in this browser for future videos. Choose your lyric card colours too. Opening and ending artwork remain optional.</p>
     </aside>
   </section>
@@ -638,6 +656,10 @@ $('exp').onclick=async()=>{
   recorder.onstop=()=>{
     const ext=mime.includes('mp4')?'mp4':'webm';
     const blob=new Blob(chunks,{type:mime||'video/webm'});
+    window.latestLyricExportBlob=blob;
+    window.latestLyricExportMime=blob.type||mime||'video/webm';
+    $('publishMusic').disabled=false;
+    $('publishStatus').textContent='Video exported. Add a title, choose the opening cover art, then publish.';
     const a=document.createElement('a');
     a.href=URL.createObjectURL(blob);a.download='lyric-video.'+ext;
     document.body.appendChild(a);a.click();a.remove();
@@ -659,5 +681,59 @@ loadBackgroundBank();
 renderPendingBackgrounds();
 draw();
 </script>
+
+<script type="module">
+import { app, auth } from "/js/firebase-core.js";
+import { getStorage, ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+const storage=getStorage(app),API="https://saybonapp-server.onrender.com";
+const $p=id=>document.getElementById(id);
+const adminEmails=["adlaideduah@gmail.com","saybon.fr@gmail.com"];
+const collectionSelect=$p("collection"),genreWrap=$p("publishGenreWrap"),publishBtn=$p("publishMusic");
+function syncPublishCollection(){if(genreWrap)genreWrap.style.display=collectionSelect.value==="les-petits"?"none":"block";}
+collectionSelect.addEventListener("change",syncPublishCollection);syncPublishCollection();
+function safeName(s){return String(s||"lyric-video").replace(/[^a-z0-9._-]+/gi,"_").slice(0,90);}
+function upload(file,path,onProgress){
+  return new Promise((resolve,reject)=>{
+    const task=uploadBytesResumable(ref(storage,path),file,{contentType:file.type||"application/octet-stream"});
+    task.on("state_changed",snap=>{const pct=Math.round(snap.bytesTransferred/Math.max(1,snap.totalBytes)*100);$p("publishStatus").textContent="Uploading "+file.name+": "+pct+"%";},reject,async()=>{try{resolve(await getDownloadURL(task.snapshot.ref));}catch(e){reject(e);}});
+  });
+}
+publishBtn.addEventListener("click",async()=>{
+  const blob=window.latestLyricExportBlob;
+  const cover=$p("openingArt").files&&$p("openingArt").files[0];
+  const title=$p("publishTitle").value.trim();
+  const artist=$p("publishArtist").value.trim()||"A SayBon Original";
+  const collection=collectionSelect.value;
+  const audience=collection==="les-petits"?"kids":"adult";
+  const genre=audience==="kids"?"Kids Music":$p("publishGenre").value;
+  const description=$p("publishDescription").value.trim();
+  if(!blob){$p("publishStatus").textContent="Please export the finished video first.";return;}
+  if(!title){$p("publishStatus").textContent="Please enter a video title.";$p("publishTitle").focus();return;}
+  if(!cover){$p("publishStatus").textContent="Please upload opening cover art. It will be used as the video thumbnail.";return;}
+  let user=auth.currentUser;
+  try{if(auth.authStateReady)await auth.authStateReady();user=auth.currentUser;}catch(e){}
+  if(!user||user.isAnonymous||!adminEmails.includes(String(user.email||"").toLowerCase())){$p("publishStatus").textContent="Your SayBon administrator session has expired. Sign in again.";return;}
+  publishBtn.disabled=true;
+  try{
+    const ext=(blob.type||"").includes("mp4")?"mp4":"webm";
+    const stamp=Date.now();
+    const videoFile=new File([blob],safeName(title)+"."+ext,{type:blob.type||"video/webm"});
+    const coverExt=(cover.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase()||"jpg";
+    const videoPath="musicVideos/"+audience+"/"+genre+"/"+stamp+"_"+videoFile.name;
+    const thumbPath="musicThumbnails/"+audience+"/"+genre+"/"+stamp+"_cover."+coverExt;
+    const fileUrl=await upload(videoFile,videoPath);
+    const thumbnailUrl=await upload(cover,thumbPath);
+    $p("publishStatus").textContent="Saving video to the SayBon catalogue…";
+    const token=await user.getIdToken();
+    const response=await fetch(API+"/api/adminAddMusicVideo",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({title,artist,genre,audience,youtubeId:null,fileUrl,thumbnailUrl,description})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||!result.success)throw new Error(result.error||"The video upload completed, but the catalogue did not save the record.");
+    window.latestLyricExportBlob=null;
+    publishBtn.disabled=true;
+    $p("publishStatus").textContent="Published successfully to "+(audience==="kids"?"Les Petits":"Tout Public")+". The opening cover art is now its thumbnail.";
+  }catch(err){$p("publishStatus").textContent="Could not publish: "+(err&&err.message?err.message:"Please try again.");publishBtn.disabled=false;}
+});
+</script>
+
 </body>
 </html>
