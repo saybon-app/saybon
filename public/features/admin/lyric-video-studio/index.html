@@ -336,9 +336,9 @@ async function setCustomBackground(item){
       if(!item || !item.storagePath) throw new Error('The selected background has no storage path.');
       msg.textContent='Loading background safely for preview and export…';
       const token=await user.getIdToken();
-      const endpoint='/api/lyricVideoBackgroundProxy?path='+encodeURIComponent(item.storagePath);
+      const endpoint='https://saybonapp-server.onrender.com/api/lyricVideoBackgroundProxy?path='+encodeURIComponent(item.storagePath);
       const response=await fetch(endpoint,{headers:{Authorization:'Bearer '+token}});
-      if(!response.ok) throw new Error('Background image request failed ('+response.status+').');
+      if(!response.ok) throw new Error('Background image request failed ('+response.status+'). Check that the Render service has finished deploying.');
       const blob=await response.blob();
       if(!blob.type.startsWith('image/')) throw new Error('The saved background is not a valid image.');
       const objectUrl=URL.createObjectURL(blob);
@@ -761,6 +761,8 @@ $('prev').onclick=async()=>{
   if(!cues.length||!hasAudio){status.dataset.state='error';status.textContent='Add both an SRT lyrics file and an audio track first.';return;}
   try{
     $('prev').disabled=true;$('prev').classList.add('is-busy');status.dataset.state='working';status.textContent='Preparing your preview…';
+    await backgroundLoadPromise;
+    if(selectedVideoBackgroundId&&!customBackgroundImage)throw new Error('The selected background has not finished loading. Select it again and wait for the confirmation.');
     await document.fonts.load(FONT(52));
     au.pause();au.currentTime=0;draw();
     draw();
