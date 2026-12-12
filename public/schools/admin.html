@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>School administration - French for Schools</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Playfair+Display:wght@600;700&family=Source+Serif+4:wght@600;700&family=Nunito:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Playfair+Display:wght@600;700&family=Source+Serif+4:wght@600;700&family=Nunito:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/schools/schools-ui.css">
 <style>
 .addtabs{display:flex;gap:8px;margin:0 0 14px}.addtabs button{padding:8px 16px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font:800 13px "Nunito Sans",sans-serif;color:var(--mute);cursor:pointer}.addtabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
@@ -315,23 +315,21 @@ html,body{background:#1a1109}
 .welcome h1 span{display:block;font-size:4.4rem;line-height:1.1;color:#f0bf55}
 .welcome h1::after{content:"";display:block;width:7.1rem;height:.45rem;border-radius:.3rem;background:#e9b445;margin-top:1.4rem}
 #body .welcome p{font:500 1.68rem/1.4 "Nunito","Inter",sans-serif;color:#fff;margin:.8rem 0 1.6rem .7rem!important;text-shadow:0 .1rem .8rem rgba(0,0,0,.4)}
-.lpanel{display:grid;grid-template-columns:29.5rem 1fr;margin:0;height:16.9rem;border-radius:2.6rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);box-shadow:0 1rem 2.6rem rgba(0,0,0,.25);overflow:hidden;position:relative;z-index:2}
-.lpanel .lhead{display:flex;align-items:center;gap:1.1rem;padding:0 1rem 0 2.3rem;border-right:1px solid rgba(255,255,255,.4)}
-.lhead .oi svg{width:5.4rem;height:5.4rem;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.lhead>div{padding-left:1.3rem;border-left:1px solid rgba(255,255,255,.35)}
+.lpanel{display:grid;grid-template-columns:35.5rem 1fr;margin:0;height:16.9rem;border-radius:2.6rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);box-shadow:0 1rem 2.6rem rgba(0,0,0,.25);overflow:hidden;position:relative;z-index:2}
+.lpanel .lhead{display:flex;align-items:center;gap:1.6rem;padding:0 1.6rem 0 3.1rem;border-right:1px solid rgba(255,255,255,.4)}
+.lhead .oi svg{width:6rem;height:6rem;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lhead>div{padding-left:1.8rem;border-left:1px solid rgba(255,255,255,.35)}
 .lhead .eb{font:700 1.25rem "Nunito","Inter",sans-serif;letter-spacing:.2em;color:#fff;margin-bottom:.7rem}
 .lhead h3{white-space:nowrap;margin:0;font:700 2.4rem/1.1 "Nunito","Inter",sans-serif;color:#fff}
-.lhead p{margin:.7rem 0 0;font:500 1.4rem/1.45 "Nunito","Inter",sans-serif;color:#fff;max-width:17rem}
-.lpanel .lstrip{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;padding:0 1.4rem 0 1.6rem;align-items:stretch}
-.lseg{display:flex;gap:1.2rem;align-items:center;padding:.5rem 1rem;border:0;border-bottom:1px solid rgba(255,255,255,.4);border-right:0;position:relative}
-.lseg:nth-child(odd){padding-right:1.5rem;border-right:1px solid rgba(255,255,255,.35)}.lseg:nth-child(even){padding-left:1.8rem}
-.lseg:nth-child(n+3){border-bottom:0}
-.lseg .oi svg{width:3.3rem;height:3.3rem;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.lseg.gold .oi svg{stroke:#fff;fill:none}
-.lseg .lt{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .8rem;min-width:0}
-.lseg h3{margin:0;font:700 1.5rem "Nunito","Inter",sans-serif;color:#fff;display:block}
-.lseg .tag{margin:0;font:700 1.1rem "Nunito","Inter",sans-serif;padding:.32rem 1rem;border-radius:999px;background:linear-gradient(180deg,#f7cf70,#e8ae3d);color:#2a1d05;border:0;white-space:nowrap}
-.lseg p{flex-basis:100%;margin:0;font:500 1.15rem/1.35 "Nunito","Inter",sans-serif;color:#fff}
-.lseg.soon{opacity:1}.lseg.soon p{opacity:.9}
+.lhead p{margin:.7rem 0 0;font:500 1.4rem/1.45 "Nunito","Inter",sans-serif;color:#fff;max-width:19rem}
+.lpanel .lstrip{display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr;padding:0 2.3rem 0 2.4rem}
+.lseg{display:flex;gap:1.9rem;align-items:center;padding:.7rem 0;border:0;border-bottom:1px solid rgba(255,255,255,.4)}
+.lseg:last-child{border-bottom:0}
+.lseg .oi svg{width:3.7rem;height:3.7rem;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lseg .lt{flex:1;min-width:0}
+.lseg h3{margin:0 0 .45rem;font:700 1.9rem/1.15 "Nunito","Inter",sans-serif;color:#fff;display:block}
+.lseg p{margin:0;font:400 1.4rem/1.4 "Nunito","Inter",sans-serif;color:#fff}
+.lseg .tag{flex:none;margin:0;font:800 1.6rem "Nunito","Inter",sans-serif;padding:0 1.6rem;height:2.9rem;display:inline-flex;align-items:center;border-radius:999px;background:linear-gradient(180deg,#f7cf70,#e8ae3d);color:#2a1d05;border:0;white-space:nowrap}
 .qa{margin:2.2rem 0 0 1.8rem}
 .qa h2{font:700 1.75rem "Nunito","Inter",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:0 0 1rem;text-shadow:0 .1rem .8rem rgba(0,0,0,.4)}
 .qrow{display:grid;grid-template-columns:repeat(5,1fr);margin-right:.2rem}
@@ -342,6 +340,7 @@ html,body{background:#1a1109}
 .qc .d{margin-top:.5rem;font:500 1.32rem/1.4 "Nunito","Inter",sans-serif;color:rgba(255,255,255,.92);max-width:19rem}
 .qc .new{position:absolute;top:-.3rem;left:calc(50% + 1.5rem);padding:.25rem 1.2rem;border-radius:999px;background:linear-gradient(180deg,#f7cf70,#e8ae3d);color:#2a1d05;font:800 1.25rem "Nunito","Inter",sans-serif}
 .qc:hover b{color:#f7cf70}
+.qc .new{display:none!important}
 .appbtn{display:none}
 /* inner pages keep their white sheets but take the navy and gold accents */
 .pht h2,.rbar h3,.drop b,.kp b{color:#14304a}
@@ -393,6 +392,25 @@ html,body{background:#1a1109}
  .appbtn svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.appbtn .ex{width:16px;height:16px}
  .menu{top:58px;right:14px}
  .content.sheetc{background:rgba(255,255,255,.97)}
+}
+
+.sh *:not(h1):not(h1 *):not(.logo b):not(.tl b){font-family:"Nunito","Inter",sans-serif}
+.lhead p,.qc .d,.lseg p,#body .welcome p{font-weight:400}
+@media(max-width:900px){
+ .lpanel .lstrip{grid-template-rows:none;padding:0 14px}
+ .lseg{padding:12px 2px;gap:12px;border-bottom:1px solid rgba(255,255,255,.35)}.lseg:last-child{border-bottom:0}
+ .lseg .oi svg{width:30px;height:30px}.lseg h3{font-size:16.5px;margin:0 0 3px}.lseg p{font-size:12.5px}
+ .lseg .tag{font-size:12px;height:auto;padding:5px 11px;white-space:normal;text-align:center;line-height:1.15}
+}
+
+#body .welcome p{font-size:1.3rem!important;font-weight:300!important;letter-spacing:.01em}
+@media(max-width:900px){#body .welcome p{font-size:13.5px!important;font-weight:300!important}}
+
+@media(min-width:901px){
+#body .welcome p{margin:.8rem 0 2.6rem .7rem!important}
+.lpanel{height:auto;min-height:16.9rem}
+.lseg p{font-size:1.3rem;font-weight:300}
+.lseg{padding:1rem 0}
 }
 </style></head><body>
 <div class="sh">
@@ -828,18 +846,16 @@ const I = {
 };
 function renderHome() {
   const sc = data.school.name || "your school";
-  const seg = (cls, icon, title, tag, text) => '<div class="lseg ' + cls + '"><div class="oi">' + I[icon] + '</div><div class="lt"><h3>' + title + '</h3><span class="tag">' + tag + '</span><p>' + text + '</p></div></div>';
+  const seg = (cls, icon, title, tag, text) => '<div class="lseg ' + cls + '"><div class="oi">' + I[icon] + '</div><div class="lt"><h3>' + title + '</h3><p>' + text + '</p></div><span class="tag">' + tag + '</span></div>';
   const t = (icon, title, desc, to, isNew) => '<button class="qc" data-go="' + to + '">' + (isNew ? '<span class="new">NEW</span>' : '') + I[icon].replace("<svg ", '<svg class="ic" ') + '<b>' + title + '</b><span class="d">' + desc + '</span></button>';
   const mail = "mailto:?subject=" + encodeURIComponent("Join SayBon: French for Schools") + "&body=" + encodeURIComponent("Hello,\n\n" + sc + " is using SayBon French for Schools to teach French, and I would like to invite you to join. Lessons 1 to 10 are free for every learner.\n\nYou can register your school here: https://saybonapp.com/schools/\n\nKind regards");
   $("body").innerHTML = '<div class="welcome"><div class="toprow"><span class="pill2">SCHOOL ADMIN</span><a class="inv" href="' + mail + '"><svg viewBox="0 0 24 24"><circle cx="8" cy="8.5" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c0-3.2 2.4-5 5.5-5s5.5 1.8 5.5 5M14.5 14.4c3 0 5 1.5 5 4.6"/></svg>Invite a Hub</a></div><h1>Bienvenue,<span>' + E(sc) + '!</span></h1><p>Manage your school\'s French programme and learner access.</p></div>' +
     '<div class="lpanel"><div class="lhead"><span class="oi">' + I.book + '</span><div><div class="eb">YOUR LESSONS</div><h3>Lessons 1 – 10</h3><p>All learners have access to the first 10 lessons.</p></div></div><div class="lstrip">' +
-      seg("", "lock", "Lessons 11 – 25", "$3 per student", "Unlock the rest of Set 1 with a one-time payment.") +
-      seg("soon", "layers", "Lessons 26 – 50", "$5 per student", "Set 2. In preparation, opens in a coming term.") +
-      seg("soon", "layers", "Lessons 51 – 75", "$5 per student", "Set 3. In preparation, opens in a coming term.") +
-      seg("soon", "layers", "Lessons 76 – 100", "$5 per student", "Set 4. In preparation, opens in a coming term.") + '</div></div>' +
+      seg("", "lock", "Lessons 11 – 25", "$3 per student", "Unlock the remainder of Lessons 11 – 25 with a one-time payment.") +
+      seg("", "layers", "Lessons 26 – 50", "$5 per student", "Then 51 – 75 and 76 – 100, each unlocked for the same amount.") + '</div></div>' +
     '<div class="qa"><h2>Quick Actions</h2><div class="qrow">' +
       t("users", "Learners", "Add, view and manage student accounts.", "students") +
-      t("clip", "Placement Test", "Set the correct learner level before starting lessons.", "placement", 1) +
+      t("clip", "Placement Test", "Set the correct learner level before starting lessons.", "placement") +
       t("key", "Access Keys", "Generate keys for new or existing learners.", "keys") +
       t("card", "Payments", "View payments and unlock the next lesson packages.", "billing") +
       t("gear", "Settings", "Update your school information.", "settings") + '</div></div>' +
