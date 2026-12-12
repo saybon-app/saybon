@@ -45,7 +45,7 @@ body::after{content:none}
 .tile:hover{transform:translateY(-.2rem)}
 .tile.cur{background:linear-gradient(180deg,#ffdf55,#f6b920);border-color:rgba(255,235,150,.9);color:#3a2406;box-shadow:0 0 1.6rem rgba(255,200,40,.6)}
 .tile.done::after{content:"";position:absolute;top:.5rem;right:.6rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#ffd34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%233a2406' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat}
-.tile.lk{color:rgba(255,255,255,.7)}.tile.lk svg{position:absolute;right:.7rem;bottom:.6rem;width:1.5rem;height:1.5rem;fill:rgba(255,255,255,.75)}
+.tile.lk{color:rgba(255,255,255,.3)}.tile.lk svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1.9rem;height:1.9rem;fill:#fff;filter:drop-shadow(0 .1rem .4rem rgba(60,25,15,.7))}
 .tile.soon{cursor:default;opacity:.55}.tile.soon:hover{transform:none}
 .note{width:54.8rem;margin-top:1.4rem;padding:1rem 2rem;border-radius:1.8rem;background:rgba(60,40,45,.45);border:.1rem solid rgba(255,255,255,.35);backdrop-filter:blur(10px);font:600 1.5rem/1.4 "Nunito",sans-serif;color:#fff;text-align:center;display:flex;gap:1.2rem;align-items:center;justify-content:center;flex-wrap:wrap}
 .note .btn{font:800 1.4rem "Nunito";padding:.7rem 1.8rem;border-radius:999px;border:0;background:linear-gradient(180deg,#ffdf55,#f6b920);color:#3a2406;cursor:pointer}
@@ -62,7 +62,7 @@ body::after{content:none}
  .gpanel{width:93vw;margin-top:3.1vw;padding:4.3vw 4.6vw;border-radius:7vw}
  .ggrid{gap:1.7vw 2.1vw}
  .tile{height:9.8vw;border-radius:2.7vw;font-size:4.8vw}
- .tile.done::after{width:3vw;height:3vw;top:1vw;right:1.2vw}.tile.lk svg{width:3vw;height:3vw;right:1.2vw;bottom:1vw}
+ .tile.done::after{width:3vw;height:3vw;top:1vw;right:1.2vw}.tile.lk svg{width:4.6vw;height:4.6vw}
  .note{width:93vw;font-size:3.6vw;border-radius:5vw;padding:2.5vw 4vw;margin-top:3vw}
  .note .btn{font-size:3.6vw;padding:1.8vw 4vw}
  .dd{top:calc(38vh + 27.2vw);left:4vw;width:93vw;height:auto;min-height:92vw;padding:5vw 4.6vw;border-radius:7vw}
@@ -128,7 +128,7 @@ async function render() {
   let tiles = "";
   for (let i = 0; i < 25; i++) {
     const k = setIdx * 25 + i + 1;
-    if (!real) { tiles += '<button class="tile lk">' + k + TL + "</button>"; continue; }
+    if (!real) { tiles += staff ? '<div class="tile" style="cursor:default">' + k + "</div>" : '<button class="tile lk">' + k + TL + "</button>"; continue; }
     if (!unlocked) { tiles += '<button class="tile lk" data-pw="' + level + '">' + k + TL + "</button>"; continue; }
     const d = done[level + "_" + k], open = viewer || k === 1 || done[level + "_" + (k - 1)] || d;
     if (k > 10 && !full) tiles += '<button class="tile lk" data-pw="' + level + '" data-why="lessons">' + k + TL + "</button>";
@@ -140,7 +140,7 @@ async function render() {
   if (level === (qs.get("done") || "") && total === 25) notes += '<div class="note"><span>Bravo ! You finished every lesson available in ' + level.toUpperCase() + ".</span></div>";
   if (!viewer && built && total === 25 && setIdx === 0) { const nx = ORDER[ORDER.indexOf(level) + 1]; if (nx && BUILT.includes(nx) && canOpen(nx)) notes += '<div class="note"><span><b>Next: ' + nx.toUpperCase() + " • " + LABEL[nx] + '</b></span><button class="btn" data-go="' + nx + '">Open ' + nx.toUpperCase() + "</button></div>"; }
   const lvlItems = ORDER.map(l => { const ok = canOpen(l) || !BUILT.includes(l); return '<button data-l="' + l + '" class="' + (l === level ? "on" : "") + '"><span>' + l.toUpperCase() + " • " + LABEL[l] + "</span>" + (ok ? "" : LOCK) + "</button>"; }).join("");
-  const setItems = [0, 1, 2, 3].map(k => k < 2 ? '<button data-set="' + k + '" class="' + (k === setIdx ? "on" : "") + '"><span>' + setLabel(k) + "</span></button>" : '<button class="dis" disabled><span>' + setLabel(k) + "</span>" + LOCK + "</button>").join("");
+  const setItems = [0, 1, 2, 3].map(k => (k < 2 || staff) ? '<button data-set="' + k + '" class="' + (k === setIdx ? "on" : "") + '"><span>' + setLabel(k) + "</span></button>" : '<button class="dis" disabled><span>' + setLabel(k) + "</span>" + LOCK + "</button>").join("");
   $("body").innerHTML = '<div class="hub"><div class="pw" id="pwl"><button class="lvlbtn" id="lvlb" aria-haspopup="true"><span>' + level.toUpperCase() + " • " + LABEL[level] + "</span>" + CH + '</button></div><div class="pw" id="pws"><button class="setbtn" id="setb" aria-haspopup="true">' + STACK + "<span>" + setLabel(setIdx) + "</span><i class=\"bar\"></i>" + CH + '</button></div><div class="dd" id="ddl">' + lvlItems + '</div><div class="dd" id="dds">' + setItems + '</div><div class="gpanel"><div class="ggrid">' + tiles + "</div></div>" + notes + "</div>";
   const hub = document.querySelector(".hub"), closeAll = () => { document.querySelectorAll(".dd").forEach(p => p.classList.remove("open")); hub.classList.remove("mo"); };
   [["lvlb", "ddl"], ["setb", "dds"]].forEach(([b, p]) => { $(b).onclick = e => { e.stopPropagation(); const was = $(p).classList.contains("open"); closeAll(); if (!was) { $(p).classList.add("open"); hub.classList.add("mo"); } }; });
