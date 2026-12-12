@@ -5,64 +5,73 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Nunito:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="/schools/schools-ui.css">
 <style>
-/* School level hubs (A0 to B2): the lesson scene painting behind quiet glass tiles. */
-html{background:#1a1109!important}
-html,body{margin:0;min-height:100%}
+/* School lesson hub: built to the reference. Desktop uses rem (1rem = 0.9% of width), phones use vw. */
+html{background:#2a1d17!important}
+html,body{margin:0;min-height:100%;overflow-x:hidden}
+@media(min-width:701px){html{font-size:clamp(7px,min(.9vw,1.58vh),17px)}body{height:100vh;overflow:hidden}}
 body{background:transparent!important;color:#fff;font-family:"Nunito","Inter",system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:-6%;z-index:-2;background:url(/assets/schools/lib-desktop.webp) center/cover no-repeat;animation:none}
-@media(max-width:700px){body::before{background:url(/assets/schools/lib-mobile.webp) center top/cover no-repeat}}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,13,22,.62) 0%,rgba(8,13,22,.5) 45%,rgba(8,13,22,.72) 100%)}
-@keyframes hubz{from{transform:scale(1.04) translate3d(-1.5%,0,0)}to{transform:scale(1.15) translate3d(1.5%,-1%,0)}}
-@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(/assets/schools/kids-desktop.webp) center/cover no-repeat;animation:none}
+body::after{content:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.lp-corner-icon{position:fixed;top:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .15s,transform .12s}
-.lp-corner-icon:hover{background:rgba(255,255,255,.24)}.lp-corner-icon:active{transform:scale(.94)}
-.lp-corner-icon svg{width:20px;height:20px}.lp-corner-back{left:14px}.lp-corner-dash{right:14px}
-.lp-stage{max-width:1060px;margin:0 auto;padding:64px 22px 56px}
-.hh{text-align:center;margin-bottom:16px}
-.he{font:700 12px "Inter";letter-spacing:.18em;text-transform:uppercase;color:#9fe0bf;margin-bottom:8px}
-.hh h1{font:600 clamp(30px,4.6vw,46px)/1.1 "Source Serif 4",Georgia,serif;color:#fff;letter-spacing:-.01em}
-.hh p{font:500 15px "Inter";color:rgba(255,255,255,.76);margin-top:8px}
-.lp-meta{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 auto 14px}
-.lp-meta .who{font:600 15px "Inter";color:#fff}
-.lp-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font:600 13px "Inter";backdrop-filter:blur(8px)}
-.lp-pill svg{width:13px;height:13px;fill:#e0c07a}
-.lv{display:flex;gap:10px;justify-content:center;margin:0 0 20px;flex-wrap:wrap}
-.lv button{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:14px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.09);color:#fff;font:600 15px "Source Serif 4",Georgia,serif;cursor:pointer;backdrop-filter:blur(10px);transition:background .2s}
-.lv button:hover{background:rgba(255,255,255,.17)}
-.lv button.on{background:linear-gradient(150deg,rgba(212,175,106,.38),rgba(212,175,106,.14));border-color:rgba(232,201,138,.8);color:#f8edd2}
-.lv button.lk{opacity:.72}
-.lv svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.4}
-.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin-bottom:14px}
-.lesson{position:relative;aspect-ratio:1.15;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s,border-color .18s;font-family:"Source Serif 4",Georgia,serif;padding:0}
-.lesson:hover{transform:translateY(-3px)}
-.lp-num{font:600 28px/1 "Source Serif 4",Georgia,serif}
-.lesson.unlocked{background:linear-gradient(150deg,rgba(212,175,106,.36),rgba(212,175,106,.12));border-color:rgba(232,201,138,.7);color:#f8edd2}
-.lesson.done{background:linear-gradient(150deg,rgba(224,192,122,.62),rgba(212,175,106,.3));border-color:rgba(240,214,152,.95);color:#fff8e6}
-.lesson.done::after{content:"";position:absolute;top:7px;right:7px;width:20px;height:20px;border-radius:50%;background:#e0c07a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23201808' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/68% no-repeat}
-.lesson.locked{cursor:pointer}.lesson.locked .lp-num{font-size:20px;color:rgba(255,255,255,.55)}
-.lp-lock{width:17px;height:17px;color:rgba(255,255,255,.55)}
-.banner{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:780px;margin:0 auto 16px;padding:11px 20px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);color:#fff;font:500 14px/1.5 "Inter";backdrop-filter:blur(10px)}
-.banner.ok{border-color:rgba(232,201,138,.7);background:rgba(212,175,106,.16)}
-.banner .btn{font-family:"Inter";border-radius:999px;padding:9px 20px;font-size:13.5px}
-@media(max-width:700px){.lp-stage{padding:60px 14px 40px}.lesson-grid{grid-template-columns:repeat(4,1fr);gap:9px}.lesson{border-radius:13px}.lp-num{font-size:23px}.lp-corner-icon{top:12px}.lp-corner-back{left:12px}.lp-corner-dash{right:12px}}
-.sets{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-8px 0 18px}
-.sets button{padding:7px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#fff;font:600 13px "Inter",sans-serif;cursor:pointer}
-.sets button small{font-weight:500;opacity:.7;margin-left:4px}
-.sets button.on{background:rgba(212,175,106,.28);border-color:rgba(232,201,138,.8);color:#f8edd2}
-.lesson.soon{cursor:default;border-style:dashed;background:rgba(255,255,255,.04);box-shadow:none;backdrop-filter:none}
-.lesson.soon:hover{transform:none}.lesson.soon .lp-num{font-size:20px;color:rgba(255,255,255,.4)}
+.lp-corner-icon{position:fixed;top:1.5rem;width:6rem;height:5rem;border-radius:2.6rem;background:#f6efe7;border:0;color:#2a2018;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;box-shadow:0 .4rem 1.4rem rgba(60,30,10,.22);backdrop-filter:none;transition:transform .12s}
+.lp-corner-icon:active{transform:scale(.95)}.lp-corner-icon:hover{background:#fff}
+.lp-corner-icon svg{width:3rem;height:3rem;stroke-width:2.2}
+.lp-corner-back{left:3.8rem}.lp-corner-dash{right:3.8rem}
+.lp-stage{max-width:none;margin:0;padding:0;position:relative;height:100vh}
+.hub{position:absolute;left:50%;top:7.9rem;width:54.8rem;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.pw{position:relative}
+.lvlbtn{position:relative;display:flex;align-items:center;justify-content:center;gap:2.2rem;width:44.5rem;height:5.9rem;border:0;border-radius:999px;background:linear-gradient(180deg,#ffdf55,#f6b920);color:#3a2406;font:800 2.85rem "Nunito",sans-serif;cursor:pointer;box-shadow:0 .5rem 2rem rgba(255,190,30,.5),inset 0 .2rem 0 rgba(255,255,255,.55)}
+.lvlbtn svg.ch{width:3rem;height:3rem;stroke:#3a2406;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lvlbtn .sp{position:absolute;right:-1.2rem;top:-4.4rem;width:6rem;height:5.6rem;stroke:#ffc620;stroke-width:4;stroke-linecap:round;fill:none;overflow:visible}
+.setbtn{display:flex;align-items:center;width:35.7rem;height:5.3rem;margin-top:1.8rem;padding:0 2.4rem 0 3.4rem;border-radius:999px;border:.15rem solid rgba(255,255,255,.6);background:rgba(60,40,45,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;cursor:pointer;font:700 2.35rem "Nunito",sans-serif}
+.setbtn svg.st{width:3.1rem;height:3.1rem;stroke:#fff;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.setbtn span{flex:1;text-align:center}
+.setbtn i.bar{display:block;flex:0 0 2px;width:2px!important;max-width:2px;padding:0;height:3rem;background:rgba(255,255,255,.55);margin:0 2.2rem}
+.setbtn svg.ch{width:2.6rem;height:2.6rem;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dd{position:absolute;left:0;right:0;top:calc(100% + .8rem);z-index:60;display:none;padding:.7rem;border-radius:2rem;background:rgba(48,30,34,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:.12rem solid rgba(255,255,255,.35);box-shadow:0 1.2rem 3rem rgba(0,0,0,.4)}
+.pw.open .dd{display:block}
+.dd button{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1.1rem 1.8rem;border:0;border-radius:1.4rem;background:transparent;color:#fff;font:700 2.1rem "Nunito",sans-serif;cursor:pointer;text-align:left}
+.dd button:hover{background:rgba(255,255,255,.14)}.dd button.on{background:linear-gradient(180deg,#ffdf55,#f6b920);color:#3a2406}
+.dd button svg{width:2rem;height:2rem;stroke:currentColor;fill:none;stroke-width:2.2;opacity:.8}
+.dd small{font:600 1.5rem "Nunito";opacity:.75}
+.gpanel{width:54.8rem;margin-top:2.5rem;padding:2.9rem 2.9rem;border-radius:4rem;background:rgba(255,255,255,.12);border:.15rem solid rgba(255,255,255,.4);backdrop-filter:blur(14px) saturate(120%);-webkit-backdrop-filter:blur(14px) saturate(120%);box-shadow:0 1rem 3rem rgba(40,20,10,.18)}
+.ggrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.15rem 1.45rem}
+.tile{position:relative;height:5.1rem;border-radius:1.4rem;border:.1rem solid rgba(255,255,255,.35);background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(120,70,70,.28));color:#fff;font:800 2.8rem/1 "Nunito",sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 .3rem .9rem rgba(60,30,20,.18);transition:transform .15s}
+.tile:hover{transform:translateY(-.2rem)}
+.tile.cur{background:linear-gradient(180deg,#ffdf55,#f6b920);border-color:rgba(255,235,150,.9);color:#3a2406;box-shadow:0 0 1.6rem rgba(255,200,40,.6)}
+.tile.done::after{content:"";position:absolute;top:.5rem;right:.6rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#ffd34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%233a2406' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/70% no-repeat}
+.tile.lk{color:rgba(255,255,255,.7)}.tile.lk svg{position:absolute;right:.7rem;bottom:.6rem;width:1.5rem;height:1.5rem;fill:rgba(255,255,255,.75)}
+.tile.soon{cursor:default;opacity:.55}.tile.soon:hover{transform:none}
+.note{width:54.8rem;margin-top:1.4rem;padding:1rem 2rem;border-radius:1.8rem;background:rgba(60,40,45,.45);border:.1rem solid rgba(255,255,255,.35);backdrop-filter:blur(10px);font:600 1.5rem/1.4 "Nunito",sans-serif;color:#fff;text-align:center;display:flex;gap:1.2rem;align-items:center;justify-content:center;flex-wrap:wrap}
+.note .btn{font:800 1.4rem "Nunito";padding:.7rem 1.8rem;border-radius:999px;border:0;background:linear-gradient(180deg,#ffdf55,#f6b920);color:#3a2406;cursor:pointer}
+@media(max-width:700px){
+ html{font-size:16px}
+ body{height:auto;overflow-x:hidden;min-height:100vh}
+ body::before{background:url(/assets/schools/kids-mobile.webp) center top/cover no-repeat}
+ .lp-corner-icon{top:3.2vw;width:9.6vw;height:8.4vw;border-radius:3.4vw}.lp-corner-icon svg{width:5vw;height:5vw}
+ .lp-corner-back{left:4.2vw}.lp-corner-dash{right:4.2vw}
+ .lp-stage{height:auto;min-height:100vh}
+ .hub{position:static;transform:none;width:auto;padding:38vh 4vw 8vw}
+ .lvlbtn{width:79.5vw;height:10.8vw;gap:3.5vw;font-size:5.1vw}.lvlbtn svg.ch{width:5.2vw;height:5.2vw}
+ .lvlbtn .sp{right:-4.5vw;top:-6.5vw;width:9vw;height:7.5vw;stroke-width:4}
+ .setbtn{width:67.5vw;height:10.3vw;margin-top:3vw;padding:0 4vw 0 5vw;font-size:4.4vw;border-width:1.5px}
+ .setbtn svg.st{width:5.8vw;height:5.8vw}.setbtn svg.ch{width:4.8vw;height:4.8vw}.setbtn i.bar{height:5vw;margin:0 3.5vw}
+ .gpanel{width:93vw;margin-top:3.1vw;padding:4.3vw 4.6vw;border-radius:7vw}
+ .ggrid{gap:1.7vw 2.1vw}
+ .tile{height:9.8vw;border-radius:2.7vw;font-size:4.8vw}
+ .tile.done::after{width:3vw;height:3vw;top:1vw;right:1.2vw}.tile.lk svg{width:3vw;height:3vw;right:1.2vw;bottom:1vw}
+ .note{width:93vw;font-size:3.6vw;border-radius:5vw;padding:2.5vw 4vw;margin-top:3vw}
+ .note .btn{font-size:3.6vw;padding:1.8vw 4vw}
+ .dd{border-radius:5vw}.dd button{font-size:4.4vw;padding:2.6vw 4vw;border-radius:3.5vw}.dd small{font-size:3.2vw}.dd button svg{width:4.5vw;height:4.5vw}
+}
 </style></head><body>
 <button class="lp-corner-icon lp-corner-back" id="out" aria-label="Sign out" title="Sign out">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M6.3 6.6a8 8 0 1011.4 0"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>
 </button>
 <button class="lp-corner-icon lp-corner-dash" id="toApp" aria-label="SayBon dashboard" title="SayBon dashboard">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect></svg>
 </button>
-<div class="lp-stage">
-  <div class="hh"><div class="he">French for Schools</div><h1 id="ttl">Your lessons</h1><p id="sub"></p></div>
-  <div id="body"><p>Loading...</p></div>
-</div>
+<div class="lp-stage"><div id="body"><p>Loading...</p></div></div>
 <div class="modal" id="m"></div>
 <script type="module">
 import { whoAmI, api, signOut, auth } from "/schools/schools-session.js";
@@ -76,7 +85,7 @@ $("toApp").onclick = () => location.href = staff ? "/dashboard/" : "/schools/hom
 $("out").onclick = async () => { await signOut(auth); location.replace("/schools/"); };
 // staff and school administrators: the corner button goes back to the page they came from. Learners keep "sign out" to the key gate.
 function backPage() { try { const r = new URL(document.referrer); if (r.origin === location.origin && /^\/(schools\/(admin|console)\.html|dashboard\/)/.test(r.pathname)) return r.pathname + r.search; } catch (e) {} return "/schools/admin.html"; }
-function backButton() { $("out").title = "Back"; $("out").setAttribute("aria-label", "Back"); $("out").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'; $("out").onclick = () => location.href = backPage(); }
+function backButton() { $("out").title = "Back"; $("out").setAttribute("aria-label", "Back"); $("out").onclick = () => location.href = backPage(); }
 
 const w = await whoAmI();
 if (w.kind === "none" || w.kind === "other") location.replace("/schools/");
@@ -103,41 +112,36 @@ function paywall(l, why) {
   if (admin) { location.href = "/schools/admin.html"; return; }   // unlocking is done from Payments on the school page
   openPaywall({ role: "student", school: school, reason: why || "", levelLabel: why === "lessons" ? "" : l ? l.toUpperCase() : "" });
 }
+const LABEL = { a0: "Absolute Beginner", a1: "Beginner", a2: "Elementary", b1: "Intermediate", b2: "Upper Intermediate" };
+const CH = '<svg class="ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>', STACK = '<svg class="st" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg>', SPARK = '<svg class="sp" viewBox="0 0 50 46"><path d="M4 10l5 14M21 4l-1 17M38 12l-10 11"/></svg>';
+const setLabel = k => "Set " + (k + 1) + " (" + (k * 25 + 1) + "–" + (k * 25 + 25) + ")";
 async function render() {
-  const ls = await titles(level), n = ls.length, built = BUILT.includes(level), unlocked = canOpen(level);
-  const cnt = ORDER.map(l => 0); let total = 0, stars = 0;
-  for (let i = 1; i <= 25; i++) { const d = done[level + "_" + i]; if (d) { total++; stars += d.stars; } }
+  const built = BUILT.includes(level), unlocked = canOpen(level), full = hasFull(level);
+  let total = 0; for (let i = 1; i <= 25; i++) if (done[level + "_" + i]) total++;
   const next = (() => { for (let i = 1; i <= 25; i++) if (!done[level + "_" + i]) return i; return 0; })();
-  let h = "";
-  const full = hasFull(level);
-  if (!viewer && built && !full && level === acc.start) { let f = 0; for (let i = 1; i <= 10; i++) if (done[level + "_" + i]) f++; if (f === 10) h += '<div class="banner"><span><b>You finished the 10 free lessons. Bravo !</b> Lessons 11 to 25 are locked until your school unlocks them.</span></div>'; }
-  if (level === (qs.get("done") || "") && total === 25) h += '<div class="banner ok"><span>Bravo ! You finished every lesson available in ' + level.toUpperCase() + ".</span></div>";
-  h += '<div class="lp-meta">' + (admin ? '<span class="who">Preview \u00b7 nothing is saved</span>' : staff ? "" : '<span class="who">Bonjour, ' + E((me.name || "").split(" ")[0]) + " !</span>") + (built && !admin ? '<span class="lp-pill">' + total + " / " + (full ? 25 : 10) + (full ? " lessons" : " free") + '</span><span class="lp-pill">' + STAR + stars + "</span>" : "") + "</div>";
-  h += '<div class="lv">' + ORDER.map(l => { const ok = canOpen(l); return '<button data-l="' + l + '" class="' + (l === level ? "on" : ok ? "" : "lk") + '">' + (ok ? "" : LOCK) + l.toUpperCase() + "</button>"; }).join("") + "</div>";
-  h += '<div class="sets">' + [0, 1, 2, 3].map(k => '<button data-set="' + k + '" class="' + (k === setIdx ? "on" : "") + '">Set ' + (k + 1) + '<small>' + (k * 25 + 1) + "\u2013" + (k * 25 + 25) + "</small></button>").join("") + "</div>";
-  const soon = (!built && setIdx === 0) ? 0 : setIdx > 0 ? 1 : 0;
-  if (!built || setIdx > 0) {
-    h += '<div class="banner"><span>' + (!built ? "The " + level.toUpperCase() + " lessons" : "Lessons " + (setIdx * 25 + 1) + " to " + (setIdx * 25 + 25)) + ' are in preparation and will open in a coming term.</span></div>';
-    h += '<main class="lesson-grid">' + Array.from({ length: 25 }, (_, i) => '<div class="lesson soon"><span class="lp-num">' + (setIdx * 25 + i + 1) + "</span></div>").join("") + "</main>";
+  const real = built && setIdx === 0;
+  let tiles = "";
+  for (let i = 0; i < 25; i++) {
+    const k = setIdx * 25 + i + 1;
+    if (!real) { tiles += '<div class="tile soon">' + k + "</div>"; continue; }
+    if (!unlocked) { tiles += '<button class="tile lk" data-pw="' + level + '">' + k + TL + "</button>"; continue; }
+    const d = done[level + "_" + k], open = viewer || k === 1 || done[level + "_" + (k - 1)] || d;
+    if (k > 10 && !full) tiles += '<button class="tile lk" data-pw="' + level + '" data-why="lessons">' + k + TL + "</button>";
+    else if (!open) tiles += '<button class="tile lk">' + k + TL + "</button>";
+    else tiles += '<button class="tile' + (d ? " done" : "") + ((viewer ? k === 1 : k === next) ? " cur" : "") + '" data-go-l="/schools/' + level + "/lesson" + k + '.html">' + k + "</button>";
   }
-  else if (!unlocked) {
-    h += '<main class="lesson-grid">' + Array.from({ length: 25 }, (_, i) => '<button class="lesson locked" data-pw="' + level + '"><span class="lp-num">' + (i + 1) + "</span>" + TL + "</button>").join("") + "</main>";
-  } else {
-    h += '<main class="lesson-grid">' + Array.from({ length: 25 }, (_, i) => {
-      const k = i + 1, d = done[level + "_" + k], open = viewer || k === 1 || done[level + "_" + (k - 1)] || d;
-      if (k > 10 && !full) return '<button class="lesson locked" data-pw="' + level + '" data-why="lessons"><span class="lp-num">' + k + "</span>" + TL + "</button>";
-      if (!open) return '<button class="lesson locked"><span class="lp-num">' + k + "</span>" + TL + "</button>";
-      return '<button class="lesson unlocked' + (d ? " done" : "") + '" data-go-l="/schools/' + level + "/lesson" + k + '.html"><span class="lp-num">' + k + "</span></button>";
-    }).join("") + "</main>";
-  }
-  // after a finished level: what comes next
-  if (!viewer && built && total === 25) {
-    const nx = ORDER[ORDER.indexOf(level) + 1];
-    if (nx && !BUILT.includes(nx)) h += '<div class="banner ok" style="margin-top:14px"><span><b>Next: ' + nx.toUpperCase() + ' · ' + NAMES[nx] + '</b> is in preparation and will open in a coming term. You can revise any earlier level.</span></div>';
-    else if (nx) h += '<div class="banner' + (canOpen(nx) ? " ok" : "") + '" style="margin-top:14px"><span><b>Next: ' + nx.toUpperCase() + " · " + NAMES[nx] + "</b>" + (canOpen(nx) ? "" : " is locked. Your school unlocks it for you.") + '</span>' + (canOpen(nx) ? '<button class="btn sm" data-go="' + nx + '">Open ' + nx.toUpperCase() + "</button>" : "") + "</div>";
-  }
-  $("ttl").textContent = level.toUpperCase() + " \u00b7 " + NAMES[level]; $("sub").textContent = built ? (admin ? "100 lessons in 4 sets of 25. Open ones can be previewed." : "100 lessons in 4 sets of 25. Finish one to open the next.") : "In preparation";
-  $("body").innerHTML = h;
+  let notes = "";
+  if (!built) notes += '<div class="note">The ' + level.toUpperCase() + " lessons are in preparation and will open in a coming term.</div>";
+  else if (setIdx > 0) notes += '<div class="note">Lessons ' + (setIdx * 25 + 1) + " to " + (setIdx * 25 + 25) + " are in preparation and will open in a coming term.</div>";
+  if (!viewer && built && !full && level === acc.start && setIdx === 0) { let f = 0; for (let i = 1; i <= 10; i++) if (done[level + "_" + i]) f++; if (f === 10) notes += '<div class="note"><span><b>You finished the 10 free lessons. Bravo !</b> Lessons 11 to 25 are locked until your school unlocks them.</span></div>'; }
+  if (level === (qs.get("done") || "") && total === 25) notes += '<div class="note"><span>Bravo ! You finished every lesson available in ' + level.toUpperCase() + ".</span></div>";
+  if (!viewer && built && total === 25 && setIdx === 0) { const nx = ORDER[ORDER.indexOf(level) + 1]; if (nx && BUILT.includes(nx) && canOpen(nx)) notes += '<div class="note"><span><b>Next: ' + nx.toUpperCase() + " • " + LABEL[nx] + '</b></span><button class="btn" data-go="' + nx + '">Open ' + nx.toUpperCase() + "</button></div>"; }
+  const lvlItems = ORDER.map(l => { const ok = canOpen(l) || !BUILT.includes(l); return '<button data-l="' + l + '" class="' + (l === level ? "on" : "") + '"><span>' + l.toUpperCase() + " • " + LABEL[l] + "</span>" + (ok ? "" : LOCK) + "</button>"; }).join("");
+  const setItems = [0, 1, 2, 3].map(k => '<button data-set="' + k + '" class="' + (k === setIdx ? "on" : "") + '"><span>' + setLabel(k) + "</span>" + (k === 0 ? "" : "<small>soon</small>") + "</button>").join("");
+  $("body").innerHTML = '<div class="hub"><div class="pw" id="pwl"><button class="lvlbtn" id="lvlb" aria-haspopup="true"><span>' + level.toUpperCase() + " • " + LABEL[level] + "</span>" + CH + SPARK + '</button><div class="dd">' + lvlItems + '</div></div><div class="pw" id="pws"><button class="setbtn" id="setb" aria-haspopup="true">' + STACK + "<span>" + setLabel(setIdx) + "</span><i class=\"bar\"></i>" + CH + '</button><div class="dd">' + setItems + '</div></div><div class="gpanel"><div class="ggrid">' + tiles + "</div></div>" + notes + "</div>";
+  const closeAll = () => document.querySelectorAll(".pw").forEach(p => p.classList.remove("open"));
+  [["lvlb", "pwl"], ["setb", "pws"]].forEach(([b, p]) => { $(b).onclick = e => { e.stopPropagation(); const was = $(p).classList.contains("open"); closeAll(); if (!was) $(p).classList.add("open"); }; });
+  document.onclick = closeAll;
   document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { setIdx = +b.dataset.set; history.replaceState(null, "", "?level=" + level + (setIdx ? "&set=" + (setIdx + 1) : "")); render(); });
   document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const l = b.dataset.l; if (!canOpen(l) && BUILT.includes(l)) return paywall(l); level = l; setIdx = 0; history.replaceState(null, "", "?level=" + l); render(); });
   document.querySelectorAll("[data-go-l]").forEach(b => b.onclick = () => { location.href = b.dataset.goL; });
