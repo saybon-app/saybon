@@ -30,9 +30,11 @@ body::after{content:none}
 .setbtn span{flex:1;text-align:center}
 .setbtn i.bar{display:block;flex:0 0 2px;width:2px!important;max-width:2px;padding:0;height:3rem;background:rgba(255,255,255,.55);margin:0 2.2rem}
 .setbtn svg.ch{width:2.6rem;height:2.6rem;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.dd{position:absolute;left:0;right:0;top:calc(100% + .8rem);z-index:60;display:none;padding:.7rem;border-radius:2rem;background:rgba(48,30,34,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:.12rem solid rgba(255,255,255,.35);box-shadow:0 1.2rem 3rem rgba(0,0,0,.4)}
-.pw.open .dd{display:block}
-.dd button{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1.1rem 1.8rem;border:0;border-radius:1.4rem;background:transparent;color:#fff;font:700 2.1rem "Nunito",sans-serif;cursor:pointer;text-align:left}
+.hub{position:absolute}
+.dd{position:absolute;left:0;top:15.5rem;width:54.8rem;height:32.9rem;box-sizing:border-box;z-index:60;display:none;flex-direction:column;justify-content:center;gap:.5rem;padding:2.4rem 2.9rem;border-radius:4rem;background:rgba(112,64,54,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:.15rem solid rgba(255,255,255,.32);box-shadow:0 1rem 3rem rgba(40,20,10,.18)}
+.dd.open{display:flex}
+.hub.mo .gpanel,.hub.mo .note{visibility:hidden}
+.dd button{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1.2rem 2.2rem;border:0;border-radius:1.8rem;background:transparent;color:#fff;font:700 2.1rem "Nunito",sans-serif;cursor:pointer;text-align:left}
 .dd button:hover{background:rgba(255,255,255,.14)}.dd button.on{background:linear-gradient(180deg,#ffdf55,#f6b920);color:#3a2406}
 .dd button svg{width:2rem;height:2rem;stroke:currentColor;fill:none;stroke-width:2.2;opacity:.8}
 .dd button.dis{opacity:.5;cursor:default}.dd button.dis:hover{background:transparent}
@@ -63,7 +65,9 @@ body::after{content:none}
  .tile.done::after{width:3vw;height:3vw;top:1vw;right:1.2vw}.tile.lk svg{width:3vw;height:3vw;right:1.2vw;bottom:1vw}
  .note{width:93vw;font-size:3.6vw;border-radius:5vw;padding:2.5vw 4vw;margin-top:3vw}
  .note .btn{font-size:3.6vw;padding:1.8vw 4vw}
- .dd{border-radius:5vw}.dd button{font-size:4.4vw;padding:2.6vw 4vw;border-radius:3.5vw}.dd small{font-size:3.2vw}.dd button svg{width:4.5vw;height:4.5vw}
+ .dd{top:calc(38vh + 27.2vw);left:4vw;width:93vw;height:auto;min-height:92vw;padding:5vw 4.6vw;border-radius:7vw}
+ .hub{position:relative}
+ .dd.open{display:flex}.dd button{font-size:4.4vw;padding:2.6vw 4vw;border-radius:3.5vw}.dd small{font-size:3.2vw}.dd button svg{width:4.5vw;height:4.5vw}
 }
 </style></head><body>
 <button class="lp-corner-icon lp-corner-back" id="out" aria-label="Sign out" title="Sign out">
@@ -137,10 +141,10 @@ async function render() {
   if (!viewer && built && total === 25 && setIdx === 0) { const nx = ORDER[ORDER.indexOf(level) + 1]; if (nx && BUILT.includes(nx) && canOpen(nx)) notes += '<div class="note"><span><b>Next: ' + nx.toUpperCase() + " • " + LABEL[nx] + '</b></span><button class="btn" data-go="' + nx + '">Open ' + nx.toUpperCase() + "</button></div>"; }
   const lvlItems = ORDER.map(l => { const ok = canOpen(l) || !BUILT.includes(l); return '<button data-l="' + l + '" class="' + (l === level ? "on" : "") + '"><span>' + l.toUpperCase() + " • " + LABEL[l] + "</span>" + (ok ? "" : LOCK) + "</button>"; }).join("");
   const setItems = [0, 1, 2, 3].map(k => k < 2 ? '<button data-set="' + k + '" class="' + (k === setIdx ? "on" : "") + '"><span>' + setLabel(k) + "</span></button>" : '<button class="dis" disabled><span>' + setLabel(k) + "</span>" + LOCK + "</button>").join("");
-  $("body").innerHTML = '<div class="hub"><div class="pw" id="pwl"><button class="lvlbtn" id="lvlb" aria-haspopup="true"><span>' + level.toUpperCase() + " • " + LABEL[level] + "</span>" + CH + '</button><div class="dd">' + lvlItems + '</div></div><div class="pw" id="pws"><button class="setbtn" id="setb" aria-haspopup="true">' + STACK + "<span>" + setLabel(setIdx) + "</span><i class=\"bar\"></i>" + CH + '</button><div class="dd">' + setItems + '</div></div><div class="gpanel"><div class="ggrid">' + tiles + "</div></div>" + notes + "</div>";
-  const closeAll = () => document.querySelectorAll(".pw").forEach(p => p.classList.remove("open"));
-  [["lvlb", "pwl"], ["setb", "pws"]].forEach(([b, p]) => { $(b).onclick = e => { e.stopPropagation(); const was = $(p).classList.contains("open"); closeAll(); if (!was) $(p).classList.add("open"); }; });
-  document.onclick = closeAll;
+  $("body").innerHTML = '<div class="hub"><div class="pw" id="pwl"><button class="lvlbtn" id="lvlb" aria-haspopup="true"><span>' + level.toUpperCase() + " • " + LABEL[level] + "</span>" + CH + '</button></div><div class="pw" id="pws"><button class="setbtn" id="setb" aria-haspopup="true">' + STACK + "<span>" + setLabel(setIdx) + "</span><i class=\"bar\"></i>" + CH + '</button></div><div class="dd" id="ddl">' + lvlItems + '</div><div class="dd" id="dds">' + setItems + '</div><div class="gpanel"><div class="ggrid">' + tiles + "</div></div>" + notes + "</div>";
+  const hub = document.querySelector(".hub"), closeAll = () => { document.querySelectorAll(".dd").forEach(p => p.classList.remove("open")); hub.classList.remove("mo"); };
+  [["lvlb", "ddl"], ["setb", "dds"]].forEach(([b, p]) => { $(b).onclick = e => { e.stopPropagation(); const was = $(p).classList.contains("open"); closeAll(); if (!was) { $(p).classList.add("open"); hub.classList.add("mo"); } }; });
+  document.onclick = e => { if (!e.target.closest(".dd")) closeAll(); };
   document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { setIdx = +b.dataset.set; history.replaceState(null, "", "?level=" + level + (setIdx ? "&set=" + (setIdx + 1) : "")); render(); });
   document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const l = b.dataset.l; if (!canOpen(l) && BUILT.includes(l)) return paywall(l); level = l; setIdx = 0; history.replaceState(null, "", "?level=" + l); render(); });
   document.querySelectorAll("[data-go-l]").forEach(b => b.onclick = () => { location.href = b.dataset.goL; });
