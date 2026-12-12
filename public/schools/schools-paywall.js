@@ -1,3 +1,4 @@
+
 // The paywall. One module, two views:
 //   school administrator -> a clear price breakdown and a Pay button (Paystack, USD)
 //   student               -> a plain explanation and a note to hand to the school administrator
@@ -11,7 +12,7 @@ export function close() { if (box) box.classList.remove("on"); }
 
 export async function openPaywall(o) {
   o = o || {}; const api = o.api || apiReal; const m = mount(), role = o.role || "student", school = o.school || {};
-  const why = "Unlock the full lessons", lead = "The first 10 lessons are free. $30 per student unlocks the other 15 lessons of the level. Each next level of 25 lessons is $50 per student.";
+  const why = "Unlock the full lessons", lead = "The first 10 lessons are free. $3 per student unlocks the other 15 lessons of the level. Each next level of 25 lessons is $5 per student.";
   if (role === "student") {
     const t = o.reason === "lessons" ? "Lessons 11 to 25 are locked" : "This level is locked";
     const l = "Your school unlocks these lessons for the whole class, and your progress is kept.";
@@ -23,7 +24,7 @@ export async function openPaywall(o) {
   m.classList.add("on");
   let q; try { q = await api("/api/schools/pay/quote" + (o.schoolId ? "?school=" + encodeURIComponent(o.schoolId) : "")); } catch (e) { document.getElementById("pwBody").innerHTML = '<p class="err">' + E(e.message) + '</p><button class="btn ghost" id="pwClose">Close</button>'; document.getElementById("pwClose").onclick = close; return; }
   const body = document.getElementById("pwBody");
-  if (q.students < 1) { body.innerHTML = '<p class="lead">Register your students first. The price is $30 per student to unlock the remaining lessons of a level, then $50 per student for each next level.</p><button class="btn" id="pwClose">Register students</button>'; document.getElementById("pwClose").onclick = () => { close(); if (o.onRegister) o.onRegister(); }; return; }
+  if (q.students < 1) { body.innerHTML = '<p class="lead">Register your students first. The price is $3 per student to unlock the remaining lessons of a level, then $5 per student for each next level.</p><button class="btn" id="pwClose">Register students</button>'; document.getElementById("pwClose").onclick = () => { close(); if (o.onRegister) o.onRegister(); }; return; }
   if (q.total < 1) { body.innerHTML = '<p class="lead">Everything available is already unlocked for your registered students.</p><button class="btn" id="pwClose">Close</button>'; document.getElementById("pwClose").onclick = close; return; }
   body.innerHTML = '<ul class="list">' + BENEFITS.map(b => "<li>" + E(b) + "</li>").join("") + '</ul><div class="sum">' + q.items.map(i => '<div><span>' + E(i.label) + ' · ' + i.count + ' student' + (i.count > 1 ? 's' : '') + ' × $' + i.unit + '</span><span>$' + i.subtotal.toLocaleString("en-US") + '</span></div>').join("") + '<div class="t"><span>Total</span><span>$' + q.total.toLocaleString("en-US") + '</span></div></div>' +
     '<label class="field"><span>Email for the receipt</span><input id="pwEmail" type="email" value="' + E(q.billingEmail) + '" placeholder="bursar@yourschool.edu.gh"></label><div class="err" id="pwErr"></div>' +
@@ -38,5 +39,7 @@ export async function openPaywall(o) {
     catch (e) { er.textContent = e.message; b.disabled = false; b.textContent = "Pay $" + q.total.toLocaleString("en-US") + " securely"; }
   };
 }
+
+
 
 

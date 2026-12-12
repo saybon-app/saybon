@@ -712,8 +712,8 @@ function renderHome() {
   $("body").innerHTML = '<div class="welcome"><span class="pill2">SCHOOL ADMIN</span><div class="lvh" id="lvh"><button type="button" id="lvhb" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="M3 20h4v-6H3zM10 20h4V9h-4zM17 20h4V4h-4z"/></svg>Levels hub</button><div class="lm"><a href="/schools/home.html">All levels <small>hub</small></a><hr><a href="/schools/home.html?level=a0">A0 <small>Les Petits</small></a><a href="/schools/home.html?level=a1">A1 <small>25 lessons</small></a><a href="/schools/home.html?level=a2">A2 <small>25 lessons</small></a><a href="/schools/home.html?level=b1">B1</a><a href="/schools/home.html?level=b2">B2</a></div></div><h1>Bienvenue,<span>' + E(sc) + '!</span></h1><p>Manage your school\'s French programme and learner access.</p></div>' +
     '<div class="lpanel gl"><div class="gl-h"><h2>Your lessons</h2><span>25 lessons per level</span></div><div class="lstrip">' +
       seg("", "book", "Lessons 1 – 10", "Free", "All learners have access to the first 10 lessons.") +
-      seg("gold", "lock", "Lessons 11 – 25", "$30 per student", "Unlock the next 15 lessons (Lessons 11 – 25) with a one-time payment.") +
-      seg("gold", "layers", "Lessons 26 – 50", "$50 per student", "After completing Lesson 25, unlock the next 25 lessons (Lessons 26 – 50).") + '</div></div>' +
+      seg("gold", "lock", "Lessons 11 – 25", "$3 per student", "Unlock the next 15 lessons (Lessons 11 – 25) with a one-time payment.") +
+      seg("gold", "layers", "Lessons 26 – 50", "$5 per student", "After completing Lesson 25, unlock the next 25 lessons (Lessons 26 – 50).") + '</div></div>' +
     '<div class="gl"><div class="gl-h"><h2>Quick actions</h2></div><div class="gtiles">' +
       t("", "users", "Learners", "Register and manage student accounts", "students") +
       t("hot", "clip", "Placement test", "See where each learner should start", "placement", 1) +
@@ -726,5 +726,7 @@ function renderHome() {
 }
 boot();
 </script></body></html>
+
+
 
 
