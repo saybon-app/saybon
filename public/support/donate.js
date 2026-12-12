@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
   const payBtn = document.getElementById("payBtn");
@@ -50,6 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       callback: function (response) {
         sessionStorage.setItem("donorName", firstName || "friend");
+        sessionStorage.setItem("donorFullName", (firstName+" "+lastName).trim());
         sessionStorage.setItem("donationRef", response.reference);
 
         window.location.href = "thank-you.html";
@@ -86,6 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       sessionStorage.setItem("donorName", firstName || "friend");
+      sessionStorage.setItem("donorFullName", (firstName+" "+lastName).trim());
       window.location.href = data.url;
 
     } catch (err) {
@@ -97,3 +100,4 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 });
+

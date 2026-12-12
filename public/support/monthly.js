@@ -52,7 +52,7 @@
       var r=await fetch(API+cs().ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({firstName:firstName,lastName:lastName,email:email,amount:a,message:message,consent:true})});
       var j=await r.json().catch(function(){return {};});
       if(!r.ok||!j.url){ err.textContent=(j&&j.error&&r.status<500)?j.error:"We could not start the payment. Please try again in a moment."; btn.disabled=false; btn.textContent="Continue to secure payment"; return; }
-      try{ sessionStorage.setItem("donorName",firstName||"friend"); }catch(e){}
+      try{ sessionStorage.setItem("donorName",firstName||"friend"); sessionStorage.setItem("donorFullName",(firstName+" "+lastName).trim()); }catch(e){}
       window.location.href=j.url;
     }catch(e){ err.textContent="We could not reach the payment service. Please check your connection and try again."; btn.disabled=false; btn.textContent="Continue to secure payment"; }
   });

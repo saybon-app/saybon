@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -6,31 +6,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thank You - SayBon</title>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href="/support/thank-you.css?v=20260811" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/support/thank-you.css?v=20261212e" />
 </head>
 <body class="thankyou-page">
 
-<main class="thankyou-shell">
-  <div class="thankyou-card">
+<main class="ty-shell">
 
-    <div class="thankyou-icon">💚</div>
+  <h1 id="thankYouTitle">Thank you</h1>
+  <p class="ty-msg" id="tyMsg">This support truly means the world to us. You're helping SayBon grow, improve, and reach more learners, one step at a time.</p>
 
-    <h1 id="thankYouTitle">Thank you</h1>
-
-    <p class="message">This support truly means the world to us.</p>
-    <p class="message">You're helping SayBon grow, improve, and reach more learners - one step at a time.</p>
-    <p class="message soft">We're really grateful to have you as an integral part of our journey.</p>
-
-    <button class="dashboard-btn" onclick="goDashboard()">Go to dashboard</button>
-
+  <div class="cert cert-wide" id="certWide">
+    <img src="/support/cert-landscape.webp" alt="SayBon Certificate of Appreciation" />
+    <span class="cert-name" data-fit="wide"></span>
   </div>
+  <div class="cert cert-tall" id="certTall">
+    <img src="/support/cert-portrait.webp" alt="SayBon Certificate of Appreciation" />
+    <span class="cert-name" data-fit="tall"></span>
+  </div>
+
+  <div class="ty-actions">
+    <button type="button" class="ty-mail" id="mailBtn">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+      <span id="mailTx">Send a copy to my email</span>
+    </button>
+    <button type="button" class="ty-dash" onclick="goDashboard()">Go to dashboard</button>
+  </div>
+  <p class="ty-status" id="mailStatus" role="status" aria-live="polite"></p>
+
 </main>
 
-<script src="/support/thank-you.js?v=20260811"></script>
+<script src="/support/thank-you.js?v=20261212e"></script>
 </body>
 </html>
-
-
-
-

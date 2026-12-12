@@ -1056,6 +1056,119 @@ res.status(500).json({error:"monthly donation checkout creation failed"})
 })
 
 // ------------------------------------------------
+// DONOR CERTIFICATE OF APPRECIATION
+// The success page shows the certificate with the donor's name. "Send me a copy"
+// emails the DESKTOP (landscape) version as a PDF, through mailer.js (Brevo).
+// The donor is found from the real payment (Stripe session or Paystack reference),
+// so a copy can only ever go to the email that paid.
+// ------------------------------------------------
+
+const certSendCount = new Map()
+
+function certNiceName(first,last){
+const t=(String(first||"")+" "+String(last||"")).replace(/\s+/g," ").trim().slice(0,60)
+return t.toLowerCase().replace(/(^|[\s\-'])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase())
+}
+
+async function lookupDonor(sessionId, reference){
+
+if(sessionId){
+const ss=await stripe.checkout.sessions.retrieve(String(sessionId))
+if(!ss || ss.payment_status!=="paid") return null
+const m=ss.metadata||{}
+return {
+key:"s_"+ss.id,
+email:ss.customer_email || (ss.customer_details&&ss.customer_details.email) || "",
+name:certNiceName(m.donorFirstName,m.donorLastName)
+}
+}
+
+if(reference){
+const v=await paystackCall("GET","/transaction/verify/"+encodeURIComponent(String(reference)))
+if(!v || !v.status || !v.data || v.data.status!=="success") return null
+const md=v.data.metadata||{}
+let name=certNiceName(md.donorFirstName,md.donorLastName)
+if(!name && Array.isArray(md.custom_fields)){
+const f=md.custom_fields.find(x=>x && x.variable_name==="donor_name")
+if(f) name=certNiceName(f.value,"")
+}
+return {
+key:"p_"+reference,
+email:(v.data.customer&&v.data.customer.email)||"",
+name:name
+}
+}
+
+return null
+}
+
+async function buildCertificatePdf(name){
+const {PDFDocument,StandardFonts,rgb}=require("pdf-lib")
+const fs=require("fs"), path=require("path")
+const img=fs.readFileSync(path.join(__dirname,"public","support","cert-landscape.jpg"))
+const pdf=await PDFDocument.create()
+const W=1536, H=1024
+const page=pdf.addPage([W,H])
+const pic=await pdf.embedJpg(img)
+page.drawImage(pic,{x:0,y:0,width:W,height:H})
+const font=await pdf.embedFont(StandardFonts.TimesRomanBold)
+let size=84
+const maxW=900
+while(size>28 && font.widthOfTextAtSize(name,size)>maxW) size-=2
+const w=font.widthOfTextAtSize(name,size)
+// the empty name box is centred at x=767, y=696 from the top of the image
+page.drawText(name,{x:767-w/2,y:H-696-size*0.3,size:size,font:font,color:rgb(0.055,0.23,0.24)})
+return Buffer.from(await pdf.save())
+}
+
+app.get("/api/donationCertInfo", rateLimit("dci",60,600000), async(req,res)=>{
+try{
+const d=await lookupDonor(req.query.session_id, req.query.reference)
+if(!d) return res.json({paid:false})
+res.json({paid:true,name:d.name||""})
+}catch(err){
+console.error("donationCertInfo",err)
+res.json({paid:false})
+}
+})
+
+app.post("/api/sendDonationCertificate", express.json(), rateLimit("sdc",20,600000), async(req,res)=>{
+try{
+const b=req.body||{}
+const d=await lookupDonor(b.session_id, b.reference)
+if(!d) return res.status(404).json({error:"We could not confirm that payment yet. Please try again in a minute."})
+if(!d.email) return res.status(400).json({error:"We do not have an email address for this payment."})
+
+const n=(certSendCount.get(d.key)||0)
+if(n>=3) return res.status(429).json({error:"A copy has already been sent a few times. Please check your inbox and spam folder."})
+
+const name=d.name||"Friend of SayBon"
+const pdf=await buildCertificatePdf(name)
+const first=(name.split(" ")[0])||"friend"
+
+const sendMail=require("./mailer.js")
+const r=await sendMail({
+to:d.email,
+subject:"Your SayBon Certificate of Appreciation",
+text:"Dear "+first+",\n\nThank you for supporting SayBon and for believing in our mission to make French learning more accessible, engaging and impactful.\n\nYour Certificate of Appreciation is attached.\n\nWith gratitude,\nThe SayBon team\nEasy . Fun . French\nsaybonapp.com",
+attachments:[{filename:"SayBon-Certificate-of-Appreciation.pdf",content:pdf}]
+})
+if(!r.ok){
+console.error("certificate email failed",r.why)
+return res.status(502).json({error:"We could not send the email just now. Please try again in a moment."})
+}
+certSendCount.set(d.key,n+1)
+
+const at=d.email.indexOf("@")
+const hint=d.email.slice(0,1)+"***"+d.email.slice(at)
+res.json({ok:true,hint:hint})
+}catch(err){
+console.error("sendDonationCertificate",err)
+res.status(500).json({error:"We could not send the email just now. Please try again in a moment."})
+}
+})
+
+// ------------------------------------------------
 // SUBMIT FEEDBACK
 // ------------------------------------------------
 
