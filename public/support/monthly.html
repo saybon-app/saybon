@@ -22,11 +22,15 @@
 <main class="donate-shell">
   <div class="donate-card">
     <h1>Monthly support</h1>
-    <p class="subtitle">Help us build consistently. Choose an amount in US dollars, and it will be charged to your card every month until you cancel.</p>
+    <p class="subtitle">Help us build consistently. Choose an amount and it will be charged every month until you cancel.</p>
 
     <form id="monthlyForm" novalidate>
       <div class="field">
-        <label>Choose your monthly amount (USD)</label>
+        <label>Currency</label>
+        <select id="cur"><option value="USD">US Dollars (USD) - card, via Stripe</option><option value="GHS">Ghana Cedis (GHS) - card or mobile money, via Paystack</option></select>
+      </div>
+      <div class="field">
+        <label id="amtLabel">Choose your monthly amount (USD)</label>
         <div class="amt-chips" id="chips">
           <button type="button" data-a="5">$5</button>
           <button type="button" data-a="10">$10</button>
@@ -35,6 +39,7 @@
           <button type="button" data-a="100">$100</button>
         </div>
         <input type="number" name="amount" id="amt" placeholder="Or type your own amount (from $5)" min="5" step="1" inputmode="numeric" />
+        <p class="mo-conv" id="conv" aria-live="polite"></p>
       </div>
 
       <div class="row">
@@ -49,7 +54,7 @@
       <p class="mo-err" id="err" role="alert"></p>
 
       <button type="button" class="submit-btn" id="payBtn">Continue to secure payment</button>
-      <p class="mo-fine">Payment is handled securely by Stripe. SayBon never sees or stores your card details. To change or cancel your monthly support at any time, email <a href="mailto:saybon.fr@gmail.com?subject=Monthly%20support">saybon.fr@gmail.com</a>. Prefer to give once? <a href="/support/donate.html">Make a one-time donation</a>.</p>
+      <p class="mo-fine">Payment is handled securely by Stripe (USD) or Paystack (GHS). SayBon never sees or stores your card details. To change or cancel your monthly support at any time, email <a href="mailto:saybon.fr@gmail.com?subject=Monthly%20support">saybon.fr@gmail.com</a>. Prefer to give once? <a href="/support/donate.html">Make a one-time donation</a>.</p>
     </form>
   </div>
 </main>

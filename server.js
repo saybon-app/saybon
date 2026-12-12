@@ -972,6 +972,90 @@ res.status(500).json({error:"monthly donation checkout creation failed"})
 })
 
 // ------------------------------------------------
+// CREATE MONTHLY DONATION (GHS, Paystack plan + subscription)
+// Makes a monthly Paystack plan for the chosen amount, then opens a
+// Paystack payment page. Paystack then charges the card every month.
+// ------------------------------------------------
+
+function paystackCall(method, path, payload){
+return new Promise((resolve,reject)=>{
+const secretKey=process.env.PAYSTACK_SECRET_KEY
+if(!secretKey) return reject(new Error("PAYSTACK_SECRET_KEY not set"))
+const data=payload?JSON.stringify(payload):null
+const r=https.request({hostname:"api.paystack.co",path:path,method:method,headers:Object.assign({Authorization:"Bearer "+secretKey},data?{"Content-Type":"application/json","Content-Length":Buffer.byteLength(data)}:{})},(resp)=>{
+let body=""
+resp.on("data",c=>{body+=c})
+resp.on("end",()=>{try{resolve(JSON.parse(body))}catch(e){reject(e)}})
+})
+r.on("error",reject)
+if(data) r.write(data)
+r.end()
+})
+}
+
+app.post("/api/createPaystackMonthlyDonation", rateLimit("cpm",10,600000), async(req,res)=>{
+
+try{
+
+const b=req.body||{}
+const email=String(b.email||"").trim().slice(0,200)
+const amount=Number(b.amount)
+
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+return res.status(400).json({error:"Please enter a valid email address."})
+}
+if(b.consent!==true){
+return res.status(400).json({error:"Please confirm the monthly charge."})
+}
+if(!isFinite(amount) || amount<20 || amount>100000){
+return res.status(400).json({error:"Please choose a monthly amount between GHS 20 and GHS 100,000."})
+}
+
+const pesewas=Math.round(amount*100)
+
+const plan=await paystackCall("POST","/plan",{
+name:"SayBon Monthly Support GHS "+amount,
+interval:"monthly",
+amount:pesewas,
+currency:"GHS"
+})
+if(!plan.status || !plan.data || !plan.data.plan_code){
+console.error("paystack plan failed",plan&&plan.message)
+return res.status(502).json({error:"We could not set up the monthly plan. Please try again."})
+}
+
+const init=await paystackCall("POST","/transaction/initialize",{
+email:email,
+amount:pesewas,
+currency:"GHS",
+plan:plan.data.plan_code,
+callback_url:"https://saybonapp.com/support/thank-you.html?monthly=1&gateway=paystack",
+metadata:{
+type:"monthly_donation",
+donorFirstName:String(b.firstName||"").slice(0,100),
+donorLastName:String(b.lastName||"").slice(0,100),
+donorMessage:String(b.message||"").slice(0,400),
+consent:"yes"
+}
+})
+if(!init.status || !init.data || !init.data.authorization_url){
+console.error("paystack init failed",init&&init.message)
+return res.status(502).json({error:"We could not open the payment page. Please try again."})
+}
+
+res.json({url:init.data.authorization_url})
+
+}catch(err){
+
+console.error(err);
+
+res.status(500).json({error:"monthly donation checkout creation failed"})
+
+}
+
+})
+
+// ------------------------------------------------
 // SUBMIT FEEDBACK
 // ------------------------------------------------
 
