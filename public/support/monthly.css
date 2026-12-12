@@ -1,0 +1,15 @@
+
+.amt-chips{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+.amt-chips button{ flex:1 1 60px; padding:11px 0; border-radius:12px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#fff; font:800 15px "Nunito",system-ui,sans-serif; cursor:pointer; transition:background .2s ease, border-color .2s ease, transform .2s ease; }
+.amt-chips button:hover{ background:rgba(255,255,255,.12); }
+.amt-chips button.on{ background:linear-gradient(135deg,#e8c98a,#d4af6a); color:#1c1408; border-color:transparent; }
+.consent{ display:flex; gap:10px; align-items:flex-start; margin:6px 0 10px; font-size:13px; font-weight:600; line-height:1.55; color:rgba(255,255,255,.82); cursor:pointer; }
+.consent input{ flex:0 0 auto; width:18px; height:18px; margin-top:2px; padding:0; accent-color:#d4af6a; }
+.mo-sum{ min-height:20px; margin:0 0 8px; font-size:14px; font-weight:800; color:#e8c98a; }
+.mo-err{ min-height:18px; margin:0 0 6px; font-size:13px; font-weight:700; color:#ff9aa8; }
+.mo-fine{ margin:16px 0 0; font-size:12px; line-height:1.65; color:rgba(255,255,255,.5); text-align:center; }
+.mo-fine a{ color:#e8c98a; }
+body.donate-page .submit-btn{ background:linear-gradient(135deg,#e8c98a,#d4af6a); color:#1c1408; }
+body.donate-page .submit-btn:disabled{ opacity:.6; cursor:default; transform:none; filter:none; }
+.field{ min-width:0; }
+.field input,.field textarea{ width:100%; min-width:0; }

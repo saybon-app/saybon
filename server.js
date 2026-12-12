@@ -1,3 +1,4 @@
+
 const https = require("https");
 
 const express=require("express")
@@ -893,6 +894,78 @@ res.json({url:session.url})
 console.error(err);
 
 res.status(500).json({error:"donation checkout creation failed"})
+
+}
+
+})
+
+// ------------------------------------------------
+// CREATE MONTHLY DONATION (USD, Stripe subscription)
+// A real recurring Stripe subscription: the card is authorised once and
+// charged again every month until the supporter cancels.
+// ------------------------------------------------
+
+app.post("/api/createMonthlyDonation", rateLimit("cmd",10,600000), async(req,res)=>{
+
+try{
+
+const b=req.body||{}
+const email=String(b.email||"").trim().slice(0,200)
+const amount=Number(b.amount)
+
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+return res.status(400).json({error:"Please enter a valid email address."})
+}
+if(b.consent!==true){
+return res.status(400).json({error:"Please confirm the monthly charge."})
+}
+if(!isFinite(amount) || amount<5 || amount>10000){
+return res.status(400).json({error:"Please choose a monthly amount between $5 and $10,000."})
+}
+
+const cents=Math.round(amount*100)
+const meta={
+
+type:"monthly_donation",
+donorFirstName:String(b.firstName||"").slice(0,100),
+donorLastName:String(b.lastName||"").slice(0,100),
+donorMessage:String(b.message||"").slice(0,400),
+consent:"yes"
+
+}
+
+const session=await stripe.checkout.sessions.create({
+
+mode:"subscription",
+payment_method_types:["card"],
+customer_email:email,
+line_items:[{
+
+price_data:{
+
+currency:"usd",
+product_data:{name:"SayBon Monthly Support"},
+unit_amount:cents,
+recurring:{interval:"month"}
+
+},
+quantity:1
+
+}],
+metadata:meta,
+subscription_data:{metadata:meta},
+success_url:"https://saybonapp.com/support/thank-you.html?monthly=1&session_id={CHECKOUT_SESSION_ID}",
+cancel_url:"https://saybonapp.com/support/monthly.html"
+
+})
+
+res.json({url:session.url})
+
+}catch(err){
+
+console.error(err);
+
+res.status(500).json({error:"monthly donation checkout creation failed"})
 
 }
 
@@ -5271,3 +5344,5 @@ app.get("/api/listGeneratedAudio", requireAdminAuth, async(req,res)=>{ try{ var 
 
 
 app.get("/api/downloadAudio", function(req,res){ try{ var fileUrl = req.query.url || ""; if(!fileUrl.startsWith("https://storage.googleapis.com/saybon-3e3c2.firebasestorage.app/")){ return res.status(400).json({error:"invalid audio URL"}); } https.get(fileUrl, function(proxyRes){ res.set("Content-Type", "audio/mpeg"); res.set("Content-Disposition", "attachment; filename=lesson-audio.mp3"); proxyRes.pipe(res); }).on("error", function(err){ console.error(err); res.status(500).json({error:"could not download file"}); }); }catch(err){ console.error(err); res.status(500).json({error:"could not download file"}); } });
+
+

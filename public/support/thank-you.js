@@ -1,3 +1,4 @@
+
 const name = sessionStorage.getItem("donorName");
 
 const title = document.getElementById("thankYouTitle");
@@ -31,3 +32,16 @@ if (name && name.trim() !== "") {
 function goDashboard() {
   window.location.href = "/dashboard/";
 }
+
+
+
+// Monthly supporters get their own wording.
+(function(){
+  try{
+    if(new URLSearchParams(window.location.search).get("monthly")==="1"){
+      var m=document.querySelectorAll(".message");
+      if(m[0]) m[0].textContent="Thank you for becoming a monthly supporter. Your first contribution has been received.";
+      if(m[1]) m[1].textContent="Your steady support helps SayBon plan ahead, improve and reach more learners. To change or cancel at any time, email saybon.fr@gmail.com.";
+    }
+  }catch(e){}
+})();
