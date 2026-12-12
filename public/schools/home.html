@@ -2,15 +2,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My lessons - French for Schools</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Nunito:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="/schools/schools-ui.css">
 <style>
 /* School level hubs (A0 to B2): the lesson scene painting behind quiet glass tiles. */
-html{background:#0a1a16!important}
+html{background:#1a1109!important}
 html,body{margin:0;min-height:100%}
-body{background:transparent!important;color:#fff;font-family:"Inter",system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:-6%;z-index:-2;background:url(/levels/scene-petits/img/p3.webp?v=1) center/cover no-repeat;animation:hubz 34s ease-in-out infinite alternate}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,22,20,.76) 0%,rgba(7,22,20,.68) 45%,rgba(7,22,20,.82) 100%)}
+body{background:transparent!important;color:#fff;font-family:"Nunito","Inter",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:-6%;z-index:-2;background:url(/assets/schools/lib-desktop.webp) center/cover no-repeat;animation:none}
+@media(max-width:700px){body::before{background:url(/assets/schools/lib-mobile.webp) center top/cover no-repeat}}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,13,22,.62) 0%,rgba(8,13,22,.5) 45%,rgba(8,13,22,.72) 100%)}
 @keyframes hubz{from{transform:scale(1.04) translate3d(-1.5%,0,0)}to{transform:scale(1.15) translate3d(1.5%,-1%,0)}}
 @media(prefers-reduced-motion:reduce){body::before{animation:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -45,6 +46,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 .banner.ok{border-color:rgba(232,201,138,.7);background:rgba(212,175,106,.16)}
 .banner .btn{font-family:"Inter";border-radius:999px;padding:9px 20px;font-size:13.5px}
 @media(max-width:700px){.lp-stage{padding:60px 14px 40px}.lesson-grid{grid-template-columns:repeat(4,1fr);gap:9px}.lesson{border-radius:13px}.lp-num{font-size:23px}.lp-corner-icon{top:12px}.lp-corner-back{left:12px}.lp-corner-dash{right:12px}}
+.sets{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:-8px 0 18px}
+.sets button{padding:7px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#fff;font:600 13px "Inter",sans-serif;cursor:pointer}
+.sets button small{font-weight:500;opacity:.7;margin-left:4px}
+.sets button.on{background:rgba(212,175,106,.28);border-color:rgba(232,201,138,.8);color:#f8edd2}
+.lesson.soon{cursor:default;border-style:dashed;background:rgba(255,255,255,.04);box-shadow:none;backdrop-filter:none}
+.lesson.soon:hover{transform:none}.lesson.soon .lp-num{font-size:20px;color:rgba(255,255,255,.4)}
 </style></head><body>
 <button class="lp-corner-icon lp-corner-back" id="out" aria-label="Sign out" title="Sign out">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M6.3 6.6a8 8 0 1011.4 0"/></svg>
@@ -85,6 +92,7 @@ if (!viewer) { try { done = (await api("/api/schools/progress")).done || {}; } c
 const qs = new URLSearchParams(location.search);
 // every learner goes straight to the placement test the first time their key is used, and cannot reach the lessons until it is taken
 if (!viewer && me.placement && me.placement.open && !me.placement.taken) { location.replace("/schools/placement.html"); await new Promise(() => {}); }
+let setIdx = Math.min(3, Math.max(0, (parseInt(qs.get("set"), 10) || 1) - 1));
 let level = qs.get("level") || qs.get("done") || (viewer ? "a0" : ORDER[top]);
 if (!viewer && !(hasFull(level) || level === acc.start)) level = ORDER[top];
 const cache = {};
@@ -103,10 +111,15 @@ async function render() {
   let h = "";
   const full = hasFull(level);
   if (!viewer && built && !full && level === acc.start) { let f = 0; for (let i = 1; i <= 10; i++) if (done[level + "_" + i]) f++; if (f === 10) h += '<div class="banner"><span><b>You finished the 10 free lessons. Bravo !</b> Lessons 11 to 25 are locked until your school unlocks them.</span></div>'; }
-  if (level === (qs.get("done") || "") && total === 25) h += '<div class="banner ok"><span>Bravo ! You finished every lesson of ' + level.toUpperCase() + ".</span></div>";
+  if (level === (qs.get("done") || "") && total === 25) h += '<div class="banner ok"><span>Bravo ! You finished every lesson available in ' + level.toUpperCase() + ".</span></div>";
   h += '<div class="lp-meta">' + (admin ? '<span class="who">Preview \u00b7 nothing is saved</span>' : staff ? "" : '<span class="who">Bonjour, ' + E((me.name || "").split(" ")[0]) + " !</span>") + (built && !admin ? '<span class="lp-pill">' + total + " / " + (full ? 25 : 10) + (full ? " lessons" : " free") + '</span><span class="lp-pill">' + STAR + stars + "</span>" : "") + "</div>";
   h += '<div class="lv">' + ORDER.map(l => { const ok = canOpen(l); return '<button data-l="' + l + '" class="' + (l === level ? "on" : ok ? "" : "lk") + '">' + (ok ? "" : LOCK) + l.toUpperCase() + "</button>"; }).join("") + "</div>";
-  if (!built) h += '<div class="banner"><span>The ' + level.toUpperCase() + ' lessons are in preparation and will open in a coming term.</span></div>';
+  h += '<div class="sets">' + [0, 1, 2, 3].map(k => '<button data-set="' + k + '" class="' + (k === setIdx ? "on" : "") + '">Set ' + (k + 1) + '<small>' + (k * 25 + 1) + "\u2013" + (k * 25 + 25) + "</small></button>").join("") + "</div>";
+  const soon = (!built && setIdx === 0) ? 0 : setIdx > 0 ? 1 : 0;
+  if (!built || setIdx > 0) {
+    h += '<div class="banner"><span>' + (!built ? "The " + level.toUpperCase() + " lessons" : "Lessons " + (setIdx * 25 + 1) + " to " + (setIdx * 25 + 25)) + ' are in preparation and will open in a coming term.</span></div>';
+    h += '<main class="lesson-grid">' + Array.from({ length: 25 }, (_, i) => '<div class="lesson soon"><span class="lp-num">' + (setIdx * 25 + i + 1) + "</span></div>").join("") + "</main>";
+  }
   else if (!unlocked) {
     h += '<main class="lesson-grid">' + Array.from({ length: 25 }, (_, i) => '<button class="lesson locked" data-pw="' + level + '"><span class="lp-num">' + (i + 1) + "</span>" + TL + "</button>").join("") + "</main>";
   } else {
@@ -123,15 +136,18 @@ async function render() {
     if (nx && !BUILT.includes(nx)) h += '<div class="banner ok" style="margin-top:14px"><span><b>Next: ' + nx.toUpperCase() + ' · ' + NAMES[nx] + '</b> is in preparation and will open in a coming term. You can revise any earlier level.</span></div>';
     else if (nx) h += '<div class="banner' + (canOpen(nx) ? " ok" : "") + '" style="margin-top:14px"><span><b>Next: ' + nx.toUpperCase() + " · " + NAMES[nx] + "</b>" + (canOpen(nx) ? "" : " is locked. Your school unlocks it for you.") + '</span>' + (canOpen(nx) ? '<button class="btn sm" data-go="' + nx + '">Open ' + nx.toUpperCase() + "</button>" : "") + "</div>";
   }
-  $("ttl").textContent = level.toUpperCase() + " \u00b7 " + NAMES[level]; $("sub").textContent = built ? (admin ? "25 lessons. Open ones can be previewed." : "25 lessons. Finish one to open the next.") : "In preparation";
+  $("ttl").textContent = level.toUpperCase() + " \u00b7 " + NAMES[level]; $("sub").textContent = built ? (admin ? "100 lessons in 4 sets of 25. Open ones can be previewed." : "100 lessons in 4 sets of 25. Finish one to open the next.") : "In preparation";
   $("body").innerHTML = h;
-  document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const l = b.dataset.l; if (!canOpen(l) && BUILT.includes(l)) return paywall(l); level = l; history.replaceState(null, "", "?level=" + l); render(); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { setIdx = +b.dataset.set; history.replaceState(null, "", "?level=" + level + (setIdx ? "&set=" + (setIdx + 1) : "")); render(); });
+  document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { const l = b.dataset.l; if (!canOpen(l) && BUILT.includes(l)) return paywall(l); level = l; setIdx = 0; history.replaceState(null, "", "?level=" + l); render(); });
   document.querySelectorAll("[data-go-l]").forEach(b => b.onclick = () => { location.href = b.dataset.goL; });
   document.querySelectorAll("[data-pw]").forEach(b => b.onclick = () => paywall(b.dataset.pw, b.dataset.why));
-  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const l = b.dataset.go; if (canOpen(l) && BUILT.includes(l)) { level = l; history.replaceState(null, "", "?level=" + l); render(); } else paywall(l); });
+  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { const l = b.dataset.go; if (canOpen(l) && BUILT.includes(l)) { level = l; setIdx = 0; history.replaceState(null, "", "?level=" + l); render(); } else paywall(l); });
 }
 await render();
 if (qs.get("locked") === "lesson") paywall(level, "lessons");
 </script></body></html>
+
+
 
 

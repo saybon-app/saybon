@@ -1,25 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>French for Schools - SayBon</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--serif:"Source Serif 4",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+:root{--serif:"Lora",Georgia,serif;--sans:"Nunito","Inter",system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:#0a0a0b;font-family:var(--sans);color:#fff}
-.bg{position:fixed;top:0;left:0;height:100%;width:135%;background:url(/assets/levels/bg/bg-b1.webp) center/cover no-repeat;animation:pan 70s ease-in-out infinite alternate;will-change:transform}
-@keyframes pan{from{transform:translateX(0)}to{transform:translateX(-25.9%)}}
-@media (prefers-reduced-motion:reduce){.bg{animation:none;width:100%}}
-.shade{position:fixed;inset:0;background:rgba(0,0,0,.52)}
+.bg{position:fixed;inset:0;background:url(/assets/schools/lib-desktop.webp) center/cover no-repeat,#1a1109}
+@media(max-width:700px){.bg{background:url(/assets/schools/lib-mobile.webp) center top/cover no-repeat,#1a1109}}
+.shade{position:fixed;inset:0;background:linear-gradient(90deg,rgba(8,13,22,.5),rgba(8,13,22,.12) 70%),linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(8,12,20,.35))}
 .wrap{position:fixed;inset:0;display:grid;place-items:center;padding:20px}
-.glass{width:min(440px,100%);padding:44px 38px 38px;border-radius:30px;text-align:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.34);backdrop-filter:blur(26px) saturate(165%);-webkit-backdrop-filter:blur(26px) saturate(165%);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
-.glass h1{font:600 30px/1.15 var(--serif);margin:0 0 6px;color:#fff;letter-spacing:-.01em}
+.glass{width:min(440px,100%);padding:38px 36px 36px;border-radius:30px;text-align:center;background:rgba(40,40,56,.42);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);box-shadow:0 26px 70px rgba(0,0,0,.4)}
+.logo{display:block;font:600 40px/1 var(--serif);color:#fff;letter-spacing:-.01em}.logo svg{display:block;width:70px;height:11px;margin:-2px 0 0 calc(50% - 8px)}
+.sub{font:600 12.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#f0c25a;margin:6px 0 22px}
+.glass h1{font:700 28px/1.15 var(--serif);margin:0 0 6px;color:#fff;letter-spacing:-.01em}
 .glass p{margin:0 0 26px;font-size:14.5px;color:rgba(255,255,255,.78);line-height:1.5}
 .glass input{width:100%;padding:17px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font:600 18px var(--sans);letter-spacing:.16em;text-align:center;outline:0;text-transform:uppercase;transition:border-color .2s,background .2s}
 .glass input::placeholder{color:rgba(255,255,255,.5);letter-spacing:.16em;font-weight:500}
 .glass input:focus{border-color:rgba(255,255,255,.85);background:rgba(255,255,255,.2)}
-.glass button{width:100%;margin-top:14px;padding:16px;border:0;border-radius:16px;background:#fff;color:#0d1f17;font:700 16px var(--sans);cursor:pointer;transition:background .2s,transform .2s}
-.glass button:hover{background:#e9f5ee;transform:translateY(-1px)}.glass button:disabled{opacity:.65}
-.glass button small{display:block;font:500 12.5px var(--sans);opacity:.7;margin-top:3px}.glass button.alt{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}.glass button.alt:hover{background:rgba(255,255,255,.24)}.glass[hidden]{display:none}
+.glass button{width:100%;margin-top:14px;padding:16px;border:0;border-radius:999px;background:linear-gradient(180deg,#f7cf70,#e8ae3d);color:#2a1d05;font:800 16px var(--sans);cursor:pointer;transition:filter .2s,transform .2s;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.glass button:hover{filter:brightness(1.07);transform:translateY(-1px)}.glass button:disabled{opacity:.65}
+.glass button small{display:block;font:500 12.5px var(--sans);opacity:.7;margin-top:3px}.glass button.alt{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:none}.glass button.alt:hover{background:rgba(255,255,255,.2)}.glass[hidden]{display:none}
 .err{min-height:20px;margin-top:14px;font-size:13.5px;color:#ffc3b8;font-weight:500}
 .corner{position:fixed;top:16px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;z-index:20;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);transition:background .15s,transform .12s;text-decoration:none}
 .corner:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}.corner svg{width:22px;height:22px}
@@ -31,8 +33,10 @@ html,body{height:100%;margin:0;overflow:hidden;background:#0a0a0b;font-family:va
 <a class="corner dash" href="/dashboard/" aria-label="SayBon dashboard" title="SayBon dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg></a>
 <div class="wrap">
   <div class="glass" id="gw">
-    <h1>French for Schools</h1>
-    <p>Welcome. Choose what fits you.</p>
+    <span class="logo">SayBon<svg viewBox="0 0 120 18"><path d="M3 13C30 3 82 2 117 7 86 8 48 12 3 13z" fill="#e9b94c"/></svg></span>
+    <div class="sub">French for Schools</div>
+    <h1>Welcome</h1>
+    <p>Choose what fits you.</p>
     <button type="button" id="gk">My school has a passkey<small>Enter your passkey</small></button>
     <button type="button" id="gr" class="alt">Register my school<small>See the partnership, sign, and receive your passkey</small></button>
   </div>
@@ -76,3 +80,5 @@ $("f").addEventListener("submit", async ev => {
   catch (e) { $("e").textContent = e.message || "That key is not valid."; $("go").disabled = false; $("go").textContent = "Enter"; }
 });
 </script></body></html>
+
+

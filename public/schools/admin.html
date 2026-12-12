@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>School administration - French for Schools</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Nunito:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Playfair+Display:wght@600;700&family=Source+Serif+4:wght@600;700&family=Nunito:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/schools/schools-ui.css">
 <style>
 .addtabs{display:flex;gap:8px;margin:0 0 14px}.addtabs button{padding:8px 16px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font:800 13px "Nunito Sans",sans-serif;color:var(--mute);cursor:pointer}.addtabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
@@ -263,6 +263,9 @@ body{font-family:"Inter",system-ui,sans-serif;margin:0}
  .lseg .oi svg{width:40px;height:40px}.lseg h3{font-size:19px;display:inline-block;margin-right:8px}.lseg .tag{font-size:13px;padding:3px 11px;margin:0}.lseg p{font-size:14px}
  .gtiles{grid-template-columns:1fr 1fr;gap:10px;padding:8px 10px 14px}.gt{min-height:0;padding:14px 12px 44px}.gt svg.ic{width:30px;height:30px}.gt b{font-size:17px}.gt>span{font-size:13px}.gt .go{width:30px;height:30px;right:10px;bottom:10px}.gt .go svg{width:16px;height:16px}.gt .new{font-size:10px;right:10px;top:10px}
  .lpanel{margin-top:70px}
+@media(min-width:901px){.sets4 .lstrip{grid-template-columns:repeat(4,1fr)}.sets4 .lseg{flex-direction:column;align-items:flex-start;gap:.6rem;padding:.7rem 1.1rem}.sets4 .lseg .oi svg{width:2.8rem;height:2.8rem}.sets4 .lseg h3{font-size:1.3rem}.sets4 .lseg .tag{font-size:1rem}.sets4 .lseg p{font-size:1rem}}
+.lseg.soon{opacity:.72}.lseg.soon .oi svg{stroke-dasharray:3 3}
+
 }
 /* ---- placement tab ---- */
 .pl-top{display:flex;align-items:center;gap:16px;padding:14px 18px;margin:0 0 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);flex-wrap:wrap}
@@ -275,12 +278,128 @@ body{font-family:"Inter",system-ui,sans-serif;margin:0}
 .pl-ok{font:800 12px "Nunito";color:#9ff0c8}
 .pl-note{margin:12px 2px 0;font:600 12.5px/1.5 "Nunito";color:#9fb8ab}
 body{opacity:0;transition:opacity .7s ease}body.rdy{opacity:1}
+/* ===== Library design: navy and gold, built to the reference. Desktop sizes in rem (1rem = 0.9% of width) ===== */
+html,body{background:#1a1109}
+.sh{grid-template-columns:19.5rem 1fr}
+.side{background:linear-gradient(180deg,#10304d 0%,#0d2740 55%,#0a1f34 100%);box-shadow:.2rem 0 1.6rem rgba(0,0,0,.35)}
+.side::before,.side::after{display:none}
+.side .logo{padding:2.3rem 1rem 0;text-align:center}
+.side .logo b{display:block;font:600 3.5rem/1 "Lora","Playfair Display",Georgia,serif;letter-spacing:-.01em;color:#fff}
+.side .logo svg.sw{display:block;width:6.6rem;height:1.1rem;margin:-.3rem 0 0 7.6rem;stroke:none}
+.side .logo span{display:block;margin-top:.7rem;font:500 1.45rem "Nunito","Inter",sans-serif;color:#fff;text-align:center}
+.nav{padding:3.4rem 1.9rem 0;gap:.56rem}
+.nav .tab{height:4rem;gap:1.5rem;padding:0 1.6rem;border-radius:1.2rem;color:#fff;font:500 1.4rem "Nunito","Inter",sans-serif;white-space:nowrap}
+.nav .tab svg{width:2.45rem;height:2.45rem;stroke-width:1.6}
+.nav .tab:hover{background:rgba(255,255,255,.08)}
+.nav .tab.on{background:linear-gradient(180deg,#f7cd6c,#e6ac3b);color:#241903;font-weight:700;box-shadow:0 .5rem 1.2rem rgba(0,0,0,.3)}
+.nav::after{content:"";display:block;height:1px;background:rgba(255,255,255,.2);margin:1.9rem .3rem 0}
+.toapp{left:2.1rem;right:1.4rem;bottom:4.6rem;height:3.95rem;padding:0 1.8rem;gap:1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.04);font:600 1.35rem "Nunito","Inter",sans-serif;color:#fff;white-space:nowrap}
+.toapp svg{width:2rem;height:2rem;stroke-width:1.7}.toapp .ex{margin-left:auto;width:1.8rem;height:1.8rem;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.toapp:hover{background:rgba(255,255,255,.14)}
+.mainx{background:#1a1109}
+.mainx::before{left:19.5rem;background:url(/assets/schools/lib-desktop.webp) center/cover no-repeat;filter:none}
+.mainx::after{content:"";position:fixed;top:0;bottom:0;right:0;left:19.5rem;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(8,13,22,.55),rgba(8,13,22,.12) 62%),linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(8,12,20,.3))}
+.glass{top:2.5rem;right:2rem;padding:0;gap:0;border-radius:999px;background:#fff;border:0;box-shadow:0 .4rem 1.2rem rgba(0,0,0,.25);backdrop-filter:none}
+#gHome,#gDash{display:none}
+.glass #chip{width:6.1rem;height:3.1rem;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.glass #chip:hover{background:#f1f1f1}
+.glass #chip svg{width:1.9rem;height:1.9rem;stroke:#16273b;stroke-width:1.9}.glass #chip svg.chev{width:1.4rem;height:1.4rem}
+.menu{top:6.4rem;right:2rem}
+#body{padding:0 2rem 0 2.1rem}
+.welcome{padding:2.55rem 0 0 1.5rem}
+.toprow{display:flex;align-items:center;gap:2.4rem}
+.pill2{margin:0;display:inline-flex;align-items:center;justify-content:center;height:3.15rem;width:14.7rem;padding:0;border-radius:999px;background:linear-gradient(180deg,#f7cf70,#e8ae3d);color:#2a1d05;font:700 1.28rem "Nunito","Inter",sans-serif;letter-spacing:.03em;box-shadow:0 .4rem 1rem rgba(0,0,0,.25)}
+.inv{display:inline-flex;align-items:center;justify-content:center;gap:.9rem;height:3.15rem;width:13.3rem;padding:0;border-radius:999px;background:#fff;color:#14253a;text-decoration:none;font:600 1.35rem "Nunito","Inter",sans-serif;box-shadow:0 .4rem 1rem rgba(0,0,0,.25)}
+.inv svg{width:2.2rem;height:2.2rem;stroke:#14253a;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.welcome h1{font:700 5.2rem/1.0 "Lora","Playfair Display",Georgia,serif;color:#fff;margin:1.7rem 0 0 .7rem;letter-spacing:-.005em;text-shadow:0 .2rem 1rem rgba(0,0,0,.35)}
+.welcome h1 span{display:block;font-size:4.4rem;line-height:1.1;color:#f0bf55}
+.welcome h1::after{content:"";display:block;width:7.1rem;height:.45rem;border-radius:.3rem;background:#e9b445;margin-top:1.4rem}
+#body .welcome p{font:500 1.68rem/1.4 "Nunito","Inter",sans-serif;color:#fff;margin:.8rem 0 1.6rem .7rem!important;text-shadow:0 .1rem .8rem rgba(0,0,0,.4)}
+.lpanel{display:grid;grid-template-columns:29.5rem 1fr;margin:0;height:16.9rem;border-radius:2.6rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);box-shadow:0 1rem 2.6rem rgba(0,0,0,.25);overflow:hidden;position:relative;z-index:2}
+.lpanel .lhead{display:flex;align-items:center;gap:1.1rem;padding:0 1rem 0 2.3rem;border-right:1px solid rgba(255,255,255,.4)}
+.lhead .oi svg{width:5.4rem;height:5.4rem;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lhead>div{padding-left:1.3rem;border-left:1px solid rgba(255,255,255,.35)}
+.lhead .eb{font:700 1.25rem "Nunito","Inter",sans-serif;letter-spacing:.2em;color:#fff;margin-bottom:.7rem}
+.lhead h3{white-space:nowrap;margin:0;font:700 2.4rem/1.1 "Nunito","Inter",sans-serif;color:#fff}
+.lhead p{margin:.7rem 0 0;font:500 1.4rem/1.45 "Nunito","Inter",sans-serif;color:#fff;max-width:17rem}
+.lpanel .lstrip{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;padding:0 1.4rem 0 1.6rem;align-items:stretch}
+.lseg{display:flex;gap:1.2rem;align-items:center;padding:.5rem 1rem;border:0;border-bottom:1px solid rgba(255,255,255,.4);border-right:0;position:relative}
+.lseg:nth-child(odd){padding-right:1.5rem;border-right:1px solid rgba(255,255,255,.35)}.lseg:nth-child(even){padding-left:1.8rem}
+.lseg:nth-child(n+3){border-bottom:0}
+.lseg .oi svg{width:3.3rem;height:3.3rem;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.lseg.gold .oi svg{stroke:#fff;fill:none}
+.lseg .lt{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .8rem;min-width:0}
+.lseg h3{margin:0;font:700 1.5rem "Nunito","Inter",sans-serif;color:#fff;display:block}
+.lseg .tag{margin:0;font:700 1.1rem "Nunito","Inter",sans-serif;padding:.32rem 1rem;border-radius:999px;background:linear-gradient(180deg,#f7cf70,#e8ae3d);color:#2a1d05;border:0;white-space:nowrap}
+.lseg p{flex-basis:100%;margin:0;font:500 1.15rem/1.35 "Nunito","Inter",sans-serif;color:#fff}
+.lseg.soon{opacity:1}.lseg.soon p{opacity:.9}
+.qa{margin:2.2rem 0 0 1.8rem}
+.qa h2{font:700 1.75rem "Nunito","Inter",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:0 0 1rem;text-shadow:0 .1rem .8rem rgba(0,0,0,.4)}
+.qrow{display:grid;grid-template-columns:repeat(5,1fr);margin-right:.2rem}
+.qc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.2rem 1.5rem .2rem;background:transparent;border:0;border-right:1px solid rgba(255,255,255,.4);color:#fff;cursor:pointer;font:inherit;min-height:10.4rem}
+.qc:last-child{border-right:0}
+.qc svg.ic{width:3.9rem;height:3.9rem;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:.9rem}
+.qc b{font:700 1.7rem "Nunito","Inter",sans-serif;color:#fff}
+.qc .d{margin-top:.5rem;font:500 1.32rem/1.4 "Nunito","Inter",sans-serif;color:rgba(255,255,255,.92);max-width:19rem}
+.qc .new{position:absolute;top:-.3rem;left:calc(50% + 1.5rem);padding:.25rem 1.2rem;border-radius:999px;background:linear-gradient(180deg,#f7cf70,#e8ae3d);color:#2a1d05;font:800 1.25rem "Nunito","Inter",sans-serif}
+.qc:hover b{color:#f7cf70}
+.appbtn{display:none}
+/* inner pages keep their white sheets but take the navy and gold accents */
+.pht h2,.rbar h3,.drop b,.kp b{color:#14304a}
+.phi{background:linear-gradient(160deg,#16395a,#0d2740);box-shadow:0 8px 18px rgba(13,39,64,.35)}
+.ab.pri{background:linear-gradient(160deg,#16395a,#0d2740);box-shadow:0 6px 14px rgba(13,39,64,.3)}
+.ab{color:#14304a;border-color:#d9d2c3}.ab:hover{border-color:#e0a93a;background:#fff8e8}
+/* ---- phone ---- */
+@media(max-width:900px){
+ html,body{background:#1a1109}
+ .sh{display:block}
+ .side{background:linear-gradient(180deg,#10304d,#0a1f34);width:300px}
+ .side .logo{padding:28px 20px 0}.side .logo b{font-size:42px}.side .logo svg.sw{width:110px;height:16px;margin:-4px auto 0 70px}.side .logo span{font-size:16px;margin-top:8px}
+ .nav{padding:26px 16px 0;gap:8px}.nav .tab{height:auto;padding:13px 18px;font-size:17px;border-radius:14px}.nav .tab svg{width:26px;height:26px}
+ .toapp{left:16px;right:16px;bottom:22px;height:auto;padding:13px 18px;font-size:16px}.toapp svg{width:24px;height:24px}
+ .topm{position:relative;background:transparent;display:flex;align-items:flex-start;gap:8px;padding:18px 16px 0 14px;z-index:30}
+ .topm #burger{padding:2px;margin-top:4px;opacity:.9}.topm #burger svg{width:24px;height:24px;stroke:#fff}
+ .topm .tl{flex:1;min-width:0}.topm .tl b{display:block;font:600 27px/1 "Lora","Playfair Display",Georgia,serif;color:#fff}
+ .topm .tl svg.sw{display:block;width:60px;height:9px;margin:-2px 0 0 36px;stroke:none}
+ .topm .tl small{display:block;font:500 12.5px "Nunito","Inter",sans-serif;color:#fff;margin-top:5px}
+ .topm .invm{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;border-radius:999px;background:linear-gradient(180deg,#f7cf70,#e8ae3d);color:#2a1d05;font:700 13px "Nunito","Inter",sans-serif;margin-top:8px}
+ .topm .invm svg{width:17px;height:17px;stroke:#2a1d05;stroke-width:2}
+ .topm #mHome{display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 12px;border-radius:999px;background:#fff;margin-top:8px}
+ .topm #mHome svg{width:18px;height:18px;stroke:#16273b}.topm #mHome svg.chev{width:12px;height:12px}
+ .topm #bell{display:none}
+ .mainx{overflow:visible;background:transparent}
+ .sh::before{content:"";position:fixed;inset:0;z-index:0;background:url(/assets/schools/lib-mobile.webp) center top/cover no-repeat,#1a1109}
+ .sh::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,13,22,.18),rgba(8,13,22,.1) 40%,rgba(8,13,22,.5))}
+ .topm,.mainx{position:relative;z-index:2}
+ .mainx::before,.mainx::after{display:none}
+ #body{padding:0 16px 28px}
+ .welcome{padding:0}.toprow{display:none}
+ .welcome h1{font-size:30px;margin:34px 0 0 !important;max-width:80%}.welcome h1 span{font-size:26px;margin-top:2px;white-space:nowrap}
+ .welcome h1::after{width:44px;height:3px;margin-top:11px}
+ #body .welcome p{font-size:15px;max-width:66%;margin:14px 0 22px!important;line-height:1.4}
+ .lpanel{grid-template-columns:1fr;height:auto;border-radius:24px;min-height:0;background:rgba(40,40,56,.38)}
+ .lpanel .lhead{padding:16px 20px 12px;border-right:0;border-bottom:1px solid rgba(255,255,255,.4);gap:12px}
+ .lhead .oi svg{width:30px;height:30px;stroke:#f0c25a}.lhead>div{border:0;padding:0}.lhead .eb{display:none}
+ .lhead h3{font-size:19px}.lhead p{font-size:13px;margin-top:3px;max-width:none}
+ .lpanel .lstrip{grid-template-columns:1fr;grid-template-rows:none;padding:0 14px}
+ .lseg,.lseg:nth-child(odd),.lseg:nth-child(even){padding:11px 4px;gap:12px;border-right:0;border-bottom:1px solid rgba(255,255,255,.35)}.lseg:nth-child(n+3){border-bottom:1px solid rgba(255,255,255,.35)}.lseg:last-child{border-bottom:0}
+ .lseg .oi svg{width:30px;height:30px}.lseg .lt{gap:3px 10px}.lseg h3{font-size:16.5px}.lseg .tag{font-size:12px;padding:3px 10px}.lseg p{font-size:12.5px}
+ .qa{margin:26px 0 0}.qa h2{font:700 24px "Nunito","Inter",sans-serif;letter-spacing:0;text-transform:none}
+ .qa h2::after{content:"";display:block;width:34px;height:3px;border-radius:2px;background:#e9b445;margin-top:6px}
+ .qa h2{margin-bottom:14px}
+ .qrow{display:flex;border-radius:24px;background:rgba(40,40,56,.38);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(14px);padding:10px 2px}
+ .qc{flex:1;min-height:0;padding:6px 2px;min-width:0}.qc svg.ic{width:26px;height:26px;margin-bottom:6px}.qc b{font:500 11.5px/1.2 "Nunito","Inter",sans-serif}.qc .d{display:none}
+ .qc .new{top:-8px;left:calc(50% + 6px);font-size:9px;padding:2px 7px}
+ .appbtn{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px auto 4px;width:72%;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(20,26,40,.6);color:#fff;text-decoration:none;font:600 16px "Nunito","Inter",sans-serif}
+ .appbtn svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.appbtn .ex{width:16px;height:16px}
+ .menu{top:58px;right:14px}
+ .content.sheetc{background:rgba(255,255,255,.97)}
+}
 </style></head><body>
 <div class="sh">
   <aside class="side" id="side">
-    <div class="logo"><b>SayBon</b><span><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 19v-6h6v6M3 19h18"/></svg>French for Schools</span></div>
+    <div class="logo"><b>SayBon</b><svg class="sw" viewBox="0 0 120 18"><path d="M3 13C30 3 82 2 117 7 86 8 48 12 3 13z" fill="#e9b94c"/></svg><span>French for Schools</span></div>
     <nav class="nav" id="nav">
-      <button class="tab on" data-t="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Dashboard</button>
+      <button class="tab on" data-t="dashboard"><svg viewBox="0 0 24 24"><path d="M3 11l9-7.5L21 11M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg>Dashboard</button>
       <button class="tab" data-t="lessons"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg>Lessons</button>
       <button class="tab" data-t="students"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.7 0 4.5 1.6 4.5 4.4"/></svg>Learners</button>
       <button class="tab" data-t="placement"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3zM9 13l2 2 4-4"/></svg>Placement</button>
@@ -288,14 +407,14 @@ body{opacity:0;transition:opacity .7s ease}body.rdy{opacity:1}
       <button class="tab" data-t="billing"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>Payments</button>
       <button class="tab" data-t="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>Settings</button>
     </nav>
-    <a class="toapp" href="/dashboard/" title="SayBon dashboard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>SayBon App</span></a>
+    <a class="toapp" href="/dashboard/" title="SayBon dashboard"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18.2h2"/></svg><span>SayBon App</span><svg class="ex" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
   </aside>
-  <div class="topm"><button id="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div style="flex:1"><b>SayBon</b><small>French for Schools</small></div><button id="mHome" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7.5L21 11M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg></button><button id="bell" aria-label="Notifications" style="position:relative"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><i id="dot" style="display:none;position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#e53935"></i></button></div>
+  <div class="topm"><button id="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="tl"><b>SayBon</b><svg class="sw" viewBox="0 0 120 18"><path d="M3 13C30 3 82 2 117 7 86 8 48 12 3 13z" fill="#e9b94c"/></svg><small>French for Schools</small></div><button class="invm" id="invM" aria-label="Invite a Hub"><svg viewBox="0 0 24 24"><circle cx="8" cy="8.5" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c0-3.2 2.4-5 5.5-5s5.5 1.8 5.5 5M14.5 14.4c3 0 5 1.5 5 4.6"/></svg>Invite a Hub</button><button id="mHome" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button id="bell" aria-label="Notifications" style="position:relative"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><i id="dot" style="display:none;position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#e53935"></i></button></div>
   <main class="mainx" id="mainx">
     <div class="glass" id="glass">
       <button id="gHome" title="Home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7.5L21 11M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg></button>
       <button id="gDash" title="Dashboard" aria-label="Dashboard"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
-      <button id="chip" title="Account" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
+      <button id="chip" title="Account" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
     <div class="menu" id="menu"><div class="hd"><span id="schoolName">School</span><small id="who">School administrator</small></div><a id="toConsole" href="/schools/console.html" style="display:none">Manage schools</a><button id="out">Sign out</button></div>
     <div id="body"></div>
@@ -399,7 +518,7 @@ async function notify() {
   window.__notes = items; $("dot").style.display = items.length ? "block" : "none";
 }
 $("bell").onclick = () => { const it = window.__notes || []; sheet('<h2>Notifications</h2>' + (it.length ? it.map((n, i) => '<button class="btn ghost" style="display:block;width:100%;text-align:left;margin:8px 0" data-n="' + i + '">' + E(n.t) + "</button>").join("") : '<p class="lead">You are all caught up.</p>') + '<div class="row"><button class="btn" id="cl">Close</button></div>'); $("cl").onclick = closeSheet; document.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { closeSheet(); go(it[+b.dataset.n].to); }); };
-$("gHome").onclick = () => go("home"); $("gDash").onclick = () => go("dashboard"); $("mHome").onclick = () => go("home");
+$("gHome").onclick = () => go("home"); $("gDash").onclick = () => go("dashboard"); $("mHome").onclick = e => { e.stopPropagation(); $("menu").classList.toggle("on"); };
 $("burger").onclick = () => $("side").classList.toggle("open");
 $("chip").onclick = e => { e.stopPropagation(); $("menu").classList.toggle("on"); };
 document.addEventListener("click", () => $("menu").classList.remove("on"));
@@ -703,27 +822,32 @@ const I = {
  card: '<svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="5"/><path d="M5 20h38M11 30h8"/></svg>',
  gear: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6.5"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M38.1 9.9l-4.2 4.2M14.1 33.9l-4.2 4.2"/></svg>',
  clip: '<svg viewBox="0 0 48 48"><path d="M17 8h14l2 4h6v30H9V12h6zM17 27l5 5 10-11"/></svg>',
- arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+ arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ phone: '<svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M11 18.2h2"/></svg>',
+ ex: '<svg class="ex" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>'
 };
 function renderHome() {
   const sc = data.school.name || "your school";
-  const seg = (cls, icon, title, tag, text) => '<div class="lseg ' + cls + '"><div class="oi">' + I[icon] + '</div><div><h3>' + title + '</h3> <span class="tag">' + tag + '</span><p>' + text + '</p></div></div>';
-  const t = (cls, icon, title, desc, to, isNew) => '<button class="gt ' + cls + '" data-go="' + to + '">' + (isNew ? '<span class="new">NEW</span>' : '') + I[icon].replace("<svg ", '<svg class="ic" ') + '<b>' + title + '</b><span>' + desc + '</span><span class="go">' + I.arrow + '</span></button>';
-  $("body").innerHTML = '<div class="welcome"><span class="pill2">SCHOOL ADMIN</span><div class="lvh" id="lvh"><button type="button" id="lvhb" aria-haspopup="true"><svg viewBox="0 0 24 24"><path d="M3 20h4v-6H3zM10 20h4V9h-4zM17 20h4V4h-4z"/></svg>Levels hub</button><div class="lm"><a href="/schools/home.html">All levels <small>hub</small></a><hr><a href="/schools/home.html?level=a0">A0 <small>Les Petits</small></a><a href="/schools/home.html?level=a1">A1 <small>25 lessons</small></a><a href="/schools/home.html?level=a2">A2 <small>25 lessons</small></a><a href="/schools/home.html?level=b1">B1</a><a href="/schools/home.html?level=b2">B2</a></div></div><h1>Bienvenue,<span>' + E(sc) + '!</span></h1><p>Manage your school\'s French programme and learner access.</p></div>' +
-    '<div class="lpanel gl"><div class="gl-h"><h2>Your lessons</h2><span>25 lessons per level</span></div><div class="lstrip">' +
-      seg("", "book", "Lessons 1 – 10", "Free", "All learners have access to the first 10 lessons.") +
-      seg("gold", "lock", "Lessons 11 – 25", "$3 per student", "Unlock the next 15 lessons (Lessons 11 – 25) with a one-time payment.") +
-      seg("gold", "layers", "Lessons 26 – 50", "$5 per student", "After completing Lesson 25, unlock the next 25 lessons (Lessons 26 – 50).") + '</div></div>' +
-    '<div class="gl"><div class="gl-h"><h2>Quick actions</h2></div><div class="gtiles">' +
-      t("", "users", "Learners", "Register and manage student accounts", "students") +
-      t("hot", "clip", "Placement test", "See where each learner should start", "placement", 1) +
-      t("", "key", "Access Keys", "Generate, replace or cancel learner keys", "keys") +
-      t("", "card", "Payments", "Make a payment to unlock the next batch of lessons", "billing") +
-      t("", "gear", "Settings", "Update your school information", "settings") + '</div></div>';
+  const seg = (cls, icon, title, tag, text) => '<div class="lseg ' + cls + '"><div class="oi">' + I[icon] + '</div><div class="lt"><h3>' + title + '</h3><span class="tag">' + tag + '</span><p>' + text + '</p></div></div>';
+  const t = (icon, title, desc, to, isNew) => '<button class="qc" data-go="' + to + '">' + (isNew ? '<span class="new">NEW</span>' : '') + I[icon].replace("<svg ", '<svg class="ic" ') + '<b>' + title + '</b><span class="d">' + desc + '</span></button>';
+  const mail = "mailto:?subject=" + encodeURIComponent("Join SayBon: French for Schools") + "&body=" + encodeURIComponent("Hello,\n\n" + sc + " is using SayBon French for Schools to teach French, and I would like to invite you to join. Lessons 1 to 10 are free for every learner.\n\nYou can register your school here: https://saybonapp.com/schools/\n\nKind regards");
+  $("body").innerHTML = '<div class="welcome"><div class="toprow"><span class="pill2">SCHOOL ADMIN</span><a class="inv" href="' + mail + '"><svg viewBox="0 0 24 24"><circle cx="8" cy="8.5" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c0-3.2 2.4-5 5.5-5s5.5 1.8 5.5 5M14.5 14.4c3 0 5 1.5 5 4.6"/></svg>Invite a Hub</a></div><h1>Bienvenue,<span>' + E(sc) + '!</span></h1><p>Manage your school\'s French programme and learner access.</p></div>' +
+    '<div class="lpanel"><div class="lhead"><span class="oi">' + I.book + '</span><div><div class="eb">YOUR LESSONS</div><h3>Lessons 1 – 10</h3><p>All learners have access to the first 10 lessons.</p></div></div><div class="lstrip">' +
+      seg("", "lock", "Lessons 11 – 25", "$3 per student", "Unlock the rest of Set 1 with a one-time payment.") +
+      seg("soon", "layers", "Lessons 26 – 50", "$5 per student", "Set 2. In preparation, opens in a coming term.") +
+      seg("soon", "layers", "Lessons 51 – 75", "$5 per student", "Set 3. In preparation, opens in a coming term.") +
+      seg("soon", "layers", "Lessons 76 – 100", "$5 per student", "Set 4. In preparation, opens in a coming term.") + '</div></div>' +
+    '<div class="qa"><h2>Quick Actions</h2><div class="qrow">' +
+      t("users", "Learners", "Add, view and manage student accounts.", "students") +
+      t("clip", "Placement Test", "Set the correct learner level before starting lessons.", "placement", 1) +
+      t("key", "Access Keys", "Generate keys for new or existing learners.", "keys") +
+      t("card", "Payments", "View payments and unlock the next lesson packages.", "billing") +
+      t("gear", "Settings", "Update your school information.", "settings") + '</div></div>' +
+    '<a class="appbtn" href="/dashboard/">' + I.phone + '<span>SayBon App</span>' + I.ex + '</a>';
   document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
-  const lh = $("lvh"), lb = $("lvhb");
-  if (lh && lb) { lb.onclick = e => { e.stopPropagation(); lh.classList.toggle("open"); }; document.addEventListener("click", () => lh.classList.remove("open")); }
+  const im = $("invM"); if (im) im.onclick = () => { location.href = mail; };
 }
+
 boot();
 </script></body></html>
 
