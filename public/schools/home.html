@@ -15,7 +15,7 @@ body::after{content:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lp-corner-icon{position:fixed;top:1.6rem;width:5.2rem;height:5.2rem;border-radius:50%;background:rgba(255,255,255,.14);border:.12rem solid rgba(255,255,255,.45);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;box-shadow:none;backdrop-filter:blur(10px) saturate(150%);-webkit-backdrop-filter:blur(10px) saturate(150%);transition:transform .12s,background .15s}
 .lp-corner-icon:active{transform:scale(.95)}.lp-corner-icon:hover{background:rgba(255,255,255,.26)}
-.lp-corner-icon svg{width:2.6rem;height:2.6rem;stroke-width:2.4}
+.lp-corner-icon svg{width:1.9rem;height:1.9rem;stroke-width:2}
 .lp-corner-back{left:1.6rem}.lp-corner-dash{right:1.6rem}
 .lp-stage{max-width:none;margin:0;padding:0;position:fixed;inset:0;width:auto;height:auto;transform:none;background:url(/assets/schools/kids-desktop.webp) center 8%/cover no-repeat}
 .lp-stage::after{content:"";position:absolute;inset:0;background:rgba(28,14,8,.2);pointer-events:none;z-index:0}
@@ -35,6 +35,7 @@ body::after{content:none}
 .dd button{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1.1rem 1.8rem;border:0;border-radius:1.4rem;background:transparent;color:#fff;font:700 2.1rem "Nunito",sans-serif;cursor:pointer;text-align:left}
 .dd button:hover{background:rgba(255,255,255,.14)}.dd button.on{background:linear-gradient(180deg,#ffdf55,#f6b920);color:#3a2406}
 .dd button svg{width:2rem;height:2rem;stroke:currentColor;fill:none;stroke-width:2.2;opacity:.8}
+.dd button.dis{opacity:.5;cursor:default}.dd button.dis:hover{background:transparent}
 .dd small{font:600 1.5rem "Nunito";opacity:.75}
 .gpanel{width:54.8rem;margin-top:2.5rem;padding:2.9rem 2.9rem;border-radius:4rem;background:rgba(112,64,54,.5);border:.15rem solid rgba(255,255,255,.32);backdrop-filter:blur(14px) saturate(110%);-webkit-backdrop-filter:blur(14px) saturate(120%);box-shadow:0 1rem 3rem rgba(40,20,10,.18)}
 .ggrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.15rem 1.45rem}
@@ -49,7 +50,7 @@ body::after{content:none}
 @media(max-width:700px){
  html{font-size:16px}
  body{height:auto;overflow-x:hidden;min-height:100vh}
- .lp-corner-icon{top:3.2vw;width:11vw;height:11vw;border-radius:50%}.lp-corner-icon svg{width:5.6vw;height:5.6vw}
+ .lp-corner-icon{top:3.2vw;width:11vw;height:11vw;border-radius:50%}.lp-corner-icon svg{width:4.6vw;height:4.6vw}
  .lp-corner-back{left:3.5vw}.lp-corner-dash{right:3.5vw}
  .lp-stage{position:relative;left:auto;top:auto;transform:none;width:100%;height:auto;min-height:100vh;background:url(/assets/schools/kids-mobile.webp) center top/cover no-repeat;background-attachment:scroll}
  .hub{position:relative;left:auto;top:auto;transform:none;width:auto;padding:38vh 4vw 8vw}
@@ -123,7 +124,7 @@ async function render() {
   let tiles = "";
   for (let i = 0; i < 25; i++) {
     const k = setIdx * 25 + i + 1;
-    if (!real) { tiles += '<div class="tile soon">' + k + "</div>"; continue; }
+    if (!real) { tiles += '<button class="tile lk">' + k + TL + "</button>"; continue; }
     if (!unlocked) { tiles += '<button class="tile lk" data-pw="' + level + '">' + k + TL + "</button>"; continue; }
     const d = done[level + "_" + k], open = viewer || k === 1 || done[level + "_" + (k - 1)] || d;
     if (k > 10 && !full) tiles += '<button class="tile lk" data-pw="' + level + '" data-why="lessons">' + k + TL + "</button>";
@@ -131,13 +132,11 @@ async function render() {
     else tiles += '<button class="tile' + (d ? " done" : "") + ((viewer ? k === 1 : k === next) ? " cur" : "") + '" data-go-l="/schools/' + level + "/lesson" + k + '.html">' + k + "</button>";
   }
   let notes = "";
-  if (!built) notes += '<div class="note">The ' + level.toUpperCase() + " lessons are in preparation and will open in a coming term.</div>";
-  else if (setIdx > 0) notes += '<div class="note">Lessons ' + (setIdx * 25 + 1) + " to " + (setIdx * 25 + 25) + " are in preparation and will open in a coming term.</div>";
   if (!viewer && built && !full && level === acc.start && setIdx === 0) { let f = 0; for (let i = 1; i <= 10; i++) if (done[level + "_" + i]) f++; if (f === 10) notes += '<div class="note"><span><b>You finished the 10 free lessons. Bravo !</b> Lessons 11 to 25 are locked until your school unlocks them.</span></div>'; }
   if (level === (qs.get("done") || "") && total === 25) notes += '<div class="note"><span>Bravo ! You finished every lesson available in ' + level.toUpperCase() + ".</span></div>";
   if (!viewer && built && total === 25 && setIdx === 0) { const nx = ORDER[ORDER.indexOf(level) + 1]; if (nx && BUILT.includes(nx) && canOpen(nx)) notes += '<div class="note"><span><b>Next: ' + nx.toUpperCase() + " • " + LABEL[nx] + '</b></span><button class="btn" data-go="' + nx + '">Open ' + nx.toUpperCase() + "</button></div>"; }
   const lvlItems = ORDER.map(l => { const ok = canOpen(l) || !BUILT.includes(l); return '<button data-l="' + l + '" class="' + (l === level ? "on" : "") + '"><span>' + l.toUpperCase() + " • " + LABEL[l] + "</span>" + (ok ? "" : LOCK) + "</button>"; }).join("");
-  const setItems = [0, 1, 2, 3].map(k => '<button data-set="' + k + '" class="' + (k === setIdx ? "on" : "") + '"><span>' + setLabel(k) + "</span>" + (k === 0 ? "" : "<small>soon</small>") + "</button>").join("");
+  const setItems = [0, 1, 2, 3].map(k => k < 2 ? '<button data-set="' + k + '" class="' + (k === setIdx ? "on" : "") + '"><span>' + setLabel(k) + "</span></button>" : '<button class="dis" disabled><span>' + setLabel(k) + "</span>" + LOCK + "</button>").join("");
   $("body").innerHTML = '<div class="hub"><div class="pw" id="pwl"><button class="lvlbtn" id="lvlb" aria-haspopup="true"><span>' + level.toUpperCase() + " • " + LABEL[level] + "</span>" + CH + '</button><div class="dd">' + lvlItems + '</div></div><div class="pw" id="pws"><button class="setbtn" id="setb" aria-haspopup="true">' + STACK + "<span>" + setLabel(setIdx) + "</span><i class=\"bar\"></i>" + CH + '</button><div class="dd">' + setItems + '</div></div><div class="gpanel"><div class="ggrid">' + tiles + "</div></div>" + notes + "</div>";
   const closeAll = () => document.querySelectorAll(".pw").forEach(p => p.classList.remove("open"));
   [["lvlb", "pwl"], ["setb", "pws"]].forEach(([b, p]) => { $(b).onclick = e => { e.stopPropagation(); const was = $(p).classList.contains("open"); closeAll(); if (!was) $(p).classList.add("open"); }; });
