@@ -57,7 +57,7 @@
   const API_BASE = "https://saybonapp-server.onrender.com";
   const params = new URLSearchParams(window.location.search);
   const sessionId = params.get("session_id");
-  const paystackRef = sessionStorage.getItem("donationRef");
+  const paystackRef = params.get("reference") || params.get("trxref") || sessionStorage.getItem("donationRef");
 
   if(sessionId){
     fetch(API_BASE + "/api/verifyDonationSession?session_id=" + encodeURIComponent(sessionId))

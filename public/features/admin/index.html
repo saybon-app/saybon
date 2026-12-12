@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -164,6 +165,24 @@ body.menu .side{transform:none}
 .st.alert .bk{display:inline-block;background:#e5484d;animation:bkR 1.8s ease-in-out infinite}
 .ur .av{position:relative}.ur .av:after{content:"";position:absolute;right:-1px;bottom:-1px;width:8px;height:8px;border-radius:50%;background:#2ecc85;border:2px solid #1a1d22;animation:bkG 1.8s ease-in-out infinite}
 .tag.Bugs{background:#e5484d;color:#fff}
+
+.kb{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 6px;margin-right:2px;border:1px solid rgba(240,201,161,.35);border-radius:999px;background:linear-gradient(180deg,rgba(240,201,161,.14),rgba(24,28,34,.9));cursor:default;min-width:168px;max-width:290px;transition:border-color .2s,box-shadow .3s}
+.kb .bx{width:30px;height:30px;border-radius:50%;background:rgba(240,201,161,.18);color:#f0c9a1;display:flex;align-items:center;justify-content:center;flex:none}
+.kb .bx svg{width:18px;height:18px}
+.kb .tx{min-width:0;line-height:1.1}
+.kb .tt2{font:600 8.5px "Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c9a47a}
+.kb .tot{font:700 16px/1.1 "Inter",sans-serif;color:#fff;white-space:nowrap}
+.kb .tot i{font-style:normal;font-size:11px;font-weight:600;color:#f0c9a1;margin-left:6px}
+.kb .inc{height:13px;position:relative;overflow:hidden;font:500 10.5px/13px "Inter",sans-serif;color:var(--dim);white-space:nowrap}
+.kb .inc span{display:block;transition:transform .45s ease,opacity .45s ease}
+.kb .inc span.out{transform:translateY(-100%);opacity:0;position:absolute;left:0;top:0}
+.kb .inc span.in{transform:translateY(100%);opacity:0}
+.kb .inc b{color:#fff;font-weight:600}
+.kb.new{border-color:#7ee2a8;box-shadow:0 0 0 3px rgba(126,226,168,.18),0 0 18px rgba(126,226,168,.35);animation:kbp 1.2s ease-in-out infinite}
+.kb.new .inc{color:#7ee2a8;font-weight:600}
+.kb.new .inc b{color:#7ee2a8}
+@keyframes kbp{50%{box-shadow:0 0 0 6px rgba(126,226,168,.08),0 0 26px rgba(126,226,168,.5)}}
+@media(max-width:900px){.kb{min-width:0;padding-right:10px}.kb .inc{display:none}}
 </style>
 </head>
 <body>
@@ -179,6 +198,10 @@ body.menu .side{transform:none}
     <button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     <div class="tt"><h1>Dashboard</h1><small>Manage SayBon content, users and activity</small></div>
     <div class="sp"></div>
+    <div class="kb" id="kb" title="Total donations">
+      <span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="10" width="17" height="10.5" rx="3"/><path d="M8.5 14.5h7"/><circle cx="12" cy="5.2" r="2.7"/><path d="M12 4.2v2"/></svg></span>
+      <div class="tx"><div class="tt2">Total donations</div><div class="tot" id="kbTot">--</div><div class="inc" id="kbInc"><span>Incoming: waiting</span></div></div>
+    </div>
     <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="text" placeholder="Search pages and people online..." autocomplete="off"><div class="res" id="res"></div></div>
     <div class="pill dt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="clk"></span></div>
     <div class="pill"><span class="led" id="lamp"></span><span id="upd">Connecting</span></div>
@@ -442,5 +465,52 @@ function load() { return fetch(API + "/api/live/snapshot").then(function (r) { i
 window.addEventListener("adminAuthorized", load);
 setTimeout(load, 2500); setInterval(function () { if (!document.hidden) load(); }, 10000);
 </script>
+<script>
+(function(){
+  var API="https://saybonapp-server.onrender.com";
+  var tot=document.getElementById("kbTot"), inc=document.getElementById("kbInc"), box=document.getElementById("kb");
+  if(!tot) return;
+  var seen=null, list=[], idx=0, newTimer=null;
+  function money(c,n){ c=String(c||"USD").toUpperCase(); var s=c==="USD"?"$":c==="GHS"?"GHS ":c+" "; return s+Number(n).toLocaleString("en-US",{maximumFractionDigits:2,minimumFractionDigits:(n%1?2:0)}); }
+  function ts(x){ if(x.created&&(x.created._seconds||x.created.seconds)) return (x.created._seconds||x.created.seconds)*1000; var t=Date.parse(x.date||""); return isNaN(t)?0:t; }
+  function ago(t){ if(!t) return ""; var s=Math.max(0,(Date.now()-t)/1000); if(s<90) return "just now"; if(s<3600) return Math.round(s/60)+" min ago"; if(s<86400) return Math.round(s/3600)+" h ago"; return Math.round(s/86400)+" d ago"; }
+  function show(html){
+    var cur=inc.firstElementChild, nx=document.createElement("span"); nx.className="in"; nx.innerHTML=html; inc.appendChild(nx);
+    void nx.offsetWidth; if(cur) cur.className="out"; nx.className="";
+    setTimeout(function(){ if(cur&&cur.parentNode) cur.parentNode.removeChild(cur); },520);
+  }
+  function line(x){ return "Incoming: <b>"+money(x.currency,x.amount)+"</b> &middot; "+ago(ts(x)); }
+  function apply(rows){
+    var d=rows.filter(function(r){ return /donation/i.test(String(r.category||"")) && Number(r.amount)>0; });
+    var sums={}; d.forEach(function(r){ var c=String(r.currency||"USD").toUpperCase(); sums[c]=(sums[c]||0)+Number(r.amount); });
+    var keys=Object.keys(sums).sort(function(a,b){ return a==="USD"?-1:b==="USD"?1:a<b?-1:1; });
+    if(!keys.length) tot.textContent="$0";
+    else tot.innerHTML=money(keys[0],sums[keys[0]])+keys.slice(1).map(function(k){return "<i>+ "+money(k,sums[k])+"</i>";}).join("");
+    d.sort(function(a,b){ return ts(b)-ts(a); });
+    var fresh=[];
+    if(seen===null){ seen={}; d.forEach(function(r){ seen[r.id]=1; }); }
+    else d.forEach(function(r){ if(!seen[r.id]){ seen[r.id]=1; fresh.push(r); } });
+    var first=!list.length; list=d.slice(0,6);
+    if(!list.length){ show("Incoming: none yet"); return; }
+    if(first&&!fresh.length){ idx=0; show(line(list[0])); }
+    if(fresh.length){
+      var i=0; (function next(){ var x=fresh[i++]; if(!x) return; box.classList.add("new"); show("New donation: <b>"+money(x.currency,x.amount)+"</b>"); clearTimeout(newTimer); newTimer=setTimeout(function(){ if(i<fresh.length) next(); else { box.classList.remove("new"); idx=0; } },7000); })();
+    }
+  }
+  function load(){
+    fetch(API+"/api/financeIncomeList").then(function(r){ if(!r||!r.ok) throw 0; return r.json(); }).then(function(rows){ if(Array.isArray(rows)) apply(rows); }).catch(function(){});
+  }
+  setInterval(function(){
+    if(document.hidden||box.classList.contains("new")||list.length<2) return;
+    idx=(idx+1)%list.length; show(line(list[idx]));
+  },3600);
+  window.addEventListener("adminAuthorized",load);
+  setTimeout(load,2500);
+  setInterval(function(){ if(!document.hidden) load(); },10000);
+})();
+
+</script>
 </body>
 </html>
+
+
