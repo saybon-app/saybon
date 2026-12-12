@@ -20,6 +20,11 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    if (currency === "USD" && amount < 5) {
+      alert("Donations start from $5. Please enter $5 or more.");
+      return;
+    }
+
     if (currency === "USD") {
       payWithStripe(firstName, lastName, email, amount, message);
     } else {
