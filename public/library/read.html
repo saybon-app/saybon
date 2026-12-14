@@ -77,7 +77,7 @@ body{background:#021c13;color:var(--txt);font-family:"Nunito","Segoe UI",system-
 .pn{position:absolute;bottom:15px;left:0;right:0;text-align:center;font-family:Georgia,serif;font-size:12px;color:#8a7a62;transition:opacity .55s ease}
 .spread.fade .in,.spread.fade .pn{opacity:0}
 .cover{position:absolute;inset:0;border-radius:4px 12px 12px 4px;overflow:hidden;background:#143f50;box-shadow:inset 8px 0 14px -6px rgba(0,0,0,.55)}
-.cover img{pointer-events:none;width:100%;height:100%;object-fit:cover;display:block}
+.cover img{pointer-events:none;width:100%;height:100%;object-fit:contain;display:block}
 .cover:before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;z-index:2;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,255,255,.18) 40%,rgba(0,0,0,.18) 70%,transparent)}
 .cover:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(115deg,rgba(255,255,255,.2),transparent 38%);pointer-events:none}
 .cover .gen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 28px 30px 38px;font-family:Georgia,serif;color:#f6efd8}
@@ -141,6 +141,7 @@ body{padding:clamp(10px,2.4vh,24px) clamp(8px,4.6vw,84px)}
 .pn{font-family:var(--ft);font-size:13px;color:#a08a64}
 .pg{background-color:#fbf4e3;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.55),transparent 62%),repeating-linear-gradient(0deg,rgba(150,110,50,.025) 0 1px,transparent 1px 3px)}
 .spread:not(.single):before{content:"";position:absolute;inset:-9px -13px -13px;border-radius:24px;background:linear-gradient(180deg,#d8a766,#aa7036);z-index:-1;box-shadow:0 2px 0 #7e4f22}
+.spread.closed:before{display:none!important}/*cover-fit*/
 .spread.single .pg{border:3px solid #dca844;border-radius:20px;box-shadow:0 2px 0 #b2812d}
 .spread.single .pg:after,.pg.right:after{content:"";position:absolute;right:0;bottom:0;width:46px;height:46px;z-index:3;pointer-events:none;background:linear-gradient(135deg,rgba(0,0,0,0) 50%,#f4e3b8 50%,#fff9e6 100%);filter:drop-shadow(-3px -3px 4px rgba(90,60,20,.28));border-top-left-radius:10px}
 .nav.glass{width:62px;height:62px;background:rgba(24,11,5,.6);border:2px solid #d9a441;color:#f5d58a}
@@ -334,7 +335,7 @@ function renderClosed(){
   $("sL").innerHTML = ""; const r = $("sR"); r.innerHTML = "";
   const w = document.createElement("div"); w.className = "closedwrap"; w.appendChild(coverEl());
   const hnt = document.createElement("div"); hnt.className = "hint"; hnt.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9.5 4 6 4 3 5v14c3-1 6.5-1 9 1 2.5-2 6-2 9-1V5c-3-1-6.5-1-9 1z"/><path d="M12 6v14"/></svg>Open the book';
-  if (compact) { const H = Math.min(PH, Math.round((window.innerWidth - 70) * 4 / 3)), W = Math.round(H * 0.75); w.style.inset = "auto"; w.style.width = W + "px"; w.style.height = H + "px"; w.style.left = Math.round((PW - W) / 2) + "px"; w.style.top = Math.round((PH - H) / 2) + "px"; }
+  { const fit = ratio => { let H = PH - 34, W = Math.round(H * ratio); if (W > PW - 16) { W = PW - 16; H = Math.round(W / ratio); } w.style.inset = "auto"; w.style.width = W + "px"; w.style.height = H + "px"; w.style.left = Math.round((PW - W) / 2) + "px"; w.style.top = Math.round((PH - 34 - H) / 2) + "px"; }; fit(2 / 3); if (meta.cover) { const im = new Image(); im.onload = () => { if (im.naturalWidth && im.naturalHeight) fit(im.naturalWidth / im.naturalHeight); }; im.src = meta.cover; } }
   w.appendChild(hnt);
  w.addEventListener("click", ev => { ev.stopPropagation(); openBook(); });
   if (!two) { r.style.display = "none"; $("sL").appendChild(w); } else { r.appendChild(w); }
@@ -402,7 +403,7 @@ async function openBook(){
   busy = true; closed = false;
   const sp = $("spread");
   const cw = document.querySelector(".closedwrap");
-  if (compact && cw) { try { await cw.animate([{ left: cw.style.left, top: cw.style.top, width: cw.style.width, height: cw.style.height }, { left: "0px", top: "0px", width: PW + "px", height: PH + "px" }], { duration: 700, easing: "cubic-bezier(.45,.05,.2,1)", fill: "forwards" }).finished; } catch (e) {} }
+  if (cw && cw.style.width) { try { await cw.animate([{ left: cw.style.left, top: cw.style.top, width: cw.style.width, height: cw.style.height }, { left: "0px", top: "0px", width: PW + "px", height: PH + "px" }], { duration: 700, easing: "cubic-bezier(.45,.05,.2,1)", fill: "forwards" }).finished; } catch (e) {} }
   sp.classList.add("fade");
   cur = 0;
   let leaf;
