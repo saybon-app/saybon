@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SayBon Music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Manrope,system-ui,sans-serif;color:#F3F0E8}
+body{min-height:100vh;display:grid;place-items:center;padding:28px;background:linear-gradient(160deg,rgba(13,25,22,.78),rgba(17,20,28,.88)),url('/library/bg-desktop.webp') center/cover fixed,linear-gradient(160deg,#262832,#181A20)}
+.shell{width:min(960px,100%);text-align:center}.brand{font:700 42px 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em;margin-bottom:8px}.brand em{font-style:normal;color:#D4AF6A}.sub{color:#C8C9C7;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:42px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.choice{min-height:250px;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:30px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:inherit;backdrop-filter:blur(14px);transition:transform .25s,border-color .25s,background .25s;box-shadow:0 20px 55px rgba(0,0,0,.25)}.choice:hover{transform:translateY(-5px);border-color:rgba(212,175,106,.7)}.kids{background:linear-gradient(145deg,rgba(244,225,194,.96),rgba(208,174,129,.93));color:#30271F}.adult{background:linear-gradient(145deg,rgba(37,48,48,.95),rgba(23,28,37,.96));color:#F3F0E8}.icon{font-size:42px;margin-bottom:18px}.choice h2{font:700 32px 'Cormorant Garamond',Georgia,serif;margin:0 0 9px}.choice p{font-size:13px;line-height:1.6;max-width:270px;margin:0;opacity:.82}.go{margin-top:22px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#D4AF6A;color:#211D16;font-size:22px;font-weight:800}.kids .go{background:#B88438;color:white}.foot{margin-top:28px;color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.08em}
+@media(max-width:620px){.brand{font-size:34px}.sub{margin-bottom:28px;font-size:11px}.choices{grid-template-columns:1fr;gap:14px}.choice{min-height:190px;padding:22px}.icon{font-size:34px;margin-bottom:10px}.choice h2{font-size:28px}.go{margin-top:14px}}
+</style></head>
+<body><main class="shell"><div class="brand">SayBon <em>Music</em></div><div class="sub">Choose your music space</div><section class="choices">
+<a class="choice kids" href="/music/kids/index.html"><div class="icon">♫</div><h2>Le Petit</h2><p>Children's music and videos</p><span class="go">→</span></a>
+<a class="choice adult" href="/music/adult/index.html"><div class="icon">♫</div><h2>SayBon Music</h2><p>Explore the full SayBon Music experience</p><span class="go">→</span></a>
+</section><div class="foot">SAYBON · FRENCH THROUGH MUSIC</div></main></body></html>

@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="/music/kids/kids-empty-catalogue.js?v=3"></script>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Watch - SayBon Music</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=optional" rel="stylesheet">
+
+<style>
+
+*{ box-sizing:border-box; }
+
+*::-webkit-scrollbar{ width:10px; height:10px; }
+*::-webkit-scrollbar-track{ background:rgba(255,255,255,.04); border-radius:10px; }
+*::-webkit-scrollbar-thumb{ background:linear-gradient(180deg, #D4AF6A, #8B6F3E); border-radius:10px; border:2px solid #1A1C24; background-clip:padding-box; }
+
+html{ overflow-x:hidden; }
+
+body{
+margin:0;
+font-family:'Manrope', system-ui, sans-serif;
+color:#E4E6EC;
+background:linear-gradient(160deg, #262832 0%, #1E2028 55%, #181A20 100%);
+overflow-x:hidden;
+scrollbar-width:thin;
+scrollbar-color:#D4AF6A #1A1C24;
+}
+
+.topbar{
+position:fixed; top:0; left:0; right:0; height:68px; z-index:100;
+background:rgba(30,32,40,.92); backdrop-filter:blur(18px); border-bottom:1px solid rgba(212,175,106,.14);
+display:flex; align-items:center; padding:0 18px; gap:16px;
+}
+.watch-back-btn{
+width:36px;height:36px;border-radius:50%;border:none;
+background:rgba(255,255,255,.08);color:#fff;cursor:pointer;
+display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.watch-back-btn svg{width:18px;height:18px;}
+.topbar-logo{ display:flex; align-items:center; gap:10px; cursor:pointer; flex:0 0 auto; white-space:nowrap; }
+.topbar-logo-icon{
+width:36px; height:36px; border-radius:10px; flex:0 0 auto;
+background:linear-gradient(160deg, #D4AF6A, #8B6F3E);
+display:flex; align-items:center; justify-content:center; color:#1A1C24;
+}
+.topbar-logo-icon svg{ width:19px; height:19px; }
+.topbar-logo-title{ font-size:18px; font-weight:700; color:#fff; font-family:'Cormorant Garamond', serif; }
+.topbar-logo-title em{ font-style:normal; color:#D4AF6A; }
+.topbar-right{ margin-left:auto; display:flex; gap:8px; }
+.topbar-icon-btn{
+width:36px; height:36px; border-radius:50%; border:none; background:rgba(255,255,255,.06);
+display:flex; align-items:center; justify-content:center; cursor:pointer; color:#E4E6EC;
+}
+.topbar-icon-btn:hover{ background:rgba(255,255,255,.12); }
+
+.watch-layout{
+margin-top:68px; padding:22px 22px 60px;
+display:flex; gap:26px; align-items:flex-start; max-width:1500px; margin-left:auto; margin-right:auto;
+flex-wrap:wrap;
+animation: watchLayoutEnter .8s cubic-bezier(.22,1,.36,1) backwards;
+}
+
+@keyframes watchLayoutEnter{
+from{ opacity:0; transform:translateY(18px) scale(.96); }
+to{ opacity:1; transform:none; filter:none; }
+}
+
+.cascade-card{ opacity:0; animation: cascadeIn .5s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes cascadeIn{
+from{ opacity:0; transform:translateY(14px); }
+to{ opacity:1; transform:translateY(0); }
+}
+
+.main-col{ flex:2 1 560px; min-width:0; }
+.side-col{ flex:1 1 320px; max-width:400px; }
+
+.player-wrap{ position:relative; width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#0A0B0E; margin-bottom:16px; box-shadow:0 12px 36px rgba(0,0,0,.4); }
+.player-wrap iframe, .player-wrap video{ width:100%; height:100%; border:none; }
+:root{ --mw:min(360px,calc(100vw - 36px)); }
+.player-slot{ position:relative; width:100%; aspect-ratio:16/9; margin-bottom:16px; }
+.player-slot .player-wrap{ margin-bottom:0; }
+.player-wrap.mini{ position:fixed; right:18px; bottom:18px; width:var(--mw); z-index:162; border-radius:0 0 12px 12px; box-shadow:0 16px 48px rgba(0,0,0,.6); }
+.mini-ctl{ display:none; }
+.player-slot.is-mini .mini-ctl{ display:flex; position:fixed; right:18px; bottom:calc(18px + var(--mw) * 0.5625); width:var(--mw); z-index:163; align-items:center; gap:6px; padding:6px 8px; background:rgba(18,20,26,.97); border-radius:12px 12px 0 0; box-sizing:border-box; }
+.mini-t{ flex:1; min-width:0; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#d8dae2; }
+.mini-ctl button{ background:rgba(255,255,255,.09); color:#e8e9ee; border:0; border-radius:999px; padding:5px 11px; font-size:12px; cursor:pointer; font-family:inherit; white-space:nowrap; }
+.mini-ctl button:hover{ background:rgba(255,255,255,.17); }
+.sbm-overlay{ position:fixed; inset:0; z-index:150; background:#0A0B0E; }
+.sbm-overlay[hidden]{ display:none; }
+.sbm-overlay iframe{ width:100%; height:100%; border:0; display:block; background:#0A0B0E; }
+body.sbm-ov{ overflow:hidden; }
+
+.title{ font-size:19px; font-weight:700; color:#fff; margin-bottom:10px; line-height:1.3; font-family:'Cormorant Garamond', serif; }
+
+.channel-row{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.channel-avatar{
+width:40px; height:40px; border-radius:50%; background:rgba(212,175,106,.16);
+display:flex; align-items:center; justify-content:center; color:#D4AF6A; flex:0 0 auto;
+}
+.channel-name{ font-size:13px; font-weight:650; color:#fff; }
+.channel-genre{ font-size:11.5px; color:#9CA0AC; }
+
+.action-row{ display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+
+.action-btn{
+display:flex; align-items:center; gap:7px; padding:9px 15px; border-radius:20px; border:1px solid rgba(255,255,255,.1);
+background:rgba(255,255,255,.05); color:#E4E6EC; cursor:pointer; font-size:12.5px; font-weight:600;
+}
+.action-btn.liked{ background:rgba(212,175,106,.16); border-color:#D4AF6A; color:#D4AF6A; }
+.action-btn.active{ background:rgba(212,175,106,.16); border-color:#D4AF6A; color:#D4AF6A; }
+.action-btn svg{ width:16px; height:16px; }
+.views-count{ font-size:12px; color:#5F6270; margin-left:auto; }
+
+.repeat-hint{ font-size:11px; color:#5F6270; margin-bottom:18px; }
+
+.description{
+background:rgba(255,255,255,.04); border-radius:12px; padding:14px 16px; margin-bottom:26px;
+font-size:12.5px; color:#B0B3BE; line-height:1.6; border:1px solid rgba(255,255,255,.06);
+}
+
+.comments-heading{ font-size:14px; font-weight:650; color:#fff; margin-bottom:14px; }
+
+.comment-form{ display:flex; gap:10px; margin-bottom:22px; }
+.comment-form textarea{
+flex:1; min-height:44px; padding:11px 13px; border-radius:10px; border:1px solid rgba(255,255,255,.1);
+background:rgba(255,255,255,.05); color:#fff; font-family:inherit; font-size:12.5px; resize:vertical;
+}
+.comment-form button{
+padding:10px 18px; border:none; border-radius:10px; background:#D4AF6A; color:#1A1C24; font-weight:650; font-size:12.5px; cursor:pointer;
+}
+.comment-form button:disabled{ opacity:.5; cursor:not-allowed; }
+
+.comment{ display:flex; gap:10px; margin-bottom:16px; }
+.comment-avatar{ width:34px; height:34px; border-radius:50%; flex:0 0 auto; background:rgba(212,175,106,.16); object-fit:cover; }
+.comment-body{ flex:1; }
+.comment-name{ font-size:12.5px; font-weight:650; color:#fff; }
+.comment-text{ font-size:12.5px; color:#B0B3BE; margin-top:2px; line-height:1.5; }
+
+.empty-note{ color:#5F6270; font-size:12.5px; padding:16px 0; }
+.error-note{ color:#E08787; font-size:12px; padding:8px 0; }
+
+.side-heading{ font-size:13px; font-weight:650; color:#fff; margin-bottom:12px; }
+
+.up-next-row{ display:flex; gap:10px; margin-bottom:12px; cursor:pointer; }
+.up-next-row.playing{ background:rgba(212,175,106,.08); border-radius:8px; padding:6px; margin-left:-6px; margin-right:-6px; }
+.un-thumb{ width:120px; aspect-ratio:16/9; object-fit:cover; border-radius:8px; flex:0 0 auto; background:#0A0B0E; }
+.un-wrap{ position:relative; width:120px; aspect-ratio:16/9; flex:0 0 auto; border-radius:8px; overflow:hidden; background:#0A0B0E; }
+.un-wrap .un-thumb,.un-wrap .un-thumb-fallback{ width:100%; height:100%; display:block; }
+.un-wrap .un-prev{ position:absolute; inset:0; width:100%; height:100%; border:0; object-fit:cover; pointer-events:none; background:#0A0B0E; }
+.un-thumb-fallback{ width:120px; aspect-ratio:16/9; border-radius:8px; flex:0 0 auto; background:linear-gradient(135deg, rgba(212,175,106,.25), #0A0B0E); }
+.un-title{ font-size:12px; font-weight:600; color:#fff; line-height:1.35; margin-bottom:3px; }
+.un-sub{ font-size:11px; color:#5F6270; }
+
+.playlist-modal-overlay{
+position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.6);
+display:none; align-items:center; justify-content:center; z-index:200; padding:20px;
+}
+.playlist-modal{ width:100%; max-width:360px; background:#1E2028; border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:22px; }
+.playlist-modal h3{ margin:0 0 14px; font-size:15px; color:#fff; }
+.playlist-item{ padding:10px 12px; border-radius:9px; background:rgba(255,255,255,.05); margin-bottom:8px; cursor:pointer; font-size:12.5px; color:#E4E6EC; }
+.playlist-item:hover{ background:rgba(212,175,106,.12); }
+.new-playlist-row{ display:flex; gap:8px; margin-top:14px; }
+.new-playlist-row input{ flex:1; padding:9px 11px; border-radius:8px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.05); color:#fff; font-size:12px; }
+.new-playlist-row button{ padding:9px 14px; border:none; border-radius:8px; background:#D4AF6A; color:#1A1C24; font-weight:650; font-size:12px; cursor:pointer; }
+.close-modal{ display:block; margin-top:14px; text-align:center; color:#5F6270; font-size:11.5px; cursor:pointer; }
+
+@media (max-width:860px){
+  .watch-layout{ padding:16px 14px 60px; flex-direction:column; }
+  .main-col{ flex:1 1 100%; width:100%; }
+  .side-col{ flex:1 1 100%; width:100%; max-width:100%; }
+  .title{ font-size:17px; }
+  .topbar{ padding:0 12px; gap:10px; }
+}
+
+.sidebar{position:fixed; top:68px; left:0; bottom:0; width:220px; overflow-y:auto; background:rgba(24,26,32,.7); backdrop-filter:blur(10px); border-right:1px solid rgba(255,255,255,.06); padding:14px 0; z-index:90;}
+.sb-item{display:flex; align-items:center; gap:14px; padding:11px 20px; cursor:pointer; font-size:13px; color:#9CA0AC;}
+.sb-item:hover{ background:rgba(255,255,255,.05); }
+.sb-item.active{ background:rgba(212,175,106,.14); color:#fff; font-weight:600; }
+.sb-item svg{ width:17px; height:17px; flex:0 0 auto; }
+.sb-section-label{ font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#5F6270; padding:16px 20px 8px; }
+.sb-divider{ height:1px; background:rgba(255,255,255,.06); margin:10px 0; }
+.sidebar-toggle-btn{display:flex; width:36px; height:36px; border-radius:50%; border:none; background:rgba(255,255,255,.06); align-items:center; justify-content:center; cursor:pointer; color:#E4E6EC; flex:0 0 auto;}
+.sidebar-overlay{display:block; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:95; opacity:0; pointer-events:none; transition:opacity .2s ease;}
+.sidebar-overlay.open{ opacity:1; pointer-events:auto; }
+.sidebar{ transform:translateX(-100%); transition:transform .22s ease; z-index:96; width:250px; }
+.sidebar.open{ transform:translateX(0); }
+
+@media (max-width:860px){
+  .watch-layout{ margin-left:0 !important; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+<button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+<button class="watch-back-btn" onclick="history.length > 1 ? history.back() : location.href='/music/kids/index.html'" aria-label="Back">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+<div class="topbar-logo" onclick="location.href='/music/kids/index.html'">
+<div class="topbar-logo-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+</div>
+<div class="topbar-logo-title">SayBon <em>Music</em></div>
+</div>
+<div class="topbar-right">
+
+<button class="topbar-icon-btn" onclick="location.href='/dashboard/'" aria-label="Dashboard">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+</button>
+</div>
+</div>
+
+<div class="watch-layout">
+
+<div class="main-col">
+
+<div class="player-slot" id="playerSlot">
+<div class="player-wrap" id="playerWrap"></div>
+<div class="mini-ctl" id="miniCtl"><span class="mini-t" id="miniT">Now playing</span><button type="button" id="miniExpand" title="Back to the video page">Expand</button><button type="button" id="miniClose" title="Stop and close">&#10005;</button></div>
+</div>
+
+<div class="title" id="videoTitle">Loading…</div>
+
+<div class="channel-row">
+<div class="channel-avatar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+<div>
+<div class="channel-name" id="videoArtist">SayBon Music</div>
+<div class="channel-genre" id="videoGenre"></div>
+</div>
+</div>
+
+<div class="action-row">
+<button class="action-btn" id="likeBtn">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6c-1.8-1.8-4.6-1.8-6.4 0L12 7l-2.4-2.4c-1.8-1.8-4.6-1.8-6.4 0-1.8 1.8-1.8 4.6 0 6.4L12 20l8.8-8.8c1.8-1.8 1.8-4.7 0-6.4z"/></svg>
+<span id="likeCount">0</span>
+</button>
+<button class="action-btn" id="playlistBtn">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+Save
+</button>
+<button class="action-btn" id="repeatBtn" onclick="cycleRepeatMode()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+<span id="repeatLabel">Repeat: Off</span>
+</button>
+<span class="views-count" id="viewsCount"></span>
+</div>
+
+<div class="repeat-hint">Click Repeat to cycle: Off → Repeat Current → Repeat All</div>
+
+<div class="description" id="videoDescription" style="display:none;"></div>
+
+<div class="comments-heading">Comments</div>
+
+<div class="comment-form">
+<textarea id="commentInput" placeholder="Add a comment..."></textarea>
+<button id="postCommentBtn" onclick="postComment()">Post</button>
+</div>
+<div id="commentError" class="error-note" style="display:none;"></div>
+
+<div id="commentsList"></div>
+
+</div>
+
+<div class="side-toggle-tab" id="sideToggleTab" style="flex:0 0 auto;width:22px;align-self:stretch;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(255,255,255,.04);border-radius:8px;">
+<span id="sideToggleChevron" style="transition:transform .25s ease;color:#9a9da5;">&#9656;</span>
+</div>
+<div class="side-col" id="sideCol" style="transition:flex-basis .25s ease, width .25s ease, opacity .2s ease, margin .25s ease;">
+<div class="side-heading" id="sideHeading">More like this</div>
+<div id="upNextList"></div>
+</div>
+<style>
+.side-col.collapsed{flex:0 0 0 !important;width:0 !important;max-width:0 !important;opacity:0;overflow:hidden;padding:0;margin:0;}
+</style>
+<script>
+document.getElementById("sideToggleTab").addEventListener("click", function(){
+  var sideCol = document.getElementById("sideCol");
+  var chevron = document.getElementById("sideToggleChevron");
+  var collapsing = !sideCol.classList.contains("collapsed");
+  sideCol.classList.toggle("collapsed");
+  chevron.style.transform = collapsing ? "rotate(180deg)" : "rotate(0deg)";
+});
+</script>
+
+</div>
+
+<div class="playlist-modal-overlay" id="playlistModal">
+<div class="playlist-modal">
+<h3>Save to Playlist</h3>
+<div id="playlistList"></div>
+<div class="new-playlist-row">
+<input type="text" id="newPlaylistName" placeholder="New playlist name" />
+<button onclick="createAndAdd()">Create</button>
+</div>
+<div class="close-modal" onclick="document.getElementById('playlistModal').style.display='none'">Close</div>
+</div>
+</div>
+
+<div class="sbm-overlay" id="sbmOverlay" hidden><iframe id="sbmFrame" title="SayBon" allow="microphone; camera; autoplay; fullscreen; clipboard-write"></iframe></div>
+<script type="module" src="/music/kids/music-auth.js?v=1"></script>
+<script src="/music/kids/music-core.js?v=2"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script type="module">
+
+import { auth } from "/js/firebase-core.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const API_BASE = "https://saybonapp-server.onrender.com";
+const params = new URLSearchParams(window.location.search);
+let videoId = params.get("v");
+
+let currentUser = null;
+let currentVideo = null;
+let ytPlayer = null;
+let htmlVideoEl = null;
+let repeatMode = "off";
+let upNextQueue = [];
+let ytApiReady = false;
+
+const queueFlag = params.get("q") === "1";
+let queueMode = queueFlag;
+if(!queueFlag) SBM.clearQueue();
+
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+  SBM.setUser(user ? user.uid : null).then(() => { if(currentVideo) loadSide(currentVideo); });
+  loadVideo();
+  loadComments();
+});
+
+window.onYouTubeIframeAPIReady = function(){
+  ytApiReady = true;
+};
+
+window.cycleRepeatMode = function(){
+  if(repeatMode === "off") repeatMode = "current";
+  else if(repeatMode === "current") repeatMode = "all";
+  else repeatMode = "off";
+
+  const label = repeatMode === "off" ? "Repeat: Off" : repeatMode === "current" ? "Repeat: Current" : "Repeat: All";
+  document.getElementById("repeatLabel").innerText = label;
+  document.getElementById("repeatBtn").classList.toggle("active", repeatMode !== "off");
+}
+
+function handleVideoEnded(){
+  SBM.track(currentVideo, 100);
+  if(repeatMode === "current"){
+    if(htmlVideoEl){
+      htmlVideoEl.currentTime = 0;
+      htmlVideoEl.play();
+    }else if(ytPlayer && ytPlayer.seekTo){
+      ytPlayer.seekTo(0);
+      ytPlayer.playVideo();
+    }
+    return;
+  }
+
+  // Default behavior (repeatMode "off" or "all"): auto-advance within the queue,
+  // matching real YouTube - autoplay-next happens regardless of the repeat toggle.
+  playNextInQueue();
+}
+
+function playNextInQueue(){
+  if(!upNextQueue.length){
+    if(repeatMode !== "current") showUpNextSuggestion();
+    return;
+  }
+
+  const currentIdx = upNextQueue.findIndex(v => v.id === videoId);
+  const isLastTrack = currentIdx === -1 || currentIdx === upNextQueue.length - 1;
+
+  if(isLastTrack){
+    if(repeatMode === "all"){
+      loadVideoById(upNextQueue[0].id);
+      return;
+    }
+    showUpNextSuggestion();
+    return;
+  }
+
+  loadVideoById(upNextQueue[currentIdx + 1].id);
+}
+
+let upNextTimer = null;
+let upNextCancelled = false;
+
+async function showUpNextSuggestion(){
+  upNextCancelled = false;
+
+  try{
+    const res = await fetch(API_BASE + "/api/musicVideos");
+    const allVideos = await res.json();
+    const candidates = allVideos.filter(v => v.id !== videoId);
+    if(!candidates.length) return;
+
+    const suggestion = SBM.similar(currentVideo, allVideos, 1)[0] || candidates[0];
+
+    const overlay = document.createElement("div");
+    overlay.id = "upNextOverlay";
+    overlay.style.cssText = "position:fixed;bottom:24px;right:24px;width:280px;background:#1a1b20;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;z-index:9999;box-shadow:0 12px 30px rgba(0,0,0,.5);color:#fff;font-family:inherit;";
+
+    overlay.innerHTML =
+      '<div style="font-size:11px;color:#9a9da5;margin-bottom:8px;">Up next in <span id="upNextCountdown">5</span>s</div>' +
+      '<div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;">' +
+      '<img src="' + (suggestion.thumbnailUrl || "") + '" style="width:64px;height:36px;object-fit:cover;border-radius:6px;background:#333;">' +
+      '<div style="flex:1;min-width:0;">' +
+      '<div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + suggestion.title + '</div>' +
+      '<div style="font-size:11px;color:#9a9da5;">' + (suggestion.artist || "SayBon Music") + '</div>' +
+      '</div></div>' +
+      '<div style="display:flex;gap:8px;">' +
+      '<button id="upNextPlayNowBtn" style="flex:1;background:#fff;color:#000;border:none;border-radius:8px;padding:8px;font-weight:600;font-size:12px;cursor:pointer;">Play now</button>' +
+      '<button id="upNextCancelBtn" style="flex:1;background:rgba(255,255,255,.1);color:#fff;border:none;border-radius:8px;padding:8px;font-weight:600;font-size:12px;cursor:pointer;">Cancel</button>' +
+      '</div>';
+
+    document.body.appendChild(overlay);
+
+    document.getElementById("upNextCancelBtn").onclick = function(){
+      upNextCancelled = true;
+      clearInterval(upNextTimer);
+      overlay.remove();
+    };
+    document.getElementById("upNextPlayNowBtn").onclick = function(){
+      clearInterval(upNextTimer);
+      overlay.remove();
+      loadVideoById(suggestion.id);
+    };
+
+    let secondsLeft = 5;
+    upNextTimer = setInterval(function(){
+      secondsLeft--;
+      var el = document.getElementById("upNextCountdown");
+      if(el) el.innerText = secondsLeft;
+      if(secondsLeft <= 0){
+        clearInterval(upNextTimer);
+        if(!upNextCancelled){
+          overlay.remove();
+          loadVideoById(suggestion.id);
+        }
+      }
+    }, 1000);
+
+  }catch(err){
+    console.error("Could not load Up Next suggestion:", err);
+  }
+}
+
+function buildPlayer(data){
+
+  htmlVideoEl = null;
+  ytPlayer = null;
+
+  if(data.fileUrl){
+
+    document.getElementById("playerWrap").innerHTML =
+      "<video id='mainVideoEl' autoplay controls controlsList='nodownload' disablePictureInPicture oncontextmenu='return false;' style='width:100%;height:100%;background:#0A0B0E;'><source src='" + data.fileUrl + "' type='video/mp4'></video>";
+
+    htmlVideoEl = document.getElementById("mainVideoEl");
+    htmlVideoEl.addEventListener("ended", handleVideoEnded);
+    htmlVideoEl.play().catch(function(err){ console.warn("Autoplay blocked:", err); });
+
+  }else if(data.youtubeId){
+
+    document.getElementById("playerWrap").innerHTML = "<div id='ytPlayerTarget' style='width:100%;height:100%;'></div>";
+
+    const createPlayer = () => {
+      ytPlayer = new YT.Player('ytPlayerTarget', {
+        videoId: data.youtubeId,
+        playerVars: { modestbranding: 1, rel: 0, autoplay: 1 },
+        events: {
+          onStateChange: (event) => {
+            if(event.data === YT.PlayerState.ENDED){
+              handleVideoEnded();
+            }
+          }
+        }
+      });
+    };
+
+    if(ytApiReady){
+      createPlayer();
+    }else{
+      const waitForApi = setInterval(() => {
+        if(ytApiReady){
+          clearInterval(waitForApi);
+          createPlayer();
+        }
+      }, 200);
+    }
+
+  }else{
+    document.getElementById("playerWrap").innerHTML =
+      "<div style='display:flex;align-items:center;justify-content:center;height:100%;color:#5F6270;font-size:13px;'>Video unavailable</div>";
+  }
+
+}
+
+async function loadVideoById(id, pushHistory){
+
+  try{
+
+    // Confirm that this ID is explicitly assigned to Le Petit before requesting details.
+    // The list endpoint returns the saved audience field; do not trust a shared/legacy item.
+    const catalogueResponse = await fetch(API_BASE + "/api/musicVideos?audience=kids", { cache: "no-store" });
+    if (!catalogueResponse.ok) throw new Error("Could not verify the Le Petit video catalogue.");
+    const kidsCatalogue = await catalogueResponse.json();
+    const isLePetitVideo = Array.isArray(kidsCatalogue) && kidsCatalogue.some(function (item) {
+      return String(item.id) === String(id) && item.audience === "kids";
+    });
+    if (!isLePetitVideo) {
+      document.getElementById("videoTitle").innerText = "This video is not assigned to Les Petits.";
+      document.getElementById("playerWrap").innerHTML = "<div style='display:flex;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;color:#aeb4c0;'>This video is not available in the Les Petits collection.</div>";
+      return;
+    }
+
+    const url = API_BASE + "/api/musicVideo?id=" + encodeURIComponent(id) + (currentUser ? "&userId=" + encodeURIComponent(currentUser.uid) : "");
+    const res = await fetch(url, { cache: "no-store" });
+    const data = await res.json();
+
+    if(!res.ok){
+      document.getElementById("videoTitle").innerText = "Video not found.";
+      return;
+    }
+
+    currentVideo = data;
+    videoId = id;
+    if(pushHistory){
+      window.history.replaceState({}, "", "/music/kids/watch.html?v=" + id + (queueMode ? "&q=1" : ""));
+    }
+    SBM.track(data);
+
+    buildPlayer(data);
+    sbMiniReset(data);
+
+    document.getElementById("videoTitle").innerText = data.title;
+    document.getElementById("videoArtist").innerText = data.artist || "SayBon Music";
+    document.getElementById("videoGenre").innerText = data.genre;
+    document.getElementById("viewsCount").innerText = data.views + " views";
+    document.getElementById("likeCount").innerText = data.likeCount;
+
+    document.getElementById("likeBtn").classList.toggle("liked", !!data.userHasLiked);
+
+    if(data.description){
+      document.getElementById("videoDescription").style.display = "block";
+      document.getElementById("videoDescription").innerText = data.description;
+    }else{
+      document.getElementById("videoDescription").style.display = "none";
+    }
+
+    fetch(API_BASE + "/api/musicIncrementView", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ videoId: id })
+    });
+
+    loadSide(data);
+    loadComments(id);
+
+  }catch(err){
+    document.getElementById("videoTitle").innerText = "Could not load this video.";
+  }
+
+}
+
+/* ---- keep playing while you browse: mini player + in-page layer for other pages ---- */
+var miniDismissed = false, overlayOpen = false;
+function sbMiniReset(d){
+  miniDismissed = false;
+  var mt = document.getElementById("miniT"); if(mt) mt.textContent = (d && d.title) || "Now playing";
+  try{
+    if(d && "mediaSession" in navigator){
+      var img = d.thumbnailUrl || (d.youtubeId ? "https://img.youtube.com/vi/" + d.youtubeId + "/hqdefault.jpg" : "");
+      navigator.mediaSession.metadata = new MediaMetadata({ title: d.title || "", artist: d.artist || "SayBon Music", album: d.genre || "SayBon Music", artwork: img ? [{ src: img, sizes: "480x360" }] : [] });
+    }
+  }catch(e){}
+}
+function sbPlaying(){
+  try{
+    if(htmlVideoEl) return !htmlVideoEl.paused && !htmlVideoEl.ended;
+    if(ytPlayer && ytPlayer.getPlayerState) return ytPlayer.getPlayerState() === 1;
+  }catch(e){}
+  return false;
+}
+function sbActive(){
+  try{
+    if(htmlVideoEl) return !htmlVideoEl.ended && (htmlVideoEl.currentTime > 0 || !htmlVideoEl.paused);
+    if(ytPlayer && ytPlayer.getPlayerState){ var s = ytPlayer.getPlayerState(); return s === 1 || s === 2 || s === 3; }
+  }catch(e){}
+  return false;
+}
+(function(){
+  var slot = document.getElementById("playerSlot"), wrap = document.getElementById("playerWrap");
+  var ov = document.getElementById("sbmOverlay"), fr = document.getElementById("sbmFrame");
+  if(!slot || !wrap || !ov || !fr) return;
+  var visible = true;
+  var syncing = false;   // true while WE change the address bar, so the navigate listener ignores it
+  /* The address bar must always show the page the learner is really on (otherwise F5 reloads the music page). */
+  function watchHref(){ return "/music/kids/watch.html?v=" + encodeURIComponent(videoId || "") + (queueMode ? "&q=1" : ""); }
+  function setBar(href){
+    if(!href || href === location.href) return;
+    syncing = true; try{ history.replaceState(history.state, "", href); }catch(err){} syncing = false;
+  }
+  function syncBar(){
+    if(!overlayOpen) return;
+    try{
+      var w = fr.contentWindow; if(!w) return;
+      var h = w.location.href;
+      if(!h || h === "about:blank" || w.location.pathname === "/music/kids/watch.html") return;
+      setBar(h);
+    }catch(err){}
+  }
+  function setMini(on){ wrap.classList.toggle("mini", on); slot.classList.toggle("is-mini", on); }
+  function updateMini(){
+    var want = overlayOpen ? (sbActive() && !miniDismissed) : (!visible && !miniDismissed && sbPlaying());
+    if(want !== wrap.classList.contains("mini")) setMini(want);
+  }
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ visible = es[0].intersectionRatio > 0.3; updateMini(); }, { threshold: [0, 0.3, 0.6] }).observe(slot);
+  }
+  setInterval(function(){ updateMini(); syncBar(); }, 700);
+  function stopPlayback(){ try{ if(htmlVideoEl) htmlVideoEl.pause(); else if(ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); }catch(e){} }
+  function closeOverlay(){
+    if(!overlayOpen) return;
+    overlayOpen = false; ov.hidden = true; document.body.classList.remove("sbm-ov");
+    try{ fr.src = "about:blank"; }catch(e){}
+    if(videoId) setBar(watchHref());
+    updateMini();
+  }
+  function openOverlay(url){
+    overlayOpen = true; document.body.classList.add("sbm-ov"); ov.hidden = false; fr.src = url; updateMini();
+  }
+  function toWatch(u){
+    var v = u.searchParams.get("v");
+    closeOverlay();
+    if(v){ queueMode = u.searchParams.get("q") === "1"; if(v !== videoId) loadVideoById(v, true); }
+    window.scrollTo(0, 0);
+  }
+  document.getElementById("miniExpand").onclick = function(){
+    if(overlayOpen){ closeOverlay(); window.scrollTo(0, 0); }
+    else slot.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  document.getElementById("miniClose").onclick = function(){ miniDismissed = true; stopPlayback(); updateMini(); };
+  fr.addEventListener("load", function(){
+    try{
+      var w = fr.contentWindow;
+      if(!w || w.location.href === "about:blank") return;
+      if(w.location.pathname === "/music/kids/watch.html"){ toWatch(new URL(w.location.href)); return; }
+      setBar(w.location.href);
+      if(w.navigation && w.navigation.addEventListener){
+        w.navigation.addEventListener("navigate", function(e){
+          try{
+            var u = new URL(e.destination.url);
+            if(u.origin === location.origin && u.pathname === "/music/kids/watch.html" && e.cancelable && e.navigationType !== "traverse"){ e.preventDefault(); toWatch(u); }
+          }catch(err){}
+        });
+      }
+    }catch(err){}
+  });
+  /* Chrome / Edge: going to another page keeps this page (and the video) alive and shows the new page on top */
+  if(window.navigation && window.navigation.addEventListener){
+    window.navigation.addEventListener("navigate", function(e){
+      try{
+        if(syncing || !e.canIntercept || e.hashChange || e.downloadRequest !== null || e.formData || e.navigationType === "reload") return;
+        var u = new URL(e.destination.url);
+        if(u.origin !== location.origin) return;
+        if(e.navigationType === "traverse"){
+          if(overlayOpen && u.pathname === "/music/kids/watch.html"){ e.intercept({ handler: function(){ closeOverlay(); return Promise.resolve(); } }); }
+          else if(!overlayOpen && u.pathname !== "/music/kids/watch.html" && sbActive()){ e.intercept({ handler: function(){ openOverlay(u.href); return Promise.resolve(); } }); }
+          return;
+        }
+        if(u.pathname === location.pathname) return;
+        if(!sbActive()) return;
+        e.intercept({ handler: function(){
+          /* the address bar now shows the page being opened, so a refresh stays on that page */
+          if(u.pathname === "/music/kids/watch.html"){ toWatch(u); } else { openOverlay(u.href); }
+          return Promise.resolve();
+        } });
+      }catch(err){}
+    });
+  }
+})();
+
+function loadVideo(){
+  if(!videoId){
+    document.getElementById("videoTitle").innerText = "No video specified.";
+    return;
+  }
+  loadVideoById(videoId, false);
+}
+
+function upNextThumb(v){
+  var inner;
+  if(v.thumbnailUrl) inner = "<img class='un-thumb' src='" + v.thumbnailUrl + "'>";
+  else if(v.youtubeId) inner = "<img class='un-thumb' src='https://img.youtube.com/vi/" + v.youtubeId + "/hqdefault.jpg'>";
+  else inner = "<div class='un-thumb-fallback'></div>";
+  return "<div class='un-wrap'>" + inner + "</div>";
+}
+
+async function loadSide(data){
+
+  const all = await SBM.getAll();
+  const list = document.getElementById("upNextList");
+  const heading = document.getElementById("sideHeading");
+  const q = SBM.getQueue();
+  const inQueue = queueMode && q && q.ids.indexOf(data.id) > -1;
+  const m = SBM.byId(all);
+
+  let shown, order;
+
+  if(inQueue){
+    order = q.ids.filter(i => m[i]).map(i => m[i]);
+    shown = order;
+    heading.innerText = "Playing: " + q.title;
+  }else{
+    queueMode = false;
+    const sim = SBM.similar(data, all, 12);
+    order = [{ id: data.id }].concat(sim);
+    shown = sim;
+    heading.innerText = "More like this";
+  }
+
+  upNextQueue = order;
+
+  if(!shown.length){
+    list.innerHTML = "<div class='empty-note'>No other videos yet.</div>";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  shown.forEach((v,i) => {
+    const row = document.createElement("div");
+    row.className = "up-next-row" + (v.id === data.id ? " now-playing" : "");
+    if(v.id === data.id) row.style.cssText = "background:rgba(212,175,106,.14);border-radius:10px;";
+    row.onclick = () => { if(v.id !== data.id) loadVideoById(v.id, true); };
+    row.innerHTML =
+      upNextThumb(v) +
+      "<div><div class='un-title'>" + SBM.esc(v.title) + "</div><div class='un-sub'>" + SBM.esc(v.artist||"SayBon Music") + " · " + (v.views||0) + " views</div></div>";
+    attachHoverPreview(row, v);
+    list.appendChild(row);
+  });
+
+}
+
+
+function attachHoverPreview(row, v){
+  var wrap = row.querySelector(".un-wrap");
+  if(!wrap || (!v.fileUrl && !v.youtubeId)) return;
+  var timer = null, prev = null;
+  function stop(){
+    clearTimeout(timer);
+    if(prev){ try{ if(prev.pause) prev.pause(); }catch(e){} prev.remove(); prev = null; }
+  }
+  row.addEventListener("mouseenter", function(){
+    if(row.classList.contains("now-playing")) return;
+    timer = setTimeout(function(){
+      if(v.fileUrl){
+        prev = document.createElement("video");
+        prev.className = "un-prev";
+        prev.muted = true; prev.defaultMuted = true; prev.loop = true; prev.playsInline = true;
+        prev.setAttribute("muted",""); prev.preload = "auto";
+        prev.src = v.fileUrl;
+        wrap.appendChild(prev);
+        var pr = prev.play(); if(pr && pr.catch) pr.catch(function(){});
+      }else{
+        prev = document.createElement("iframe");
+        prev.className = "un-prev";
+        prev.allow = "autoplay";
+        prev.src = "https://www.youtube.com/embed/" + v.youtubeId + "?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&playsinline=1&loop=1&playlist=" + v.youtubeId;
+        wrap.appendChild(prev);
+      }
+    }, 300);
+  });
+  row.addEventListener("mouseleave", stop);
+  row.addEventListener("click", stop);
+}
+
+window.loadVideoById = loadVideoById;
+
+document.getElementById("likeBtn").addEventListener("click", async () => {
+  const realUser = auth.currentUser;
+  if(!realUser){
+    alert("Please sign in to react to videos.");
+    return;
+  }
+  const btn = document.getElementById("likeBtn");
+  const countEl = document.getElementById("likeCount");
+  if(btn.dataset.busy) return;
+  btn.dataset.busy = "1";
+  try{
+    const res = await fetch(API_BASE + "/api/musicToggleReaction", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ videoId: currentVideo.id, userId: realUser.uid })
+    });
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok || typeof data.liked !== "boolean") throw new Error(data.error || "not saved");
+    const before = Number(countEl.innerText) || 0;
+    SBM.setLiked(currentVideo.id, data.liked);
+    btn.classList.toggle("liked", data.liked);
+    countEl.innerText = (typeof data.likeCount === "number") ? data.likeCount : Math.max(0, before + (data.liked ? 1 : -1));
+  }catch(err){
+    alert("Could not save your like. Please try again.");
+  }finally{
+    delete btn.dataset.busy;
+  }
+});
+async function loadComments(id){
+
+  const idToUse = id || videoId;
+  if(!idToUse) return;
+
+  const res = await fetch(API_BASE + "/api/musicComments?videoId=" + encodeURIComponent(idToUse));
+  const comments = await res.json();
+
+  const list = document.getElementById("commentsList");
+
+  if(!comments.length){
+    list.innerHTML = "<div class='empty-note'>No comments yet. Be the first to say something.</div>";
+    return;
+  }
+
+  list.innerHTML = "";
+
+  comments.forEach((c,i) => {
+    const div = document.createElement("div");
+    div.className = "comment cascade-card";
+    div.style.animationDelay = (i * 0.05) + "s";
+    div.innerHTML =
+      (c.userPhoto ? "<img class='comment-avatar' src='" + c.userPhoto + "'>" : "<div class='comment-avatar'></div>") +
+      "<div class='comment-body'>" +
+        "<div class='comment-name'>" + c.userName + "</div>" +
+        "<div class='comment-text'>" + c.text.replace(/</g,"&lt;") + "</div>" +
+      "</div>";
+    list.appendChild(div);
+  });
+
+}
+
+window.postComment = async function(){
+
+  const errorEl = document.getElementById("commentError");
+  errorEl.style.display = "none";
+
+  const realUser = auth.currentUser || currentUser;
+
+  if(!realUser){
+    errorEl.innerText = "Please sign in to comment.";
+    errorEl.style.display = "block";
+    return;
+  }
+
+  if(!currentVideo || !currentVideo.id){
+    errorEl.innerText = "Video not loaded yet - please wait a moment and try again.";
+    errorEl.style.display = "block";
+    return;
+  }
+
+  const text = document.getElementById("commentInput").value.trim();
+  if(!text) return;
+
+  const btn = document.getElementById("postCommentBtn");
+  btn.disabled = true;
+  btn.innerText = "Posting...";
+
+  try{
+
+    const res = await fetch(API_BASE + "/api/musicAddComment", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        videoId: currentVideo.id,
+        userId: realUser.uid,
+        userName: realUser.displayName || "SayBon User",
+        userPhoto: realUser.photoURL || "",
+        text
+      })
+    });
+
+    if(res.ok){
+      document.getElementById("commentInput").value = "";
+      loadComments(currentVideo.id);
+    }else{
+      const data = await res.json().catch(() => ({}));
+      errorEl.innerText = data.error || "Could not post your comment. Please try again.";
+      errorEl.style.display = "block";
+    }
+
+  }catch(err){
+    errorEl.innerText = "Could not reach the server. Please try again.";
+    errorEl.style.display = "block";
+  }finally{
+    btn.disabled = false;
+    btn.innerText = "Post";
+  }
+
+}
+
+window.openPlaylistModal = async function(){
+
+  const realUser = auth.currentUser || currentUser;
+
+  if(!realUser){
+    alert("Please sign in to use playlists.");
+    return;
+  }
+
+  const res = await fetch(API_BASE + "/api/musicPlaylists?userId=" + encodeURIComponent(realUser.uid));
+  const playlists = await res.json();
+
+  const list = document.getElementById("playlistList");
+
+  if(!playlists.length){
+    list.innerHTML = "<div class='empty-note'>You don't have any playlists yet.</div>";
+  }else{
+    list.innerHTML = "";
+    playlists.forEach(p => {
+      const item = document.createElement("div");
+      item.className = "playlist-item";
+      item.innerText = p.name + " (" + p.videoIds.length + ")";
+      item.onclick = () => addToPlaylist(p.id);
+      list.appendChild(item);
+    });
+  }
+
+  document.getElementById("playlistModal").style.display = "flex";
+
+}
+
+document.getElementById("playlistBtn").addEventListener("click", () => window.openPlaylistModal());
+
+async function addToPlaylist(playlistId){
+  const realUser = auth.currentUser || currentUser;
+  try{
+    const res = await fetch(API_BASE + "/api/musicAddToPlaylist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ playlistId, videoId: currentVideo.id, userId: realUser ? realUser.uid : undefined })
+    });
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok) throw new Error(data.error || ("server said " + res.status));
+    document.getElementById("playlistModal").style.display = "none";
+    alert("Added to playlist.");
+    return true;
+  }catch(err){
+    alert("Could not add to the playlist: " + err.message);
+    return false;
+  }
+}
+
+window.createAndAdd = async function(){
+  const realUser = auth.currentUser || currentUser;
+  if(!realUser){ alert("Please sign in to use playlists."); return; }
+  const input = document.getElementById("newPlaylistName");
+  const name = input.value.trim();
+  if(!name){ alert("Type a name for the playlist first."); return; }
+  try{
+    const res = await fetch(API_BASE + "/api/musicCreatePlaylist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: realUser.uid, name })
+    });
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok || !data.id) throw new Error(data.error || ("server said " + res.status));
+    input.value = "";
+    await addToPlaylist(data.id);
+  }catch(err){
+    alert("Could not create the playlist: " + err.message);
+  }
+};
+
+</script>
+
+<div class="sidebar" id="sidebar">
+<div class="sb-item" onclick="location.href='/music/kids/index.html'">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 12 9-9 9 9M5 10v10h14V10"/></svg>
+Home
+</div>
+<div class="sb-item" onclick="location.href='/music/kids/playlists.html'">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15V6M18.5 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM12.5 20.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM9.5 6.5v14M21 6l-11.5.5"/></svg>
+My Playlists
+</div>
+<div class="sb-divider"></div>
+<div class="sb-section-label">Genres</div>
+<div id="genreItems"></div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script>
+const wSidebarGenres = ["Afro","Latin","Soul","Pop","Jazz","Country","Reggae","Classical","Gospel"];
+const wGenreItemsEl = document.getElementById("genreItems");
+wSidebarGenres.forEach(function(g){
+  var item = document.createElement("div");
+  item.className = "sb-item";
+  item.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>" + g;
+  item.onclick = function(){ location.href = "/music/kids/index.html?genre=" + encodeURIComponent(g); };
+  wGenreItemsEl.appendChild(item);
+});
+
+const wSidebarToggleBtn = document.getElementById("sidebarToggleBtn");
+const wSidebarEl = document.getElementById("sidebar");
+const wSidebarOverlay = document.getElementById("sidebarOverlay");
+
+function wCloseSidebar(){
+  wSidebarEl.classList.remove("open");
+  wSidebarOverlay.classList.remove("open");
+}
+wSidebarToggleBtn.addEventListener("click", function(){
+  wSidebarEl.classList.toggle("open");
+  wSidebarOverlay.classList.toggle("open");
+});
+wSidebarOverlay.addEventListener("click", wCloseSidebar);
+</script>
+
+</body>
+</html>
+
+=== \public\music\music-auth.js ===
+import { auth } from "/js/firebase-core.js";
+var API = "https://saybonapp-server.onrender.com";
+var nativeFetch = window.fetch.bind(window);
+function ready() {
+  var p = auth.authStateReady ? auth.authStateReady() : Promise.resolve();
+  return Promise.race([p, new Promise(function (r) { setTimeout(r, 3000); })]);
+}
+window.fetch = async function (input, init) {
+  try {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    if (url.indexOf(API + "/api/music") === 0) {
+      await ready();
+      var u = auth.currentUser;
+      if (u) {
+        var t = await u.getIdToken();
+        init = Object.assign({}, init);
+        var h = new Headers(init.headers || (typeof input !== "string" && input && input.headers) || {});
+        if (!h.has("Authorization")) h.set("Authorization", "Bearer " + t);
+        init.headers = h;
+      }
+    }
+  } catch (e) {}
+  return nativeFetch(input, init);
+};
+
+=== \public\music\music-core.js ===
+/* SayBon Music core - listening history, taste profile, recommendations, automatic playlists, shared sidebar.
+   Loaded by /music/index.html, watch.html and playlists.html. Works signed-in (history also saved on the server)
+   and degrades to this-device-only if the server is unreachable. */
+(function(){
+var API="https://saybonapp-server.onrender.com";
+var S={uid:null,hist:[],liked:{},all:null,allP:null};
+var GENRES=["Afro","Latin","Soul","Pop","Jazz","Country","Reggae","Classical","Gospel"];
+
+function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function ssGet(k,d){try{var v=JSON.parse(sessionStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function ssSet(k,v){try{sessionStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function hkey(){return "sbm_hist_"+(S.uid||"guest");}
+function post(path,body){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {};});});}
+
+/* ---------- videos ---------- */
+function getAll(){
+  if(S.all)return Promise.resolve(S.all);
+  if(S.allP)return S.allP;
+  S.allP=fetch(API+"/api/musicVideos").then(function(r){return r.json();}).then(function(a){S.all=Array.isArray(a)?a:[];return S.all;}).catch(function(){S.allP=null;return [];});
+  return S.allP;
+}
+function byId(all){var m={};all.forEach(function(v){m[v.id]=v;});return m;}
+
+/* ---------- user + history ---------- */
+function setUser(uid){
+  S.uid=uid||null;
+  S.hist=lsGet(hkey(),[]);
+  if(!uid)return Promise.resolve();
+  var a=fetch(API+"/api/musicHistory?userId="+encodeURIComponent(uid)).then(function(r){return r.json();}).then(function(rows){
+    if(!Array.isArray(rows))return;
+    var seen={};S.hist.forEach(function(e){seen[e.videoId+"|"+e.at]=e;});
+    rows.forEach(function(e){var k=e.videoId+"|"+e.at;if(seen[k]){seen[k].pct=Math.max(seen[k].pct||0,e.pct||0);}else{S.hist.push(e);seen[k]=e;}});
+    S.hist.sort(function(x,y){return x.at-y.at;});
+    S.hist=S.hist.slice(-400);lsSet(hkey(),S.hist);
+  }).catch(function(){});
+  var b=fetch(API+"/api/musicLiked?userId="+encodeURIComponent(uid)).then(function(r){return r.json();}).then(function(ids){
+    S.liked={};if(Array.isArray(ids))ids.forEach(function(i){S.liked[i]=1;});
+  }).catch(function(){});
+  return Promise.all([a,b]);
+}
+function setLiked(id,on){if(on)S.liked[id]=1;else delete S.liked[id];}
+var cur=null;
+function track(v,pct){
+  if(!v||!v.id)return;
+  if(!pct){cur={videoId:v.id,genre:v.genre||"",artist:v.artist||"",at:Date.now(),pct:0};S.hist.push(cur);}
+  else if(cur&&cur.videoId===v.id){cur.pct=Math.max(cur.pct,pct);}
+  else return;
+  S.hist=S.hist.slice(-400);lsSet(hkey(),S.hist);
+  if(S.uid)post("/api/musicHistoryAdd",{userId:S.uid,videoId:cur.videoId,genre:cur.genre,artist:cur.artist,at:cur.at,pct:cur.pct}).catch(function(){});
+}
+
+/* ---------- taste profile ---------- */
+function decay(at){return Math.pow(.5,(Date.now()-at)/(14*864e5));}
+function profile(all){
+  var G={},A={},plays={},last={},lk={};
+  S.hist.forEach(function(e){
+    var w=decay(e.at)*(e.pct>=80?1.6:(e.pct>0?1:.7));
+    if(e.genre)G[e.genre]=(G[e.genre]||0)+w;
+    if(e.artist)A[e.artist]=(A[e.artist]||0)+w;
+    plays[e.videoId]=(plays[e.videoId]||0)+1;
+    last[e.videoId]=Math.max(last[e.videoId]||0,e.at);
+  });
+  (all||[]).forEach(function(v){if(S.liked[v.id]){if(v.genre)G[v.genre]=(G[v.genre]||0)+2;if(v.artist)A[v.artist]=(A[v.artist]||0)+2;}});
+  function norm(o){var m=0,k;for(k in o)m=Math.max(m,o[k]);if(m)for(k in o)o[k]/=m;return o;}
+  return {G:norm(G),A:norm(A),plays:plays,last:last,hasHistory:S.hist.length>0};
+}
+function popNorm(v,max){return max?Math.log(1+(v.views||0))/Math.log(1+max):0;}
+function maxViews(all){var m=0;all.forEach(function(v){m=Math.max(m,v.views||0);});return m;}
+function score(v,P,mv){
+  var s=4*(P.G[v.genre]||0)+3*(P.A[v.artist]||0)+(S.liked[v.id]?1.2:0)+.6*popNorm(v,mv);
+  var n=P.plays[v.id]||0;
+  s+=n?-.35*Math.min(n,3):.7;
+  if(P.last[v.id]&&Date.now()-P.last[v.id]<36e5)s-=3;
+  return s;
+}
+function words(t){return String(t||"").toLowerCase().replace(/[^a-z0-9À-ſ ]/g," ").split(/\s+/).filter(function(w){return w.length>3;});}
+function similar(curV,all,n){
+  var P=profile(all),mv=maxViews(all),cw=words(curV.title);
+  return all.filter(function(v){return v.id!==curV.id;}).map(function(v){
+    var sim=(v.artist&&v.artist===curV.artist?3:0)+(v.genre===curV.genre?2:0);
+    var vw=words(v.title),ov=0;cw.forEach(function(w){if(vw.indexOf(w)>-1)ov++;});
+    sim+=Math.min(ov,2)*.75;
+    return {v:v,s:sim+.5*score(v,P,mv)};
+  }).sort(function(a,b){return b.s-a.s;}).slice(0,n||12).map(function(x){return x.v;});
+}
+function ts(v){var c=v.createdAt;if(!c)return 0;if(c._seconds)return c._seconds*1000;var d=new Date(c).getTime();return isNaN(d)?0:d;}
+
+/* ---------- automatic playlists ---------- */
+function recentUnique(all){
+  var m=byId(all),seen={},out=[];
+  for(var i=S.hist.length-1;i>=0;i--){var id=S.hist[i].videoId;if(!seen[id]&&m[id]){seen[id]=1;out.push(m[id]);}}
+  return out;
+}
+function autoPlaylists(all){
+  var P=profile(all),mv=maxViews(all),m=byId(all),out=[],now=Date.now();
+  function add(id,title,sub,videos){if(videos&&videos.length)out.push({id:id,title:title,sub:sub,videos:videos});}
+  if(P.hasHistory){
+    var ranked=all.slice().sort(function(a,b){return score(b,P,mv)-score(a,P,mv);});
+    add("foryou","Made for you","Picked from what you play and like",ranked.slice(0,20));
+    add("recent","Recently played","Pick up where you left off",recentUnique(all).slice(0,20));
+    var most=Object.keys(P.plays).filter(function(i){return m[i];}).sort(function(a,b){return P.plays[b]-P.plays[a];}).slice(0,20).map(function(i){return m[i];});
+    if(most.length&&P.plays[most[0].id]>1)add("most","Your most played","The ones you keep coming back to",most);
+    var tg=Object.keys(P.G).sort(function(a,b){return P.G[b]-P.G[a];})[0];
+    if(tg)add("genre","Your "+tg+" mix","Because "+tg+" is what you play most",all.filter(function(v){return v.genre===tg;}).sort(function(a,b){return score(b,P,mv)-score(a,P,mv);}).slice(0,25));
+    var ta=Object.keys(P.A).sort(function(a,b){return P.A[b]-P.A[a];})[0];
+    if(ta){var av=all.filter(function(v){return v.artist===ta;});if(av.length>1)add("artist","More from "+ta,"You have been listening to "+ta,av.sort(function(a,b){return score(b,P,mv)-score(a,P,mv);}));}
+    var re=all.filter(function(v){return (S.liked[v.id]||P.plays[v.id])&&(!P.last[v.id]||now-P.last[v.id]>14*864e5);}).sort(function(a,b){return (P.last[a.id]||0)-(P.last[b.id]||0);}).slice(0,20);
+    add("rediscover","Rediscover","Songs you have not played in a while",re);
+  }
+  var liked=all.filter(function(v){return S.liked[v.id];});
+  add("liked","Liked videos","Everything you have liked",liked);
+  add("popular","Popular right now","Most played on SayBon Music",all.slice().sort(function(a,b){return (b.views||0)-(a.views||0);}).slice(0,20));
+  add("fresh","Fresh uploads","The newest additions",all.slice().sort(function(a,b){return ts(b)-ts(a);}).slice(0,20));
+  return out;
+}
+
+/* ---------- play queue ---------- */
+function setQueue(ids,title){ssSet("sbm_queue",{ids:ids,title:title||"Queue"});}
+function getQueue(){return ssGet("sbm_queue",null);}
+function clearQueue(){try{sessionStorage.removeItem("sbm_queue");}catch(e){}}
+function playList(videos,title){
+  if(!videos||!videos.length)return;
+  setQueue(videos.map(function(v){return v.id;}),title);
+  location.href="/music/watch.html?v="+encodeURIComponent(videos[0].id)+"&q=1";
+}
+
+/* ---------- shared sidebar ---------- */
+var IC={
+ home:"<path d='m3 12 9-9 9 9M5 10v10h14V10'/>",
+ foryou:"<path d='M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z'/>",
+ history:"<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>",
+ liked:"<path d='M20.8 4.6c-1.8-1.8-4.6-1.8-6.4 0L12 7l-2.4-2.4c-1.8-1.8-4.6-1.8-6.4 0-1.8 1.8-1.8 4.6 0 6.4L12 20l8.8-8.8c1.8-1.8 1.8-4.7 0-6.4z'/>",
+ pl:"<path d='M21 15V6M18.5 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM12.5 20.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM9.5 6.5v14M21 6l-11.5.5'/>",
+ g:"<path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/>"
+};
+function sbItem(id,ic,label,go,active){
+  var d=document.createElement("div");d.className="sb-item"+(active?" active":"");if(id)d.id=id;
+  d.innerHTML="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'>"+IC[ic]+"</svg>"+esc(label);
+  d.onclick=go;return d;
+}
+function buildSidebar(opts){
+  var sb=document.getElementById("sidebar");if(!sb)return;
+  opts=opts||{};var p=location.pathname,q=new URLSearchParams(location.search);
+  var onIndex=/\/music\/(index\.html)?$/.test(p),onPl=/playlists\.html$/.test(p);
+  var view=q.get("view"),genre=q.get("genre");
+  sb.innerHTML="";
+  function nav(url,fn){return function(){if(onIndex&&fn){fn();var o=document.getElementById("sidebarOverlay");sb.classList.remove("open");if(o)o.classList.remove("open");}else location.href=url;};}
+  sb.appendChild(sbItem("sb-home","home","Home",nav("/music/index.html",function(){window.selectGenre("All");}),onIndex&&!view&&!genre));
+  sb.appendChild(sbItem("sb-foryou","foryou","Made for you",nav("/music/index.html?view=foryou",function(){window.sbmView("foryou");}),onIndex&&view==="foryou"));
+  sb.appendChild(sbItem("sb-history","history","History",nav("/music/index.html?view=history",function(){window.sbmView("history");}),onIndex&&view==="history"));
+  sb.appendChild(sbItem("sb-liked","liked","Liked videos",nav("/music/index.html?view=liked",function(){window.sbmView("liked");}),onIndex&&view==="liked"));
+  sb.appendChild(sbItem("sb-pl","pl","My Playlists",function(){location.href="/music/playlists.html";},onPl));
+  var dv=document.createElement("div");dv.className="sb-divider";sb.appendChild(dv);
+  var lb=document.createElement("div");lb.className="sb-section-label";lb.textContent="Genres";sb.appendChild(lb);
+  GENRES.forEach(function(g){
+    sb.appendChild(sbItem("sb-genre-"+g,"g",g,nav("/music/index.html?genre="+encodeURIComponent(g),function(){window.selectGenre(g);}),onIndex&&genre===g));
+  });
+}
+function whenDom(fn){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",fn);else fn();}
+whenDom(function(){buildSidebar();});
+
+function ago(at){
+  var m=Math.round((Date.now()-at)/6e4);if(m<1)return "just now";if(m<60)return m+" min ago";
+  var h=Math.round(m/60);if(h<24)return h+" h ago";var d=Math.round(h/24);return d+(d===1?" day ago":" days ago");
+}
+
+window.SBM={API:API,GENRES:GENRES,esc:esc,getAll:getAll,byId:byId,setUser:setUser,setLiked:setLiked,track:track,
+  profile:profile,score:score,similar:similar,autoPlaylists:autoPlaylists,recentUnique:recentUnique,
+  setQueue:setQueue,getQueue:getQueue,clearQueue:clearQueue,playList:playList,buildSidebar:buildSidebar,
+  history:function(){return S.hist.slice();},isLiked:function(id){return !!S.liked[id];},ago:ago,post:post,maxViews:maxViews,uid:function(){return S.uid;}};
+})();
+
+=== \public\music\music-intro.js ===
+/* First visit to Music: Eryn explains the "language bath" once, then the page carries on. Played only until it has actually started. */
+(function(){
+  var KEY="sb_music_intro_seen",U="/assets/audio/music/intro-eryn.mp3";
+  try{if(localStorage.getItem(KEY))return}catch(e){}
+  fetch(U,{method:"HEAD"}).then(function(r){
+    var ct=(r.headers.get("content-type")||"").toLowerCase();
+    if(!(r.ok&&ct.indexOf("audio")===0))return;
+    var a=new Audio(U);a.preload="auto";
+    a.addEventListener("playing",function(){try{localStorage.setItem(KEY,"1")}catch(e){}});
+    var p=a.play();
+    if(p&&p.catch)p.catch(function(){
+      /* the browser wants a tap first: play on the first tap, and ignore it if the learner already started a song */
+      var go=function(){document.removeEventListener("pointerdown",go,true);a.play().catch(function(){})};
+      document.addEventListener("pointerdown",go,true);
+    });
+  }).catch(function(){});
+})();
+
+
+=== \public\music\playlists.html ===
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Playlists - SayBon Music</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=optional" rel="stylesheet">
+
+<style>
+
+*{ box-sizing:border-box; }
+
+*::-webkit-scrollbar{ width:10px; height:10px; }
+*::-webkit-scrollbar-track{ background:rgba(255,255,255,.04); border-radius:10px; }
+*::-webkit-scrollbar-thumb{ background:linear-gradient(180deg, #D4AF6A, #8B6F3E); border-radius:10px; border:2px solid #1A1C24; background-clip:padding-box; }
+
+html{ overflow-x:hidden; }
+
+body{
+margin:0;
+font-family:'Manrope', system-ui, sans-serif;
+color:#E4E6EC;
+background:linear-gradient(160deg, #262832 0%, #1E2028 55%, #181A20 100%);
+overflow-x:hidden;
+scrollbar-width:thin;
+scrollbar-color:#D4AF6A #1A1C24;
+}
+
+.topbar{
+position:fixed; top:0; left:0; right:0; height:68px; z-index:100;
+background:rgba(30,32,40,.92); backdrop-filter:blur(18px); border-bottom:1px solid rgba(212,175,106,.14);
+display:flex; align-items:center; padding:0 18px; gap:16px;
+}
+.topbar-logo{ display:flex; align-items:center; gap:10px; cursor:pointer; flex:0 0 auto; white-space:nowrap; }
+.topbar-logo-icon{
+width:36px; height:36px; border-radius:10px; flex:0 0 auto;
+background:linear-gradient(160deg, #D4AF6A, #8B6F3E);
+display:flex; align-items:center; justify-content:center; color:#1A1C24;
+}
+.topbar-logo-icon svg{ width:19px; height:19px; }
+.topbar-logo-title{ font-size:18px; font-weight:700; color:#fff; font-family:'Cormorant Garamond', serif; }
+.topbar-logo-title em{ font-style:normal; color:#D4AF6A; }
+.topbar-right{ margin-left:auto; display:flex; gap:8px; }
+.topbar-icon-btn{
+width:36px; height:36px; border-radius:50%; border:none; background:rgba(255,255,255,.06);
+display:flex; align-items:center; justify-content:center; cursor:pointer; color:#E4E6EC;
+}
+.topbar-icon-btn:hover{ background:rgba(255,255,255,.12); }
+
+.page{
+max-width:760px; margin:0 auto; padding:90px 20px 60px;
+opacity:0; transform:translateY(18px) scale(.96);
+animation: pageEnter .8s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+@keyframes pageEnter{
+from{ opacity:0; transform:translateY(18px) scale(.96); }
+to{ opacity:1; transform:translateY(0) scale(1); }
+}
+
+.cascade-card{ opacity:0; animation: cascadeIn .5s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes cascadeIn{
+from{ opacity:0; transform:translateY(14px); }
+to{ opacity:1; transform:translateY(0); }
+}
+
+header{ text-align:center; margin-bottom:24px; }
+h1{ margin:0 0 6px; font-size:24px; font-weight:700; color:#fff; font-family:'Cormorant Garamond', serif; }
+.subtitle{ font-size:13px; color:#9CA0AC; }
+
+.new-row{ display:flex; gap:10px; margin-bottom:26px; }
+.new-row input{
+flex:1; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.1);
+background:rgba(255,255,255,.05); color:#fff; font-family:inherit; font-size:13px;
+}
+.new-row button{
+padding:12px 20px; border:none; border-radius:10px; background:#D4AF6A; color:#1A1C24; font-weight:650; font-size:12.5px; cursor:pointer;
+}
+.new-row button:disabled{ opacity:.5; cursor:not-allowed; }
+
+.playlist-card{
+background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:14px;
+margin-bottom:14px; overflow:hidden;
+}
+
+.playlist-header{ padding:16px 18px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+.playlist-name{ font-size:14px; font-weight:650; color:#fff; }
+.playlist-count{ font-size:11.5px; color:#9CA0AC; }
+
+.playlist-videos{ display:none; padding:0 18px 16px; }
+.playlist-videos.open{ display:block; }
+
+.pv-row{
+display:flex; align-items:center; gap:12px; padding:8px 0; cursor:pointer; border-top:1px solid rgba(255,255,255,.06);
+}
+.pv-row:first-child{ border-top:none; }
+.pv-thumb{ width:70px; aspect-ratio:16/9; object-fit:cover; border-radius:6px; flex:0 0 auto; background:#0A0B0E; }
+.pv-thumb-fallback{ width:70px; aspect-ratio:16/9; border-radius:6px; flex:0 0 auto; background:linear-gradient(135deg, rgba(212,175,106,.25), #0A0B0E); }
+.pv-title{ font-size:12.5px; color:#E4E6EC; }
+.pv-sub{ font-size:10.5px; color:#5F6270; }
+
+.empty-note{ text-align:center; padding:60px 20px; color:#5F6270; font-size:13px; }
+
+.pl-actions{ display:flex; gap:6px; align-items:center; flex:0 0 auto; }
+.pl-btn{ border:1px solid rgba(212,175,106,.35); background:rgba(212,175,106,.1); color:#E9CF98; font:600 11px Manrope,system-ui,sans-serif; padding:6px 11px; border-radius:999px; cursor:pointer; }
+.pl-btn:hover{ background:rgba(212,175,106,.22); }
+.pl-btn.ghost{ border-color:rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:#C7C9D1; }
+.pl-meta{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.pl-sub{ font-size:11px; color:#8A8D99; }
+.sec-label{ font:700 17px 'Cormorant Garamond',serif; color:#fff; margin:6px 0 4px; }
+.sec-sub{ font-size:11.5px; color:#8A8D99; margin-bottom:14px; }
+.pv-x{ border:none; background:transparent; color:#8A8D99; font-size:20px; line-height:1; cursor:pointer; padding:4px 8px; border-radius:6px; }
+.pv-x:hover{ color:#fff; background:rgba(255,255,255,.08); }
+.toast{
+position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(20px);
+background:#1E2028; border:1px solid rgba(212,175,106,.3); color:#fff;
+padding:13px 22px; border-radius:12px; font-size:13px; font-weight:600;
+box-shadow:0 12px 30px rgba(0,0,0,.4); z-index:300;
+opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+@media (max-width:860px){
+  .page{ padding:80px 14px 50px; }
+  .new-row{ flex-direction:column; }
+  .new-row button{ width:100%; }
+}
+
+.sidebar{position:fixed; top:68px; left:0; bottom:0; width:220px; overflow-y:auto; background:rgba(24,26,32,.7); backdrop-filter:blur(10px); border-right:1px solid rgba(255,255,255,.06); padding:14px 0; z-index:90;}
+.sb-item{display:flex; align-items:center; gap:14px; padding:11px 20px; cursor:pointer; font-size:13px; color:#9CA0AC;}
+.sb-item:hover{ background:rgba(255,255,255,.05); }
+.sb-item.active{ background:rgba(212,175,106,.14); color:#fff; font-weight:600; }
+.sb-item svg{ width:17px; height:17px; flex:0 0 auto; }
+.sb-section-label{ font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#5F6270; padding:16px 20px 8px; }
+.sb-divider{ height:1px; background:rgba(255,255,255,.06); margin:10px 0; }
+.sidebar-toggle-btn{display:flex; width:36px; height:36px; border-radius:50%; border:none; background:rgba(255,255,255,.06); align-items:center; justify-content:center; cursor:pointer; color:#E4E6EC; flex:0 0 auto;}
+.sidebar-overlay{display:block; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:95; opacity:0; pointer-events:none; transition:opacity .2s ease;}
+.sidebar-overlay.open{ opacity:1; pointer-events:auto; }
+.sidebar{ transform:translateX(-100%); transition:transform .22s ease; z-index:96; width:250px; }
+.sidebar.open{ transform:translateX(0); }
+</style>
+<script src="/js/admin-fetch.js"></script></head>
+
+<body>
+
+<div class="topbar">
+<button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+<div class="topbar-logo" onclick="location.href='/music/index.html'">
+<div class="topbar-logo-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+</div>
+<div class="topbar-logo-title">SayBon <em>Music</em></div>
+</div>
+<div class="topbar-right">
+
+<button class="topbar-icon-btn" onclick="location.href='/dashboard/'" aria-label="Dashboard">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+</button>
+</div>
+</div>
+
+<div class="page">
+
+<header>
+<h1>My Playlists</h1>
+<div class="subtitle">Build your own collection from any genre</div>
+</header>
+
+<div id="autoSection"></div>
+
+<div class="sec-label">Your playlists</div>
+<div class="sec-sub">Playlists you made yourself</div>
+
+<div class="new-row">
+<input type="text" id="newPlaylistName" placeholder="New playlist name" />
+<button id="createPlaylistBtn" onclick="createPlaylist()">Create</button>
+</div>
+
+<div id="playlistContainer"><div class="empty-note">Loading…</div></div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="/music/music-auth.js?v=1"></script>
+<script src="/music/music-core.js?v=1"></script>
+<script type="module">
+
+import { auth } from "/js/firebase-core.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const API_BASE = "https://saybonapp-server.onrender.com";
+let currentUser = null;
+let toastTimer = null;
+
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.innerText = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2600);
+}
+window.showToast = showToast;
+
+onAuthStateChanged(auth, (user) => {
+  currentUser = user;
+  loadPlaylists();
+  renderAuto();
+  SBM.setUser(user ? user.uid : null).then(() => renderAuto());
+});
+
+function pvThumb(v){
+  if(v.thumbnailUrl) return "<img class='pv-thumb' src='" + v.thumbnailUrl + "'>";
+  if(v.youtubeId) return "<img class='pv-thumb' src='https://img.youtube.com/vi/" + v.youtubeId + "/hqdefault.jpg'>";
+  return "<div class='pv-thumb-fallback'></div>";
+}
+
+const esc = SBM.esc;
+
+function renderRows(container, videos, opts){
+  container.innerHTML = "";
+  videos.forEach(v => {
+    const row = document.createElement("div");
+    row.className = "pv-row";
+    row.onclick = () => {
+      SBM.setQueue(videos.map(x => x.id), opts.title);
+      location.href = "/music/watch.html?v=" + encodeURIComponent(v.id) + "&q=1";
+    };
+    row.innerHTML =
+      pvThumb(v) +
+      "<div style='flex:1;min-width:0;'><div class='pv-title'>" + esc(v.title) + "</div><div class='pv-sub'>" + esc(v.artist || "SayBon Music") + " · " + (v.views || 0) + " views</div></div>" +
+      (opts.onRemove ? "<button class='pv-x' title='Remove from playlist' aria-label='Remove'>&times;</button>" : "");
+    if(opts.onRemove){
+      row.querySelector(".pv-x").onclick = (e) => { e.stopPropagation(); opts.onRemove(v, row); };
+    }
+    container.appendChild(row);
+  });
+}
+
+async function renderAuto(){
+  const box = document.getElementById("autoSection");
+  const all = await SBM.getAll();
+  const pls = SBM.autoPlaylists(all);
+  const hasHist = SBM.history().length > 0;
+  box.innerHTML =
+    "<div class='sec-label'>Made for you</div>" +
+    "<div class='sec-sub'>" + (hasHist ? "Built from what you play and like. It updates as you listen." : "Play a few videos and your own mixes appear here. Meanwhile, here is what is popular.") + "</div>";
+  pls.forEach((pl, i) => {
+    const card = document.createElement("div");
+    card.className = "playlist-card cascade-card";
+    card.style.animationDelay = (i * 0.05) + "s";
+    const header = document.createElement("div");
+    header.className = "playlist-header";
+    header.innerHTML =
+      "<div class='pl-meta'><span class='playlist-name'>" + esc(pl.title) + "</span><span class='pl-sub'>" + esc(pl.sub) + " · " + pl.videos.length + " video" + (pl.videos.length === 1 ? "" : "s") + "</span></div>" +
+      "<div class='pl-actions'><button class='pl-btn' data-a='play'>&#9654; Play all</button><button class='pl-btn ghost' data-a='save'>Save</button></div>";
+    const vids = document.createElement("div");
+    vids.className = "playlist-videos";
+    renderRows(vids, pl.videos, { title: pl.title });
+    header.onclick = () => vids.classList.toggle("open");
+    header.querySelector("[data-a=play]").onclick = (e) => { e.stopPropagation(); SBM.playList(pl.videos, pl.title); };
+    header.querySelector("[data-a=save]").onclick = async (e) => {
+      e.stopPropagation();
+      const uid = (auth.currentUser || currentUser || {}).uid;
+      if(!uid){ showToast("Please sign in to save playlists."); return; }
+      try{
+        const r = await fetch(API_BASE + "/api/musicCreatePlaylist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId: uid, name: pl.title }) });
+        const d = await r.json();
+        if(!r.ok) throw new Error();
+        for(const v of pl.videos.slice(0, 40)){
+          await fetch(API_BASE + "/api/musicAddToPlaylist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ playlistId: d.id, videoId: v.id }) });
+        }
+        showToast("Saved to your playlists.");
+        loadPlaylists();
+      }catch(err){ showToast("Could not save that playlist. Please try again."); }
+    };
+    card.appendChild(header);
+    card.appendChild(vids);
+    box.appendChild(card);
+  });
+}
+
+async function loadPlaylists(){
+
+  const container = document.getElementById("playlistContainer");
+  const realUser = auth.currentUser || currentUser;
+
+  if(!realUser){
+    container.innerHTML = "<div class='empty-note'>Please sign in to see your playlists.</div>";
+    return;
+  }
+
+  try{
+
+    const res = await fetch(API_BASE + "/api/musicPlaylists?userId=" + encodeURIComponent(realUser.uid));
+    const playlists = await res.json();
+
+    if(!res.ok || !Array.isArray(playlists)){
+      container.innerHTML = "<div class='empty-note'>Could not load your playlists. Please try again.</div>";
+      return;
+    }
+
+    if(!playlists.length){
+      container.innerHTML = "<div class='empty-note'>You haven't made any playlists yet. Create one above.</div>";
+      return;
+    }
+
+    container.innerHTML = "";
+
+    playlists.forEach((p,i) => {
+
+      let name = p.name;
+      let count = p.videoIds.length;
+      let detail = null;
+
+      const card = document.createElement("div");
+      card.className = "playlist-card cascade-card";
+      card.style.animationDelay = (i * 0.07) + "s";
+
+      const header = document.createElement("div");
+      header.className = "playlist-header";
+
+      const videosDiv = document.createElement("div");
+      videosDiv.className = "playlist-videos";
+      videosDiv.innerHTML = "<div class='empty-note' style='padding:16px 0;'>Loading…</div>";
+
+      function paintHeader(){
+        header.innerHTML =
+          "<div class='pl-meta'><span class='playlist-name'>" + esc(name) + "</span><span class='playlist-count'>" + count + " video" + (count === 1 ? "" : "s") + "</span></div>" +
+          "<div class='pl-actions'><button class='pl-btn' data-a='play'>&#9654; Play all</button><button class='pl-btn ghost' data-a='rename'>Rename</button><button class='pl-btn ghost' data-a='delete'>Delete</button></div>";
+        header.querySelector("[data-a=play]").onclick = async (e) => {
+          e.stopPropagation();
+          const d = await ensureDetail();
+          if(!d.videos.length){ showToast("Add a video to this playlist first."); return; }
+          SBM.playList(d.videos, name);
+        };
+        header.querySelector("[data-a=rename]").onclick = async (e) => {
+          e.stopPropagation();
+          const n = (prompt("Rename playlist", name) || "").trim();
+          if(!n || n === name) return;
+          const r = await fetch(API_BASE + "/api/musicRenamePlaylist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ playlistId: p.id, userId: realUser.uid, name: n }) });
+          if(r.ok){ name = n; paintHeader(); showToast("Renamed."); }else{ showToast("Could not rename. Please try again."); }
+        };
+        header.querySelector("[data-a=delete]").onclick = async (e) => {
+          e.stopPropagation();
+          if(!confirm("Delete the playlist \"" + name + "\"? The videos themselves are not deleted.")) return;
+          const r = await fetch(API_BASE + "/api/musicDeletePlaylist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ playlistId: p.id, userId: realUser.uid }) });
+          if(r.ok){ card.remove(); showToast("Playlist deleted."); if(!container.children.length) loadPlaylists(); }else{ showToast("Could not delete. Please try again."); }
+        };
+      }
+
+      async function ensureDetail(){
+        if(detail) return detail;
+        const detailRes = await fetch(API_BASE + "/api/musicPlaylistDetail?id=" + p.id);
+        detail = await detailRes.json();
+        if(!detail.videos) detail.videos = [];
+        return detail;
+      }
+
+      function paintVideos(){
+        if(!detail.videos.length){
+          videosDiv.innerHTML = "<div class='empty-note' style='padding:16px 0;'>No videos in this playlist yet. Open a video and tap Save.</div>";
+          return;
+        }
+        renderRows(videosDiv, detail.videos, {
+          title: name,
+          onRemove: async (v, row) => {
+            const r = await fetch(API_BASE + "/api/musicRemoveFromPlaylist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ playlistId: p.id, videoId: v.id, userId: realUser.uid }) });
+            if(r.ok){
+              detail.videos = detail.videos.filter(x => x.id !== v.id);
+              count = detail.videos.length;
+              paintHeader();
+              paintVideos();
+            }else{ showToast("Could not remove. Please try again."); }
+          }
+        });
+      }
+
+      header.onclick = async () => {
+        const isOpen = videosDiv.classList.toggle("open");
+        if(isOpen && !detail){
+          await ensureDetail();
+          paintVideos();
+        }
+      };
+
+      paintHeader();
+      card.appendChild(header);
+      card.appendChild(videosDiv);
+      container.appendChild(card);
+
+    });
+
+  }catch(err){
+    container.innerHTML = "<div class='empty-note'>Could not load your playlists. Please try again.</div>";
+  }
+
+}
+
+window.createPlaylist = async function(){
+
+  const realUser = auth.currentUser || currentUser;
+
+  if(!realUser){
+    showToast("Please sign in to create a playlist.");
+    return;
+  }
+
+  const name = document.getElementById("newPlaylistName").value.trim();
+  if(!name) return;
+
+  const btn = document.getElementById("createPlaylistBtn");
+  btn.disabled = true;
+
+  try{
+
+    const res = await fetch(API_BASE + "/api/musicCreatePlaylist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId: realUser.uid, name })
+    });
+
+    if(res.ok){
+      document.getElementById("newPlaylistName").value = "";
+      showToast("Playlist created.");
+      loadPlaylists();
+    }else{
+      showToast("Could not create playlist. Please try again.");
+    }
+
+  }catch(err){
+    showToast("Could not reach the server. Please try again.");
+  }finally{
+    btn.disabled = false;
+  }
+
+}
+
+</script>
+
+<div class="sidebar" id="sidebar">
+<div class="sb-item" onclick="location.href='/music/index.html'">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 12 9-9 9 9M5 10v10h14V10"/></svg>
+Home
+</div>
+<div class="sb-item active" onclick="location.href='/music/playlists.html'">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15V6M18.5 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM12.5 20.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM9.5 6.5v14M21 6l-11.5.5"/></svg>
+My Playlists
+</div>
+<div class="sb-divider"></div>
+<div class="sb-section-label">Genres</div>
+<div id="genreItems"></div>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script>
+const wSidebarGenres = ["Afro","Latin","Soul","Pop","Jazz","Country","Reggae","Classical","Gospel"];
+const wGenreItemsEl = document.getElementById("genreItems");
+wSidebarGenres.forEach(function(g){
+  var item = document.createElement("div");
+  item.className = "sb-item";
+  item.innerHTML = "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>" + g;
+  item.onclick = function(){ location.href = "/music/index.html?genre=" + encodeURIComponent(g); };
+  wGenreItemsEl.appendChild(item);
+});
+
+const wSidebarToggleBtn = document.getElementById("sidebarToggleBtn");
+const wSidebarEl = document.getElementById("sidebar");
+const wSidebarOverlay = document.getElementById("sidebarOverlay");
+
+function wCloseSidebar(){
+  wSidebarEl.classList.remove("open");
+  wSidebarOverlay.classList.remove("open");
+}
+wSidebarToggleBtn.addEventListener("click", function(){
+  wSidebarEl.classList.toggle("open");
+  wSidebarOverlay.classList.toggle("open");
+});
+wSidebarOverlay.addEventListener("click", wCloseSidebar);
+</script>
+
+</body>
+</html>
