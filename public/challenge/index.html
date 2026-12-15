@@ -83,8 +83,8 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 #tov .tch{position:absolute;left:0;right:0;margin:0 auto;bottom:0;height:min(88vh,760px);width:auto;transform:translateY(12%);opacity:0;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.9,.3,1),opacity .5s;filter:drop-shadow(0 12px 30px rgba(0,0,0,.45))}
 #tov.in .tch{transform:none;opacity:1}
 #tov.out .tch{transform:translateY(12%);opacity:0;transition:transform .4s ease-in,opacity .35s}
-@keyframes refBob{0%{transform:translateY(0) rotate(-2deg)}25%{transform:translateY(-22px) rotate(0deg)}50%{transform:translateY(0) rotate(2deg)}75%{transform:translateY(-22px) rotate(0deg)}100%{transform:translateY(0) rotate(-2deg)}}
-#tov.in:not(.out) .tch{animation:refBob 2s ease-in-out .8s infinite;will-change:transform}
+@keyframes refBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+#tov.in:not(.out) .tch{animation:refBob 3.2s ease-in-out .8s infinite;will-change:transform}
 @media (prefers-reduced-motion:reduce){#tov.in:not(.out) .tch{animation:none}}
 #tov .bub{position:absolute;left:calc(50% + min(88vh,760px)*.32 + 18px);top:36%;width:min(290px,26vw);padding:16px 18px;opacity:0;transform:scale(.92);transform-origin:0 50%;transition:.45s .4s;border:1.5px solid var(--gold);box-shadow:0 0 26px rgba(245,197,66,.28)}
 #tov.in .bub{opacity:1;transform:none}
