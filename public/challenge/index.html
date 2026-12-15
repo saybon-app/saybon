@@ -109,6 +109,18 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 @keyframes hearPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,197,66,.45)}50%{box-shadow:0 0 0 8px rgba(245,197,66,0)}}
 #tov .tb{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #btnHelp{font-weight:800;font-size:17px}
+.mrs{max-width:420px;margin-bottom:12px;text-align:left}
+.mrs .mh{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gold);margin:0 0 6px 4px}
+.mrs .mrl{display:flex;flex-direction:column;gap:6px;max-height:138px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.mr{flex:0 0 auto;display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(16,12,24,.58);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:14px;cursor:pointer;transition:border-color .2s,background .2s}
+.mr:hover,.mr:active{border-color:rgba(245,197,66,.7);background:rgba(245,197,66,.08)}
+.mr .dot{width:8px;height:8px;border-radius:50%;background:#34c38f;box-shadow:0 0 8px #34c38f;flex:0 0 8px;animation:mrp 1.6s ease-in-out infinite}.mr .dot.lob{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+@keyframes mrp{50%{opacity:.4}}
+.mr b{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr small{font-size:12px;color:var(--mute);white-space:nowrap}
+.mr .mx{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);margin-right:-6px}.mr .mx:hover{border-color:#ff6b6b}.mr .mx svg{width:12px;height:12px;stroke:rgba(255,255,255,.7)}
+.mr svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 16px}
+@media (max-width:980px){.mrs{max-width:none}}
 .agepick{display:flex;gap:8px;flex-wrap:wrap}.agepick .gbtn{flex:1;min-width:130px;padding:12px 14px;font-size:15px}
 .agelock{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.45);font-size:14px;font-weight:700}
 .agelock svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.6;flex:0 0 auto}.agelock i{margin-left:auto;font-style:normal;font-weight:400;font-size:12px;color:var(--mute)}
@@ -210,6 +222,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 try{chosen=parseInt(localStorage.getItem('sb_challenge_avatar')||'0',10)||0;if(chosen)i=chosen-1;var sn=localStorage.getItem('sb_nick');$('nick').value=(sn&&sn!=='You'&&sn!=='Racer')?sn:''}catch(e){}
 
 /* ---------- which race does this person see? ---------- */
+var RACES=[],RDATA={};
+try{RACES=JSON.parse(localStorage.getItem('sb_my_races')||'[]');if(!Array.isArray(RACES))RACES=[];var _o1=JSON.parse(localStorage.getItem('sb_my_race')||'null');if(_o1&&_o1.room&&!RACES.some(function(r){return r.room===_o1.room}))RACES.push({room:_o1.room,name:_o1.name||'',host:!!_o1.host,t:Date.now()})}catch(e){RACES=[]}
 var RM=window.SBRooms,me=null,invRoom=Q.get('room'),invData=undefined,invPlayers=[],mine=null,myData=null;
 if(invRoom){try{var _o=JSON.parse(localStorage.getItem('sb_invite')||'null');if(!_o||_o.room!==invRoom)localStorage.setItem('sb_invite',JSON.stringify({room:invRoom,name:'',host:'',t:Date.now()}))}catch(e){}}
 try{mine=JSON.parse(localStorage.getItem('sb_my_race')||'null')}catch(e){}
@@ -228,7 +242,13 @@ function startHTML(){
     '<button class="gbtn fill" id="goBtn" style="width:100%;margin-top:12px;font-size:18px;padding:12px">Start Challenge</button></div>';
 }
 function ownBtnHTML(t){return '<div class="orline"><span>or</span></div><button class="gbtn" id="ownBtn" style="width:100%;max-width:420px;font-size:16px;padding:11px">'+t+'</button>'}
-function leftHTML(){
+function myRacesHTML(){
+  var rows=RACES.filter(function(r){var d=RDATA[r.room];return d&&d.state!=='finished'}).map(function(r){var d=RDATA[r.room],lob=d.state==='lobby';
+    return '<div class="mr" data-room="'+esc(r.room)+'" role="button" tabindex="0"><i class="dot'+(lob?' lob':'')+'"></i><b>'+esc(d.name||r.name||'Challenge')+'</b><small>'+(lob?'Waiting to start':'Racing · '+LOCS[Math.min(6,d.loc||0)])+'</small><button class="mx" title="Leave this race" aria-label="Leave this race"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'}).join('');
+  return rows?'<div class="mrs"><div class="mh">Your races</div><div class="mrl">'+rows+'</div></div>':''
+}
+function leftHTML(){return myRacesHTML()+leftCore()}
+function leftCore(){
   if(invRoom){
     if(invData===undefined)return '<div class="inv glass"><div class="meta">Opening your invitation…</div></div>';
     if(invData==='login')return '<div class="inv glass"><span class="lab">You are invited</span><div class="meta" style="margin-top:10px;font-size:15px">A friend invited you to a SayBon Challenge.</div><h2 style="margin-top:2px">Log in to join</h2><div class="meta">Log in or create your free SayBon account, then press Join on the home page.</div><button class="gbtn fill" id="invLogin" style="width:100%;margin-top:12px;font-size:18px;padding:12px">Log in to join</button></div>';
@@ -245,13 +265,10 @@ function leftHTML(){
       (invData.kids?KIDNOTE+'<button class="gbtn fill" id="goBtn" style="width:100%;margin-top:12px;font-size:18px;padding:12px">Join this race</button>'
         :(AGE?ageLockHTML()+'<button class="gbtn fill" id="goBtn" style="width:100%;margin-top:12px;font-size:18px;padding:12px">Join this race</button>':'<div style="margin-top:12px">'+ageChoiceHTML()+'</div>'))+'</div>'+ownBtnHTML('Start a new challenge yourself');
   }
-  if(mine&&myData){
-    return '<div class="inv glass"><span class="lab">Your race</span><h2>'+esc(myData.name||'Your Challenge')+'</h2><div class="meta">'+(myData.state==='lobby'?'Waiting for the start':myData.state==='finished'?'Finished':'In progress · '+LOCS[Math.min(6,myData.loc||0)])+'</div>'+
-      '<div class="loc" style="margin-bottom:12px">Locations finished: <b>'+Math.min(7,(myData.state==='finished'?7:(myData.loc||0)))+' of 7</b></div>'+
-      '<button class="gbtn fill" id="goBtn" style="width:100%;font-size:18px;padding:12px">Go to my race</button></div>'+ownBtnHTML('Start a new challenge');
-  }
   return startHTML();
 }
+$('left').addEventListener('click',function(ev){var x=ev.target.closest&&ev.target.closest('.mx');if(x){ev.stopPropagation();var row=x.closest('.mr'),code=row.getAttribute('data-room'),d=RDATA[code]||{},host=!!(me&&d.hostUid===me.uid);if(!confirm(host?'You are the host. Leaving ends this race for everyone. Leave?':'Leave this race? You will be removed from it.'))return;RM.leave(code,host).then(function(){RACES=RACES.filter(function(r){return r.room!==code});delete RDATA[code];renderLeft()});return}
+  var r=ev.target.closest&&ev.target.closest('.mr');if(r)location.href='race.html?room='+encodeURIComponent(r.getAttribute('data-room'))+(RM.LOCAL?'&local=1':'')});
 function renderLeft(){$('left').innerHTML=leftHTML();wire();paintOthers&&paintOthers()}
 
 /* ---------- character + name ---------- */
@@ -281,8 +298,8 @@ function needLogin(){
     if(invRoom)localStorage.setItem('sb_invite',JSON.stringify({room:invRoom,name:(invData&&invData.name)||'',host:(invData&&invData.hostName)||'',t:Date.now()}))}catch(e){}
   msg('Please log in first. You will come straight back here.');setTimeout(function(){location.href='/auth/login.html'},1400);return true;
 }
-function playerDoc(n,host,child){return{id:me.uid,name:n,av:chosen,host:!!host,child:!!child,joinedAt:Date.now(),loc:0,prog:0,pts:0,tot:0,fin:{},seen:Date.now()}}
-function goRace(code,name,host){try{localStorage.removeItem('sb_invite');localStorage.setItem('sb_my_race',JSON.stringify({room:code,name:name,host:!!host}))}catch(e){}location.href='race.html?room='+encodeURIComponent(code)+(RM.LOCAL?'&local=1':'')}
+function playerDoc(n,host,child){return{id:me.uid,name:n,av:chosen,host:!!host,child:!!child,joinedAt:Date.now(),loc:0,prog:0,pts:0,tot:0,fin:{},left:false,seen:Date.now()}}
+function goRace(code,name,host){try{localStorage.removeItem('sb_invite');var L0=[];try{L0=JSON.parse(localStorage.getItem('sb_my_races')||'[]')}catch(e){}L0=L0.filter(function(r){return r.room!==code});L0.unshift({room:code,name:name,host:!!host,t:Date.now()});localStorage.setItem('sb_my_races',JSON.stringify(L0.slice(0,8)));localStorage.setItem('sb_my_race',JSON.stringify({room:code,name:name,host:!!host}))}catch(e){}location.href='race.html?room='+encodeURIComponent(code)+(RM.LOCAL?'&local=1':'')}
 function startOwn(){
   if(!AGE){msg('Choose child or 18 or older first.');return}
   var n=ready();if(!n)return;
@@ -325,12 +342,15 @@ function wire(){
     var jobs=[];
     if(invRoom){
       jobs.push(RM.getRoom(invRoom).then(function(d){invData=d}).catch(function(){invData='err'}));
-      var off=RM.watchPlayers(invRoom,function(l){invPlayers=l.sort(function(a,b){return a.joinedAt-b.joinedAt});if(invData&&$('left').querySelector('.faces'))renderLeft()});setTimeout(off,15000);
+      var off=RM.watchPlayers(invRoom,function(l){invPlayers=l.filter(function(d){return !d.left}).sort(function(a,b){return a.joinedAt-b.joinedAt});if(invData&&$('left').querySelector('.faces'))renderLeft()});setTimeout(off,15000);
     }else if(mine){
       jobs.push(RM.getRoom(mine.room).then(function(d){myData=d;if(!d){try{localStorage.removeItem('sb_my_race')}catch(e){}mine=null}else{MY.locsDone=d.state==='finished'?7:(d.loc||0);MY.name=d.name}}).catch(function(){mine=null}));
     }
+    RACES.slice(0,8).forEach(function(r){jobs.push(RM.getRoom(r.room).then(function(d){RDATA[r.room]=d||null}).catch(function(){}))});
     return Promise.all(jobs);
-  }).then(function(){renderLeft();paintOthers()}).catch(function(){invData=invRoom?'err':invData;renderLeft()});
+  }).then(function(){
+    try{var keep=RACES.filter(function(r){var d=RDATA[r.room];return d===undefined||(d&&d.state!=='finished')});if(keep.length!==RACES.length){RACES=keep;localStorage.setItem('sb_my_races',JSON.stringify(keep))}}catch(e){}
+    renderLeft();paintOthers()}).catch(function(){invData=invRoom?'err':invData;renderLeft()});
 })();
 
 /* ---------- login icon ---------- */

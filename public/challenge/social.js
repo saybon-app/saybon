@@ -86,12 +86,12 @@ css.textContent=[
 '#socRec .tx{flex:1;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
 '#socOff{padding:14px 16px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.7);border-top:1px solid rgba(255,255,255,.1)}',
 /* floating private-jab microphone */
-'#jab{position:fixed;right:16px;top:44%;z-index:31;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:Nunito,system-ui,sans-serif;color:#fff}',
+'#jab{position:fixed;right:16px;top:44%;z-index:31;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-family:Nunito,system-ui,sans-serif;color:#fff}',
 '#jab *{box-sizing:border-box}',
 '#jabBtn{position:relative;width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(245,197,66,.85);background:rgba(18,12,30,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f5c542;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 0 22px rgba(245,197,66,.22);animation:jabBob 2.4s ease-in-out infinite}',
 '#jabBtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}',
 '@keyframes jabBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}',
-'#jabLbl{font-size:11px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.8);text-shadow:0 1px 6px rgba(0,0,0,.6);text-align:center;line-height:1.2;white-space:nowrap}',
+'#jabLbl{font-size:11px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.8);text-shadow:0 1px 6px rgba(0,0,0,.6);text-align:right;line-height:1.2;white-space:nowrap}',
 '#jab.in #jabBtn{background:rgba(245,197,66,.2);animation-duration:1.1s;box-shadow:0 0 30px rgba(245,197,66,.55)}',
 '#jab.in #jabBtn:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(245,197,66,.65);animation:sRing 1.5s ease-out infinite}',
 '#jab.rec #jabBtn{color:#ff6b6b;border-color:#ff6b6b}',
@@ -139,13 +139,13 @@ el.innerHTML='<div id="socPills"></div>'+
  '<div id="socFeed"></div><div id="socOff" style="display:none"></div><div id="socFoot"></div></div>'+
  '<button id="socBtn">'+I.chat+'<span>Chat</span><b id="socN"></b></button>';
 document.body.appendChild(el);
-var jab=document.createElement('div');jab.id='jab';jab.innerHTML='<button id="jabBtn" aria-label="Send a private jab">'+I.mic+'</button><div id="jabLbl">Private jab</div>';document.body.appendChild(jab);
+var jab=document.createElement('div');jab.id='jab';jab.innerHTML='<button id="jabBtn" aria-label="Jab or cheer">'+I.mic+'</button><div id="jabLbl">Jab or cheer</div>';document.body.appendChild(jab);
 var $=function(i){return document.getElementById(i)};
 var feed=$('socFeed'),foot=$('socFoot'),off=$('socOff'),pills=$('socPills');
 
 /* ---------- state ---------- */
 var evts={},ballots={},decided={},muted={},inbox={},seenDM={};
-var unread=0,mode='idle',target=null,rec=null,recT=null,recStart=0,curAudio=null,curBtn=null;
+var pending=null,unread=0,mode='idle',target=null,rec=null,recT=null,recStart=0,curAudio=null,curBtn=null;
 try{seenDM=JSON.parse(sessionStorage.getItem('sb_dm_seen')||'{}')}catch(e){}
 var T0=Date.now();
 
@@ -197,13 +197,20 @@ function startRec(kind,to){
       if(cancelled||!r)return;
       var blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});if(!blob.size||blob.size>90000)return;
       var fr=new FileReader(),dur=Math.round((Date.now()-recStart)/100)/10;
-      fr.onload=function(){send({kind:r.kind,to:r.to,audio:String(fr.result),dur:dur})};fr.readAsDataURL(blob);
+      fr.onload=function(){
+        if(r.auto){pending={kind:r.kind,to:r.to,audio:String(fr.result),dur:Math.min(dur,LIMIT)};mode='review';buildFoot();jabUI()}
+        else send({kind:r.kind,to:r.to,audio:String(fr.result),dur:dur})};fr.readAsDataURL(blob);
     };
     mr.start();mode=kind==='dm'?'jab':'rec';target={kind:kind,to:to};buildFoot();jabUI();
-    recT=setInterval(function(){var s=Math.round((Date.now()-recStart)/1000),t=$('socRecT'),t2=$('jabT');if(t)t.textContent=fmt(s);if(t2)t2.textContent=fmt(s);if(s>=5)stopRec()},250);
+    recT=setInterval(function(){var s=Math.round((Date.now()-recStart)/1000),t=$('socRecT'),t2=$('jabT');if(t)t.textContent=fmt(s);if(t2)t2.textContent=fmt(s);if(Date.now()-recStart>=LIMIT*1000)stopRec(true)},100);
   }).catch(function(){alert('Please allow the microphone to record.')});
 }
-function stopRec(){if(rec&&rec.mr&&rec.mr.state!=='inactive')rec.mr.stop()}
+var LIMIT=5;
+function stopRec(auto){if(rec&&rec.mr&&rec.mr.state!=='inactive'){if(auto===true)rec.auto=true;rec.mr.stop()}}
+function rePlay(){if(pending){try{var a=new Audio(pending.audio);a.play()}catch(e){}}}
+function reAgain(){var p=pending;pending=null;mode='idle';buildFoot();jabUI();if(p)startRec(p.kind,p.to)}
+function reSend(){var p=pending;pending=null;mode='idle';if(p)send({kind:p.kind,to:p.to,audio:p.audio,dur:p.dur});buildFoot();jabUI()}
+function reCancel(){pending=null;mode='idle';buildFoot();jabUI()}
 function cancelRec(){if(rec){rec.cancel()}}
 
 /* ---------- composer ---------- */
@@ -214,6 +221,10 @@ function buildFoot(){
   if(!on){foot.style.display='none';off.style.display='block';off.textContent=(L.room()&&L.room().kids)?'Chat and voice are off in a children’s room.':'Chat and voice are off because a child is in this race.';return}
   off.style.display='none';foot.style.display='flex';
   var keep=$('socTx')?$('socTx').value:'';
+  if(mode==='review'&&pending&&pending.kind==='voice'){
+    foot.innerHTML='<div class="sNote" style="font-size:12px;color:#f5c542;margin-bottom:6px">Time is up. 5 seconds is the limit.</div><div id="socRec"><button class="sb" id="rvP">Play</button><button class="sb" id="rvA">Record again</button><button class="sb g" id="rvS">Send</button></div>';
+    $('rvP').onclick=rePlay;$('rvA').onclick=reAgain;$('rvS').onclick=reSend;return;
+  }
   if(mode==='rec'){
     var who=target&&target.kind==='dm'?'Private to <b>'+esc(nameOf(target.to))+'</b>':'Voice note';
     foot.innerHTML='<div id="socRec"><i class="dot"></i><span class="tx">'+who+' · <span id="socRecT">0:00</span></span><button class="sb" id="rcX">Cancel</button><button class="sb g" id="rcS">Send</button></div>';
@@ -306,8 +317,9 @@ function jabUI(){
   var on=L.voiceOn();jab.style.display=on?'flex':'none';
   jab.classList.toggle('rec',mode==='jab');
   jab.classList.toggle('in',!!jabCur||jabQ.length>0);
-  $('jabLbl').textContent=jabCur||jabQ.length?'Incoming!':'Private jab';
+  $('jabLbl').textContent=jabCur||jabQ.length?'Incoming!':'Jab or cheer';
   if(mode==='jab'){jabPop('<h6>Private to <b>'+esc(nameOf(target.to))+'</b> · <span id="jabT">0:00</span></h6><div class="nt">Only they will hear this. Not in the chat.</div><div class="row"><button class="b" id="jbX">Cancel</button><button class="b g" id="jbS">Send</button></div>',function(){$('jbX').onclick=cancelRec;$('jbS').onclick=stopRec});return}
+  if(mode==='review'&&pending&&pending.kind==='dm'){jabPop('<h6>Private to <b>'+esc(nameOf(pending.to))+'</b></h6><div class="nt">Your 5 seconds are finished. Play it, record again, or send.</div><div class="row" style="flex-wrap:wrap"><button class="b" id="jrP">Play</button><button class="b" id="jrA">Record again</button><button class="b g" id="jrS">Send</button><button class="b" id="jrX">Cancel</button></div>',function(){$('jrP').onclick=rePlay;$('jrA').onclick=reAgain;$('jrS').onclick=reSend;$('jrX').onclick=reCancel});return}
   if(!jabOpen&&!jabCur&&jabQ.length){showJab();return}
   if(!jabOpen&&!jabCur)jabPop(null);
 }
@@ -332,8 +344,8 @@ jab.querySelector('#jabBtn').onclick=function(){
   if(jabQ.length){showJab();return}
   if($('jabPop')){jabPop(null);return}
   var o=others();
-  if(!o.length){jabPop('<h6>Send a private jab</h6><div class="nt" style="color:rgba(255,255,255,.7)">No one else has joined yet.</div>');return}
-  jabPop('<h6>Send a private jab to…</h6>'+o.map(function(d){return '<button class="o" data-u="'+esc(d.id)+'"><span class="sFace" style="background-image:url('+esc(faceOf(d.id))+')"></span>'+esc(d.name)+'</button>'}).join('')+'<div class="nt">Only they hear it. Not in the chat.</div>',function(p){
+  if(!o.length){jabPop('<h6>Jab or cheer</h6><div class="nt" style="color:rgba(255,255,255,.7)">No one else has joined yet.</div>');return}
+  jabPop('<h6>Jab or cheer: who is it for?</h6>'+o.map(function(d){return '<button class="o" data-u="'+esc(d.id)+'"><span class="sFace" style="background-image:url('+esc(faceOf(d.id))+')"></span>'+esc(d.name)+'</button>'}).join('')+'<div class="nt">Only they hear it. Not in the chat.</div>',function(p){
     p.querySelectorAll('.o').forEach(function(b){b.onclick=function(){jabPop(null);startRec('dm',b.getAttribute('data-u'))}})});
 };
 function showMentionPill(e){
@@ -361,6 +373,6 @@ RM.watchEvents(L.code,function(e){
   draw();
 });
 var sig='';
-window.addEventListener('sblive',function(){var n=(L.voiceOn()?1:0)+'|'+players().map(function(d){return d.id}).join(',');if(n!==sig&&mode!=='rec'){sig=n;buildFoot()}jabUI();draw()});
+window.addEventListener('sblive',function(){var n=(L.voiceOn()?1:0)+'|'+players().map(function(d){return d.id}).join(',');if(n!==sig&&mode!=='rec'&&mode!=='review'){sig=n;buildFoot()}jabUI();draw()});
 buildFoot();jabUI();draw();
 })();

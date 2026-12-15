@@ -87,5 +87,19 @@
     LOCAL: LOCAL, code6: code6, me: B.me, createRoom: B.createRoom, getRoom: B.getRoom, setRoom: B.setRoom,
     watchRoom: B.watchRoom, setPlayer: B.setPlayer, watchPlayers: B.watchPlayers, addEvent: B.addEvent, watchEvents: B.watchEvents
   };
+  /* leave a race: you disappear from it for everyone. If you are the host, the race ends for all. */
+  window.SBRooms.leave = function (code, isHost) {
+    return B.me().then(function (u) {
+      if (!u) return;
+      var go = isHost ? B.setRoom(code, { state: 'finished' }) : Promise.resolve();
+      return go.then(function () { return B.setPlayer(code, u.uid, { left: true }); });
+    }).then(function () {
+      try {
+        var l = JSON.parse(localStorage.getItem('sb_my_races') || '[]').filter(function (r) { return r.room !== code; });
+        localStorage.setItem('sb_my_races', JSON.stringify(l));
+        var m = JSON.parse(localStorage.getItem('sb_my_race') || 'null'); if (m && m.room === code) localStorage.removeItem('sb_my_race');
+      } catch (e) {}
+    });
+  };
   window.dispatchEvent(new Event('sbrooms-ready'));
 })();

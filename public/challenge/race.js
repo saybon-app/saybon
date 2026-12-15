@@ -275,6 +275,8 @@ function newLoc(l){
   applyDocs(true);
 }
 function onPlayers(list){
+  var mineRaw=list.find(function(d){return d.id===MEUID});if(mineRaw&&mineRaw.left){location.href='index.html'+(RM.LOCAL?'?local=1':'');return}
+  list=list.filter(function(d){return !d.left});
   DOCS=list.slice().sort(function(a,b){return(a.joinedAt||0)-(b.joinedAt||0)});
   if(firstSnap){firstSnap=false;if(!DOCS.some(function(d){return d.id===MEUID})){location.href=landingUrl();return}}
   applyDocs(false);emit();hostCheck();
@@ -351,6 +353,9 @@ $('roomName').textContent=Q.get('name')||'Challenge room';
 $('btnGrid').onclick=function(){setGrid(!document.body.classList.contains('grid'))};
 $('btnBack').onclick=function(){location.href='index.html'};
 $('btnHome').onclick=function(){location.href='/dashboard/'};
+if($('btnLeave')){if(!LIVE)$('btnLeave').style.display='none';$('btnLeave').onclick=function(){
+  var host=!!S.host;if(!confirm(host?'You are the host. Leaving ends this race for everyone. Leave?':'Leave this race? You will be removed from it.'))return;
+  RM.leave(CODE,host).then(function(){location.href='index.html'+(RM.LOCAL?'?local=1':'')})};}
 if(Q.get('grid')==='1'){document.addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='g'||e.key==='G')setGrid(!document.body.classList.contains('grid'))})}else{$('btnGrid').style.display='none'}
 window.addEventListener('resize',function(){layout();world();buildPads()});
 
