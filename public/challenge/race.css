@@ -55,7 +55,6 @@
 #demo{position:absolute;left:14px;bottom:16px;padding:10px;z-index:35;display:flex;flex-direction:column;gap:5px;max-width:190px}
 .dbtn{font-size:12px;font-weight:600;padding:6px 10px;border-radius:9px;border:1px solid var(--line);text-align:left}
 .dbtn:hover{background:rgba(255,255,255,.1)}
-body.nodemo #demo{display:none}
 /* grid overlay */
 #gridlayer{pointer-events:none;display:none;z-index:50}
 body.grid #gridlayer{display:block}
@@ -88,7 +87,7 @@ body.grid #gridlayer{display:block}
 #watchbar{display:none;position:absolute;left:50%;top:62px;transform:translateX(-50%);padding:8px 18px;font-size:14px;z-index:36;white-space:nowrap;border:1px solid rgba(245,197,66,.6)}
 #watchbar b{color:var(--gold);font-weight:800}
 body.watch #watchbar{display:block}
-body.watch #play,body.watch #center,body.watch #btnGrid,body.watch #demo{display:none!important}
+body.watch #play,body.watch #center,body.watch #btnGrid,body.watch #prog{display:none!important}
 body.watch #cars,body.watch #lb{pointer-events:none}
 @media(max-width:760px){#watchbar{white-space:normal;width:86vw;text-align:center;font-size:13px;top:56px}}
 

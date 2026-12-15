@@ -48,6 +48,9 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 .oh{margin-bottom:4px;font-weight:800;font-size:18px}
 .osub{font-size:13px;font-weight:300;color:var(--mute);margin-bottom:12px}
 .rrow{border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.05);margin-bottom:8px;overflow:hidden;transition:border-color .2s,background .2s}
+.rlist.scroll{max-height:min(380px,calc(100vh - 340px));overflow-y:auto;padding-right:4px;margin-right:-4px;overscroll-behavior:contain}
+.rlist.scroll::-webkit-scrollbar{width:5px}.rlist.scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:4px}
+.seemore{display:block;width:100%;margin:4px 0 8px;padding:9px;border-radius:12px;border:1px dashed rgba(255,255,255,.3);background:none;color:#fff;font:700 14px Nunito,system-ui,sans-serif;cursor:pointer}
 .rrow.on{border-color:var(--gold);background:rgba(245,197,66,.08)}
 .rhead{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;font-size:15px;font-weight:700;text-align:left}
 .rhead .d{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
@@ -96,6 +99,9 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 #tov .tb{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #tov .hear{display:none}
 #btnHelp{font-weight:800;font-size:17px}
+.agepick{display:flex;gap:8px;flex-wrap:wrap}.agepick .gbtn{flex:1;min-width:130px;padding:12px 14px;font-size:15px}
+.agelock{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.45);font-size:14px;font-weight:700}
+.agelock svg{width:16px;height:16px;fill:none;stroke:var(--gold);stroke-width:1.6;flex:0 0 auto}.agelock i{margin-left:auto;font-style:normal;font-weight:400;font-size:12px;color:var(--mute)}
 .chk{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px;cursor:pointer;color:var(--mute)}
 .chk input{accent-color:#f5c542;width:16px;height:16px;flex:0 0 auto}
 @media (max-width:980px){
@@ -191,12 +197,15 @@ try{mine=JSON.parse(localStorage.getItem('sb_my_race')||'null')}catch(e){}
 var MY={locsDone:0,frac:0,name:'Your race'};              // a new race always starts at the first location
 
 var KIDNOTE='<div class="loc" style="margin:6px 0 0">Children\'s room: no chat and no voice.</div>';
-function ageHTML(){return '<label class="chk"><input type="checkbox" id="adult"><span>I am 18 or older</span></label>'}
+var AGE=null;try{AGE=sessionStorage.getItem('sb_ch_age')||null}catch(e){}
+function ageChoiceHTML(){return '<div class="tiny" style="margin-bottom:8px;font-weight:700">Who is racing?</div><div class="agepick"><button class="gbtn" id="ageC">I am a child</button><button class="gbtn" id="ageA">I am 18 or older</button></div>'}
+function ageLockHTML(){return '<div class="agelock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>'+(AGE==='c'?'You are a child':'You are 18 or older')+'</span><i>locked</i></div>'}
 function startHTML(){
-  return '<h1>Challenge<br>your friends</h1><div class="bar"></div><p class="sub">Race, answer in French, and see who wins.</p>'+
-    '<div class="inv glass" style="padding:14px 16px"><label class="tiny" for="cname" style="display:block;margin-bottom:6px;font-weight:700">Name your challenge</label>'+
+  var head='<h1>Challenge<br>your friends</h1><div class="bar"></div><p class="sub">Race, answer in French, and see who wins.</p>';
+  if(!AGE)return head+'<div class="inv glass" style="padding:14px 16px">'+ageChoiceHTML()+'</div>';
+  return head+'<div class="inv glass" style="padding:14px 16px">'+ageLockHTML()+(AGE==='c'?KIDNOTE:'')+
+    '<label class="tiny" for="cname" style="display:block;margin:12px 0 6px;font-weight:700">Name your challenge</label>'+
     '<input id="cname" maxlength="26" placeholder="e.g. Friday French Fight" autocomplete="off" style="width:100%;background:rgba(16,12,24,.55);border:1px solid var(--line);border-radius:999px;padding:11px 16px;color:#fff;font-size:16px;outline:0">'+
-    '<label class="chk" style="margin-top:10px"><input type="checkbox" id="kids"><span>This is a children\'s room (no chat, no voice)</span></label>'+ageHTML()+
     '<button class="gbtn fill" id="goBtn" style="width:100%;margin-top:12px;font-size:18px;padding:12px">Start Challenge</button></div>';
 }
 function ownBtnHTML(t){return '<div class="orline"><span>or</span></div><button class="gbtn" id="ownBtn" style="width:100%;max-width:420px;font-size:16px;padding:11px">'+t+'</button>'}
@@ -210,8 +219,9 @@ function leftHTML(){
     var faces=invPlayers.slice(0,6).map(function(p){return '<i style="background-image:url('+AV[(p.av||1)-1].face+')"></i>'}).join('');
     return '<div class="inv glass"><span class="lab">You are invited</span><div class="meta" style="margin-top:10px;font-size:15px">You have been invited to</div><h2 style="margin-top:2px">'+esc(nm)+'</h2><div class="meta">Host: '+esc(host)+' · Everyone starts at the first location</div>'+
       '<div class="faces">'+faces+'<i class="empty"></i><span>'+invPlayers.length+' joined · waiting for you</span></div>'+
-      '<div class="loc">First location: <b>'+LOCS[0]+'</b></div>'+(invData.kids?KIDNOTE:ageHTML())+
-      '<button class="gbtn fill" id="goBtn" style="width:100%;margin-top:12px;font-size:18px;padding:12px">Join this race</button></div>'+ownBtnHTML('Start a new challenge yourself');
+      '<div class="loc">First location: <b>'+LOCS[0]+'</b></div>'+
+      (invData.kids?KIDNOTE+'<button class="gbtn fill" id="goBtn" style="width:100%;margin-top:12px;font-size:18px;padding:12px">Join this race</button>'
+        :(AGE?ageLockHTML()+'<button class="gbtn fill" id="goBtn" style="width:100%;margin-top:12px;font-size:18px;padding:12px">Join this race</button>':'<div style="margin-top:12px">'+ageChoiceHTML()+'</div>'))+'</div>'+ownBtnHTML('Start a new challenge yourself');
   }
   if(mine&&myData){
     return '<div class="inv glass"><span class="lab">Your race</span><h2>'+esc(myData.name||'Your Challenge')+'</h2><div class="meta">'+(myData.state==='lobby'?'Waiting for the start':myData.state==='finished'?'Finished':'In progress · '+LOCS[Math.min(6,myData.loc||0)])+'</div>'+
@@ -251,32 +261,37 @@ function needLogin(){
 function playerDoc(n,host,child){return{id:me.uid,name:n,av:chosen,host:!!host,child:!!child,joinedAt:Date.now(),loc:0,prog:0,pts:0,tot:0,fin:{},seen:Date.now()}}
 function goRace(code,name,host){try{localStorage.setItem('sb_my_race',JSON.stringify({room:code,name:name,host:!!host}))}catch(e){}location.href='race.html?room='+encodeURIComponent(code)+(RM.LOCAL?'&local=1':'')}
 function startOwn(){
+  if(!AGE){msg('Choose child or 18 or older first.');return}
   var n=ready();if(!n)return;
   var cn=(($('cname')||{}).value||'').trim();
   if(!cn){msg('Give your challenge a name first.');if($('cname'))$('cname').focus();return}
   if(needLogin())return;
-  var kids=!!$('kids').checked,adult=!!$('adult').checked,code=RM.code6();
+  var kids=AGE==='c',code=RM.code6();
   RM.createRoom(code,{name:cn,hostUid:me.uid,hostName:n,state:'lobby',loc:0,startAt:0,until:0,kids:kids,createdAt:Date.now(),v:1})
-   .then(function(){return RM.setPlayer(code,me.uid,playerDoc(n,true,kids||!adult||me.school))})
+   .then(function(){return RM.setPlayer(code,me.uid,playerDoc(n,true,kids||me.school))})
    .then(function(){goRace(code,cn,true)})
    .catch(function(e){console.error(e);msg('Could not start the challenge. Please try again.')});
 }
 function joinInvite(){
+  if(!AGE&&!(invData&&invData.kids)){msg('Choose child or 18 or older first.');return}
   var n=ready();if(!n)return;
   if(needLogin())return;
   if(invPlayers.length>=8){msg('This race is full (8 racers).');return}
-  var kids=!!invData.kids,adult=$('adult')?!!$('adult').checked:false;
-  RM.setPlayer(invRoom,me.uid,playerDoc(n,false,kids||!adult||me.school))
+  var kids=!!invData.kids||AGE==='c';
+  RM.setPlayer(invRoom,me.uid,playerDoc(n,false,kids||me.school))
    .then(function(){goRace(invRoom,invData.name,false)})
    .catch(function(e){console.error(e);msg('Could not join. Please try again.')});
 }
+function setAge(v){AGE=v;try{sessionStorage.setItem('sb_ch_age',v)}catch(e){}renderLeft()}
 function wire(){
+  if($('ageC'))$('ageC').onclick=function(){setAge('c')};
+  if($('ageA'))$('ageA').onclick=function(){setAge('a')};
   if($('goBtn'))$('goBtn').onclick=function(){
     if($('cname')){startOwn();return}
     if(invRoom&&invData&&invData.state==='lobby'){joinInvite();return}
     if(mine&&myData)goRace(mine.room,myData.name,mine.host);
   };
-  if($('ownBtn'))$('ownBtn').onclick=function(){invRoom=null;mine=null;$('left').innerHTML=startHTML();wire();$('cname').focus()};
+  if($('ownBtn'))$('ownBtn').onclick=function(){invRoom=null;mine=null;$('left').innerHTML=startHTML();wire();if($('cname'))$('cname').focus()};
 }
 // load the real room(s), then draw the left card
 (function(){
@@ -305,7 +320,8 @@ $('btnHome').onclick=function(){location.href='/dashboard/index.html'};
 /* ---------- other races: small rows; tap one to compare with yours ---------- */
 // name, racers, locations finished, how far into the current one (0-1), started, colour   (two EXAMPLE races)
 var R=[['The Skyline Team',6,3,.55,'09:12','#4a8cff'],['Les Champions',4,1,.3,'09:37','#ff6b5e']];
-var open=0;
+(function(){var n=parseInt(Q.get('morerows')||'0',10);for(var k=0;k<n;k++)R.push(['Example race '+(k+3),2+k%6,k%7,(k*.13)%1,'10:'+(10+k),['#4a8cff','#ff6b5e','#34c38f','#b07cff'][k%4]])})();
+var open=0,showAll=false,MAXROWS=6;
 function trackHTML(r){
   function pos(v){return Math.min(6.99,v)+.5}
   var them=r[2]+r[3],you=MY.locsDone+MY.frac,nd='',nums='';
@@ -320,13 +336,18 @@ function rowHTML(r,k){
   return '<div class="rrow'+(k===open?' on':'')+'"><button class="rhead" data-k="'+k+'"><span class="d" style="background:'+r[5]+'"></span><span class="nm">'+esc(r[0])+'</span><span class="bdg'+(d>0?' ahead':'')+'">'+bdg+'</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>'+
    '<div class="rbody"><div class="rmeta">'+r[1]+' racers · started '+r[4]+' · '+r[2]+' of 7 locations done</div>'+trackHTML(r)+
    '<div class="now">They are in <b>'+LOCS[Math.min(6,r[2])]+'</b>. You are in <b>'+LOCS[Math.min(6,MY.locsDone)]+'</b>.</div>'+
-   '<a class="watch" href="race.html?watch=1&state=racing&n='+r[1]+'&lead=.04&host=0&name='+encodeURIComponent(r[0])+'"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch this race</a></div></div>';
+   '<a class="watch" href="race.html?watch=1&n='+r[1]+'&loc='+Math.min(6,r[2])+'&lead='+Math.min(.9,r[3]+.3)+'&name='+encodeURIComponent(r[0])+'"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch this race</a></div></div>';
 }
 function othersHTML(){
-  return '<div class="oh">Other races</div><div class="osub">See how far they are compared to you.</div>'+R.map(rowHTML).join('')+'<div class="exnote">These are examples. Yours will look like this.</div>';
+  var many=R.length>MAXROWS,rows=(many&&!showAll?R.slice(0,MAXROWS):R).map(rowHTML).join('');
+  return '<div class="oh">Other races</div><div class="osub">See how far they are compared to you.</div>'+
+    '<div class="rlist'+(many&&showAll?' scroll':'')+'">'+rows+'</div>'+
+    (many?'<button class="seemore" id="seeMore">'+(showAll?'Show less':'See more ('+(R.length-MAXROWS)+' more)')+'</button>':'')+
+    '<div class="exnote">These are examples. Yours will look like this.</div>';
 }
 function paintOthers(){
   [$('othersDesk'),$('othersMob')].forEach(function(el){el.innerHTML=othersHTML();
+    var sm=el.querySelector('.seemore');if(sm)sm.onclick=function(){showAll=!showAll;paintOthers()};
     el.querySelectorAll('.rhead').forEach(function(c){c.onclick=function(){var k=+c.getAttribute('data-k');open=(open===k)?-1:k;paintOthers()}})});
 }
 paintOthers();
