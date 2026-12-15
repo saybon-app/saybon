@@ -16,7 +16,7 @@ service cloud.firestore {
         allow create: if request.auth != null
           && request.resource.data.from == request.auth.uid
           && request.resource.data.keys().hasOnly(['from','fromName','to','kind','text','audio','dur','t','ref','choice','replyTo'])
-          && (!('audio' in request.resource.data) || request.resource.data.audio.size() < 120000);
+          && (!('audio' in request.resource.data) || request.resource.data.audio.size() < 600000);
       }
     }
     // CHALLENGE-ROOMS-END

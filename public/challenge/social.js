@@ -95,7 +95,7 @@ css.textContent=[
 '#jab.in #jabBtn{background:rgba(245,197,66,.2);animation-duration:1.1s;box-shadow:0 0 30px rgba(245,197,66,.55)}',
 '#jab.in #jabBtn:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(245,197,66,.65);animation:sRing 1.5s ease-out infinite}',
 '#jab.rec #jabBtn{color:#ff6b6b;border-color:#ff6b6b}',
-'#jabPop{position:absolute;right:72px;top:0;width:230px;padding:10px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(18,12,30,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:13px;line-height:1.35;animation:sInIn .3s ease-out}',
+'#jabPop{position:absolute;right:72px;top:0;width:240px;padding:10px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(18,12,30,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:13px;line-height:1.35;animation:sInIn .3s ease-out}',
 '#jabPop h6{margin:0 0 8px;font-size:12px;font-weight:700;color:rgba(255,255,255,.75)}',
 '#jabPop .nt{margin-top:8px;font-size:11px;color:#f5c542}',
 '#jabPop .row{display:flex;gap:6px;margin-top:8px}',
@@ -195,10 +195,11 @@ function startRec(kind,to){
     mr.onstop=function(){
       st.getTracks().forEach(function(t){t.stop()});clearInterval(recT);var r=rec;rec=null;mode='idle';buildFoot();jabUI();
       if(cancelled||!r)return;
-      var blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});if(!blob.size||blob.size>90000)return;
+      var blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});if(!blob.size)return;if(blob.size>400000){jabFail('That recording is too big to send. Please record it again.');return}
       var fr=new FileReader(),dur=Math.round((Date.now()-recStart)/100)/10;
       fr.onload=function(){
         if(r.auto){pending={kind:r.kind,to:r.to,audio:String(fr.result),dur:Math.min(dur,LIMIT)};mode='review';buildFoot();jabUI()}
+        else if(r.kind==='dm')sendDM({to:r.to,audio:String(fr.result),dur:dur});
         else send({kind:r.kind,to:r.to,audio:String(fr.result),dur:dur})};fr.readAsDataURL(blob);
     };
     mr.start();mode=kind==='dm'?'jab':'rec';target={kind:kind,to:to};buildFoot();jabUI();
@@ -209,7 +210,7 @@ var LIMIT=5;
 function stopRec(auto){if(rec&&rec.mr&&rec.mr.state!=='inactive'){if(auto===true)rec.auto=true;rec.mr.stop()}}
 function rePlay(){if(pending){try{var a=new Audio(pending.audio);a.play()}catch(e){}}}
 function reAgain(){var p=pending;pending=null;mode='idle';buildFoot();jabUI();if(p)startRec(p.kind,p.to)}
-function reSend(){var p=pending;pending=null;mode='idle';if(p)send({kind:p.kind,to:p.to,audio:p.audio,dur:p.dur});buildFoot();jabUI()}
+function reSend(){var p=pending;pending=null;mode='idle';if(p){if(p.kind==='dm')sendDM(p);else send({kind:p.kind,to:p.to,audio:p.audio,dur:p.dur})}buildFoot();if(!(p&&p.kind==='dm'))jabUI()}
 function reCancel(){pending=null;mode='idle';buildFoot();jabUI()}
 function cancelRec(){if(rec){rec.cancel()}}
 
@@ -321,14 +322,28 @@ function jabUI(){
   if(mode==='jab'){jabPop('<h6>Private to <b>'+esc(nameOf(target.to))+'</b> · <span id="jabT">0:00</span></h6><div class="nt">Only they will hear this. Not in the chat.</div><div class="row"><button class="b" id="jbX">Cancel</button><button class="b g" id="jbS">Send</button></div>',function(){$('jbX').onclick=cancelRec;$('jbS').onclick=stopRec});return}
   if(mode==='review'&&pending&&pending.kind==='dm'){jabPop('<h6>Private to <b>'+esc(nameOf(pending.to))+'</b></h6><div class="nt">Your 5 seconds are finished. Play it, record again, or send.</div><div class="row" style="flex-wrap:wrap"><button class="b" id="jrP">Play</button><button class="b" id="jrA">Record again</button><button class="b g" id="jrS">Send</button><button class="b" id="jrX">Cancel</button></div>',function(){$('jrP').onclick=rePlay;$('jrA').onclick=reAgain;$('jrS').onclick=reSend;$('jrX').onclick=reCancel});return}
   if(!jabOpen&&!jabCur&&jabQ.length){showJab();return}
-  if(!jabOpen&&!jabCur)jabPop(null);
+  if(!jabOpen&&!jabCur&&!(jabWait&&jabWait.show))jabPop(null);
+}
+var jabWait=null,jabTimer=null;
+function jabStatus(to,line,tick){jabWait=jabWait||{to:to};jabWait.show=true;jabPop('<h6>To <b>'+esc(nameOf(to))+'</b></h6><div class="nt" style="color:'+(tick?'#34c38f':'rgba(255,255,255,.8)')+'">'+line+'</div>')}
+function jabEnd(ms){clearTimeout(jabTimer);jabTimer=setTimeout(function(){jabWait=null;jabPop(null);jabUI()},ms)}
+function jabFail(msg,p){jabWait={to:p&&p.to,show:true};jabPop('<h6>Not sent</h6><div class="nt" style="color:#ff8a8a">'+esc(msg)+'</div><div class="row">'+(p?'<button class="b g" id="jfR">Try again</button>':'')+'<button class="b" id="jfX">Close</button></div>',function(){if(p)$('jfR').onclick=function(){sendDM(p)};$('jfX').onclick=function(){jabWait=null;jabPop(null);jabUI()}})}
+function sendDM(p){
+  clearTimeout(jabTimer);jabWait={to:p.to,show:true,got:false};jabStatus(p.to,'Sending…');
+  var ok;try{ok=send({kind:'dm',to:p.to,audio:p.audio,dur:p.dur})}catch(e){ok=Promise.reject(e)}
+  Promise.resolve(ok).then(function(){if(jabWait&&!jabWait.got)jabStatus(p.to,'Sent. Waiting for it to arrive…');jabEnd(20000)}).catch(function(){jabFail('Could not send. Check your connection and try again.',p)});
+}
+function jabAck(e){
+  if(!jabWait||jabWait.to!==e.from)return;
+  if(e.text==='heard'){jabWait.got=true;jabStatus(e.from,'Heard ✓ They listened to it.',true);jabEnd(4000)}
+  else if(!jabWait.got){jabWait.got=true;jabStatus(e.from,'Delivered ✓ It arrived.',true);jabEnd(15000)}
 }
 function showJab(){
   var e=jabQ.shift();if(!e)return;jabCur=e;jab.classList.add('in');var heard=false;
-  jabPop('<h6>Incoming from <b>'+esc(nameOf(e.from,e.fromName))+'</b></h6><div class="nt">Private. Not in the chat.</div><div class="row"><button class="b g" id="jbP">Tap to listen</button></div>',function(){
+  jabPop('<h6>You have an incoming direct message from <b>'+esc(nameOf(e.from,e.fromName))+'</b></h6><div class="nt">Private. Not in the chat.</div><div class="row"><button class="b g" id="jbP">Tap to listen</button></div>',function(){
     $('jbP').onclick=function(){
       playAudio(e.id,$('jbP'));
-      if(!heard){heard=true;var r=document.querySelector('#jabPop .row');r.innerHTML='<button class="b g" id="jbP2">Play again</button><button class="b" id="jbR">Reply</button><button class="b" id="jbM">Mute</button><button class="b" id="jbT2">Report</button><button class="b" id="jbD">Close</button>';r.style.flexWrap='wrap';
+      if(!heard){heard=true;try{send({kind:'ack',to:e.from,ref:e.id,text:'heard'})}catch(x){}var r=document.querySelector('#jabPop .row');r.innerHTML='<button class="b g" id="jbP2">Play again</button><button class="b" id="jbR">Reply</button><button class="b" id="jbM">Mute</button><button class="b" id="jbT2">Report</button><button class="b" id="jbD">Close</button>';r.style.flexWrap='wrap';
         $('jbP2').onclick=function(){playAudio(e.id,$('jbP2'))};
         $('jbR').onclick=function(){done();startRec('dm',e.from)};
         $('jbM').onclick=function(){muted[e.from]=1;done()};
@@ -360,11 +375,12 @@ RM.watchEvents(L.code,function(e){
   if(e.kind==='ballot'){(ballots[e.ref]=ballots[e.ref]||{})[e.from]=e.choice;draw();return}
   if(e.kind==='decision'){decided[e.ref]=e.text;draw();return}
   if(e.kind==='report'){return}
+  if(e.kind==='ack'){if(e.to===me()&&!mine)jabAck(e);return}
   if(e.kind==='dm'){
     if(mine||e.to!==me()||muted[e.from])return;
-    if(seenDM[e.id]||Date.now()-(e.t||0)>120000)return;   // old ones from before this page opened
+    if(seenDM[e.id]||Date.now()-(e.t||0)>1800000)return;   // old ones from before this page opened (generous, so a phone clock that is a bit off cannot lose one)
     seenDM[e.id]=1;try{sessionStorage.setItem('sb_dm_seen',JSON.stringify(seenDM))}catch(x){}
-    if(L.voiceOn())showIncoming(e);return;
+    if(L.voiceOn()){showIncoming(e);try{send({kind:'ack',to:e.from,ref:e.id,text:'got'})}catch(x){}}return;
   }
   if(!mine&&(e.kind==='chat'||e.kind==='voice'||e.kind==='vote')&&(e.t||0)>=T0-2000&&!el.classList.contains('open')){
     unread++;badge();
