@@ -4,6 +4,7 @@
 (function(){
   if(window.__sbChallengeEntry)return;window.__sbChallengeEntry=1;
   var URL_='/challenge/';
+  try{if(localStorage.getItem('sb_invite')){var ib=document.createElement('script');ib.src='/challenge/invite-banner.js';ib.defer=true;document.head.appendChild(ib)}}catch(e){}
   var FLAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4.5h13l-2.6 3.8L18 12H5"/><path d="M9 4.5v7.5M13 4.5v7.5" stroke-width="1.2"/></svg>';
   var fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap';document.head.appendChild(fl);
   var css=document.createElement('style');
