@@ -85,6 +85,24 @@ css.textContent=[
 '@keyframes sBl{50%{opacity:.25}}',
 '#socRec .tx{flex:1;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
 '#socOff{padding:14px 16px;font-size:13px;line-height:1.45;color:rgba(255,255,255,.7);border-top:1px solid rgba(255,255,255,.1)}',
+/* floating private-jab microphone */
+'#jab{position:fixed;right:16px;top:44%;z-index:31;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:Nunito,system-ui,sans-serif;color:#fff}',
+'#jab *{box-sizing:border-box}',
+'#jabBtn{position:relative;width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(245,197,66,.85);background:rgba(18,12,30,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f5c542;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 0 22px rgba(245,197,66,.22);animation:jabBob 2.4s ease-in-out infinite}',
+'#jabBtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}',
+'@keyframes jabBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}',
+'#jabLbl{font-size:11px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.8);text-shadow:0 1px 6px rgba(0,0,0,.6);text-align:center;line-height:1.2;white-space:nowrap}',
+'#jab.in #jabBtn{background:rgba(245,197,66,.2);animation-duration:1.1s;box-shadow:0 0 30px rgba(245,197,66,.55)}',
+'#jab.in #jabBtn:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(245,197,66,.65);animation:sRing 1.5s ease-out infinite}',
+'#jab.rec #jabBtn{color:#ff6b6b;border-color:#ff6b6b}',
+'#jabPop{position:absolute;right:72px;top:0;width:230px;padding:10px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(18,12,30,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:13px;line-height:1.35;animation:sInIn .3s ease-out}',
+'#jabPop h6{margin:0 0 8px;font-size:12px;font-weight:700;color:rgba(255,255,255,.75)}',
+'#jabPop .nt{margin-top:8px;font-size:11px;color:#f5c542}',
+'#jabPop .row{display:flex;gap:6px;margin-top:8px}',
+'#jabPop button.o{display:flex;align-items:center;gap:8px;width:100%;padding:7px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;font:600 13px Nunito,system-ui,sans-serif;cursor:pointer;margin-bottom:5px}',
+'#jabPop button.b{flex:1;white-space:nowrap;padding:0 8px;height:30px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff;font:600 12px Nunito,system-ui,sans-serif;cursor:pointer}',
+'#jabPop button.b.g{border-color:#f5c542;background:rgba(245,197,66,.18);color:#f5c542}',
+'@media (max-width:760px){#jab{right:10px;top:38%}#jabBtn{width:50px;height:50px}#jabPop{width:210px}}',
 /* incoming pills (above everything, on the left) */
 '#socPills{display:flex;flex-direction:column;gap:8px;align-items:flex-start}',
 '.sIn{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:999px;border:1px solid rgba(245,197,66,.7);background:rgba(18,12,30,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 24px rgba(245,197,66,.25);animation:sInIn .45s cubic-bezier(.2,.9,.3,1)}',
@@ -121,6 +139,7 @@ el.innerHTML='<div id="socPills"></div>'+
  '<div id="socFeed"></div><div id="socOff" style="display:none"></div><div id="socFoot"></div></div>'+
  '<button id="socBtn">'+I.chat+'<span>Chat</span><b id="socN"></b></button>';
 document.body.appendChild(el);
+var jab=document.createElement('div');jab.id='jab';jab.innerHTML='<button id="jabBtn" aria-label="Send a private jab">'+I.mic+'</button><div id="jabLbl">Private jab</div>';document.body.appendChild(jab);
 var $=function(i){return document.getElementById(i)};
 var feed=$('socFeed'),foot=$('socFoot'),off=$('socOff'),pills=$('socPills');
 
@@ -174,14 +193,14 @@ function startRec(kind,to){
     var mr=new MediaRecorder(st,{audioBitsPerSecond:24000});rec={mr:mr,kind:kind,to:to,cancel:function(){cancelled=true;try{mr.stop()}catch(e){}}};
     mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
     mr.onstop=function(){
-      st.getTracks().forEach(function(t){t.stop()});clearInterval(recT);var r=rec;rec=null;mode='idle';buildFoot();
+      st.getTracks().forEach(function(t){t.stop()});clearInterval(recT);var r=rec;rec=null;mode='idle';buildFoot();jabUI();
       if(cancelled||!r)return;
       var blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});if(!blob.size||blob.size>90000)return;
       var fr=new FileReader(),dur=Math.round((Date.now()-recStart)/100)/10;
       fr.onload=function(){send({kind:r.kind,to:r.to,audio:String(fr.result),dur:dur})};fr.readAsDataURL(blob);
     };
-    mr.start();mode='rec';target={kind:kind,to:to};buildFoot();
-    recT=setInterval(function(){var s=Math.round((Date.now()-recStart)/1000),t=$('socRecT');if(t)t.textContent=fmt(s);if(s>=5)stopRec()},250);
+    mr.start();mode=kind==='dm'?'jab':'rec';target={kind:kind,to:to};buildFoot();jabUI();
+    recT=setInterval(function(){var s=Math.round((Date.now()-recStart)/1000),t=$('socRecT'),t2=$('jabT');if(t)t.textContent=fmt(s);if(t2)t2.textContent=fmt(s);if(s>=5)stopRec()},250);
   }).catch(function(){alert('Please allow the microphone to record.')});
 }
 function stopRec(){if(rec&&rec.mr&&rec.mr.state!=='inactive')rec.mr.stop()}
@@ -201,17 +220,12 @@ function buildFoot(){
     $('rcX').onclick=cancelRec;$('rcS').onclick=stopRec;return;
   }
   foot.innerHTML='<div id="socRow"><input id="socTx" maxlength="200" placeholder="Message, or @ to tag" autocomplete="off"><button class="sRound" id="socMic" title="Voice note to everyone" aria-label="Voice note">'+I.mic+'</button><button class="sRound g" id="socSend" aria-label="Send">'+I.send+'</button></div>'+
-    '<div id="socTools"><button class="sPill" id="socDM">'+I.dm+'<span>Private message</span></button><button class="sPill" id="socVote">'+I.vote+'<span>Start a vote</span></button></div>';
+    '<div id="socTools"><button class="sPill" id="socVote">'+I.vote+'<span>Start a vote</span></button></div>';
   var tx=$('socTx');tx.value=keep;
   tx.onkeydown=function(e){if(e.key==='Enter'){sendText()}};
   tx.oninput=tagSuggest;
   $('socSend').onclick=sendText;
   $('socMic').onclick=function(){startRec('voice','all')};
-  $('socDM').onclick=function(){
-    var o=others();if(!o.length){pop('<h6>Private message</h6><div class="sEmpty" style="padding:8px 10px;text-align:left">No one else has joined yet.</div>');return}
-    pop('<h6>Who is it for?</h6>'+o.map(function(d){return '<button class="sOpt" data-u="'+esc(d.id)+'"><span class="sFace" style="background-image:url('+esc(faceOf(d.id))+')"></span>'+esc(d.name)+'</button>'}).join(''),function(p){
-      p.querySelectorAll('.sOpt').forEach(function(b){b.onclick=function(){closePop();startRec('dm',b.getAttribute('data-u'))}})});
-  };
   $('socVote').onclick=function(){
     pop('<h6>Start a vote</h6><button class="sOpt" data-q="Move on without the others?">Move on without the others?</button><button class="sOpt" data-q="Wait for everyone?">Wait for everyone?</button>',function(p){
       p.querySelectorAll('.sOpt').forEach(function(b){b.onclick=function(){propose(b.getAttribute('data-q'))}})});
@@ -286,24 +300,42 @@ feed.onclick=function(ev){
 };
 
 /* ---------- private messages: a speaker pops up on the left. It never says what it is. ---------- */
-function showIncoming(e){
-  if(inbox[e.id])return;inbox[e.id]=1;blip();
-  var d=document.createElement('div');d.className='sIn';d.setAttribute('data-id',e.id);
-  d.innerHTML='<button class="spk" aria-label="Listen">'+I.spk+'</button><div class="who"><b>Incoming from '+esc(nameOf(e.from,e.fromName))+'</b><small>Tap to listen</small></div><button class="x" aria-label="Dismiss">×</button>';
-  pills.insertBefore(d,pills.firstChild);
-  var heard=false;
-  d.querySelector('.spk').onclick=d.querySelector('.who').onclick=function(){
-    playAudio(e.id,d.querySelector('.spk'));
-    if(!heard){heard=true;d.classList.add('heard');d.querySelector('small').textContent='Played';
-      var acts=document.createElement('div');acts.className='acts';acts.innerHTML='<button data-r="1">Reply</button><button data-m="1">Mute</button><button data-p="1">Report</button>';
-      d.insertBefore(acts,d.querySelector('.x'));
-      acts.querySelector('[data-r]').onclick=function(){d.remove();open();mode='idle';startRec('dm',e.from)};
-      acts.querySelector('[data-m]').onclick=function(){muted[e.from]=1;d.remove()};
-      acts.querySelector('[data-p]').onclick=function(){send({kind:'report',to:'host',ref:e.id});muted[e.from]=1;d.remove()};
-    }
-  };
-  d.querySelector('.x').onclick=function(){d.remove()};
+var jabQ=[],jabOpen=false,jabCur=null;
+function jabPop(html,bind){var o=$('jabPop');if(o)o.remove();if(!html){return}var d=document.createElement('div');d.id='jabPop';d.innerHTML=html;jab.appendChild(d);bind&&bind(d)}
+function jabUI(){
+  var on=L.voiceOn();jab.style.display=on?'flex':'none';
+  jab.classList.toggle('rec',mode==='jab');
+  jab.classList.toggle('in',!!jabCur||jabQ.length>0);
+  $('jabLbl').textContent=jabCur||jabQ.length?'Incoming!':'Private jab';
+  if(mode==='jab'){jabPop('<h6>Private to <b>'+esc(nameOf(target.to))+'</b> · <span id="jabT">0:00</span></h6><div class="nt">Only they will hear this. Not in the chat.</div><div class="row"><button class="b" id="jbX">Cancel</button><button class="b g" id="jbS">Send</button></div>',function(){$('jbX').onclick=cancelRec;$('jbS').onclick=stopRec});return}
+  if(!jabOpen&&!jabCur&&jabQ.length){showJab();return}
+  if(!jabOpen&&!jabCur)jabPop(null);
 }
+function showJab(){
+  var e=jabQ.shift();if(!e)return;jabCur=e;jab.classList.add('in');var heard=false;
+  jabPop('<h6>Incoming from <b>'+esc(nameOf(e.from,e.fromName))+'</b></h6><div class="nt">Private. Not in the chat.</div><div class="row"><button class="b g" id="jbP">Tap to listen</button></div>',function(){
+    $('jbP').onclick=function(){
+      playAudio(e.id,$('jbP'));
+      if(!heard){heard=true;var r=document.querySelector('#jabPop .row');r.innerHTML='<button class="b g" id="jbP2">Play again</button><button class="b" id="jbR">Reply</button><button class="b" id="jbM">Mute</button><button class="b" id="jbT2">Report</button><button class="b" id="jbD">Close</button>';r.style.flexWrap='wrap';
+        $('jbP2').onclick=function(){playAudio(e.id,$('jbP2'))};
+        $('jbR').onclick=function(){done();startRec('dm',e.from)};
+        $('jbM').onclick=function(){muted[e.from]=1;done()};
+        $('jbT2').onclick=function(){send({kind:'report',to:'host',ref:e.id});muted[e.from]=1;done()};
+        $('jbD').onclick=done}
+    }});
+  function done(){jabCur=null;jabPop(null);jabUI()}
+}
+function showIncoming(e){if(inbox[e.id])return;inbox[e.id]=1;blip();jabQ.push(e);jabUI()}
+jab.querySelector('#jabBtn').onclick=function(){
+  if(mode==='jab')return;
+  if(jabCur){return}
+  if(jabQ.length){showJab();return}
+  if($('jabPop')){jabPop(null);return}
+  var o=others();
+  if(!o.length){jabPop('<h6>Send a private jab</h6><div class="nt" style="color:rgba(255,255,255,.7)">No one else has joined yet.</div>');return}
+  jabPop('<h6>Send a private jab to…</h6>'+o.map(function(d){return '<button class="o" data-u="'+esc(d.id)+'"><span class="sFace" style="background-image:url('+esc(faceOf(d.id))+')"></span>'+esc(d.name)+'</button>'}).join('')+'<div class="nt">Only they hear it. Not in the chat.</div>',function(p){
+    p.querySelectorAll('.o').forEach(function(b){b.onclick=function(){jabPop(null);startRec('dm',b.getAttribute('data-u'))}})});
+};
 function showMentionPill(e){
   var d=document.createElement('div');d.className='sMsgPill';d.innerHTML='<b>'+esc(nameOf(e.from,e.fromName))+'</b> tagged you: '+rich(e.text);
   d.onclick=function(){d.remove();open()};pills.appendChild(d);setTimeout(function(){d.remove()},7000);
@@ -329,6 +361,6 @@ RM.watchEvents(L.code,function(e){
   draw();
 });
 var sig='';
-window.addEventListener('sblive',function(){var n=(L.voiceOn()?1:0)+'|'+players().map(function(d){return d.id}).join(',');if(n!==sig&&mode!=='rec'){sig=n;buildFoot()}draw()});
-buildFoot();draw();
+window.addEventListener('sblive',function(){var n=(L.voiceOn()?1:0)+'|'+players().map(function(d){return d.id}).join(',');if(n!==sig&&mode!=='rec'){sig=n;buildFoot()}jabUI();draw()});
+buildFoot();jabUI();draw();
 })();
