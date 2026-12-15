@@ -77,7 +77,7 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 .exnote{font-size:12px;font-weight:300;color:var(--mute);margin-top:6px}
 .orline{display:flex;align-items:center;gap:10px;max-width:420px;margin:12px 0 4px;color:var(--mute);font-size:13px}
 .orline:before,.orline:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.22)}
-/* teacher intro */
+/* referee intro */
 #tov{position:fixed;inset:0;z-index:80;display:none;background:rgba(14,8,26,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .35s}
 #tov.show{display:block}#tov.in{opacity:1}
 #tov .tch{position:absolute;left:3vw;bottom:0;height:min(84vh,640px);transform:translateX(-120%);transition:transform .7s cubic-bezier(.2,.9,.3,1)}
@@ -92,6 +92,8 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 #tov .tb{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #tov .hear{display:none}
 #btnHelp{font-weight:800;font-size:17px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px;cursor:pointer;color:var(--mute)}
+.chk input{accent-color:#f5c542;width:16px;height:16px;flex:0 0 auto}
 @media (max-width:980px){
  #tov .tch{height:38vh;left:-2vw}
  #tov .bub{left:50%;top:calc(env(safe-area-inset-top) + 56px);transform:translateX(-50%) scale(.96);width:min(92vw,440px);padding:16px 18px}
@@ -155,9 +157,9 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 
 
 <div id="tov" aria-modal="true" role="dialog">
-  <img class="tch" src="img/teacher.webp" alt="">
+  <img class="tch" src="img/referee.webp" alt="Your referee">
   <div class="bub glass">
-    <h3>Bonjour! Here is how it works</h3>
+    <h3>Bonjour! I am your referee</h3>
     <ol>
       <li>You <b>race your friends</b> by speaking French.</li>
       <li>Press <b>Play Talkletics</b> in the race, then say each phrase out loud.</li>
@@ -168,6 +170,7 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
   </div>
 </div>
 <script src="avatars.js"></script>
+<script src="rooms.js"></script>
 <script>
 (function(){
 var AV=window.SB_AVATARS,$=function(i){return document.getElementById(i)},Q=new URLSearchParams(location.search),i=0,chosen=0;
@@ -176,38 +179,41 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 try{chosen=parseInt(localStorage.getItem('sb_challenge_avatar')||'0',10)||0;if(chosen)i=chosen-1;var sn=localStorage.getItem('sb_nick');$('nick').value=(sn&&sn!=='You'&&sn!=='Racer')?sn:''}catch(e){}
 
 /* ---------- which race does this person see? ---------- */
-var invRoom=Q.get('room');                               // opened from a friend's invite link
-var mine=null;try{mine=JSON.parse(localStorage.getItem('sb_my_race')||'null')}catch(e){}
+var RM=window.SBRooms,me=null,invRoom=Q.get('room'),invData=undefined,invPlayers=[],mine=null,myData=null;
+try{mine=JSON.parse(localStorage.getItem('sb_my_race')||'null')}catch(e){}
 var MY={locsDone:0,frac:0,name:'Your race'};              // a new race always starts at the first location
-if(invRoom){MY.name=Q.get('name')||"Ama's Challenge"}
-if(mine&&!invRoom){MY.name=mine.name||MY.name}
-var faces=[3,9,12];                                      // example: who has joined already (live rooms come next)
 
-function leftHTML(){
-  if(invRoom){
-    var host=Q.get('by')||'Ama',nm=Q.get('name')||(host+"'s Challenge");
-    return '<div class="inv glass"><span class="lab">You are invited</span><div class="meta" style="margin-top:10px;font-size:15px">You have been invited to</div><h2 style="margin-top:2px">'+esc(nm)+'</h2><div class="meta">Host: '+esc(host)+' · Everyone starts at the first location</div>'+
-      '<div class="faces">'+faces.map(function(f){return '<i style="background-image:url('+AV[f-1].face+')"></i>'}).join('')+'<i class="empty"></i><span>'+faces.length+' joined · waiting for you</span></div>'+
-      '<div class="loc">First location: <b>'+LOCS[0]+'</b></div>'+
-      '<button class="gbtn fill" id="goBtn" style="width:100%;font-size:18px;padding:12px">Join this race</button></div>'+
-      '<div class="orline"><span>or</span></div><button class="gbtn" id="ownBtn" style="width:100%;max-width:420px;font-size:16px;padding:11px">Start a new challenge yourself</button>';
-  }
-  if(mine){
-    return '<div class="inv glass"><span class="lab">Your race</span><h2>'+esc(mine.name||'Your Challenge')+'</h2><div class="meta">In progress · '+LOCS[MY.locsDone]+'</div>'+
-      '<div class="loc" style="margin-bottom:12px">Locations finished: <b>'+MY.locsDone+' of 7</b></div>'+
-      '<button class="gbtn fill" id="goBtn" style="width:100%;font-size:18px;padding:12px">Go to my race</button></div>'+
-      '<div class="orline"><span>or</span></div><button class="gbtn" id="ownBtn" style="width:100%;max-width:420px;font-size:16px;padding:11px">Start a new challenge</button>';
-  }
-  return startHTML();
-}
+var KIDNOTE='<div class="loc" style="margin:6px 0 0">Children\'s room: no chat and no voice.</div>';
+function ageHTML(){return '<label class="chk"><input type="checkbox" id="adult"><span>I am 18 or older</span></label>'}
 function startHTML(){
   return '<h1>Challenge<br>your friends</h1><div class="bar"></div><p class="sub">Race, answer in French, and see who wins.</p>'+
     '<div class="inv glass" style="padding:14px 16px"><label class="tiny" for="cname" style="display:block;margin-bottom:6px;font-weight:700">Name your challenge</label>'+
     '<input id="cname" maxlength="26" placeholder="e.g. Friday French Fight" autocomplete="off" style="width:100%;background:rgba(16,12,24,.55);border:1px solid var(--line);border-radius:999px;padding:11px 16px;color:#fff;font-size:16px;outline:0">'+
+    '<label class="chk" style="margin-top:10px"><input type="checkbox" id="kids"><span>This is a children\'s room (no chat, no voice)</span></label>'+ageHTML()+
     '<button class="gbtn fill" id="goBtn" style="width:100%;margin-top:12px;font-size:18px;padding:12px">Start Challenge</button></div>';
 }
-$('left').innerHTML=leftHTML();
-var wired=false;
+function ownBtnHTML(t){return '<div class="orline"><span>or</span></div><button class="gbtn" id="ownBtn" style="width:100%;max-width:420px;font-size:16px;padding:11px">'+t+'</button>'}
+function leftHTML(){
+  if(invRoom){
+    if(invData===undefined)return '<div class="inv glass"><div class="meta">Opening your invitation…</div></div>';
+    if(invData===null)return '<div class="inv glass"><span class="lab">Invitation</span><h2>This link is not valid any more</h2><div class="meta">Ask your friend to send a new one.</div></div>'+ownBtnHTML('Start a new challenge yourself');
+    var host=invData.hostName||'a friend',nm=invData.name||'a challenge';
+    if(invData.state==='lobby'&&invPlayers.length>=8)return '<div class="inv glass"><span class="lab">Race is full</span><h2>'+esc(nm)+'</h2><div class="meta">This race already has 8 racers, the most a race can hold.</div></div>'+ownBtnHTML('Start a new challenge yourself');
+    if(invData.state!=='lobby')return '<div class="inv glass"><span class="lab">Already started</span><h2>'+esc(nm)+'</h2><div class="meta">This race has already started, so no one new can join.</div></div>'+ownBtnHTML('Start a new challenge yourself');
+    var faces=invPlayers.slice(0,6).map(function(p){return '<i style="background-image:url('+AV[(p.av||1)-1].face+')"></i>'}).join('');
+    return '<div class="inv glass"><span class="lab">You are invited</span><div class="meta" style="margin-top:10px;font-size:15px">You have been invited to</div><h2 style="margin-top:2px">'+esc(nm)+'</h2><div class="meta">Host: '+esc(host)+' · Everyone starts at the first location</div>'+
+      '<div class="faces">'+faces+'<i class="empty"></i><span>'+invPlayers.length+' joined · waiting for you</span></div>'+
+      '<div class="loc">First location: <b>'+LOCS[0]+'</b></div>'+(invData.kids?KIDNOTE:ageHTML())+
+      '<button class="gbtn fill" id="goBtn" style="width:100%;margin-top:12px;font-size:18px;padding:12px">Join this race</button></div>'+ownBtnHTML('Start a new challenge yourself');
+  }
+  if(mine&&myData){
+    return '<div class="inv glass"><span class="lab">Your race</span><h2>'+esc(myData.name||'Your Challenge')+'</h2><div class="meta">'+(myData.state==='lobby'?'Waiting for the start':myData.state==='finished'?'Finished':'In progress · '+LOCS[Math.min(6,myData.loc||0)])+'</div>'+
+      '<div class="loc" style="margin-bottom:12px">Locations finished: <b>'+Math.min(7,(myData.state==='finished'?7:(myData.loc||0)))+' of 7</b></div>'+
+      '<button class="gbtn fill" id="goBtn" style="width:100%;font-size:18px;padding:12px">Go to my race</button></div>'+ownBtnHTML('Start a new challenge');
+  }
+  return startHTML();
+}
+function renderLeft(){$('left').innerHTML=leftHTML();wire();paintOthers&&paintOthers()}
 
 /* ---------- character + name ---------- */
 function mod(n){return(n+AV.length)%AV.length}
@@ -223,28 +229,63 @@ $('prev').onclick=function(){show(-1)};$('next').onclick=function(){show(1)};
 document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')show(-1);if(e.key==='ArrowRight')show(1)});
 (function(){var x0=null,c=$('card');c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(dx<0?1:-1);x0=null})})();
 $('selBtn').onclick=function(){chosen=AV[i].id;try{localStorage.setItem('sb_challenge_avatar',String(chosen))}catch(e){}paint()};
-function msg(t){var m=$('toastmsg');m.textContent=t;m.classList.add('show');setTimeout(function(){m.classList.remove('show')},2600)}
+function msg(t){var m=$('toastmsg');m.textContent=t;m.classList.add('show');clearTimeout(msg.t);msg.t=setTimeout(function(){m.classList.remove('show')},3200)}
 function ready(){
   var nick=($('nick').value||'').trim();
   if(!chosen){msg('Choose your character, then press Select.');$('selBtn').animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:450,iterations:2});return null}
   if(!nick){msg('Type your name first.');$('nick').focus();return null}
   try{localStorage.setItem('sb_nick',nick)}catch(e){}return nick;
 }
-function newRoom(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+function needLogin(){
+  if(me)return false;
+  try{localStorage.setItem('sb_after_login',JSON.stringify({url:location.pathname+location.search,t:Date.now()}))}catch(e){}
+  msg('Please log in first. You will come straight back here.');setTimeout(function(){location.href='/auth/login.html'},1400);return true;
+}
+function playerDoc(n,host,child){return{id:me.uid,name:n,av:chosen,host:!!host,child:!!child,joinedAt:Date.now(),loc:0,prog:0,pts:0,tot:0,fin:{},seen:Date.now()}}
+function goRace(code,name,host){try{localStorage.setItem('sb_my_race',JSON.stringify({room:code,name:name,host:!!host}))}catch(e){}location.href='race.html?room='+encodeURIComponent(code)+(RM.LOCAL?'&local=1':'')}
 function startOwn(){
   var n=ready();if(!n)return;
   var cn=(($('cname')||{}).value||'').trim();
   if(!cn){msg('Give your challenge a name first.');if($('cname'))$('cname').focus();return}
-  location.href='race.html?room='+newRoom()+'&host=1&name='+encodeURIComponent(cn)+'&by='+encodeURIComponent(n)}
-function wire(){
-  $('goBtn').onclick=function(){
-    if($('cname')){startOwn();return}
-    if(invRoom){var n=ready();if(!n)return;location.href='race.html?room='+encodeURIComponent(invRoom)+'&host=0&name='+encodeURIComponent(Q.get('name')||"Ama's Challenge")+'&by='+encodeURIComponent(Q.get('by')||'Ama')}
-    else if(mine){location.href='race.html?room='+encodeURIComponent(mine.room)+'&host='+(mine.host?1:0)+'&name='+encodeURIComponent(mine.name||'')}
-  };
-  if($('ownBtn'))$('ownBtn').onclick=function(){$('left').innerHTML=startHTML();wire();$('cname').focus()};
+  if(needLogin())return;
+  var kids=!!$('kids').checked,adult=!!$('adult').checked,code=RM.code6();
+  RM.createRoom(code,{name:cn,hostUid:me.uid,hostName:n,state:'lobby',loc:0,startAt:0,until:0,kids:kids,createdAt:Date.now(),v:1})
+   .then(function(){return RM.setPlayer(code,me.uid,playerDoc(n,true,kids||!adult||me.school))})
+   .then(function(){goRace(code,cn,true)})
+   .catch(function(e){console.error(e);msg('Could not start the challenge. Please try again.')});
 }
-wire();
+function joinInvite(){
+  var n=ready();if(!n)return;
+  if(needLogin())return;
+  if(invPlayers.length>=8){msg('This race is full (8 racers).');return}
+  var kids=!!invData.kids,adult=$('adult')?!!$('adult').checked:false;
+  RM.setPlayer(invRoom,me.uid,playerDoc(n,false,kids||!adult||me.school))
+   .then(function(){goRace(invRoom,invData.name,false)})
+   .catch(function(e){console.error(e);msg('Could not join. Please try again.')});
+}
+function wire(){
+  if($('goBtn'))$('goBtn').onclick=function(){
+    if($('cname')){startOwn();return}
+    if(invRoom&&invData&&invData.state==='lobby'){joinInvite();return}
+    if(mine&&myData)goRace(mine.room,myData.name,mine.host);
+  };
+  if($('ownBtn'))$('ownBtn').onclick=function(){invRoom=null;mine=null;$('left').innerHTML=startHTML();wire();$('cname').focus()};
+}
+// load the real room(s), then draw the left card
+(function(){
+  $('left').innerHTML=leftHTML();
+  RM.me().then(function(u){me=u;
+    if(me){$('btnLogin').title='Your account';$('btnLogin').style.background='rgba(245,197,66,.18)'}
+    var jobs=[];
+    if(invRoom){
+      jobs.push(RM.getRoom(invRoom).then(function(d){invData=d}).catch(function(){invData=null}));
+      var off=RM.watchPlayers(invRoom,function(l){invPlayers=l.sort(function(a,b){return a.joinedAt-b.joinedAt});if(invData&&$('left').querySelector('.faces'))renderLeft()});setTimeout(off,15000);
+    }else if(mine){
+      jobs.push(RM.getRoom(mine.room).then(function(d){myData=d;if(!d){try{localStorage.removeItem('sb_my_race')}catch(e){}mine=null}else{MY.locsDone=d.state==='finished'?7:(d.loc||0);MY.name=d.name}}).catch(function(){mine=null}));
+    }
+    return Promise.all(jobs);
+  }).then(function(){renderLeft();paintOthers()}).catch(function(){invData=invRoom?null:invData;renderLeft()});
+})();
 
 /* ---------- login icon ---------- */
 function loggedIn(){try{for(var k in localStorage)if(k.indexOf('firebase:authUser')===0)return true}catch(e){}return false}

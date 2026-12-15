@@ -7,6 +7,7 @@
   var FLAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4.5h13l-2.6 3.8L18 12H5"/><path d="M9 4.5v7.5M13 4.5v7.5" stroke-width="1.2"/></svg>';
   var css=document.createElement('style');
   css.textContent=
+   '.dash-sidebar,.dash-sidebar *,.dm-drawer,.dm-drawer *{font-family:"Nunito",system-ui,sans-serif !important}'+
    '.sb-ch-link{position:relative}'+
    '.sb-ch-link svg{color:#f5c542;filter:drop-shadow(0 0 4px rgba(245,197,66,.55));animation:sbChGlow 2.8s ease-in-out infinite}'+
    '.sb-ch-link span{font-weight:700}'+

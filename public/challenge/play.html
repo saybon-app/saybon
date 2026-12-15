@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SayBon Challenge · Play</title>
+<link rel="stylesheet" href="challenge.css">
+<style>
+body{background:#140c20}
+#bgp{position:absolute;inset:0;background:#140c20 url(img/bg/open.webp) 50% 40%/cover;opacity:.55}
+#shp{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,8,26,.55),rgba(14,8,26,.8))}
+.wrapp{position:absolute;inset:54px 0 0;display:flex;flex-direction:column;align-items:center;padding:10px 16px 16px;gap:12px;overflow:auto}
+#mini{width:min(720px,100%);padding:12px 16px 8px;flex:0 0 auto}
+#mini .row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mute);margin-bottom:8px;gap:8px}
+#mini .row b{color:#fff;font-weight:800;font-size:15px}
+#mtrack{position:relative;height:34px}
+#mtrack:before{content:"";position:absolute;left:0;right:0;top:15px;height:4px;border-radius:3px;background:rgba(255,255,255,.2)}
+#mtrack i{position:absolute;top:2px;width:28px;height:28px;margin-left:-14px;border-radius:50%;border:2px solid #fff;background:#2a2036 center/cover;transition:left .6s}
+#mtrack i.me{border-color:var(--gold);box-shadow:0 0 12px rgba(245,197,66,.7);z-index:2}
+#mtrack b{position:absolute;right:-4px;top:4px;font-size:16px}
+#card{width:min(720px,100%);padding:22px;text-align:center;flex:0 0 auto}
+.pl-top{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:10px}
+.pl-fr{font-size:clamp(26px,4.2vw,38px);font-weight:800;margin:10px 0 4px}
+.pl-en{font-size:15px;font-weight:300;color:var(--mute)}
+.pl-task{font-size:19px;font-weight:700;margin:10px 0}
+.pl-must{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.pl-must span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px}
+.pl-media{margin:6px 0 10px}.pl-media img{max-width:100%;max-height:200px;border-radius:14px}
+.pl-ph{font-size:13px;color:var(--mute)}.pl-ph .ic{font-size:44px;display:block}
+.pl-play{border:1px solid var(--line);border-radius:999px;padding:7px 18px;font-size:14px;color:#fff;background:rgba(255,255,255,.08);cursor:pointer}
+.mic{width:84px;height:84px;border-radius:50%;border:2px solid var(--gold);background:rgba(245,197,66,.12);font-size:34px;cursor:pointer;margin:16px auto 6px;display:block;color:#fff;transition:.2s}
+.mic.rec{background:#e0463d;border-color:#ff8a80;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(224,70,61,.18)}}
+#st{font-size:14px;color:var(--mute);min-height:20px}
+.score{font-size:58px;font-weight:800;line-height:1;margin:6px 0}.score.pass{color:#5fe28a}.score.fail{color:#ff8a80}.score.mid{color:var(--gold)}
+.said{font-size:15px;margin:6px 0}.fb{font-size:13px;color:var(--mute);margin:4px 0}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.gbtn[disabled]{opacity:.4;pointer-events:none}
+</style></head><body>
+<div id="bgp"></div><div id="shp"></div>
+<div class="topbar">
+  <div class="brand">SayBon <i></i><span id="ttl">Challenge</span></div>
+  <div class="icons"><button class="ibtn" id="back" title="Back to the race"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
+</div>
+<div class="wrapp">
+  <div id="mini" class="glass"><div class="row"><span id="mplace">Loading…</span><span id="mrank"></span></div><div id="mtrack"><b>⚑</b></div></div>
+  <div id="card" class="glass"><div id="main">Loading…</div></div>
+</div>
+<script src="avatars.js"></script>
+<script src="rooms.js"></script>
+<script src="/talkletics/curriculum.js"></script>
+<script src="play.js"></script>
+</body></html>

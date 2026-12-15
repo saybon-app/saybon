@@ -114,6 +114,7 @@ module.exports = function (app, admin, db, express) {
           covered: content.covered || [], missing: content.missing || [], tip: content.tip || "", note: note.join(" "), seconds: Math.round(secs) };
       }
 
+      if (req.query.challenge === '1') { out.best = out.score; out.passMark = game.passMark; return res.json(out); } // Challenge: do not touch the normal record
       // Save best score (server-authoritative)
       const ref = db.collection("talkleticsProgress").doc(uid);
       let progress;
