@@ -37,7 +37,17 @@ function mediaHTML(it){var m=it.media;if(!m)return'';var a=assets[m.key],url=a&&
   if(m.type==='image')return url?'<div class="pl-media"><img src="'+esc(url)+'" alt=""></div>':'<div class="pl-media"><div class="pl-ph"><span class="ic">'+esc(m.icon||'🖼️')+'</span><small>'+esc(m.description)+'</small></div></div>';
   if(m.type==='video')return'<div class="pl-media">'+(url?'<video src="'+esc(url)+'" controls playsinline style="max-width:100%;max-height:200px"></video>':'<div class="pl-ph"><span class="ic">'+esc(m.icon||'🎬')+'</span><small>'+esc(m.description||'')+'</small></div>')+(m.transcript?'<button class="pl-play" data-say="'+esc(m.transcript)+'">🔊 Écouter</button>':'')+'</div>';
   return''}
+var who=null;try{who=sessionStorage.getItem('sb_ch_who_'+CODE)}catch(e){}
+function showPick(){
+  var P=$('pickp');if(!P||P.classList.contains('on'))return;
+  var lv=C&&C.levels[LOC];if(lv&&$('pkPlace'))$('pkPlace').textContent=lv.place;
+  P.classList.add('on');
+  var bs=P.querySelectorAll('.ch'),pick=null;
+  bs.forEach(function(b){b.onclick=function(){pick=b.getAttribute('data-who');bs.forEach(function(x){x.classList.toggle('on',x===b)});$('pkGo').disabled=false}});
+  $('pkGo').onclick=function(){who=pick||'girl';try{sessionStorage.setItem('sb_ch_who_'+CODE,who)}catch(e){}P.classList.remove('on');render()};
+}
 function render(){
+  if(!who){showPick();return}
   if(idx>=ITEMS.length){doneScreen();return}
   var cur=ITEMS[idx],it=cur.item,h='<div class="pl-top"><span>'+esc(cur.game.title)+'</span><span>'+(idx+1)+' / '+ITEMS.length+'</span></div>'+mediaHTML(it);
   if(it.mode==='ref'){h+='<p class="pl-fr">'+(it.showText!==false?esc(it.expected):'🎧')+'</p><p class="pl-en">'+esc(it.en)+'</p>';if(it.media&&it.media.type==='image')h+='<p class="pl-task">Dites ce que vous voyez.</p>'}
@@ -97,7 +107,7 @@ function scored(d){
   if($('sk'))$('sk').onclick=function(){var pp={loc:LOC,prog:idx+1,seen:Date.now()};if(idx+1>=ITEMS.length){pp.fin={};pp.fin[LOC]=Date.now()}RM.setPlayer(CODE,uid,pp);idx++;fails=0;render()};
 }
 function doneScreen(){
-  $('main').innerHTML='<div class="score pass">🏁</div><p class="pl-task">You finished '+esc(C.levels[LOC].place)+'!</p><p class="pl-en">Watch the others in the race, and send them a jab.</p><div class="acts"><button class="gbtn fill" id="go" style="padding:10px 26px;font-size:16px">Back to the race</button></div>';
+  $('main').innerHTML='<div class="score pass">🏁</div><p class="pl-task">You finished '+esc(C.levels[LOC].place)+'!</p><p class="pl-en">Watch the others in the race, and send a jab or a cheer.</p><div class="acts"><button class="gbtn fill" id="go" style="padding:10px 26px;font-size:16px">Back to the race</button></div>';
   $('go').onclick=function(){location.href=raceUrl};
 }
 

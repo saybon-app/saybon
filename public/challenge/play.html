@@ -4,8 +4,8 @@
 <title>SayBon Challenge · Play</title>
 <meta property="og:type" content="website"><meta property="og:site_name" content="SayBon">
 <meta property="og:title" content="Think you’re up for a challenge?"><meta property="og:description" content="Join me on the SayBon Challenge! Race me in French. May the best accent win.">
-<meta property="og:image" content="https://saybonapp.com/challenge/share/referee.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Think you’re up for a challenge?"><meta name="twitter:description" content="Join me on the SayBon Challenge! Race me in French. May the best accent win."><meta name="twitter:image" content="https://saybonapp.com/challenge/share/referee.jpg">
+<meta property="og:image" content="https://saybonapp.com/challenge/share/referee-v2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Think you’re up for a challenge?"><meta name="twitter:description" content="Join me on the SayBon Challenge! Race me in French. May the best accent win."><meta name="twitter:image" content="https://saybonapp.com/challenge/share/referee-v2.jpg">
 <meta name="description" content="Join me on the SayBon Challenge! Race me in French. May the best accent win.">
 <link rel="stylesheet" href="challenge.css">
 <style>
@@ -39,8 +39,32 @@ body{background:#140c20}
 .said{font-size:15px;margin:6px 0}.fb{font-size:13px;color:var(--mute);margin:4px 0}
 .acts{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .gbtn[disabled]{opacity:.4;pointer-events:none}
+
+#pickp{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,16,26,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#pickp.on{display:flex}
+#pickp .pc{width:min(440px,100%);padding:24px 22px 20px;border-radius:28px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.38);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#pickp .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+#pickp h1{font-size:40px;font-weight:800;line-height:1.05;margin:4px 0 6px}
+#pickp .sub{font-size:14px;opacity:.88;line-height:1.45}
+#pickp .who{margin-top:16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+#pickp .chars{display:flex;justify-content:center;gap:16px;margin:10px 0 16px}
+#pickp .ch{width:118px;height:158px;border-radius:22px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:6px;transition:transform .3s,border-color .3s,background .3s}
+#pickp .ch img{height:100%;width:auto}
+#pickp .ch.on{border-color:#ffd76a;background:rgba(255,215,106,.22);transform:translateY(-6px) scale(1.04);box-shadow:0 10px 26px rgba(255,200,80,.35)}
+#pickp .go{font-weight:800;font-size:18px;color:#2a1c00;border:none;cursor:pointer;padding:11px 34px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#ffb83d);box-shadow:0 8px 20px rgba(255,170,40,.4);width:100%;max-width:260px}
+#pickp .go:disabled{opacity:.4;cursor:default}
 </style></head><body>
 <div id="bgp"></div><div id="shp"></div>
+<section id="pickp"><div class="pc">
+  <p class="k">Talkletics · Challenge</p><h1 id="pkPlace">Ma Maison</h1>
+  <p class="sub">Repeat after the teacher. Speak well, go further.</p>
+  <p class="who">Choose your player</p>
+  <div class="chars">
+    <button class="ch" data-who="girl" aria-label="Girl"><img src="/assets/talkletics/maison/chars/c18.webp" alt=""></button>
+    <button class="ch" data-who="boy" aria-label="Boy"><img src="/assets/talkletics/maison/chars/c17.webp" alt=""></button>
+  </div>
+  <button class="go" id="pkGo" disabled>Start</button>
+</div></section>
 <div class="topbar">
   <div class="brand">SayBon <i></i><span id="ttl">Challenge</span></div>
   <div class="icons"><button class="ibtn" id="back" title="Back to the race"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>

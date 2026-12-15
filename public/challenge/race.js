@@ -255,7 +255,7 @@ function emit(){window.dispatchEvent(new CustomEvent('sblive'))}
 function landingUrl(){return 'index.html?room='+encodeURIComponent(CODE)+(RM.LOCAL?'&local=1':'')}
 function startLive(){
   roomSize=4;layout();
-  $('play').href='play.html?room='+encodeURIComponent(CODE)+(RM.LOCAL?'&local=1':'');
+  $('play').href=RM.LOCAL?('play.html?room='+encodeURIComponent(CODE)+'&local=1'):'/talkletics/maison.html';
   RM.me().then(function(u){
     if(!u){location.href=landingUrl();return}
     MEUID=u.uid;RM.watchRoom(CODE,onRoom);RM.watchPlayers(CODE,onPlayers);
@@ -332,7 +332,7 @@ function renderCenterLive(){
     if(ME&&ME.finAt&&S.state==='racing'){
       var left=DOCS.filter(function(d){return !(d.fin&&d.fin[S.loc])}).length;
       c.style.display='block';big.textContent='You finished '+placeName(S.loc)+'! 🏁';
-      sm.textContent=left?('Waiting for '+left+' other racer'+(left>1?'s':'')+'. Watch the race and send a jab.'):'Everyone is done!';
+      sm.textContent=left?('Waiting for '+left+' other racer'+(left>1?'s':'')+'. Watch the race and send a jab or a cheer.'):'Everyone is done!';
       if(S.host&&left)btn('Move on to the next location',function(){advance()},true);
     }else c.style.display='none';
   }else if(S.state==='between'){

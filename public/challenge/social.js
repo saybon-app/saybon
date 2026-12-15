@@ -187,6 +187,7 @@ function propose(q){closePop();send({kind:'vote',to:'all',text:q})}
 
 /* ---------- recording (group voice note, or a private message) ---------- */
 function startRec(kind,to){
+  try{if(curAudio){curAudio.pause();curAudio.src='';curAudio=null;curBtn=null}}catch(e){}
   if(!navigator.mediaDevices||!window.MediaRecorder){alert('Recording is not available on this device.');return}
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
     var chunks=[],cancelled=false;recStart=Date.now();
@@ -195,14 +196,15 @@ function startRec(kind,to){
     mr.onstop=function(){
       st.getTracks().forEach(function(t){t.stop()});clearInterval(recT);var r=rec;rec=null;mode='idle';buildFoot();jabUI();
       if(cancelled||!r)return;
-      var blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});if(!blob.size)return;if(blob.size>400000){jabFail('That recording is too big to send. Please record it again.');return}
+      var blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
+      if(!blob.size){jabFail('Nothing was recorded. Please check the microphone is allowed, then record again.',{kind:r.kind,to:r.to,redo:true});return}if(blob.size>400000){jabFail('That recording is too big to send. Please record it again.');return}
       var fr=new FileReader(),dur=Math.round((Date.now()-recStart)/100)/10;
       fr.onload=function(){
         if(r.auto){pending={kind:r.kind,to:r.to,audio:String(fr.result),dur:Math.min(dur,LIMIT)};mode='review';buildFoot();jabUI()}
         else if(r.kind==='dm')sendDM({to:r.to,audio:String(fr.result),dur:dur});
         else send({kind:r.kind,to:r.to,audio:String(fr.result),dur:dur})};fr.readAsDataURL(blob);
     };
-    mr.start();mode=kind==='dm'?'jab':'rec';target={kind:kind,to:to};buildFoot();jabUI();
+    mr.start(250);mode=kind==='dm'?'jab':'rec';target={kind:kind,to:to};buildFoot();jabUI();
     recT=setInterval(function(){var s=Math.round((Date.now()-recStart)/1000),t=$('socRecT'),t2=$('jabT');if(t)t.textContent=fmt(s);if(t2)t2.textContent=fmt(s);if(Date.now()-recStart>=LIMIT*1000)stopRec(true)},100);
   }).catch(function(){alert('Please allow the microphone to record.')});
 }
@@ -327,7 +329,7 @@ function jabUI(){
 var jabWait=null,jabTimer=null;
 function jabStatus(to,line,tick){jabWait=jabWait||{to:to};jabWait.show=true;jabPop('<h6>To <b>'+esc(nameOf(to))+'</b></h6><div class="nt" style="color:'+(tick?'#34c38f':'rgba(255,255,255,.8)')+'">'+line+'</div>')}
 function jabEnd(ms){clearTimeout(jabTimer);jabTimer=setTimeout(function(){jabWait=null;jabPop(null);jabUI()},ms)}
-function jabFail(msg,p){jabWait={to:p&&p.to,show:true};jabPop('<h6>Not sent</h6><div class="nt" style="color:#ff8a8a">'+esc(msg)+'</div><div class="row">'+(p?'<button class="b g" id="jfR">Try again</button>':'')+'<button class="b" id="jfX">Close</button></div>',function(){if(p)$('jfR').onclick=function(){sendDM(p)};$('jfX').onclick=function(){jabWait=null;jabPop(null);jabUI()}})}
+function jabFail(msg,p){jabWait={to:p&&p.to,show:true};jabPop('<h6>Not sent</h6><div class="nt" style="color:#ff8a8a">'+esc(msg)+'</div><div class="row">'+(p?'<button class="b g" id="jfR">'+(p.redo?'Record again':'Try again')+'</button>':'')+'<button class="b" id="jfX">Close</button></div>',function(){if(p)$('jfR').onclick=function(){if(p.redo){jabWait=null;jabPop(null);startRec(p.kind,p.to)}else sendDM(p)};$('jfX').onclick=function(){jabWait=null;jabPop(null);jabUI()}})}
 function sendDM(p){
   clearTimeout(jabTimer);jabWait={to:p.to,show:true,got:false};jabStatus(p.to,'Sending…');
   var ok;try{ok=send({kind:'dm',to:p.to,audio:p.audio,dur:p.dur})}catch(e){ok=Promise.reject(e)}
