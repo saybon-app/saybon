@@ -4,8 +4,8 @@
 <title>SayBon Challenge</title>
 <meta property="og:type" content="website"><meta property="og:site_name" content="SayBon">
 <meta property="og:title" content="Think you’re up for a challenge?"><meta property="og:description" content="Join me on the SayBon Challenge! Race me in French. May the best accent win.">
-<meta property="og:image" content="https://saybonapp.com/challenge/share/referee-v2.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Think you’re up for a challenge?"><meta name="twitter:description" content="Join me on the SayBon Challenge! Race me in French. May the best accent win."><meta name="twitter:image" content="https://saybonapp.com/challenge/share/referee-v2.jpg">
+<meta property="og:image" content="https://saybonapp.com/challenge/share/referee.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Think you’re up for a challenge?"><meta name="twitter:description" content="Join me on the SayBon Challenge! Race me in French. May the best accent win."><meta name="twitter:image" content="https://saybonapp.com/challenge/share/referee.jpg">
 <meta name="description" content="Join me on the SayBon Challenge! Race me in French. May the best accent win.">
 <link rel="stylesheet" href="challenge.css">
 <style>
@@ -223,6 +223,8 @@ function ownBtnHTML(t){return '<div class="orline"><span>or</span></div><button 
 function leftHTML(){
   if(invRoom){
     if(invData===undefined)return '<div class="inv glass"><div class="meta">Opening your invitation…</div></div>';
+    if(invData==='login')return '<div class="inv glass"><span class="lab">You are invited</span><div class="meta" style="margin-top:10px;font-size:15px">A friend invited you to a SayBon Challenge.</div><h2 style="margin-top:2px">Log in to join</h2><div class="meta">Log in or create your free SayBon account, then press Join on the home page.</div><button class="gbtn fill" id="invLogin" style="width:100%;margin-top:12px;font-size:18px;padding:12px">Log in to join</button></div>';
+    if(invData==='err')return '<div class="inv glass"><span class="lab">Invitation</span><h2>We could not open this invitation</h2><div class="meta">Please refresh in a moment. If it keeps happening, ask your friend to send the link again.</div></div>'+ownBtnHTML('Start a new challenge yourself');
     if(invData===null)return '<div class="inv glass"><span class="lab">Invitation</span><h2>This link is not valid any more</h2><div class="meta">Ask your friend to send a new one.</div></div>'+ownBtnHTML('Start a new challenge yourself');
     var host=invData.hostName||'a friend',nm=invData.name||'a challenge';
     if(invData.state==='lobby'){try{localStorage.setItem('sb_invite',JSON.stringify({room:invRoom,name:invData.name||'',host:invData.hostName||'',t:Date.now()}))}catch(e){}}else{try{localStorage.removeItem('sb_invite')}catch(e){}}
@@ -296,6 +298,7 @@ function joinInvite(){
 }
 function setAge(v){AGE=v;try{sessionStorage.setItem('sb_ch_age',v)}catch(e){}renderLeft()}
 function wire(){
+  if($('invLogin'))$('invLogin').onclick=function(){needLogin()};
   if($('ageC'))$('ageC').onclick=function(){setAge('c')};
   if($('ageA'))$('ageA').onclick=function(){setAge('a')};
   if($('goBtn'))$('goBtn').onclick=function(){
@@ -312,13 +315,13 @@ function wire(){
     if(me){$('btnLogin').title='Your account';$('btnLogin').style.background='rgba(245,197,66,.18)'}
     var jobs=[];
     if(invRoom){
-      jobs.push(RM.getRoom(invRoom).then(function(d){invData=d}).catch(function(){invData=null}));
+      jobs.push(RM.getRoom(invRoom).then(function(d){invData=d}).catch(function(){invData='err'}));
       var off=RM.watchPlayers(invRoom,function(l){invPlayers=l.sort(function(a,b){return a.joinedAt-b.joinedAt});if(invData&&$('left').querySelector('.faces'))renderLeft()});setTimeout(off,15000);
     }else if(mine){
       jobs.push(RM.getRoom(mine.room).then(function(d){myData=d;if(!d){try{localStorage.removeItem('sb_my_race')}catch(e){}mine=null}else{MY.locsDone=d.state==='finished'?7:(d.loc||0);MY.name=d.name}}).catch(function(){mine=null}));
     }
     return Promise.all(jobs);
-  }).then(function(){renderLeft();paintOthers()}).catch(function(){invData=invRoom?null:invData;renderLeft()});
+  }).then(function(){renderLeft();paintOthers()}).catch(function(){invData=invRoom?'err':invData;renderLeft()});
 })();
 
 /* ---------- login icon ---------- */

@@ -3,11 +3,12 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // CHALLENGE-ROOMS-START
     match /challengeRooms/{room} {
-      allow read: if request.auth != null;
+      allow get: if true;            // CHALLENGE-PUBLIC-INVITE
+      allow list: if request.auth != null;
       allow create: if request.auth != null && request.resource.data.hostUid == request.auth.uid;
       allow update: if request.auth != null && resource.data.hostUid == request.auth.uid;
       match /players/{pid} {
-        allow read: if request.auth != null;
+        allow read: if true;         // CHALLENGE-PUBLIC-INVITE
         allow create, update: if request.auth != null && pid == request.auth.uid;
       }
       match /events/{eid} {
