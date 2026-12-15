@@ -7,6 +7,7 @@ var BG=[
  {n:'accra',vx:.62,vy:.385},{n:'cairo',vx:.53,vy:.45},{n:'newyork',vx:.56,vy:.43},{n:'tokyo',vx:.55,vy:.44},{n:'alps',vx:.54,vy:.45}];
 var IW=1600,IH=902,ITEMS=33,PASS=55,TARGET=1000,SMIN=0.10,LINE_P=0.05,NPOST=7;
 var Q=new URLSearchParams(location.search);
+var WATCH=Q.get('watch')==='1';if(WATCH)document.body.classList.add('watch');
 var $=function(id){return document.getElementById(id)};
 var stage=$('stage'),bgsEl=$('bgs'),carsEl=$('cars'),padsEl=$('pads'),postsEl=$('posts'),startEl=$('startline'),gateEl=$('finishgate'),gridEl=$('gridlayer');
 var AV=window.SB_AVATARS;
@@ -21,7 +22,7 @@ function sOf(p){return Math.pow(SMIN,clamp(p,-.2,1))}
 function layout(){
   var W=stage.clientWidth,H=stage.clientHeight,mob=W<760;
   G.W=W;G.H=H;G.mob=mob;G.yN=H*(mob?.80:.85);G.laneSpan=W*(mob?.86:.76);G.nearCx=W/2;
-  G.carW0=Math.min(G.laneSpan/roomSize*.92,W*(mob?.2:.15));
+  G.carW0=Math.min(G.laneSpan/roomSize*.68,W*(mob?.19:.135));
   var sc=Math.max(W/IW,H/IH);G.Wi=IW*sc;G.Hi=IH*sc;
   BG.forEach(function(b){
     b.offX=clamp(W/2-b.vx*G.Wi,W-G.Wi,0);b.offY=(H-G.Hi)*.55;
@@ -51,7 +52,8 @@ var ME;
 function init(){
   var av=parseInt(localStorage.getItem('sb_challenge_avatar')||'1',10)||1;
   var nm=(localStorage.getItem('sb_nick')||'You');
-  ME=addPlayer({id:'me',name:nm,av:av,me:true});
+  if(WATCH){av=1+Math.floor(Math.random()*20);ME=addPlayer({id:'w0',name:AV[av-1].name,av:av,bot:true,skill:.85+Math.random()*.3})}
+  else ME=addPlayer({id:'me',name:nm,av:av,me:true});
 }
 var BOTNAMES=null;
 function addBot(){
@@ -82,16 +84,21 @@ function placeStartLine(){
 
 /* ---------- frame ---------- */
 function leaderP(){var m=0;S.players.forEach(function(p){if(p.p>m)m=p.p});return m}
+var stage=document.getElementById('stage'),roadEl=document.getElementById('road'),carsEl=document.getElementById('cars');
 function world(){
   var w=leaderP()*9;S.w=w;
   var i=Math.min(8,Math.floor(w)),frac=i>=8?clamp(w-8,0,1):w-i;
   var t=(i<8)?smooth((frac-.7)/.3):0,z=.03*frac;
   var a=BG[i],b=BG[Math.min(8,i+1)];
   S.vp={x:a.vp.x+(b.vp.x-a.vp.x)*t,y:a.vp.y+(b.vp.y-a.vp.y)*t};
+  /* gentle ambient camera drift: the scene keeps panning slowly even when every car is standing still */
+  var tt=performance.now()/1000,W0=stage.clientWidth||innerWidth,dx=Math.sin(tt*.24)*.022*W0,az=1.075+.015*Math.sin(tt*.13+1);
+  var tr='translate3d('+dx.toFixed(2)+'px,0,0)';
+  roadEl.style.transform=tr;carsEl.style.transform=tr;
   BG.forEach(function(g,j){
     var e=g.el.style;
-    if(j===i){e.opacity=1-t;e.transform='scale('+(1+z+.42*t)+')';e.zIndex=2;e.display='block'}
-    else if(j===i+1&&i<8){e.opacity=t;e.transform='scale('+(1.12-.12*t)+')';e.zIndex=3;e.display=t>0?'block':'none'}
+    if(j===i){e.opacity=1-t;e.transform=tr+' scale('+((1+z+.42*t)*az).toFixed(4)+')';e.zIndex=2;e.display='block'}
+    else if(j===i+1&&i<8){e.opacity=t;e.transform=tr+' scale('+((1.12-.12*t)*az).toFixed(4)+')';e.zIndex=3;e.display=t>0?'block':'none'}
     else{e.display='none'}
   });
 }
@@ -150,7 +157,13 @@ function step(dt){
   });
   world();placeStartLine();drawPosts();drawGate();drawCars();updProg();if(document.body.classList.contains('grid'))drawGrid();
 }
-function loop(ts){var dt=Math.min(.05,(ts-last)/1000||0);last=ts;botTick(dt);step(dt);requestAnimationFrame(loop)}
+function resetWatch(){
+  S.players.forEach(function(p){p.item=0;p.part=0;p.score=0;p.p=0;p.tp=0;p.fin=false;p.moving=0;p.stall=0;p.nt=undefined});
+  S.finish=[];S.endT=null;S.rs=null;renderLB();
+}
+function loop(ts){var dt=Math.min(.05,(ts-last)/1000||0);last=ts;botTick(dt);step(dt);
+  if(WATCH&&S.state==='racing'&&!S.rs&&leaderP()>=.999)S.rs=setTimeout(resetWatch,3500);
+  requestAnimationFrame(loop)}
 
 /* ---------- ranking, leaderboard, progress bar, toasts ---------- */
 function ranked(){return S.players.slice().sort(function(a,b){return(b.item+b.part)-(a.item+a.part)||b.score-a.score||a.slot-b.slot})}
@@ -160,7 +173,7 @@ function renderLB(){
   r.forEach(function(p,i){html+='<div class="lbrow'+(p.me?' me':'')+'"><span class="rk">'+(i+1)+'</span><span class="av" style="background-image:url('+AV[p.av-1].face+');background-size:cover;background-position:50% 50%"></span><span class="nm">'+esc(p.name)+'</span><span class="sc">'+Math.round(p.score)+'</span></div>'});
   $('lbrows').innerHTML=html;
   var rk=r.indexOf(ME)+1;
-  if(S.state==='racing'&&myRank&&rk!==myRank){
+  if(!WATCH&&S.state==='racing'&&myRank&&rk!==myRank){
     if(rk>myRank){var by=r[rk-2];toast('<b>'+esc(by.name)+'</b> passed you!')}
     else{var us=r[rk];if(us)toast('You passed <b>'+esc(us.name)+'</b>!')}
   }
@@ -217,6 +230,7 @@ function startRace(){
   })();
 }
 function checkEnd(){
+  if(WATCH)return;
   if(S.finish.length>=S.players.length||(S.finish.length&&!S.endT)){
     if(!S.endT)S.endT=setTimeout(function(){S.state='finished';renderCenter()},S.finish.length>=S.players.length?600:6000);
   }
@@ -255,7 +269,7 @@ $('dRight').onclick=function(){if(S.state==='racing')attempt(ME,82)};
 $('dWrong').onclick=function(){if(S.state==='racing')attempt(ME,48)};
 $('dMiss').onclick=function(){if(S.state==='racing')attempt(ME,18)};
 $('dSkip').onclick=function(){if(S.state==='racing'){var l=ranked()[0];l.item=Math.min(ITEMS,l.item+4);renderLB()}};
-if(Q.get('demo')==='0')document.body.classList.add('nodemo');
+if(Q.get('demo')!=='1')document.body.classList.add('nodemo');
 window.addEventListener('resize',function(){layout();world();buildPads()});
 
 try{if(Q.get('room'))localStorage.setItem('sb_my_race',JSON.stringify({room:Q.get('room'),name:Q.get('name')||'Challenge',host:S.host}))}catch(e){}

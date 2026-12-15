@@ -114,12 +114,12 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
     </div>
     <div class="dots" id="dots"></div>
     <div class="selrow"><input id="nick" maxlength="14" placeholder="Type your name" autocomplete="off"><button class="gbtn" id="selBtn" style="padding:9px 22px;font-size:15px">Select</button></div>
-    <button class="gbtn mobbtn" id="openSheet" style="padding:8px 20px;font-size:14px">Other races · 5</button>
+    <button class="gbtn mobbtn" id="openSheet" style="padding:8px 20px;font-size:14px">Example races · 2</button>
   </div>
 
   <div class="others glass" id="othersDesk"></div>
 </div>
-<div class="best glass" id="best"><svg viewBox="0 0 24 24"><path d="M3 20h18M3 20v-6h5v6M8 20V8h8v12M16 20v-9h5v9"/></svg><div><div class="tiny">Your best result</div><div>Best score <b>92</b></div></div></div>
+<div class="best glass" id="best"><svg viewBox="0 0 24 24"><path d="M3 20h18M3 20v-6h5v6M8 20V8h8v12M16 20v-9h5v9"/></svg><div><div class="tiny">Your best result</div><div>Best score <b>—</b></div></div></div>
 <div id="sheet" class="glass"><div style="text-align:right"><button class="gbtn" id="closeSheet" style="padding:4px 14px;font-size:13px">Close</button></div><div id="othersMob"></div></div>
 
 <script src="avatars.js"></script>
@@ -133,10 +133,10 @@ try{chosen=parseInt(localStorage.getItem('sb_challenge_avatar')||'0',10)||0;if(c
 /* ---------- which race does this person see? ---------- */
 var invRoom=Q.get('room');                               // opened from a friend's invite link
 var mine=null;try{mine=JSON.parse(localStorage.getItem('sb_my_race')||'null')}catch(e){}
-var MY={locsDone:1,frac:.4,name:'Your race'};            // demo values: how far my own race is
+var MY={locsDone:0,frac:0,name:'Your race'};              // a new race always starts at the first location
 if(invRoom){MY.name=Q.get('name')||"Ama's Challenge"}
 if(mine&&!invRoom){MY.name=mine.name||MY.name}
-var faces=[3,9,12];                                      // demo: who has joined already
+var faces=[3,9,12];                                      // example: who has joined already (live rooms come next)
 
 function leftHTML(){
   if(invRoom){
@@ -153,10 +153,16 @@ function leftHTML(){
       '<button class="gbtn fill" id="goBtn" style="width:100%;font-size:18px;padding:12px">Go to my race</button></div>'+
       '<button class="alt" id="ownBtn">Start a new challenge</button>';
   }
+  return startHTML();
+}
+function startHTML(){
   return '<h1>Challenge<br>your friends</h1><div class="bar"></div><p class="sub">Race, answer in French, and see who wins.</p>'+
-    '<button class="gbtn" id="goBtn" style="font-size:19px;padding:13px 34px">Start Challenge</button>';
+    '<div class="inv glass" style="padding:14px 16px"><label class="tiny" for="cname" style="display:block;margin-bottom:6px;font-weight:700">Name your challenge</label>'+
+    '<input id="cname" maxlength="26" placeholder="e.g. Friday French Fight" autocomplete="off" style="width:100%;background:rgba(16,12,24,.55);border:1px solid var(--line);border-radius:999px;padding:11px 16px;color:#fff;font-size:16px;outline:0">'+
+    '<button class="gbtn fill" id="goBtn" style="width:100%;margin-top:12px;font-size:18px;padding:12px">Start Challenge</button></div>';
 }
 $('left').innerHTML=leftHTML();
+var wired=false;
 
 /* ---------- character + name ---------- */
 function mod(n){return(n+AV.length)%AV.length}
@@ -180,13 +186,20 @@ function ready(){
   try{localStorage.setItem('sb_nick',nick)}catch(e){}return nick;
 }
 function newRoom(){return Math.random().toString(36).slice(2,8).toUpperCase()}
-function startOwn(){var n=ready();if(!n)return;location.href='race.html?room='+newRoom()+'&host=1&name='+encodeURIComponent(n+"'s Challenge")+'&by='+encodeURIComponent(n)}
-$('goBtn').onclick=function(){
-  if(invRoom){var n=ready();if(!n)return;location.href='race.html?room='+encodeURIComponent(invRoom)+'&host=0&name='+encodeURIComponent(Q.get('name')||"Ama's Challenge")+'&by='+encodeURIComponent(Q.get('by')||'Ama')}
-  else if(mine){location.href='race.html?room='+encodeURIComponent(mine.room)+'&host='+(mine.host?1:0)+'&name='+encodeURIComponent(mine.name||'')}
-  else startOwn();
-};
-if($('ownBtn'))$('ownBtn').onclick=startOwn;
+function startOwn(){
+  var n=ready();if(!n)return;
+  var cn=(($('cname')||{}).value||'').trim();
+  if(!cn){msg('Give your challenge a name first.');if($('cname'))$('cname').focus();return}
+  location.href='race.html?room='+newRoom()+'&host=1&name='+encodeURIComponent(cn)+'&by='+encodeURIComponent(n)}
+function wire(){
+  $('goBtn').onclick=function(){
+    if($('cname')){startOwn();return}
+    if(invRoom){var n=ready();if(!n)return;location.href='race.html?room='+encodeURIComponent(invRoom)+'&host=0&name='+encodeURIComponent(Q.get('name')||"Ama's Challenge")+'&by='+encodeURIComponent(Q.get('by')||'Ama')}
+    else if(mine){location.href='race.html?room='+encodeURIComponent(mine.room)+'&host='+(mine.host?1:0)+'&name='+encodeURIComponent(mine.name||'')}
+  };
+  if($('ownBtn'))$('ownBtn').onclick=function(){$('left').innerHTML=startHTML();wire();$('cname').focus()};
+}
+wire();
 
 /* ---------- login icon ---------- */
 function loggedIn(){try{for(var k in localStorage)if(k.indexOf('firebase:authUser')===0)return true}catch(e){}return false}
@@ -198,7 +211,7 @@ $('btnHome').onclick=function(){location.href='/dashboard/index.html'};
 
 /* ---------- other races: small buttons; tap one to compare with yours ---------- */
 // name, racers, locations finished, how far into the current one (0-1), started, colour
-var R=[['The Skyline Team',6,3,.55,'09:12','#2f7bf5'],['The French Crew',5,2,.8,'09:25','#2bb35a'],['Les Champions',7,1,.3,'09:37','#e0463d'],["L'équipe Flash",4,0,.7,'09:41','#9b4bd8'],['Café Crew',3,2,.1,'10:05','#f08a24']];
+var R=[['The Skyline Team',6,3,.55,'09:12','#2f7bf5'],['Les Champions',4,1,.3,'09:37','#e0463d']];
 var sel=0;
 function cmpHTML(r){
   var d=r[2]-MY.locsDone,verdict=d>0?'<em>'+d+' location'+(d>1?'s':'')+' ahead</em> of you':(d<0?'<em>'+(-d)+' location'+(d<-1?'s':'')+' behind</em> you':(r[3]>MY.frac+.05?'Same location, <em>a little ahead</em> of you':(r[3]<MY.frac-.05?'Same location, <em>a little behind</em> you':'<em>Level</em> with you')));
@@ -208,10 +221,10 @@ function cmpHTML(r){
    '<div class="lrow"><span class="who">Them</span><span class="steps">'+steps(r[2],r[3])+'</span><span class="cnt">'+r[2]+'/7</span></div>'+
    '<div class="lrow"><span class="who" style="color:var(--gold)">You</span><span class="steps">'+steps(MY.locsDone,MY.frac)+'</span><span class="cnt">'+MY.locsDone+'/7</span></div>'+
    '<div class="now">Now in <b>'+LOCS[Math.min(6,r[2])]+'</b> · you are in <b>'+LOCS[Math.min(6,MY.locsDone)]+'</b></div>'+
-   '<a class="watch" href="race.html?state=racing&n='+r[1]+'&lead='+(((r[2]+r[3])/7).toFixed(2))+'&host=0&demo=0&name='+encodeURIComponent(r[0])+'"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch this race</a>';
+   '<a class="watch" href="race.html?watch=1&state=racing&n='+r[1]+'&lead=.04&host=0&name='+encodeURIComponent(r[0])+'"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch this race</a><div class="now" style="margin-top:8px">Example race. Yours will look like this.</div>';
 }
 function othersHTML(){
-  return '<div class="oh"><span>Other races</span><span class="pill">'+R.length+' live</span></div><div class="chips">'+
+  return '<div class="oh"><span>Example races</span><span class="pill">'+R.length+' examples</span></div><div class="chips">'+
    R.map(function(r,k){return '<button class="chip'+(k===sel?' on':'')+'" data-k="'+k+'"><span class="d" style="background:'+r[5]+'"></span>'+esc(r[0])+' <span class="n">'+r[2]+'/7</span></button>'}).join('')+
    '</div><div class="cmp">'+cmpHTML(R[sel])+'</div>';
 }
