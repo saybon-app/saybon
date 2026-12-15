@@ -277,8 +277,9 @@ function ready(){
 }
 function needLogin(){
   if(me)return false;
-  try{if(invRoom){localStorage.setItem('sb_invite',JSON.stringify({room:invRoom,name:(invData&&invData.name)||'',host:(invData&&invData.hostName)||'',t:Date.now()}));localStorage.removeItem('sb_after_login')}else localStorage.setItem('sb_after_login',JSON.stringify({url:location.pathname+location.search,t:Date.now()}))}catch(e){}
-  msg(invRoom?'Please log in first. Your invitation will be waiting for you on the home page.':'Please log in first. You will come straight back here.');setTimeout(function(){location.href='/auth/login.html'},1400);return true;
+  try{var u={url:location.pathname+location.search,t:Date.now()};localStorage.setItem('sb_after_login',JSON.stringify(u));
+    if(invRoom)localStorage.setItem('sb_invite',JSON.stringify({room:invRoom,name:(invData&&invData.name)||'',host:(invData&&invData.hostName)||'',t:Date.now()}))}catch(e){}
+  msg('Please log in first. You will come straight back here.');setTimeout(function(){location.href='/auth/login.html'},1400);return true;
 }
 function playerDoc(n,host,child){return{id:me.uid,name:n,av:chosen,host:!!host,child:!!child,joinedAt:Date.now(),loc:0,prog:0,pts:0,tot:0,fin:{},seen:Date.now()}}
 function goRace(code,name,host){try{localStorage.removeItem('sb_invite');localStorage.setItem('sb_my_race',JSON.stringify({room:code,name:name,host:!!host}))}catch(e){}location.href='race.html?room='+encodeURIComponent(code)+(RM.LOCAL?'&local=1':'')}
