@@ -78,16 +78,20 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 .orline{display:flex;align-items:center;gap:10px;max-width:420px;margin:12px 0 4px;color:var(--mute);font-size:13px}
 .orline:before,.orline:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.22)}
 /* referee intro */
-#tov{position:fixed;inset:0;z-index:80;display:none;background:rgba(14,8,26,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .35s}
+#tov{position:fixed;inset:0;z-index:80;display:none;background:rgba(14,8,26,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .35s}
 #tov.show{display:block}#tov.in{opacity:1}
-#tov .tch{position:absolute;left:3vw;bottom:0;height:min(84vh,640px);transform:translateX(-120%);transition:transform .7s cubic-bezier(.2,.9,.3,1)}
-#tov.in .tch{transform:none}#tov.out .tch{transform:translateX(-130%);transition:transform .5s ease-in}
-#tov .bub{position:absolute;left:calc(3vw + min(84vh,640px)*.68);top:50%;transform:translateY(-50%) scale(.96);width:min(480px,40vw);padding:24px 26px;opacity:0;transition:.45s .35s;border:1.5px solid var(--gold);box-shadow:0 0 30px rgba(245,197,66,.3)}
-#tov.in .bub{opacity:1;transform:translateY(-50%)}
-#tov .bub h3{font-size:24px;font-weight:800;margin-bottom:12px}
-#tov ol{list-style:none;counter-reset:s;margin:0 0 16px;padding:0}
-#tov li{counter-increment:s;position:relative;padding:0 0 10px 38px;font-size:16px;line-height:1.35;font-weight:400}
-#tov li:before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#201400;font-weight:800;font-size:14px;display:grid;place-items:center}
+#tov .tch{position:absolute;left:0;right:0;margin:0 auto;bottom:0;height:min(88vh,760px);width:auto;transform:translateY(12%);opacity:0;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.9,.3,1),opacity .5s;filter:drop-shadow(0 12px 30px rgba(0,0,0,.45))}
+#tov.in .tch{transform:none;opacity:1}
+#tov.out .tch{transform:translateY(12%);opacity:0;transition:transform .4s ease-in,opacity .35s}
+@keyframes refBob{0%{transform:translateY(0) rotate(-2deg)}25%{transform:translateY(-22px) rotate(0deg)}50%{transform:translateY(0) rotate(2deg)}75%{transform:translateY(-22px) rotate(0deg)}100%{transform:translateY(0) rotate(-2deg)}}
+#tov.in:not(.out) .tch{animation:refBob 2s ease-in-out .8s infinite;will-change:transform}
+@media (prefers-reduced-motion:reduce){#tov.in:not(.out) .tch{animation:none}}
+#tov .bub{position:absolute;left:calc(50% + min(88vh,760px)*.32 + 18px);top:36%;width:min(290px,26vw);padding:16px 18px;opacity:0;transform:scale(.92);transform-origin:0 50%;transition:.45s .4s;border:1.5px solid var(--gold);box-shadow:0 0 26px rgba(245,197,66,.28)}
+#tov.in .bub{opacity:1;transform:none}
+#tov .bub:before{content:"";position:absolute;left:-9px;top:44px;width:16px;height:16px;transform:rotate(45deg);background:inherit;border-left:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);border-radius:0 0 0 4px;backdrop-filter:inherit}
+#tov .bub h3{font-size:19px;font-weight:800;margin-bottom:8px}
+#tov ol{list-style:none;margin:0 0 12px;padding:0}
+#tov li{position:relative;padding:0 0 6px 0;font-size:15px;line-height:1.3;font-weight:400}
 #tov li b{color:var(--gold);font-weight:700}
 #tov .tb{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #tov .hear{display:none}
@@ -95,10 +99,14 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 .chk{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px;cursor:pointer;color:var(--mute)}
 .chk input{accent-color:#f5c542;width:16px;height:16px;flex:0 0 auto}
 @media (max-width:980px){
- #tov .tch{height:38vh;left:-2vw}
- #tov .bub{left:50%;top:calc(env(safe-area-inset-top) + 56px);transform:translateX(-50%) scale(.96);width:min(92vw,440px);padding:16px 18px}
+ #tov .tch{top:calc(env(safe-area-inset-top) + 30px);bottom:auto;height:min(58vh,540px)}
+ #tov .bub{left:50%;top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);width:min(88vw,340px);padding:11px 14px;transform:translateX(-50%) scale(.94);transform-origin:50% 100%;text-align:center}
  #tov.in .bub{transform:translateX(-50%)}
- #tov .bub h3{font-size:19px;margin-bottom:8px}#tov li{font-size:14px;padding-bottom:6px}
+ #tov .bub:before{display:none}
+ #tov .bub h3{font-size:16px;margin-bottom:5px}
+ #tov li{font-size:13px;padding-bottom:3px}
+ #tov ol{margin-bottom:9px}
+ #tov .tb{justify-content:center}
 }
 .best{position:absolute;left:44px;bottom:26px;padding:9px 16px;display:flex;align-items:center;gap:14px}
 .best svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.4}
@@ -159,14 +167,13 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 <div id="tov" aria-modal="true" role="dialog">
   <img class="tch" src="img/referee.webp" alt="Your referee">
   <div class="bub glass">
-    <h3>Bonjour! I am your referee</h3>
+    <h3>Bonjour! I'm your referee.</h3>
     <ol>
-      <li>You <b>race your friends</b> by speaking French.</li>
-      <li>Press <b>Play Talkletics</b> in the race, then say each phrase out loud.</li>
-      <li>Say it well and your car <b>zooms ahead</b>. Miss it and it stalls.</li>
-      <li>Everyone starts at the <b>very first stop</b>. First to finish wins!</li>
+      <li>Race your friends... in <b>French</b>!</li>
+      <li>Say it well and your car <b>zooms</b>. Say it badly and it takes a <b>nap</b>.</li>
+      <li>First to the finish <b>wins</b>!</li>
     </ol>
-    <div class="tb"><button class="gbtn fill" id="tGo" style="padding:10px 24px;font-size:16px">Let's race</button><button class="gbtn hear" id="tHear" style="padding:9px 18px;font-size:14px">▶ Hear her</button><button class="gbtn" id="tSkip" style="padding:9px 18px;font-size:14px;border-color:transparent;color:var(--mute)">Skip</button></div>
+    <div class="tb"><button class="gbtn fill" id="tGo" style="padding:9px 22px;font-size:15px">Let's race</button><button class="gbtn hear" id="tHear" style="padding:8px 16px;font-size:13px">&#9654; Hear her</button><button class="gbtn" id="tSkip" style="padding:8px 14px;font-size:13px;border-color:transparent;color:var(--mute)">Skip</button></div>
   </div>
 </div>
 <script src="avatars.js"></script>
