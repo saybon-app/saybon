@@ -22,8 +22,8 @@ function sOf(p){return Math.pow(SMIN,clamp(p,-.2,1))}
 /* ---------- geometry ---------- */
 function layout(){
   var W=stage.clientWidth,H=stage.clientHeight,mob=W<760;
-  G.W=W;G.H=H;G.mob=mob;G.yN=H*(mob?.80:.85);G.laneSpan=W*(mob?.86:.76);G.nearCx=W/2;
-  G.carW0=Math.min(G.laneSpan/roomSize*.68,W*(mob?.19:.135));
+  G.W=W;G.H=H;G.mob=mob;SMIN=mob?.15:.10;G.yN=H*(mob?.80:.85);G.laneSpan=W*(mob?.86:.76);G.nearCx=W/2;
+  G.carW0=mob?Math.min(G.laneSpan/roomSize*1.55,W*.24):Math.min(G.laneSpan/roomSize*.68,W*.135);
   var sc=Math.max(W/IW,H/IH);G.Wi=IW*sc;G.Hi=IH*sc;
   BG.forEach(function(b){
     b.offX=clamp(W/2-b.vx*G.Wi,W-G.Wi,0);b.offY=(H-G.Hi)*.55;
@@ -83,7 +83,7 @@ function placeStartLine(){
   var tk=trK(),lp=tk<.5?1:leaderP(),fade=(1-smooth((lp-.10)/.2))*(tk<1?smooth((tk-.5)/.3):1);
   startEl.style.opacity=fade*.96;var tf=tk<1?smooth((tk-.5)/.3):1;padsEl.style.opacity=((S.state==='lobby'||S.state==='countdown')?1:Math.min(fade,S.state==='racing'?1:0))*tf;
   if(fade<=0){startEl.style.display='none';return}
-  var q=posOf(LINE_P,0),s=q.s,L=edgeX(-1,LINE_P),R=edgeX(1,LINE_P),h=Math.max(8,G.H*.03*s*1.6);
+  var q=posOf(LINE_P,0),s=q.s,L=edgeX(-1,LINE_P),R=edgeX(1,LINE_P),h=Math.max(8,G.H*.03*s*1.6*(G.mob?1.5:1));
   var e=startEl.style;e.display='block';e.left=L+'px';e.width=(R-L)+'px';e.top=(q.y-h)+'px';e.height=h+'px';e.setProperty('--cell',(h/2)+'px');
 }
 
@@ -114,14 +114,14 @@ function drawPosts(){
     var f=(S.w*6+k/NPOST)%1,p=.8*(1-f),s=sOf(p),vp=S.vp;
     var x=edgeX(side,p),y=vp.y+(G.yN-vp.y)*s;
     var op=clamp((1-p/.8)*2.2,0,1)*clamp((p)*8,0,1);
-    html+='<i class="post" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;--pw:'+(7*s+1).toFixed(1)+'px;--ph:'+(50*s+4).toFixed(1)+'px;--po:'+(op*.9).toFixed(2)+'"></i>';
+    html+='<i class="post" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px;--pw:'+((7*s+1)*(G.mob?1.7:1)).toFixed(1)+'px;--ph:'+((50*s+4)*(G.mob?1.8:1)).toFixed(1)+'px;--po:'+(op*.9).toFixed(2)+'"></i>';
   }
   postsEl.innerHTML=html;
 }
 function drawGate(){
   var lp=trK()<.5?Math.max(leaderP(),S.tr?1:0):leaderP();var q=posOf(1,Math.floor(roomSize/2)),vp=S.vp;
   if(lp<.68){gateEl.style.display='none';return}
-  var w=G.laneSpan*sOf(1)*1.45,h=w*.5,bar=Math.max(4,h*.26),post=Math.max(2,w*.035);var e=gateEl.style;
+  var w=G.laneSpan*sOf(1)*1.45*(G.mob?1.5:1),h=w*.5,bar=Math.max(4,h*.26),post=Math.max(2,w*.035);var e=gateEl.style;
   e.display='block';e.opacity=clamp((lp-.68)/.15,0,1);e.left=(vp.x+(G.nearCx-vp.x)*sOf(1))+'px';e.top=(vp.y+(G.yN-vp.y)*sOf(1))+'px';e.width=w+'px';e.height=h+'px';
   if(!gateEl.firstChild)gateEl.innerHTML='<i class="gp l"></i><i class="gp r"></i><i class="gb"></i>';
   gateEl.style.setProperty('--bar',bar+'px');gateEl.style.setProperty('--post',post+'px');
