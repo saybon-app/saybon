@@ -197,7 +197,7 @@ function renderCenter(){
     sm.textContent=S.host?(n<2?'Share the link. You can start once a friend has joined.':'Ready when you are. Everyone will be told the moment you start.'):'Waiting for the host to start the race…';
     bt.innerHTML='';
     var link=document.createElement('button');link.className='gbtn';link.style.padding='8px 18px';link.style.fontSize='14px';link.textContent='Copy invite link';
-    link.onclick=function(){try{navigator.clipboard.writeText(location.origin+location.pathname.replace('race.html','')+'race.html?room='+(Q.get('room')||'demo')+'&host=0')}catch(e){}link.textContent='Link copied'};
+    link.onclick=function(){var u=location.origin+location.pathname.replace('race.html','')+'index.html?room='+encodeURIComponent(Q.get('room')||'demo')+'&name='+encodeURIComponent(Q.get('name')||'Challenge')+'&by='+encodeURIComponent(ME.name);try{navigator.clipboard.writeText(u)}catch(e){}link.textContent='Link copied'};
     bt.appendChild(link);
     if(S.host){var go=document.createElement('button');go.className='gbtn';go.style.padding='8px 18px';go.style.fontSize='14px';go.textContent='Start race';go.disabled=n<2;go.onclick=startRace;bt.appendChild(go)}
   }else if(S.state==='finished'){
@@ -258,6 +258,7 @@ $('dSkip').onclick=function(){if(S.state==='racing'){var l=ranked()[0];l.item=Ma
 if(Q.get('demo')==='0')document.body.classList.add('nodemo');
 window.addEventListener('resize',function(){layout();world();buildPads()});
 
+try{if(Q.get('room'))localStorage.setItem('sb_my_race',JSON.stringify({room:Q.get('room'),name:Q.get('name')||'Challenge',host:S.host}))}catch(e){}
 BG.forEach(function(b){b.vp={x:0,y:0}});
 layout();init();
 S.vp={x:BG[0].vp.x,y:BG[0].vp.y};
