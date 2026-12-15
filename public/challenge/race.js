@@ -324,7 +324,7 @@ function renderCenterLive(){
   if(S.state==='lobby'){
     c.style.display='block';big.textContent=n+' racer'+(n===1?'':'s')+' joined';
     sm.textContent=S.host?(n<2?'Share the invite link. You can start once a friend has joined.':'Ready when you are. Everyone is told the moment you start.'):'Waiting for the host to start the race…';
-    var lk=btn('Copy invite link',function(){var u=location.origin+location.pathname.replace('race.html','')+'index.html?room='+encodeURIComponent(CODE);try{navigator.clipboard.writeText(u)}catch(e){}lk.textContent='Link copied'});
+    var lk=btn('Copy invite link',function(){var u=location.origin+location.pathname.replace('race.html','')+'join/a'+((ME&&ME.av)||1)+'.html?room='+encodeURIComponent(CODE)+(RM.LOCAL?'&local=1':'')+'&by='+encodeURIComponent((ME&&ME.name)||'');try{navigator.clipboard.writeText(u)}catch(e){}lk.textContent='Link copied'});
     if(S.host){var go=btn('Start race',function(){RM.setRoom(CODE,{state:'racing',loc:0,startAt:Date.now()+4500})},true);go.disabled=n<2}
   }else if(S.state==='racing'||S.state==='countdown'){
     if(ME&&ME.finAt&&S.state==='racing'){
