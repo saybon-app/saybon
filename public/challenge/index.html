@@ -93,11 +93,16 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 #tov.in .bub{opacity:1;transform:none}
 #tov .bub:before{content:"";position:absolute;left:-9px;top:44px;width:16px;height:16px;transform:rotate(45deg);background:inherit;border-left:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);border-radius:0 0 0 4px;backdrop-filter:inherit}
 #tov .bub h3{font-size:19px;font-weight:800;margin-bottom:8px}
-#tov ol{list-style:none;margin:0 0 12px;padding:0}
-#tov li{position:relative;padding:0 0 6px 0;font-size:15px;line-height:1.3;font-weight:400}
-#tov li b{color:var(--gold);font-weight:700}
+#tov .rl{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:9px}
+#tov .rl li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.3;font-weight:400;text-wrap:balance;text-align:left}
+#tov .rl svg{flex:0 0 20px;width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+#tov .rl b{color:var(--gold);font-weight:700}
+#tov .hear svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#tov .hear{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;font-size:14px;margin:0;border-color:rgba(245,197,66,.55)}
+#tov .tb2{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+#tov .hear.pulse{animation:hearPulse 1.8s ease-in-out infinite}
+@keyframes hearPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,197,66,.45)}50%{box-shadow:0 0 0 8px rgba(245,197,66,0)}}
 #tov .tb{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-#tov .hear{display:none}
 #btnHelp{font-weight:800;font-size:17px}
 .agepick{display:flex;gap:8px;flex-wrap:wrap}.agepick .gbtn{flex:1;min-width:130px;padding:12px 14px;font-size:15px}
 .agelock{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.45);font-size:14px;font-weight:700}
@@ -106,12 +111,11 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 .chk input{accent-color:#f5c542;width:16px;height:16px;flex:0 0 auto}
 @media (max-width:980px){
  #tov .tch{top:calc(env(safe-area-inset-top) + 30px);bottom:auto;height:min(58vh,540px)}
- #tov .bub{left:50%;top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);width:min(88vw,340px);padding:11px 14px;transform:translateX(-50%) scale(.94);transform-origin:50% 100%;text-align:center}
+ #tov .bub{left:50%;top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);width:min(88vw,340px);padding:11px 14px;transform:translateX(-50%) scale(.94);transform-origin:50% 100%;text-align:left;bottom:calc(env(safe-area-inset-bottom) + 84px)}
  #tov.in .bub{transform:translateX(-50%)}
  #tov .bub:before{display:none}
  #tov .bub h3{font-size:16px;margin-bottom:5px}
- #tov li{font-size:13px;padding-bottom:3px}
- #tov ol{margin-bottom:9px}
+ #tov .rl{gap:7px;margin-bottom:12px}#tov .rl li{font-size:13.5px}#tov .rl svg{flex-basis:18px;width:18px;height:18px}
  #tov .tb{justify-content:center}
 }
 .best{position:absolute;left:44px;bottom:26px;padding:9px 16px;display:flex;align-items:center;gap:14px}
@@ -174,12 +178,13 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
   <img class="tch" src="img/referee.webp" alt="Your referee">
   <div class="bub glass">
     <h3>Bonjour! I'm your referee.</h3>
-    <ol>
-      <li>Race your friends... in <b>French</b>!</li>
-      <li>Say it well and your car <b>zooms</b>. Say it badly and it takes a <b>nap</b>.</li>
-      <li>First to the finish <b>wins</b>!</li>
-    </ol>
-    <div class="tb"><button class="gbtn fill" id="tGo" style="padding:9px 22px;font-size:15px">Let's race</button><button class="gbtn hear" id="tHear" style="padding:8px 16px;font-size:13px">&#9654; Hear her</button><button class="gbtn" id="tSkip" style="padding:8px 14px;font-size:13px;border-color:transparent;color:var(--mute)">Skip</button></div>
+    <ul class="rl">
+      <li><svg viewBox="0 0 24 24"><path d="M5 21V3.5"/><path d="M5 4.5h13l-2.6 3.8L18 12H5"/></svg><span>Race your friends... in <b>French</b>!</span></li>
+      <li><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0012 0M12 17v4"/></svg><span>Say it well and your car <b>zooms</b>. Say it badly and it takes a <b>nap</b>.</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M9 20h6"/></svg><span>First to the finish <b>wins</b>!</span></li>
+    </ul>
+    <button class="gbtn fill" id="tGo" style="width:100%;padding:11px 22px;font-size:16px">Let's race</button>
+    <div class="tb2"><button class="gbtn hear" id="tHear"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/></svg><span>Tap to listen</span></button><button class="gbtn" id="tSkip" style="padding:8px 14px;font-size:14px;border-color:transparent;color:var(--mute)">Skip</button></div>
   </div>
 </div>
 <script src="avatars.js"></script>
@@ -357,14 +362,14 @@ paint();
 /* ---------- teacher intro (first visit) ---------- */
 (function(){
   var ov=$('tov'),au=null,ok=true;
-  try{au=new Audio('audio/challenge-intro.mp3');au.preload='auto';au.addEventListener('canplaythrough',function(){$('tHear').style.display='inline-flex'});au.addEventListener('error',function(){ok=false;$('tHear').style.display='none'})}catch(e){}
+  try{au=new Audio('audio/challenge-intro.mp3');au.preload='auto';au.addEventListener('error',function(){ok=false;$('tHear').style.display='none'})}catch(e){}
   function openIntro(){ov.classList.remove('out');ov.classList.add('show');requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in')})});
-    setTimeout(function(){if(au&&ok){var p=au.play();if(p&&p.catch)p.catch(function(){})}},900)}
+    setTimeout(function(){if(au&&ok){var p=au.play();if(p&&p.catch)p.catch(function(){$('tHear').classList.add('pulse')})}},900)}
   function closeIntro(){try{localStorage.setItem('sb_ch_intro','1')}catch(e){}
     if(au){try{au.pause();au.currentTime=0}catch(e){}}
     ov.classList.add('out');ov.classList.remove('in');setTimeout(function(){ov.classList.remove('show','out')},520)}
   $('tGo').onclick=closeIntro;$('tSkip').onclick=closeIntro;
-  $('tHear').onclick=function(){if(au){au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){})}};
+  $('tHear').onclick=function(){$('tHear').classList.remove('pulse');if(au){au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){})}};
   $('btnHelp').onclick=openIntro;
   var seen=false;try{seen=localStorage.getItem('sb_ch_intro')==='1'}catch(e){}
   if(Q.get('intro')==='1')seen=false;

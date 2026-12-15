@@ -351,7 +351,7 @@ $('roomName').textContent=Q.get('name')||'Challenge room';
 $('btnGrid').onclick=function(){setGrid(!document.body.classList.contains('grid'))};
 $('btnBack').onclick=function(){location.href='index.html'};
 $('btnHome').onclick=function(){location.href='/'};
-document.addEventListener('keydown',function(e){if(e.key==='g'||e.key==='G')setGrid(!document.body.classList.contains('grid'))});
+if(Q.get('grid')==='1'){document.addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='g'||e.key==='G')setGrid(!document.body.classList.contains('grid'))})}else{$('btnGrid').style.display='none'}
 window.addEventListener('resize',function(){layout();world();buildPads()});
 
 try{if(Q.get('room'))localStorage.setItem('sb_my_race',JSON.stringify({room:Q.get('room'),name:Q.get('name')||'Challenge',host:S.host}))}catch(e){}
