@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SayBon Challenge – Race</title>
+<link rel="stylesheet" href="challenge.css">
+<link rel="stylesheet" href="race.css">
+</head><body>
+<div id="stage">
+  <div id="bgs"></div>
+  <div id="tint"></div>
+  <div id="road"><div id="startline"></div><div id="pads"></div><div id="posts"></div><div id="finishgate"></div></div>
+  <div id="cars"></div>
+  <div id="gridlayer"></div>
+</div>
+
+<div class="topbar">
+  <div class="brand">SayBon <i></i><span id="roomName">Challenge</span></div>
+  <div class="icons">
+    <button class="ibtn" id="btnGrid" title="Alignment grid (G)"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/></svg></button>
+    <button class="ibtn" id="btnBack" title="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button class="ibtn" id="btnHome" title="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg></button>
+  </div>
+</div>
+
+<div id="lb" class="glass"><div class="lbt">Live leaderboard</div><div id="lbrows"></div></div>
+<div id="toast" class="glass"></div>
+<div id="center" class="glass"><div id="centerBig"></div><div id="centerSmall" class="tiny"></div><div id="centerBtns"></div></div>
+<div id="count"></div>
+
+<a id="play" class="glass" href="/talkletics/"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><span>Play Talkletics</span></a>
+<div id="prog" class="glass"><div id="progtrack"><i id="progfill"></i></div><div id="progdots"></div><b id="progflag">⚑</b></div>
+
+<div id="demo" class="glass">
+  <div class="tiny" style="margin-bottom:6px">Demo controls (testing only)</div>
+  <button class="dbtn" id="dAdd">+ Friend joins</button>
+  <button class="dbtn" id="dRight">I say it well (82%)</button>
+  <button class="dbtn" id="dWrong">Not quite (48%)</button>
+  <button class="dbtn" id="dMiss">I miss it (18%)</button>
+  <button class="dbtn" id="dSkip">Leader jumps 4 ahead</button>
+</div>
+
+<script src="avatars.js"></script>
+<script src="race.js"></script>
+</body></html>
