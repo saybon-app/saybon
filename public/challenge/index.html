@@ -6,7 +6,8 @@
 <style>
 #bg{position:absolute;inset:0;background:#140c20 url(img/bg/paris.webp) 58% 50%/cover no-repeat}
 #shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,8,26,.8) 0,rgba(14,8,26,.45) 45%,rgba(14,8,26,.15) 100%),linear-gradient(180deg,rgba(14,8,26,.4),rgba(14,8,26,0) 25%,rgba(14,8,26,.5))}
-.wrap{position:absolute;inset:54px 0 0;display:grid;grid-template-columns:minmax(300px,1fr) minmax(330px,420px) minmax(300px,400px);gap:32px;align-items:center;padding:0 44px 30px}
+.wrap{position:absolute;inset:54px 0 0;display:grid;grid-template-columns:minmax(300px,1fr) minmax(330px,420px) minmax(300px,400px);gap:32px;align-items:start;align-content:center;padding:0 44px 30px}
+.left,.others{margin-top:38px}
 h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.5px}
 .bar{width:84px;height:3px;background:var(--gold);margin:14px 0 14px;border-radius:2px}
 .sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.88);margin-bottom:22px}
@@ -43,32 +44,60 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 .selrow input:focus{border-color:var(--gold)}
 .gbtn.on{background:var(--gold);color:#201400}
 /* other races */
-.others{padding:16px}
-.oh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:700;font-size:17px;gap:10px}
-.oh .pill{border:1px solid var(--gold);border-radius:999px;padding:2px 11px;font-size:12px;white-space:nowrap}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:13px;font-weight:600;transition:.2s}
-.chip:hover{border-color:rgba(245,197,66,.6)}
-.chip.on{border-color:var(--gold);background:rgba(245,197,66,.16);box-shadow:0 0 14px rgba(245,197,66,.25)}
-.chip .d{width:12px;height:12px;border-radius:50%;flex:0 0 auto}
-.chip .n{font-weight:300;color:var(--mute);font-size:12px}
-.cmp{margin-top:14px;padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);min-height:150px}
-.cmp .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.cmp .t b{font-size:16px;font-weight:800}
-.cmp .t span{font-size:12px;font-weight:300;color:var(--mute);white-space:nowrap}
-.cmp .verdict{font-size:14px;font-weight:700;margin:8px 0 10px}
-.cmp .verdict em{font-style:normal;color:var(--gold)}
-.lrow{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px}
-.lrow .who{width:48px;font-weight:700;flex:0 0 auto}
-.steps{display:flex;gap:4px;flex:1}
-.steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.16);position:relative}
-.steps i.done{background:var(--gold)}
-.steps i.now{background:linear-gradient(90deg,var(--gold) var(--f,40%),rgba(255,255,255,.16) var(--f,40%))}
-.lrow .cnt{width:34px;text-align:right;font-weight:600;flex:0 0 auto}
-.cmp .now{font-size:12px;color:var(--mute);margin-top:8px}
-.cmp .now b{color:#fff}
-.cmp .watch{color:#fff;text-decoration:none;margin-top:10px;font-size:13px;padding:6px 16px;border:1px solid rgba(255,255,255,.3);border-radius:999px;display:inline-flex;gap:6px;align-items:center}
-.cmp .watch svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.6}
+.others{padding:18px;width:100%;max-width:400px;justify-self:end}
+.oh{margin-bottom:4px;font-weight:800;font-size:18px}
+.osub{font-size:13px;font-weight:300;color:var(--mute);margin-bottom:12px}
+.rrow{border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.05);margin-bottom:8px;overflow:hidden;transition:border-color .2s,background .2s}
+.rrow.on{border-color:var(--gold);background:rgba(245,197,66,.08)}
+.rhead{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;font-size:15px;font-weight:700;text-align:left}
+.rhead .d{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+.rhead .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhead .bdg{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;background:rgba(255,255,255,.12)}
+.rhead .bdg.ahead{background:var(--gold);color:#201400}
+.rhead .chev{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;transition:transform .2s;flex:0 0 auto}
+.rrow.on .chev{transform:rotate(180deg)}
+.rbody{display:none;padding:2px 14px 14px}
+.rrow.on .rbody{display:block}
+.rmeta{font-size:12px;font-weight:300;color:var(--mute);margin-bottom:10px}
+.track{position:relative;height:74px;margin:6px 4px 4px}
+.track .ln{position:absolute;left:0;right:0;top:36px;height:2px;background:rgba(255,255,255,.22);border-radius:2px}
+.track .nd{position:absolute;top:31px;width:12px;height:12px;border-radius:50%;margin-left:-6px;background:#2a2036;border:1.5px solid rgba(255,255,255,.4)}
+.track .nd.dn{background:var(--c,#f5c542);border-color:var(--c,#f5c542)}
+.track .mk{position:absolute;margin-left:-9px;width:18px;height:18px;border-radius:50%;border:2px solid #fff;transition:left .4s}
+.track .mk.them{top:6px;background:var(--c)}
+.track .mk.you{top:50px;background:var(--gold)}
+.track .mk i{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:700;white-space:nowrap}
+.track .mk.them i{top:-17px;color:#fff}.track .mk.you i{top:19px;color:var(--gold)}
+.tnums{display:flex;margin:12px 4px 0;font-size:10px;font-weight:600;color:var(--mute)}
+.tnums span{flex:1;text-align:center}
+.rbody .now{font-size:13px;color:var(--mute);margin:10px 0 10px}.rbody .now b{color:#fff;font-weight:700}
+.watch{color:#fff;text-decoration:none;font-size:14px;padding:7px 18px;border:1px solid rgba(255,255,255,.35);border-radius:999px;display:inline-flex;gap:7px;align-items:center;font-weight:600}
+.watch:hover{border-color:var(--gold)}
+.watch svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.6}
+.exnote{font-size:12px;font-weight:300;color:var(--mute);margin-top:6px}
+.orline{display:flex;align-items:center;gap:10px;max-width:420px;margin:12px 0 4px;color:var(--mute);font-size:13px}
+.orline:before,.orline:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.22)}
+/* teacher intro */
+#tov{position:fixed;inset:0;z-index:80;display:none;background:rgba(14,8,26,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .35s}
+#tov.show{display:block}#tov.in{opacity:1}
+#tov .tch{position:absolute;left:3vw;bottom:0;height:min(84vh,640px);transform:translateX(-120%);transition:transform .7s cubic-bezier(.2,.9,.3,1)}
+#tov.in .tch{transform:none}#tov.out .tch{transform:translateX(-130%);transition:transform .5s ease-in}
+#tov .bub{position:absolute;left:calc(3vw + min(84vh,640px)*.68);top:50%;transform:translateY(-50%) scale(.96);width:min(480px,40vw);padding:24px 26px;opacity:0;transition:.45s .35s;border:1.5px solid var(--gold);box-shadow:0 0 30px rgba(245,197,66,.3)}
+#tov.in .bub{opacity:1;transform:translateY(-50%)}
+#tov .bub h3{font-size:24px;font-weight:800;margin-bottom:12px}
+#tov ol{list-style:none;counter-reset:s;margin:0 0 16px;padding:0}
+#tov li{counter-increment:s;position:relative;padding:0 0 10px 38px;font-size:16px;line-height:1.35;font-weight:400}
+#tov li:before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#201400;font-weight:800;font-size:14px;display:grid;place-items:center}
+#tov li b{color:var(--gold);font-weight:700}
+#tov .tb{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#tov .hear{display:none}
+#btnHelp{font-weight:800;font-size:17px}
+@media (max-width:980px){
+ #tov .tch{height:38vh;left:-2vw}
+ #tov .bub{left:50%;top:calc(env(safe-area-inset-top) + 56px);transform:translateX(-50%) scale(.96);width:min(92vw,440px);padding:16px 18px}
+ #tov.in .bub{transform:translateX(-50%)}
+ #tov .bub h3{font-size:19px;margin-bottom:8px}#tov li{font-size:14px;padding-bottom:6px}
+}
 .best{position:absolute;left:44px;bottom:26px;padding:9px 16px;display:flex;align-items:center;gap:14px}
 .best svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.4}
 .best b{font-size:24px;color:var(--gold);font-weight:800}
@@ -77,6 +106,7 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 .mobbtn{display:none}
 #sheet{display:none}
 @media (max-width:980px){
+ .left,.others{margin-top:0}
  .wrap{grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:10px;padding:6px 16px 12px;align-content:start;align-items:start}
  .left{text-align:center}.left h1,.left .bar,.left .sub{display:none}
  .inv{max-width:none;padding:12px 14px;text-align:left}.inv h2{font-size:21px;margin:6px 0 0}.inv .faces{margin:8px 0 2px}.inv .faces i{width:30px;height:30px}.inv .loc{margin:6px 0 10px}
@@ -95,6 +125,7 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
 <div class="topbar">
   <div class="brand">SayBon <i></i><span>Challenge</span></div>
   <div class="icons">
+    <button class="ibtn" id="btnHelp" title="How it works" aria-label="How it works">?</button>
     <button class="ibtn" id="btnLogin" title="Log in"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/></svg></button>
     <button class="ibtn" id="btnBack" title="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     <button class="ibtn" id="btnHome" title="Dashboard"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg></button>
@@ -114,14 +145,28 @@ h1{font-size:clamp(32px,3.8vw,52px);font-weight:800;line-height:1.05;letter-spac
     </div>
     <div class="dots" id="dots"></div>
     <div class="selrow"><input id="nick" maxlength="14" placeholder="Type your name" autocomplete="off"><button class="gbtn" id="selBtn" style="padding:9px 22px;font-size:15px">Select</button></div>
-    <button class="gbtn mobbtn" id="openSheet" style="padding:8px 20px;font-size:14px">Example races · 2</button>
+    <button class="gbtn mobbtn" id="openSheet" style="padding:8px 20px;font-size:14px">Other races · 2</button>
   </div>
 
   <div class="others glass" id="othersDesk"></div>
 </div>
-<div class="best glass" id="best"><svg viewBox="0 0 24 24"><path d="M3 20h18M3 20v-6h5v6M8 20V8h8v12M16 20v-9h5v9"/></svg><div><div class="tiny">Your best result</div><div>Best score <b>—</b></div></div></div>
+<div class="best glass" id="best"><svg viewBox="0 0 24 24"><path d="M3 20h18M3 20v-6h5v6M8 20V8h8v12M16 20v-9h5v9"/></svg><div><div class="tiny">Your best result</div><div>Best score <b style="font-size:18px">Not yet</b></div></div></div>
 <div id="sheet" class="glass"><div style="text-align:right"><button class="gbtn" id="closeSheet" style="padding:4px 14px;font-size:13px">Close</button></div><div id="othersMob"></div></div>
 
+
+<div id="tov" aria-modal="true" role="dialog">
+  <img class="tch" src="img/teacher.webp" alt="">
+  <div class="bub glass">
+    <h3>Bonjour! Here is how it works</h3>
+    <ol>
+      <li>You <b>race your friends</b> by speaking French.</li>
+      <li>Press <b>Play Talkletics</b> in the race, then say each phrase out loud.</li>
+      <li>Say it well and your car <b>zooms ahead</b>. Miss it and it stalls.</li>
+      <li>Everyone starts at the <b>very first stop</b>. First to finish wins!</li>
+    </ol>
+    <div class="tb"><button class="gbtn fill" id="tGo" style="padding:10px 24px;font-size:16px">Let's race</button><button class="gbtn hear" id="tHear" style="padding:9px 18px;font-size:14px">▶ Hear her</button><button class="gbtn" id="tSkip" style="padding:9px 18px;font-size:14px;border-color:transparent;color:var(--mute)">Skip</button></div>
+  </div>
+</div>
 <script src="avatars.js"></script>
 <script>
 (function(){
@@ -141,17 +186,17 @@ var faces=[3,9,12];                                      // example: who has joi
 function leftHTML(){
   if(invRoom){
     var host=Q.get('by')||'Ama',nm=Q.get('name')||(host+"'s Challenge");
-    return '<div class="inv glass"><span class="lab">You are invited</span><h2>'+esc(nm)+'</h2><div class="meta">Host: '+esc(host)+' · Starts at the first location</div>'+
+    return '<div class="inv glass"><span class="lab">You are invited</span><div class="meta" style="margin-top:10px;font-size:15px">You have been invited to</div><h2 style="margin-top:2px">'+esc(nm)+'</h2><div class="meta">Host: '+esc(host)+' · Everyone starts at the first location</div>'+
       '<div class="faces">'+faces.map(function(f){return '<i style="background-image:url('+AV[f-1].face+')"></i>'}).join('')+'<i class="empty"></i><span>'+faces.length+' joined · waiting for you</span></div>'+
       '<div class="loc">First location: <b>'+LOCS[0]+'</b></div>'+
       '<button class="gbtn fill" id="goBtn" style="width:100%;font-size:18px;padding:12px">Join this race</button></div>'+
-      '<button class="alt" id="ownBtn">Or start my own challenge</button>';
+      '<div class="orline"><span>or</span></div><button class="gbtn" id="ownBtn" style="width:100%;max-width:420px;font-size:16px;padding:11px">Start a new challenge yourself</button>';
   }
   if(mine){
     return '<div class="inv glass"><span class="lab">Your race</span><h2>'+esc(mine.name||'Your Challenge')+'</h2><div class="meta">In progress · '+LOCS[MY.locsDone]+'</div>'+
       '<div class="loc" style="margin-bottom:12px">Locations finished: <b>'+MY.locsDone+' of 7</b></div>'+
       '<button class="gbtn fill" id="goBtn" style="width:100%;font-size:18px;padding:12px">Go to my race</button></div>'+
-      '<button class="alt" id="ownBtn">Start a new challenge</button>';
+      '<div class="orline"><span>or</span></div><button class="gbtn" id="ownBtn" style="width:100%;max-width:420px;font-size:16px;padding:11px">Start a new challenge</button>';
   }
   return startHTML();
 }
@@ -209,31 +254,52 @@ $('btnLogin').onclick=function(){if(loggedIn()){location.href='/dashboard/index.
 $('btnBack').onclick=function(){history.length>1?history.back():location.href='/'};
 $('btnHome').onclick=function(){location.href='/dashboard/index.html'};
 
-/* ---------- other races: small buttons; tap one to compare with yours ---------- */
-// name, racers, locations finished, how far into the current one (0-1), started, colour
-var R=[['The Skyline Team',6,3,.55,'09:12','#2f7bf5'],['Les Champions',4,1,.3,'09:37','#e0463d']];
-var sel=0;
-function cmpHTML(r){
-  var d=r[2]-MY.locsDone,verdict=d>0?'<em>'+d+' location'+(d>1?'s':'')+' ahead</em> of you':(d<0?'<em>'+(-d)+' location'+(d<-1?'s':'')+' behind</em> you':(r[3]>MY.frac+.05?'Same location, <em>a little ahead</em> of you':(r[3]<MY.frac-.05?'Same location, <em>a little behind</em> you':'<em>Level</em> with you')));
-  function steps(done,fr){var h='';for(var k=0;k<7;k++)h+='<i class="'+(k<done?'done':(k===done?'now':''))+'"'+(k===done?' style="--f:'+Math.round(fr*100)+'%"':'')+'></i>';return h}
-  return '<div class="t"><b>'+esc(r[0])+'</b><span>'+r[1]+' racers · started '+r[4]+'</span></div>'+
-   '<div class="verdict">'+verdict+'</div>'+
-   '<div class="lrow"><span class="who">Them</span><span class="steps">'+steps(r[2],r[3])+'</span><span class="cnt">'+r[2]+'/7</span></div>'+
-   '<div class="lrow"><span class="who" style="color:var(--gold)">You</span><span class="steps">'+steps(MY.locsDone,MY.frac)+'</span><span class="cnt">'+MY.locsDone+'/7</span></div>'+
-   '<div class="now">Now in <b>'+LOCS[Math.min(6,r[2])]+'</b> · you are in <b>'+LOCS[Math.min(6,MY.locsDone)]+'</b></div>'+
-   '<a class="watch" href="race.html?watch=1&state=racing&n='+r[1]+'&lead=.04&host=0&name='+encodeURIComponent(r[0])+'"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch this race</a><div class="now" style="margin-top:8px">Example race. Yours will look like this.</div>';
+/* ---------- other races: small rows; tap one to compare with yours ---------- */
+// name, racers, locations finished, how far into the current one (0-1), started, colour   (two EXAMPLE races)
+var R=[['The Skyline Team',6,3,.55,'09:12','#4a8cff'],['Les Champions',4,1,.3,'09:37','#ff6b5e']];
+var open=0;
+function trackHTML(r){
+  function pos(v){return Math.min(6.99,v)+.5}
+  var them=r[2]+r[3],you=MY.locsDone+MY.frac,nd='',nums='';
+  for(var k=0;k<7;k++){nd+='<i class="nd'+(k<r[2]?' dn':'')+'" style="left:'+((k+.5)/7*100)+'%;--c:'+r[5]+'"></i>';nums+='<span>'+(k+1)+'</span>'}
+  var same=Math.abs(them-you)<.15;
+  return '<div class="track"><div class="ln"></div>'+nd+
+    '<div class="mk them" style="left:'+(pos(them)/7*100)+'%;--c:'+r[5]+'"><i>Them</i></div>'+
+    '<div class="mk you" style="left:'+(pos(you)/7*100)+'%"><i>You</i></div></div><div class="tnums">'+nums+'</div>';
+}
+function rowHTML(r,k){
+  var d=r[2]-MY.locsDone,bdg=d>0?d+' ahead':(d<0?(-d)+' behind':(r[3]>MY.frac+.05?'a little ahead':(r[3]<MY.frac-.05?'a little behind':'level')));
+  return '<div class="rrow'+(k===open?' on':'')+'"><button class="rhead" data-k="'+k+'"><span class="d" style="background:'+r[5]+'"></span><span class="nm">'+esc(r[0])+'</span><span class="bdg'+(d>0?' ahead':'')+'">'+bdg+'</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>'+
+   '<div class="rbody"><div class="rmeta">'+r[1]+' racers · started '+r[4]+' · '+r[2]+' of 7 locations done</div>'+trackHTML(r)+
+   '<div class="now">They are in <b>'+LOCS[Math.min(6,r[2])]+'</b>. You are in <b>'+LOCS[Math.min(6,MY.locsDone)]+'</b>.</div>'+
+   '<a class="watch" href="race.html?watch=1&state=racing&n='+r[1]+'&lead=.04&host=0&name='+encodeURIComponent(r[0])+'"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Watch this race</a></div></div>';
 }
 function othersHTML(){
-  return '<div class="oh"><span>Example races</span><span class="pill">'+R.length+' examples</span></div><div class="chips">'+
-   R.map(function(r,k){return '<button class="chip'+(k===sel?' on':'')+'" data-k="'+k+'"><span class="d" style="background:'+r[5]+'"></span>'+esc(r[0])+' <span class="n">'+r[2]+'/7</span></button>'}).join('')+
-   '</div><div class="cmp">'+cmpHTML(R[sel])+'</div>';
+  return '<div class="oh">Other races</div><div class="osub">See how far they are compared to you.</div>'+R.map(rowHTML).join('')+'<div class="exnote">These are examples. Yours will look like this.</div>';
 }
 function paintOthers(){
   [$('othersDesk'),$('othersMob')].forEach(function(el){el.innerHTML=othersHTML();
-    el.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){sel=+c.getAttribute('data-k');paintOthers()}})});
+    el.querySelectorAll('.rhead').forEach(function(c){c.onclick=function(){var k=+c.getAttribute('data-k');open=(open===k)?-1:k;paintOthers()}})});
 }
 paintOthers();
 $('openSheet').onclick=function(){$('sheet').classList.add('open')};$('closeSheet').onclick=function(){$('sheet').classList.remove('open')};
 paint();
+
+/* ---------- teacher intro (first visit) ---------- */
+(function(){
+  var ov=$('tov'),au=null,ok=true;
+  try{au=new Audio('audio/challenge-intro.mp3');au.preload='auto';au.addEventListener('canplaythrough',function(){$('tHear').style.display='inline-flex'});au.addEventListener('error',function(){ok=false;$('tHear').style.display='none'})}catch(e){}
+  function openIntro(){ov.classList.remove('out');ov.classList.add('show');requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('in')})});
+    setTimeout(function(){if(au&&ok){var p=au.play();if(p&&p.catch)p.catch(function(){})}},900)}
+  function closeIntro(){try{localStorage.setItem('sb_ch_intro','1')}catch(e){}
+    if(au){try{au.pause();au.currentTime=0}catch(e){}}
+    ov.classList.add('out');ov.classList.remove('in');setTimeout(function(){ov.classList.remove('show','out')},520)}
+  $('tGo').onclick=closeIntro;$('tSkip').onclick=closeIntro;
+  $('tHear').onclick=function(){if(au){au.currentTime=0;var p=au.play();if(p&&p.catch)p.catch(function(){})}};
+  $('btnHelp').onclick=openIntro;
+  var seen=false;try{seen=localStorage.getItem('sb_ch_intro')==='1'}catch(e){}
+  if(Q.get('intro')==='1')seen=false;
+  if(!seen)setTimeout(openIntro,350);
+})();
 })();
 </script></body></html>
