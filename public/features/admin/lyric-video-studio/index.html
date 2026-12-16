@@ -616,8 +616,8 @@ function rounded(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 function drawBackground(){
   const source=(customBackgroundImage&&customBackgroundImage.complete&&customBackgroundImage.naturalWidth>0)?customBackgroundImage:bg;
   if(source.complete&&source.naturalWidth){
-    const scale=Math.max(1280/source.width,720/source.height),w=source.width*scale,h=source.height*scale;
-    ctx.drawImage(source,(1280-w)/2,(720-h)/2,w,h);
+    const scale=Math.max(1280/source.width,720/source.height)*1.22,w=source.width*scale,h=source.height*scale,tt=au.currentTime||0,px=Math.sin(tt*6.2832/26)*(w-1280)*0.42,py=Math.sin(tt*6.2832/37+1.3)*(h-720)*0.42;
+    ctx.drawImage(source,(1280-w)/2+px,(720-h)/2+py,w,h);
   }else{ctx.fillStyle="#18251f";ctx.fillRect(0,0,1280,720)}
   ctx.fillStyle="rgba(5,12,10,.13)";ctx.fillRect(0,0,1280,720);
 }
@@ -672,15 +672,15 @@ function drawControls(t){
   ctx.beginPath();ctx.arc(bx+bw*p,by+4.5,11,0,Math.PI*2);ctx.fill();
   ctx.restore();
 }
-function drawCover(image, progress, alpha=1){
+function drawCover(image, progress, alpha=1, endPan=false){
   if(!image||!image.complete||!image.naturalWidth)return;
   const iw=image.naturalWidth,ih=image.naturalHeight;
   const baseScale=Math.max(1280/iw,720/ih);
-  const scale=baseScale*(1.08+0.045*Math.sin(progress*Math.PI));
+  const scale=baseScale*(endPan?1.2:1.08+0.045*Math.sin(progress*Math.PI));
   const w=iw*scale,h=ih*scale;
   // A slow, continuous camera drift: left/right and gently up/down.
-  const dx=Math.sin(progress*Math.PI*2)*Math.max(0,(w-1280)*0.34);
-  const dy=Math.cos(progress*Math.PI*2)*Math.max(0,(h-720)*0.34);
+  const dx=(endPan?(1-progress*2):Math.sin(progress*Math.PI*2))*Math.max(0,(w-1280)*(endPan?0.46:0.34));
+  const dy=(endPan?(progress*0.9-0.45)*2:Math.cos(progress*Math.PI*2))*Math.max(0,(h-720)*(endPan?0.46:0.34));
   ctx.save();ctx.globalAlpha=alpha;
   ctx.drawImage(image,(1280-w)/2+dx,(720-h)/2+dy,w,h);
   ctx.restore();
@@ -713,7 +713,7 @@ function draw(){
   if(endingImage&&lastCue&&t>=outroStart){
     const fade=clamp((t-outroStart)/1.25,0,1);
     ctx.fillStyle='#000';ctx.fillRect(0,0,1280,720);
-    drawCover(endingImage,0,fade);
+    drawCover(endingImage,clamp((t-outroStart)/Math.max(2,(au.duration||outroStart+4)-outroStart),0,1),fade,true);
     if(!au.paused&&!au.ended)requestAnimationFrame(draw);
     return;
   }
