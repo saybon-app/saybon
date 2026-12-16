@@ -15,7 +15,7 @@
 
 <title>SayBon Music</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 
@@ -34,7 +34,7 @@ html{ overflow-x:hidden; }
 
 body{
 margin:0;
-font-family:'Manrope', system-ui, sans-serif;
+font-family:'Nunito', system-ui, sans-serif;
 color:#E4E6EC;
 background:linear-gradient(160deg, #262832 0%, #1E2028 55%, #181A20 100%);
 overflow-x:hidden;
@@ -55,7 +55,7 @@ background:linear-gradient(160deg, #D4AF6A, #8B6F3E);
 display:flex; align-items:center; justify-content:center; color:#1A1C24;
 }
 .topbar-logo-icon svg{ width:19px; height:19px; }
-.topbar-logo-title{ font-size:18px; font-weight:700; color:#fff; font-family:'Cormorant Garamond', serif; letter-spacing:.01em; }
+.topbar-logo-title{ font-size:18px; font-weight:700; color:#fff; font-family:'Nunito',system-ui,sans-serif; letter-spacing:.01em; }
 .topbar-logo-title em{ font-style:normal; color:#D4AF6A; }
 
 .search-wrap{ flex:1; max-width:560px; margin:0 auto; display:flex; }
@@ -154,7 +154,7 @@ background:linear-gradient(180deg, rgba(10,11,14,0) 0%, rgba(10,11,14,.55) 60%, 
 display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:999px; background:rgba(212,175,106,.18);
 border:1px solid #D4AF6A; color:#F0D9A8; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; margin-bottom:14px;
 }
-.hero-title{ font-family:'Cormorant Garamond', serif; font-size:38px; font-weight:700; color:#fff; margin:0 0 8px; line-height:1.15; text-shadow:0 4px 24px rgba(0,0,0,.5); }
+.hero-title{ font-family:'Nunito',system-ui,sans-serif; font-size:38px; font-weight:700; color:#fff; margin:0 0 8px; line-height:1.15; text-shadow:0 4px 24px rgba(0,0,0,.5); }
 .hero-sub{ font-size:13px; color:#C7C9D1; margin-bottom:20px; }
 .hero-play-btn{
 display:inline-flex; align-items:center; gap:9px; padding:13px 26px; border-radius:12px; border:none;
@@ -183,7 +183,7 @@ display:flex; align-items:center; justify-content:center; flex:0 0 auto;
 .pill-count{ font-size:10.5px; color:#8A8D99; }
 
 .section-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
-.section-title{ font-size:17px; font-weight:700; color:#fff; font-family:'Cormorant Garamond', serif; }
+.section-title{ font-size:17px; font-weight:700; color:#fff; font-family:'Nunito',system-ui,sans-serif; }
 .section-viewall{ font-size:11.5px; color:#D4AF6A; cursor:pointer; font-weight:600; }
 .section-viewall:hover{ text-decoration:underline; }
 
@@ -232,7 +232,7 @@ body{
   box-shadow:0 8px 28px rgba(0,12,48,.22);
 }
 .topbar-logo-icon{background:linear-gradient(145deg,#ffe45b,#ffb900);color:#071b45;border-radius:50%}
-.topbar-logo-title{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-.04em}
+.topbar-logo-title{font-family:'Nunito',sans-serif;font-weight:800;letter-spacing:-.04em}
 .topbar-logo-title em{color:#42e8ff}
 .search-wrap input{
   border:1.5px solid rgba(106,224,255,.78);border-right:0;
@@ -286,8 +286,18 @@ body{
 .pill-icon{background:linear-gradient(145deg,#ffe65a,#ffb51d);color:#09275c}
 .pill-name{color:#fff}.pill-count{color:#c1eaff}
 .section-header{margin:4px 0 15px}
-.section-title{font-family:'Manrope',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.section-title{font-family:'Nunito',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.03em;color:#fff}
 .section-viewall{color:#6eeaff}
+.more-list{margin-top:30px}
+.more-row{display:flex;gap:14px;align-items:center;padding:10px;border-radius:16px;cursor:pointer;background:rgba(255,255,255,.05);border:1px solid rgba(118,223,255,.16);margin-bottom:10px;transition:background .15s,border-color .15s}
+.more-row:hover{background:rgba(255,255,255,.1);border-color:rgba(118,223,255,.4)}
+.more-row .row-thumb{flex:0 0 150px;min-width:0}
+.more-row .thumb,.more-row .thumb-fallback{width:100%;border-radius:12px;box-shadow:none}
+.more-row .row-info{min-width:0}
+.more-btn{display:block;margin:14px auto 0;padding:11px 28px;border-radius:999px;border:1px solid rgba(118,223,255,.4);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.more-btn:hover{background:rgba(255,255,255,.14)}
+@media(max-width:860px){.grid.big3 .video-card:nth-child(3){grid-column:1/-1}}
+@media(max-width:520px){.more-row .row-thumb{flex-basis:112px}}
 .shelf{margin-bottom:30px}
 .shelf-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .shelf-card,.video-card{width:auto;min-width:0;position:relative}
@@ -602,6 +612,20 @@ window.sbmRefresh = function(){
   else if(currentGenre === "All" && !document.getElementById("searchInput").value.trim()) renderContent();
 };
 
+function renderMoreList(area, rest){
+  if(!rest.length) return;
+  const wrap = document.createElement("div"); wrap.className = "more-list";
+  const PAGE = 5; let open = false;
+  function row(v){
+    return "<div class='more-row' onclick=\"location.href='/music/kids/watch.html?v=" + v.id + "'\"><div class='row-thumb'>" + thumbHtml(v) + "</div><div class='row-info'><div class='card-title'>" + v.title + "</div><div class='card-channel'>" + (v.artist || "SayBon Music") + "</div><div class='card-meta'>" + v.views + " views · " + v.genre + "</div></div></div>";
+  }
+  function paint(){
+    const items = open ? rest : rest.slice(0, PAGE);
+    wrap.innerHTML = "<div class='section-header'><div class='section-title'>More videos</div><div class='section-viewall'>" + rest.length + "</div></div>" + items.map(row).join("") + (rest.length > PAGE ? "<button class='more-btn' type='button'>" + (open ? "Show less" : "View more (" + (rest.length - PAGE) + ")") + "</button>" : "");
+    const b = wrap.querySelector(".more-btn"); if(b) b.onclick = function(){ open = !open; paint(); };
+  }
+  paint(); area.appendChild(wrap);
+}
 function renderContent(){
   sbmCurrentView = null;
   const area = document.getElementById("contentArea");
@@ -621,7 +645,7 @@ function renderContent(){
     grid.innerHTML = "<div class='empty-state'>No videos in this genre yet.</div>";
     return;
   }
-  grid.innerHTML = shown.map((v,i) => cardHtml(v, true, i)).join("");
+  grid.classList.add("big3"); grid.innerHTML = shown.slice(0,3).map((v,i) => cardHtml(v, true, i)).join(""); renderMoreList(area, shown.slice(3));
 }
 
 async function loadVideos(){
