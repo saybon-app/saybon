@@ -76,5 +76,6 @@ document.getElementById("dl").onclick=function(){
  a2.href=u;a2.download="saybon-tester-feedback-"+new Date().toISOString().slice(0,10)+".txt";document.body.appendChild(a2);a2.click();a2.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)};
 window.addEventListener("adminAuthorized",load);
 </script>
+<script src="/js/saybon-tips.js?v=1" defer></script>
 </body>
 </html>

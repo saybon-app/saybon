@@ -79,6 +79,7 @@ $("f").addEventListener("submit", async ev => {
   try { const d = await redeem($("k").value); go(d.role); }
   catch (e) { $("e").textContent = e.message || "That key is not valid."; $("go").disabled = false; $("go").textContent = "Enter"; }
 });
-</script></body></html>
+</script><script src="/js/saybon-tips.js?v=1" defer></script>
+</body></html>
 
 

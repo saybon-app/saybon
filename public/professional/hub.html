@@ -177,5 +177,6 @@ onAuthStateChanged(auth,async function(u){
  if(ACC.company&&!ACC.admin){try{var l0=ps[0],tot=seq(l0).filter(function(e){return isDone(l0,e)}).length,tk=await u.getIdToken();fetch(API+"/api/company/ping",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify({done:tot})})}catch(e){}}
 });
 </script>
+<script src="/js/saybon-tips.js?v=1" defer></script>
 </body>
 </html>

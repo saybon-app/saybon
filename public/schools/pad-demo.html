@@ -11,4 +11,5 @@ window.pad = pad;
 u.onclick = () => pad.undo(); c.onclick = () => { pad.clear(); msg.textContent = ""; };
 ok.onclick = () => { const r = pad.check(); msg.style.color = r.pass ? "#14513c" : "#b3261e";
   msg.textContent = r.empty ? "Write on the pad first." : r.pass ? "Très bien !" : "Almost! Follow the grey letter again."; window.lastCheck = r; };
-</script></body></html>
+</script><script src="/js/saybon-tips.js?v=1" defer></script>
+</body></html>

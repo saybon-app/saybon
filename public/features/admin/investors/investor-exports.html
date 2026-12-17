@@ -45,5 +45,6 @@ fetch(API_BASE + "/api/capTableList").then(r=>r.json()).then(function(items){
   el.innerHTML = '<pre style="white-space:pre-wrap;font-family:inherit;font-size:.88rem;color:#e6e1d3;background:rgba(0,0,0,.2);padding:16px;border-radius:12px;">' + text + '</pre><button class="iv-btn" style="margin-top:14px;" onclick="navigator.clipboard.writeText(document.querySelector(\'pre\').textContent).then(()=>alert(\'Copied\'))">Copy to Clipboard</button>';
 }).catch(function(){ document.getElementById("exSummary").innerHTML = '<p class="iv-empty">Could not load</p>'; });
 </script>
+<script src="/js/saybon-tips.js?v=1" defer></script>
 </body></html>
 

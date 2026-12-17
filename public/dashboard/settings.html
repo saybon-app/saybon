@@ -129,5 +129,6 @@ onAuthStateChanged(auth, async function(user){
 });
 $("logout").onclick=()=>signOut(auth).then(()=>{ if(window.stopAppBgMusic){window.stopAppBgMusic();} location.href="/"; }).catch(()=>{});
 </script>
+<script src="/js/saybon-tips.js?v=1" defer></script>
 </body>
 </html>

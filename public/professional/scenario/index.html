@@ -77,4 +77,5 @@ function draw(){
 function load(){fetch("data/"+g+".json").then(function(r){return r.json()}).then(function(d){data=d;draw()}).catch(function(){data=null;draw()})}
 fetch("ready.json?t="+Date.now()).then(function(r){return r.json()}).then(function(d){(d.lessons||[]).forEach(function(k){ready[k]=1})}).catch(function(){}).then(load);
 })();
-</script></body></html>
+</script><script src="/js/saybon-tips.js?v=1" defer></script>
+</body></html>

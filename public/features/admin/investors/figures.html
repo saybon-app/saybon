@@ -26,4 +26,5 @@ var F=["learners","lessonsCompleted","countries","institutions","updatedNote","a
 async function load(){try{var d=await fetch(API+"/api/invest/config").then(function(r){return r.json()});F.forEach(function(k){$(k).value=d[k]||""})}catch(e){}}
 $("sv").onclick=async function(){var b={};F.forEach(function(k){b[k]=$(k).value});$("m").textContent="Saving...";try{await call("/api/invest/config",{method:"POST",body:JSON.stringify(b)});$("m").style.color="#6ef0b0";$("m").textContent="Saved. The investor pages update within a couple of minutes."}catch(e){$("m").style.color="#ffb3b0";$("m").textContent=e.message}};
 onAuthStateChanged(auth,function(u){if(!u){$("m").innerHTML='Please <a style="color:#d4af6a" href="/auth/">sign in</a> with the SayBon admin account.';return}load()});
-</script></body></html>
+</script><script src="/js/saybon-tips.js?v=1" defer></script>
+</body></html>

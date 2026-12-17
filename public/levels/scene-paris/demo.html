@@ -9,4 +9,5 @@
 <script src="/levels/scene-paris/scene-paris.js"></script>
 <script>var s=ParisScene.mount({onMic:function(){s.micState('rec');setTimeout(function(){s.cheer();},1800);}});
 setTimeout(function(){s.enter();},500);
-document.querySelector('.bar').onclick=function(e){var a=e.target.dataset.a;if(a){s[a]();document.getElementById('say').textContent=a==='listen'?'Bonjour':'';}};</script></body></html>
+document.querySelector('.bar').onclick=function(e){var a=e.target.dataset.a;if(a){s[a]();document.getElementById('say').textContent=a==='listen'?'Bonjour':'';}};</script><script src="/js/saybon-tips.js?v=1" defer></script>
+</body></html>

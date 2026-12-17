@@ -273,6 +273,7 @@ onAuthStateChanged(auth, async u => {
   try { await load(); } catch (e) { $("list").innerHTML = '<div class="hint">Could not load books: ' + esc(e.code || e.message) + "</div>"; }
 });
 </script>
+<script src="/js/saybon-tips.js?v=1" defer></script>
 </body>
 </html>
 

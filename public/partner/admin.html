@@ -47,7 +47,8 @@ async function load(){
 }
 window.mailTest=async function(){try{var d=await call("/api/register/mailtest",{method:"POST",body:"{}"});alert("Sent to "+d.sentTo+": "+(d.result.ok?"OK via "+d.result.via:"FAILED - "+d.result.why)+"\nConfigured: brevo="+d.configured.brevo+", resend="+d.configured.resend+", smtp="+d.configured.smtp+", from="+d.configured.from)}catch(e){alert(e.message)}};
 onAuthStateChanged(auth,function(u){if(!u){o.innerHTML='Please <a style="color:#6ef0b0" href="/auth/">sign in</a> with the SayBon admin account.';return}load()});
-</script></body></html>
+</script><script src="/js/saybon-tips.js?v=1" defer></script>
+</body></html>
 
 
 

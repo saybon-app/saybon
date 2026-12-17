@@ -74,4 +74,5 @@ function terms(id) {
   $("y").onclick = async () => { try { await api("/api/schools/admin/update", { method: "POST", body: { schoolId: id, disabled: $("d").value === "1" } }); close(); await load(); } catch (e) { $("er").textContent = e.message; } };
 }
 load().catch(e => { $("body").innerHTML = '<p class="err">' + E(e.message) + "</p>"; });
-</script><script>(function(){var l=document.getElementById("lv"),b=document.getElementById("lvb");if(!l||!b)return;b.addEventListener("click",function(e){e.stopPropagation();l.classList.toggle("open")});document.addEventListener("click",function(){l.classList.remove("open")})})();</script></body></html>
+</script><script>(function(){var l=document.getElementById("lv"),b=document.getElementById("lvb");if(!l||!b)return;b.addEventListener("click",function(e){e.stopPropagation();l.classList.toggle("open")});document.addEventListener("click",function(){l.classList.remove("open")})})();</script><script src="/js/saybon-tips.js?v=1" defer></script>
+</body></html>
