@@ -163,6 +163,7 @@ body{padding:clamp(10px,2.4vh,24px) clamp(8px,4.6vw,84px)}
 }
 .meas.single .pg{border:3px solid transparent}.meas .in{height:calc(var(--ph) - var(--padt) - var(--padb) - 6px)}/*meas-css*/
 .in p.sep,.in p.fr.sep{text-align:center;text-align-last:center;text-indent:0;padding-left:.6em}/*sep-center*/
+.in p.part{display:flex;align-items:center;justify-content:center;gap:.9em;margin:1.2em 0 .9em;text-indent:0;text-align:center;font-family:"Nunito",sans-serif;font-weight:300;font-size:.82em;letter-spacing:.38em;color:#b08a3e;line-height:1}.in p.part::before,.in p.part::after{content:"";flex:0 1 22%;height:1px;background:linear-gradient(90deg,transparent,rgba(176,138,62,.6))}.in p.part::after{transform:scaleX(-1)}.in p.part+p.fr{text-indent:0}/*sb-part*/
 </style>
 </head>
 <body>
@@ -211,7 +212,7 @@ function parse(t){
   return String(t || "").replace(/\r/g, "").split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).map(s => {
     const m = /^\[img:(\d+)(:p2)?\]$/i.exec(s);
     if (m) return { img: parseInt(m[1], 10), p2: !!m[2] };
-    const h = /^#\s+/.test(s);
+    const pm = /^##\s+(.+)$/.exec(s); if (pm) return { part: true, t: pm[1].trim() }; /*sb-part*/ const h = /^#\s+/.test(s);
     return { h: h, t: s.replace(/^#\s+/, "").replace(/\s*\n\s*/g, " ") };
   });
 }
@@ -289,7 +290,7 @@ function paginateRun(moves, info){
     if (b.fin) { if (items.length) flush(bi); startBlk = bi; items.push({ h: '<div class="end fin">&mdash; Fin &mdash;<button class="rdEn" type="button">Read the English version</button></div>' }); continue; }
     if (b.enStart) { if (items.length) flush(bi); if (two && content.length % 2 === 1) content.push({ html: "", blk: bi, blank: true }); enPage = content.length; startBlk = bi; }
     if (b.img) { const f = F(b); if (!f) continue; if (b.p2 && items.some(x => x.head)) { pend = f; continue; } if (!fits(f) && items.length) { flush(bi); startBlk = bi; } items.push({ h: f }); lastImgBi = bi; continue; }
-    if (b.h) { if (items.length) { noteEnd(); flush(bi); startBlk = bi; } items.push({ h: H(b), head: true }); continue; }
+    if (b.part) { const ph = '<p class="part">' + esc(b.t) + "</p>"; if (!fits(ph) && items.length) flush(bi); items.push({ h: ph, head: true }); continue; } /*sb-part*/ if (b.h) { if (items.length) { noteEnd(); flush(bi); startBlk = bi; } items.push({ h: H(b), head: true }); continue; }
     let rest = b.t.split(/\s+/), cont = false, guard = 0;
     while (rest.length && guard++ < 5000) {
       if (fits(P(rest.join(" "), cont, b.en))) { items.push({ h: P(rest.join(" "), cont, b.en), head: b.t === "* * *" /*sep-keep*/ }); rest = []; break; }
