@@ -1079,7 +1079,8 @@ const m=ss.metadata||{}
 return {
 key:"s_"+ss.id,
 email:ss.customer_email || (ss.customer_details&&ss.customer_details.email) || "",
-name:certNiceName(m.donorFirstName,m.donorLastName)
+name:certNiceName(m.donorFirstName,m.donorLastName),
+stripeMonthly:(ss.mode==="subscription" || m.type==="monthly_donation")
 }
 }
 
@@ -1150,7 +1151,7 @@ const sendMail=require("./mailer.js")
 const r=await sendMail({
 to:d.email,
 subject:"Your SayBon Certificate of Appreciation",
-text:"Dear "+first+",\n\nThank you for supporting SayBon and for believing in our mission to make French learning more accessible, engaging and impactful.\n\nYour Certificate of Appreciation is attached.\n\nWith gratitude,\nThe SayBon team\nEasy . Fun . French\nsaybonapp.com",
+text:"Dear "+first+",\n\nThank you for supporting SayBon and for believing in our mission to make French learning more accessible, engaging and impactful.\n\nYour Certificate of Appreciation is attached.\n\nWith gratitude,\nThe SayBon team\nEasy . Fun . French\nsaybonapp.com"+(d.stripeMonthly?"\n\n--\nYou give monthly. You can change or cancel whenever you like, yourself: https://billing.stripe.com/p/login/00w28scYp1ZugNyf73f7i00":""),
 attachments:[{filename:"SayBon-Certificate-of-Appreciation.pdf",content:pdf}]
 })
 if(!r.ok){
