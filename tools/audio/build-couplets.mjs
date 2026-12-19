@@ -1,14 +1,15 @@
 // Les Petits: records the new question-and-answer conversation (teach the question, teach the answer, practise, then the flip).
 // Each one REPLACES that lesson's old conversation audio (lessonN_drill_dialogue). The old files are kept in tools/audio/backup-dialogue.
 // Safe to stop and run again: lessons already finished are skipped. Exit 42 = out of credits (everything finished so far is kept).
-// Needs ELEVENLABS_API_KEY. Usage: node tools/audio/build-couplets.mjs [--dry]
+// Needs ELEVENLABS_API_KEY. Usage: node tools/audio/build-couplets.mjs [--dry] [--upto 3]
 import fs from "fs"; import path from "path"; import { spawnSync } from "child_process"; import { fileURLToPath } from "url";
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, "..", "..");
 const DRY = process.argv.includes("--dry");
+const ui = process.argv.indexOf("--upto"), UPTO = ui > -1 ? parseInt(process.argv[ui + 1]) : 24; // record lessons 1..UPTO only
 const out = path.join(root, "public", "assets", "audio", "lp"), bak = path.join(here, "backup-dialogue"), done = path.join(here, "_done");
 for (const d of [out, bak, done]) fs.mkdirSync(d, { recursive: true });
 let made = 0, kept = 0;
-for (let n = 1; n <= 24; n++) {
+for (let n = 1; n <= Math.min(24, UPTO); n++) {
   const scr = path.join(here, "scripts-new", `LP${n}_couplet.txt`), mark = path.join(done, `LP${n}_couplet${DRY ? ".dry" : ""}.done`);
   if (!fs.existsSync(scr)) { console.log(`No script for lesson ${n}, skipped.`); continue; }
   if (fs.existsSync(mark)) { kept++; continue; }
