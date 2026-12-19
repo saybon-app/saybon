@@ -272,13 +272,13 @@ require("./level-routes")(app,{admin:admin,db:db,express:express});
 require("./usage-routes")(app,{admin:admin,db:db,express:express});
 require("./live-routes")(app,{admin:admin,db:db,express:express});
 require("./delf-journey-routes")(app,{admin:admin,db:db,express:express});
-require("./school-routes")(app,{admin:admin,db:db,express:express,ghsRate:function(){return getUsdToGhsRate();}});
-require("./pro-routes")(app,{admin:admin,db:db,express:express,ghsRate:function(){return getUsdToGhsRate();}});
+require("./school-routes")(app,{admin:admin,db:db,express:express,logIncome:(typeof logAutoIncomeOnce==="function"?logAutoIncomeOnce:null),ghsRate:function(){return getUsdToGhsRate();}});
+require("./pro-routes")(app,{admin:admin,db:db,express:express,logIncome:(typeof logAutoIncomeOnce==="function"?logAutoIncomeOnce:null),ghsRate:function(){return getUsdToGhsRate();}});
 require("./register-routes")(app,{admin:admin,db:db,express:express});
 require("./bug-routes")(app,{admin:admin,db:db,express:express});
 require("./costs-routes")(app,{admin:admin,db:db,express:express,ghsRate:function(){return getUsdToGhsRate();}});
 require("./owner-routes")(app,{admin:admin,db:db,express:express,confirmTranslation:confirmTranslationJobPaid});
-try{ require("./company-routes")(app,{admin:admin,db:db,express:express,ghsRate:function(){return getUsdToGhsRate();}}); }catch(e){ if(!e||e.code!=="MODULE_NOT_FOUND") throw e; }
+try{ require("./company-routes")(app,{admin:admin,db:db,express:express,logIncome:(typeof logAutoIncomeOnce==="function"?logAutoIncomeOnce:null),ghsRate:function(){return getUsdToGhsRate();}}); }catch(e){ if(!e||e.code!=="MODULE_NOT_FOUND") throw e; }
 require("./investor-routes")(app,{admin:admin,db:db,express:express});
 
 // Secure same-origin canvas image proxy for SayBon Lyric Video Studio.
@@ -4197,7 +4197,7 @@ res.status(500).json({error:"could not delete feedback item"});
 app.get("/api/financeIncomeList", requireAdminAuth, async(req,res)=>{
 try{
 const snapshot = await db.collection("financeIncome").orderBy("date","desc").get();
-res.json(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+res.json(await Promise.all(snapshot.docs.map(async doc => { const d = doc.data(); return { id: doc.id, ...d, usd: await entryUsd(d) }; })));
 }catch(err){ console.error(err); res.status(500).json({error:"could not fetch income"}); }
 });
 
@@ -4205,7 +4205,7 @@ app.post("/api/financeIncomeAdd", requireAdminAuth, express.json(), async(req,re
 try{
 const {date, amount, currency, method, category, note, receiptUrl} = req.body;
 if(!date || amount === undefined){ return res.status(400).json({error:"date and amount are required"}); }
-const docRef = await db.collection("financeIncome").add({date, amount, currency, method, category, note: note||"", receiptUrl: receiptUrl||null, created: admin.firestore.FieldValue.serverTimestamp()});
+const docRef = await db.collection("financeIncome").add({date, amount, currency, usdValue:(await usdValueOf(amount, currency)), method, category, note: note||"", receiptUrl: receiptUrl||null, created: admin.firestore.FieldValue.serverTimestamp()});
 res.json({id: docRef.id});
 }catch(err){ console.error(err); res.status(500).json({error:"could not add income"}); }
 });
@@ -4230,7 +4230,7 @@ app.post("/api/financeExpenseAdd", requireAdminAuth, express.json(), async(req,r
 try{
 const {date, amount, currency, method, category, note, receiptUrl} = req.body;
 if(!date || amount === undefined){ return res.status(400).json({error:"date and amount are required"}); }
-const docRef = await db.collection("financeExpenses").add({date, amount, currency, method, category, note: note||"", receiptUrl: receiptUrl||null, created: admin.firestore.FieldValue.serverTimestamp()});
+const docRef = await db.collection("financeExpenses").add({date, amount, currency, usdValue:(await usdValueOf(amount, currency)), method, category, note: note||"", receiptUrl: receiptUrl||null, created: admin.firestore.FieldValue.serverTimestamp()});
 res.json({id: docRef.id});
 }catch(err){ console.error(err); res.status(500).json({error:"could not add expense"}); }
 });
@@ -4250,8 +4250,8 @@ db.collection("financeIncome").get(),
 db.collection("financeExpenses").get()
 ]);
 let totalIncome = 0, totalExpenses = 0;
-incomeSnap.forEach(doc => { totalIncome += Number(doc.data().amount) || 0; });
-expenseSnap.forEach(doc => { totalExpenses += Number(doc.data().amount) || 0; });
+for(const doc of incomeSnap.docs){ totalIncome += await entryUsd(doc.data()); }
+for(const doc of expenseSnap.docs){ totalExpenses += await entryUsd(doc.data()); }
 return { totalIncome, totalExpenses, profit: totalIncome - totalExpenses };
 }
 
@@ -4265,7 +4265,7 @@ const available = (profit * percent) / 100;
 const drawsSnap = await db.collection("financeFounderDraws").orderBy("date","desc").get();
 const draws = drawsSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 let taken = 0;
-draws.forEach(d => { taken += Number(d.amount) || 0; });
+for(const d of draws){ taken += await entryUsd(d); }
 
 res.json({ profit, percent, available, taken, draws });
 }catch(err){ console.error(err); res.status(500).json({error:"could not compute founder summary"}); }
@@ -4303,14 +4303,14 @@ try{
 const {totalIncome, totalExpenses, profit} = await computeProfitUSD();
 const drawsSnap = await db.collection("financeFounderDraws").get();
 let totalDraws = 0;
-drawsSnap.forEach(doc => { totalDraws += Number(doc.data().amount) || 0; });
+for(const doc of drawsSnap.docs){ totalDraws += await entryUsd(doc.data()); }
 
 const expenseSnap = await db.collection("financeExpenses").get();
 const byCategory = {};
-expenseSnap.forEach(doc => {
+for(const doc of expenseSnap.docs){
 const d = doc.data();
-byCategory[d.category] = (byCategory[d.category] || 0) + (Number(d.amount) || 0);
-});
+byCategory[d.category] = (byCategory[d.category] || 0) + (await entryUsd(d));
+}
 
 res.json({ totalIncome, totalExpenses, netProfit: profit, totalDraws, byCategory });
 }catch(err){ console.error(err); res.status(500).json({error:"could not build report"}); }
@@ -4322,17 +4322,52 @@ res.json({ totalIncome, totalExpenses, netProfit: profit, totalDraws, byCategory
 // never double-logs.
 // ================================================================
 
-async function logAutoIncomeOnce(sourceRef, amount, currency, category, note){
+// ---- money in two currencies: value of any entry in US dollars ----
+let _allRates = { rates: null, at: 0 };
+async function usdValueOf(amount, currency){
+  const a = Number(amount); if(!isFinite(a)) return null;
+  const c = String(currency || "USD").toUpperCase();
+  if(c === "USD") return Math.round(a * 100) / 100;
+  try{
+    if(c === "GHS"){ const r = await getUsdToGhsRate(); return r ? Math.round((a / r) * 100) / 100 : null; }
+    if(!_allRates.rates || Date.now() - _allRates.at > 3600000){
+      const data = await new Promise((resolve, reject) => { https.get("https://open.er-api.com/v6/latest/USD", (rs) => { let b = ""; rs.on("data", x => { b += x; }); rs.on("end", () => { try{ resolve(JSON.parse(b)); }catch(e){ reject(e); } }); }).on("error", reject); });
+      if(data && data.rates) _allRates = { rates: data.rates, at: Date.now() };
+    }
+    const r2 = _allRates.rates && _allRates.rates[c];
+    return r2 ? Math.round((a / r2) * 100) / 100 : null;
+  }catch(e){ console.error("usdValueOf failed", e.message); return null; }
+}
+async function entryUsd(d){
+  if(d && typeof d.usdValue === "number") return d.usdValue;
+  const v = await usdValueOf(d && d.amount, d && d.currency);
+  return v === null ? (Number(d && d.amount) || 0) : v;
+}
+
+// ---- alert email: tells the owner at once when a new payment is recorded (never blocks or breaks the payment) ----
+async function newPaymentAlert(amount, currency, category, note, method){
+  try{
+    const cur = String(currency || "USD").toUpperCase(), a = Number(amount) || 0, usd = await usdValueOf(a, cur);
+    const main = cur === "USD" ? "$" + a.toFixed(2) : cur + " " + a.toFixed(2);
+    const approx = (cur !== "USD" && usd !== null) ? " (about $" + usd.toFixed(2) + ")" : "";
+    const r = await require("./mailer.js")({ to: "saybon.fr@gmail.com", subject: "New payment: " + main + " - " + (category || "Payment"),
+      text: "A new payment just came in.\n\nAmount: " + main + approx + "\nWhat for: " + (category || "-") + "\nPaid by: " + (method || "-") + "\nDetails: " + (note || "-") + "\nTime (Ghana): " + new Date().toISOString().replace("T", " ").slice(0, 16) + "\n\nSee it in your control room: https://saybonapp.com/features/admin/financials/income/\n" });
+    if(!r.ok) console.error("payment alert email failed:", r.why);
+  }catch(e){ console.error("payment alert failed:", e && e.message); }
+}
+
+async function logAutoIncomeOnce(sourceRef, amount, currency, category, note, method){
 try{
 const existing = await db.collection("financeIncome").where("sourceRef","==",sourceRef).limit(1).get();
 if(!existing.empty) return { alreadyLogged:true };
 
 await db.collection("financeIncome").add({
 date: new Date().toISOString().slice(0,10),
-amount, currency, method:"Stripe", category, note,
+amount, currency, usdValue:(await usdValueOf(amount, currency)), method:(method || "Stripe"), category, note,
 sourceRef, receiptUrl:null,
 created: admin.firestore.FieldValue.serverTimestamp()
 });
+try{ newPaymentAlert(amount, currency, category, note, method); }catch(e){}
 return { alreadyLogged:false };
 }catch(err){
 console.error("logAutoIncomeOnce failed:", err);
@@ -4349,7 +4384,7 @@ const session = await stripe.checkout.sessions.retrieve(sessionId);
 
 if(session.payment_status === "paid"){
 await logAutoIncomeOnce(
-"stripe_donation_" + session.id,
+((session.mode === "subscription" && session.invoice) ? "stripe_invoice_" + (typeof session.invoice === "string" ? session.invoice : session.invoice.id) : "stripe_donation_" + session.id),
 (session.amount_total || 0) / 100,
 (session.currency || "usd").toUpperCase(),
 "Donation",
@@ -4404,7 +4439,8 @@ await logAutoIncomeOnce(
 amountInMainUnit,
 currency,
 "Donation",
-"Auto-logged Paystack donation from " + (paystackData.data.customer ? paystackData.data.customer.email : "unknown")
+"Auto-logged Paystack donation from " + (paystackData.data.customer ? paystackData.data.customer.email : "unknown"),
+"Paystack"
 );
 res.json({verified:true});
 }else{
@@ -4912,6 +4948,12 @@ if(!sig || sig.length !== want.length || !require("crypto").timingSafeEqual(Buff
 res.status(200).end();
 const ev = req.body;
 if(ev.event !== "charge.success" || !ev.data) return;
+const _md = ev.data.metadata || {};
+const _plan = (ev.data.plan && ev.data.plan.name) ? String(ev.data.plan.name) : "";
+if(!_md.jobId && (_md.type === "monthly_donation" || /^SayBon Monthly Support/.test(_plan))){
+await logAutoIncomeOnce("paystack_donation_" + ev.data.reference, (Number(ev.data.amount) || 0) / 100, String(ev.data.currency || "GHS").toUpperCase(), "Donation", "Auto-logged monthly Paystack donation from " + ((ev.data.customer && ev.data.customer.email) ? ev.data.customer.email : "unknown"), "Paystack");
+return;
+}
 const jobId = ev.data.metadata && ev.data.metadata.jobId;
 if(!jobId) return;
 const reference = ev.data.reference;
@@ -4932,6 +4974,14 @@ if(!req.rawBody) return res.status(400).end();
 try{ ev = stripe.webhooks.constructEvent(req.rawBody, req.headers["stripe-signature"], whSecret); }
 catch(e){ return res.status(400).send("bad signature"); }
 res.status(200).json({received:true});
+if(ev.type === "invoice.paid"){
+const inv = ev.data.object;
+const imd = (inv.subscription_details && inv.subscription_details.metadata) || ((inv.lines && inv.lines.data && inv.lines.data[0] && inv.lines.data[0].metadata) || {});
+if(inv.subscription && (inv.amount_paid || 0) > 0 && imd.type === "monthly_donation"){
+await logAutoIncomeOnce("stripe_invoice_" + inv.id, (inv.amount_paid || 0) / 100, String(inv.currency || "usd").toUpperCase(), "Donation", "Auto-logged monthly Stripe donation from " + (inv.customer_email || "unknown"), "Stripe");
+}
+return;
+}
 if(ev.type !== "checkout.session.completed") return;
 const session = ev.data.object;
 const jobId = session.metadata && session.metadata.jobId;

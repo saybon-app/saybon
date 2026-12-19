@@ -72,6 +72,7 @@ module.exports = function (app, ctx) {
         tx.set(aref, { packs: Math.max(have, p.pack), email: me.email, updatedAt: TS() }, { merge: true });
         tx.update(pd.ref, { status: "paid", paidAt: TS() });
       });
+      if (ctx.logIncome) { try { await ctx.logIncome("pro_" + ref, d.data.amount / 100, "GHS", "French for Professionals", "Auto-logged professional payment from " + (me.email || "unknown"), "Paystack"); } catch (e) { console.error("pro income log", e); } }
       res.json({ paid: true, packs: await packsOf(me.uid), usd: p.usd });
     } catch (e) { console.error("pro pay verify", e); if (app.locals.reportBug) app.locals.reportBug("pro pay verify: " + (e && e.message), "server", e && e.stack); res.status(500).json({ error: "failed" }); }
   });

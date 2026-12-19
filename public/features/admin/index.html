@@ -181,6 +181,11 @@ body.menu .side{transform:none}
 .kb.new{border-color:#7ee2a8;box-shadow:0 0 0 3px rgba(126,226,168,.18),0 0 18px rgba(126,226,168,.35);animation:kbp 1.2s ease-in-out infinite}
 .kb.new .inc{color:#7ee2a8;font-weight:600}
 .kb.new .inc b{color:#7ee2a8}
+.rcpt{position:relative;width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:var(--card);display:none;align-items:center;justify-content:center;cursor:pointer}
+.rcpt svg{width:16px;height:16px;color:#7ee2a8}
+.rcpt b{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;border-radius:8px;background:#7ee2a8;color:#08140d;font:700 10px/16px "Inter",sans-serif;text-align:center;padding:0 4px}
+.rcpt.on{display:flex;border-color:#7ee2a8;animation:rcb 1.1s ease-in-out infinite}
+@keyframes rcb{0%,100%{box-shadow:0 0 0 0 rgba(126,226,168,.6);opacity:1}50%{box-shadow:0 0 0 7px rgba(126,226,168,0);opacity:.5}}
 @keyframes kbp{50%{box-shadow:0 0 0 6px rgba(126,226,168,.08),0 0 26px rgba(126,226,168,.5)}}
 @media(max-width:900px){.kb{min-width:0;padding-right:10px}.kb .inc{display:none}}
 </style>
@@ -205,6 +210,7 @@ body.menu .side{transform:none}
     <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="text" placeholder="Search pages and people online..." autocomplete="off"><div class="res" id="res"></div></div>
     <div class="pill dt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="clk"></span></div>
     <div class="pill"><span class="led" id="lamp"></span><span id="upd">Connecting</span></div>
+    <a class="rcpt" id="rcpt" href="/features/admin/financials/income/" title="New payment received. Click to see it" aria-label="New payment received"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><b id="rcptN"></b></a>
     <button class="bell" id="bell" aria-label="Alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><b id="bn"></b></button>
   </header>
   <section class="stats" id="stats"></section>
@@ -509,6 +515,26 @@ setTimeout(load, 2500); setInterval(function () { if (!document.hidden) load(); 
   setInterval(function(){ if(!document.hidden) load(); },10000);
 })();
 
+</script>
+<script>
+(function(){
+  var API="https://saybonapp-server.onrender.com", el=document.getElementById("rcpt"), n=document.getElementById("rcptN"), KEY="sbIncomeSeenAt", latest=0;
+  if(!el) return;
+  function ts(x){ var c=x.created; return (c&&(c._seconds||c.seconds)) ? (c._seconds||c.seconds)*1000 : 0; }
+  function check(){
+    fetch(API+"/api/financeIncomeList").then(function(r){ if(!r||!r.ok) throw 0; return r.json(); }).then(function(rows){
+      if(!Array.isArray(rows)) return;
+      var auto=rows.filter(function(r){ return r.sourceRef && Number(r.amount)>0; });
+      latest=0; auto.forEach(function(r){ var t=ts(r); if(t>latest) latest=t; });
+      var seen=0; try{ seen=parseInt(localStorage.getItem(KEY)||"",10)||0; }catch(e){}
+      if(!seen){ seen=latest||Date.now(); try{ localStorage.setItem(KEY,String(seen)); }catch(e){} }
+      var fresh=auto.filter(function(r){ return ts(r)>seen; }).length;
+      if(fresh>0){ el.className="rcpt on"; n.textContent=fresh>9?"9+":String(fresh); } else { el.className="rcpt"; }
+    }).catch(function(){});
+  }
+  el.addEventListener("click",function(){ try{ localStorage.setItem(KEY,String(latest||Date.now())); }catch(e){} });
+  window.addEventListener("adminAuthorized",check); setTimeout(check,3000); setInterval(function(){ if(!document.hidden) check(); },10000);
+})();
 </script>
 <script src="/js/saybon-tips.js?v=1" defer></script>
 </body>

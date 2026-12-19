@@ -47,7 +47,8 @@ body{font-family:"Manrope",-apple-system,sans-serif;background:linear-gradient(1
 <div class="fn-stage">
   <p class="fn-eyebrow">Financials</p>
   <p class="fn-title">Income</p>
-  <p class="fn-sub">Every dollar coming into the business.</p>
+  <p class="fn-sub">Every payment coming into the business, in dollars and cedis.</p>
+  <div class="fn-card"><div class="fn-summary-grid" id="incSummary"></div><p id="incSumNote" style="margin-top:12px;font-size:.74rem;color:#6d7488;text-align:center;"></p></div>
 
   <div class="fn-card">
     <h2>Add Income</h2>
@@ -82,15 +83,30 @@ import { signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.0/fi
 import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 const storage = getStorage(app, "gs://saybon-3e3c2.firebasestorage.app");
 
+let GHS_RATE = null;
+const fm = n => Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function markSeen(items){ try{ let m=0; (items||[]).forEach(function(r){ if(r.sourceRef){ const c=r.created; const s=c&&(c._seconds||c.seconds)?(c._seconds||c.seconds)*1000:0; if(s>m) m=s; } }); if(m) localStorage.setItem("sbIncomeSeenAt", String(m)); }catch(e){} }
+function usdOf(it){ if(typeof it.usdValue==="number") return it.usdValue; if(typeof it.usd==="number") return it.usd; const a=Number(it.amount)||0, c=String(it.currency||"USD").toUpperCase(); if(c==="USD") return a; if(c==="GHS" && GHS_RATE) return a/GHS_RATE; return null; }
 function loadIncome(){
-  fetch(API_BASE + "/api/financeIncomeList").then(r=>r.json()).then(renderIncome).catch(()=>{ document.getElementById("incList").innerHTML = '<p class="fn-empty">Could not load</p>'; });
+  fetch(API_BASE + "/api/convertUsdToGhs?amount=1").then(r=>r.json()).then(j=>{ GHS_RATE = j && j.rate ? Number(j.rate) : null; }).catch(()=>{})
+  .then(()=> fetch(API_BASE + "/api/financeIncomeList")).then(r=>r.json()).then(function(items){ markSeen(items); renderIncome(items); })
+  .catch(()=>{ document.getElementById("incList").innerHTML = '<p class="fn-empty">Could not load</p>'; });
 }
 function renderIncome(items){
-  const list = document.getElementById("incList");
-  if(!items || !items.length){ list.innerHTML = '<p class="fn-empty">No income logged yet</p>'; return; }
+  const list = document.getElementById("incList"), box = document.getElementById("incSummary"), note = document.getElementById("incSumNote");
+  items = items || [];
+  let usdRecv = 0, ghsRecv = 0, comb = 0, skipped = 0;
+  items.forEach(it => { const c = String(it.currency||"USD").toUpperCase(), a = Number(it.amount)||0; if(c==="USD") usdRecv += a; if(c==="GHS") ghsRecv += a; const u = usdOf(it); if(u===null) skipped++; else comb += u; });
+  box.innerHTML = '<div class="fn-summary-box"><div class="fn-summary-label">Received in dollars</div><div class="fn-summary-value income">$'+fm(usdRecv)+'</div></div>'
+    + '<div class="fn-summary-box"><div class="fn-summary-label">Received in cedis</div><div class="fn-summary-value income">GH\u20B5'+fm(ghsRecv)+'</div></div>'
+    + '<div class="fn-summary-box"><div class="fn-summary-label">Combined, in dollars</div><div class="fn-summary-value profit">$'+fm(comb)+'</div></div>';
+  note.textContent = (GHS_RATE ? "Cedis are counted in dollars at the rate on the day each payment arrived (older entries at today's rate of GH\u20B5"+fm(GHS_RATE)+" per $1)." : "") + (skipped ? " "+skipped+" entr"+(skipped===1?"y":"ies")+" in another currency not included in the combined total." : "");
+  if(!items.length){ list.innerHTML = '<p class="fn-empty">No income logged yet</p>'; return; }
   list.innerHTML = items.map(it => {
+    const c = String(it.currency||"USD").toUpperCase(), u = usdOf(it);
     const receiptHtml = it.receiptUrl ? '<a class="fn-receipt-link" href="'+it.receiptUrl+'" target="_blank">Receipt</a>' : '';
-    return '<div class="fn-item"><div class="fn-item-left"><div class="fn-item-cat">'+it.category+'</div><div class="fn-item-note">'+(it.note||'')+'</div><div class="fn-item-meta">'+it.date+' - '+it.method+' '+receiptHtml+'</div></div><div class="fn-item-amount income">+'+it.currency+' '+Number(it.amount).toFixed(2)+'</div><div class="fn-item-actions"><button onclick="deleteIncome(\''+it.id+'\')">Delete</button></div></div>';
+    const approx = (c!=="USD" && u!==null) ? '<div style="font-size:.7rem;color:#8b92a3;font-weight:600;text-align:right">\u2248 $'+fm(u)+'</div>' : '';
+    return '<div class="fn-item"><div class="fn-item-left"><div class="fn-item-cat">'+it.category+'</div><div class="fn-item-note">'+(it.note||'')+'</div><div class="fn-item-meta">'+it.date+' - '+it.method+' '+receiptHtml+'</div></div><div><div class="fn-item-amount income">+'+c+' '+fm(it.amount)+'</div>'+approx+'</div><div class="fn-item-actions"><button onclick="deleteIncome(\''+it.id+'\')">Delete</button></div></div>';
   }).join("");
 }
 window.deleteIncome = function(id){

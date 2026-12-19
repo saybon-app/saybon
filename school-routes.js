@@ -460,6 +460,7 @@ module.exports = function (app, ctx) {
       var receipt = { number: "SB-" + new Date().getFullYear() + "-" + ref.slice(-6).toUpperCase(), reference: ref, school: sd.data().name, students: p.students, items: p.items || [], amount: p.amount, currency: "USD", ghs: p.ghs, rate: p.rate, paidOn: today(), email: p.email };
       receipt.emailed = await mailReceipt(p.email, receipt);
       await db.collection("schoolPayments").doc(ref).update({ status: "paid", paidAt: TS(), receipt: receipt });
+      if (ctx.logIncome) { try { await ctx.logIncome("school_" + ref, d.data.amount / 100, "GHS", "French for Schools", "Auto-logged school payment: " + sd.data().name, "Paystack"); } catch (e) { console.error("school income log", e); } }
       await log(p.schoolId, "payment", "paid", "$" + p.amount + " unlocked for " + ul.length + " students");
       res.json({ paid: true, receipt: receipt });
     } catch (e) { console.error("schools pay verify", e); res.status(500).json({ error: "failed" }); }

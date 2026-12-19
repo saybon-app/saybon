@@ -302,6 +302,7 @@ module.exports = function (app, ctx) {
         tx.update(pd.ref, { status: "paid", paidAt: TS() });
       });
       await log(co.id, "administrator", "payment", "$" + p.usd);
+      if (ctx.logIncome) { try { await ctx.logIncome("company_" + ref, d.data.amount / 100, "GHS", "French for Professionals (company)", "Auto-logged company payment: " + ((co.data && co.data.name) || co.id), "Paystack"); } catch (e) { console.error("company income log", e); } }
       res.json({ paid: true, usd: p.usd });
     } catch (e) { console.error("company pay verify", e); bug("company pay verify", e); res.status(500).json({ error: "failed" }); }
   });
