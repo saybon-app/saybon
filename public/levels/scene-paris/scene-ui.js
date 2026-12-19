@@ -40,6 +40,7 @@ var LEN={'A0':{g:.66,f:38,hi:79,mid:60},'Les Petits':{g:.6,f:42,hi:77,mid:58},'A
 function kids(){return (window.__psMeta||{}).level==='Les Petits';}
 /* Les Petits: teacher recordings that exist (lesson-part). Parts not listed here just open the microphone. */
 var KAUD={'1-3':1,'1-4':1,'1-5':1};var KDR={'1-2':'bonjour','1-3':'salut','1-4':'aurevoir','1-5':'skip','1-6':'skip','1-7':'skip','1-8':'skip','1-9':'skip','1-10':'skip','1-11':'skip','2-2':'cava','2-3':'cavabien','2-4':'ettoi','2-5':'dialogue','3-2':'comment','3-3':'mappelle','3-4':'enchante','3-5':'dialogue','4-2':'silteplait','4-3':'merci','4-4':'derien','4-5':'dialogue','5-2':'oui','5-3':'non','5-4':'unde','5-5':'dialogue','6-2':'rouge','6-3':'bleu','6-4':'jaune','6-5':'dialogue','7-2':'chat','7-3':'chien','7-4':'oiseau','7-5':'dialogue','8-2':'maman','8-3':'papa','8-4':'bebe','8-5':'dialogue','9-2':'pomme','9-3':'gateau','9-4':'eau','9-5':'dialogue','10-2':'quatre','10-3':'cinq','10-4':'sixde','10-5':'dialogue','11-2':'nez','11-3':'bouche','11-4':'mains','11-5':'dialogue','12-2':'content','12-3':'triste','12-4':'jesuis','12-5':'dialogue','14-2':'vache','14-3':'cheval','14-4':'canard','14-5':'dialogue','15-2':'banane','15-3':'orange','15-4':'fraise','15-5':'dialogue','16-2':'frere','16-3':'soeur','16-4':'grandmere','16-5':'dialogue','17-2':'livre','17-3':'crayon','17-4':'ecole','17-5':'dialogue','18-2':'chapeau','18-3':'chaussures','18-4':'pull','18-5':'dialogue','20-2':'maison','20-3':'lit','20-4':'porte','20-5':'dialogue','21-2':'soleil','21-3':'pluie','21-4':'chaud','21-5':'dialogue','22-2':'ballon','22-3':'poupee','22-4':'voiture','22-5':'dialogue','23-2':'faim','23-3':'soif','23-4':'sommeil','23-5':'dialogue','24-2':'danse','24-3':'saute','24-4':'chante','24-5':'dialogue'},UDR={},UINTRO={},KDT={upper:'Lesson 1',bonjour:'Bonjour',salut:'Salut',aurevoir:'Au revoir',dialogue:'Conversation',cava:"Ça va ?",cavabien:"Ça va bien",ettoi:"Et toi ?",comment:"Comment tu t'appelles ?",mappelle:"Je m'appelle",enchante:"Enchanté !",silteplait:"S'il te plaît",merci:"Merci",derien:"De rien",oui:"Oui",non:"Non",unde:"Un, deux, trois",rouge:"Rouge",bleu:"Bleu",jaune:"Jaune",chat:"Le chat",chien:"Le chien",oiseau:"L'oiseau",maman:"Maman",papa:"Papa",bebe:"Le bébé",pomme:"La pomme",gateau:"Le gâteau",eau:"De l'eau",quatre:"Quatre",cinq:"Cinq",sixde:"Un, deux, trois, quatre, cinq",nez:"Le nez",bouche:"La bouche",mains:"Les mains",content:"Content",triste:"Triste",jesuis:"Je suis content",vache:"La vache",cheval:"Le cheval",canard:"Le canard",banane:"La banane",orange:"L'orange",fraise:"La fraise",frere:"Le frère",soeur:"La sœur",grandmere:"La grand-mère",livre:"Le livre",crayon:"Le crayon",ecole:"L'école",chapeau:"Le chapeau",chaussures:"Les chaussures",pull:"Le pull",maison:"La maison",lit:"Le lit",porte:"La porte",soleil:"Le soleil",pluie:"La pluie",chaud:"Il fait chaud",ballon:"Le ballon",poupee:"La poupée",voiture:"La voiture",faim:"J'ai faim",soif:"J'ai soif",sommeil:"J'ai sommeil",danse:"Je danse",saute:"Je saute"};var KINTRO={'1-1':1,'2-1':1,'3-1':1,'4-1':1,'5-1':1,'6-1':1,'7-1':1,'8-1':1,'9-1':1,'10-1':1,'11-1':1,'12-1':1,'1-2':1,'14-1':1,'15-1':1,'16-1':1,'17-1':1,'18-1':1,'20-1':1,'21-1':1,'22-1':1,'23-1':1,'24-1':1};
+window.__kdrExpected=function(l){var n=0;for(var k in KDR){if(k.indexOf(l+'-')===0&&KDR[k]!=='skip')n++;}return n;};
 (function(){try{if(!document.getElementById('pc-kids')){var k=document.createElement('style');k.id='pc-kids';k.textContent='.pc-stars{display:flex;justify-content:center;gap:.28em;font-size:2.7rem;line-height:1;color:#ffd24a;text-shadow:0 0 16px rgba(255,210,74,.65)}.pc-stars span{display:inline-block;transform:scale(0);animation:pcStar .55s cubic-bezier(.3,1.6,.5,1) forwards}.pc-stars span.off{color:rgba(255,255,255,.28);text-shadow:none}@keyframes pcStar{to{transform:scale(1)}}.pc-yt{font-weight:600;letter-spacing:.04em}';document.head.appendChild(k);}}catch(e){}})();
 function curve(raw){var m=window.__psMeta||{},L=LEN[m.level]||LEN.A1,heard=raw>=8;if(!heard)return{v:0,heard:false,hi:L.hi,mid:L.mid};var v=Math.round(100*Math.pow(Math.min(100,raw)/100,L.g));v=Math.max(v,L.f);return{v:Math.min(100,v),heard:true,hi:L.hi,mid:L.mid};}
 function pickScore(d){var keys=['finalScore','score','AccuracyScore','accuracyScore','pronunciationScore','PronScore','pronScore','overallScore','OverallScore','overall','total'];function num(v){return typeof v==='number'&&isFinite(v)?v:(typeof v==='string'&&v.trim()!==''&&isFinite(+v)?+v:null);}
@@ -417,7 +418,7 @@ window.__psUI=function(partNum,blocks,ctx){
   function kEnd(){
    musicOn();kSpk.classList.remove('on');kp.classList.remove('is-rec');if(sc()){sc().calm();sc().micState('');}
    try{if(stream)stream.getTracks().forEach(function(t){t.stop();});}catch(e){}
-   var hits=0;kMax.forEach(function(x){if(x>.12)hits++;});
+   var hits=0;kMax.forEach(function(x){if(x>.12)hits++;});try{if(kids()){var _kr=hits/Math.max(1,kGaps.length),_ks=!hits?0:(_kr>=.5?3:(_kr>=.25?2:1)),_kk='psK:'+lessonNo(),_ko={};try{_ko=JSON.parse(localStorage.getItem(_kk)||'{}')||{};}catch(e1){}_ko[partNum]=_ks;try{localStorage.setItem(_kk,JSON.stringify(_ko));}catch(e2){}window.__kScores=_ko;}}catch(e0){}
    kSt.textContent='';kp.classList.add('scored');
    if(!hits){
     kRes.innerHTML='<div class="pc-fb"><div class="pc-msg">Je ne t\u2019entends pas<small>I couldn\u2019t hear you \u2014 turn the volume up or use headphones, then try again</small></div></div><div class="pc-acts"><button type="button" class="pc-rb pc-redo" aria-label="Try again">'+I.redo+'</button><button type="button" class="pc-go pc-next">Next '+I.next+'</button></div>';
@@ -431,7 +432,7 @@ window.__psUI=function(partNum,blocks,ctx){
    if(sc())sc().cheer();
    T(kNext,1400);
   }
-  fetch(dn+'.json?v=5').then(function(r){return r.json();}).then(function(j){
+  fetch(dn+'.json?v=6').then(function(r){return r.json();}).then(function(j){
    kGaps=j.gaps||[];kMax=kGaps.map(function(){return 0;});
    return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
   }).then(function(s2){
@@ -439,7 +440,7 @@ window.__psUI=function(partNum,blocks,ctx){
    stream=s2;
    try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();var ms2=actx.createMediaStreamSource(s2);mAn=actx.createAnalyser();mAn.fftSize=64;mData=new Uint8Array(mAn.frequencyBinCount);ms2.connect(mAn);}catch(e){mAn=null;}
    musicOff();
-   media=new Audio();media.preload='auto';media.__cue=1;media.src=dn+'.mp3?v=5';
+   media=new Audio();media.preload='auto';media.__cue=1;media.src=dn+'.mp3?v=6';
    media.addEventListener('playing',function(){kSpk.classList.add('on');var hx=kp.querySelector('.pc-hint');if(hx)hx.remove();if(sc())sc().listen();});
    media.addEventListener('pause',function(){if(!media.ended)kSpk.classList.remove('on');});
    media.addEventListener('ended',kEnd);

@@ -19,13 +19,14 @@ const run = (args) => { const r = spawnSync(ffmpeg, ["-y", "-loglevel", "error",
 
 // ---- parse: split on pause tags; everything else (emotion tags) goes to ElevenLabs untouched
 export function parse(text) {
-  const items = []; let buf = "", sil = 0;
+  const items = []; let buf = "", sil = 0, glue = false;
   const flush = () => {
     const t = buf.trim(); buf = "";
-    if (/\p{L}/u.test(t.replace(/\[[^\]]*\]/g, ""))) { if (sil) items.push({ sil }); sil = 0; items.push({ say: t.replace(/[ \t]*\n[ \t]*/g, " ").replace(/\s{2,}/g, " ") }); }
+    if (/\p{L}/u.test(t.replace(/\[[^\]]*\]/g, ""))) { if (sil) items.push({ sil }); sil = 0; items.push({ say: t.replace(/[ \t]*\n[ \t]*/g, " ").replace(/\s{2,}/g, " "), ...(glue ? { trimStart: true } : {}) }); glue = false; }
   };
-  for (const part of text.split(/(\[(?:short pause|long pause|pause|your turn|long turn|repeat|turn:[^\]]*)\])/gi)) {
+  for (const part of text.split(/(\[(?:short pause|long pause|pause|your turn|long turn|repeat|beat|turn:[^\]]*)\])/gi)) {
     const m = part.match(/^\[(short pause|long pause|pause|your turn|long turn|repeat)\]$/i), tm = part.match(/^\[turn:([^\]]*)\]$/i);
+    if (/^\[beat\]$/i.test(part)) { flush(); const last = items.length ? items[items.length - 1] : null; if (last && last.say) last.trimEnd = true; glue = true; items.push({ sil: 0.08 }); sil = 0; continue; }
     if (tm) { flush(); const w = tm[1].trim().split(/\s+/).filter(Boolean).length; items.push({ sil: sil + Math.min(8, Math.max(2.5, 0.9 + 0.4 * w)), child: true }); sil = 0; continue; }
     if (m && /^repeat$/i.test(m[1])) { flush(); const prev = items.length ? items[items.length - 1] : null; const words = prev && prev.say ? prev.say.replace(/\[[^\]]*\]/g, "").split(/\s+/).filter(Boolean).length : 3; items.push({ sil: Math.min(5, Math.max(2.0, 0.8 + 0.4 * words)) }); sil = 0; }
     else if (m && /turn$/i.test(m[1])) { flush(); items.push({ sil: sil + (/long/i.test(m[1]) ? (cfg.longTurnSeconds || 10) : (cfg.childGapSeconds || 2)), child: true }); sil = 0; }
@@ -81,7 +82,7 @@ const dur = (f) => { const r = spawnSync(ffmpeg, ["-i", f]); const m = /Duration
 const parts = []; const gaps = []; let n = 0, cur = 0;
 for (const it of items) {
   const w = path.join(tmp, String(n++).padStart(3, "0") + ".wav");
-  if (it.say) { let vn = voiceName; const am = /^\[as:([^\]]+)\]\s*/.exec(it.say); if (am) { vn = am[1].trim(); it.say = it.say.slice(am[0].length); } const f = await speak(it.say, vn); run(["-i", f, "-ar", "44100", "-ac", "1", w]); cur += dur(w); process.stdout.write("."); }
+  if (it.say) { let vn = voiceName; const am = /^\[as:([^\]]+)\]\s*/.exec(it.say); if (am) { vn = am[1].trim(); it.say = it.say.slice(am[0].length); } const f = await speak(it.say, vn); { const fl = []; if (it.trimStart) fl.push("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04"); if (it.trimEnd) fl.push("areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,areverse"); run(["-i", f, ...(fl.length ? ["-af", fl.join(",")] : []), "-ar", "44100", "-ac", "1", w]); } cur += dur(w); process.stdout.write("."); }
   else { run(["-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", String(it.sil), w]); if (it.child) gaps.push([+(cur + 0.25).toFixed(2), +(cur + it.sil - 0.1).toFixed(2)]); cur += it.sil; }
   parts.push(w);
 }
