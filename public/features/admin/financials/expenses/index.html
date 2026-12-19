@@ -63,8 +63,11 @@ body{font-family:"Manrope",-apple-system,sans-serif;background:linear-gradient(1
         <select id="expMethod"><option>Bank Transfer</option><option>Mobile Money</option><option>Card</option><option>PayPal</option><option>Stripe</option><option>Cash</option><option>Other</option></select>
       </div>
     </div>
+    <div class="fn-field"><label>Service (pick the one you paid for)</label>
+      <select id="expService"><option value="">Choose a service...</option></select>
+    </div>
     <div class="fn-field"><label>Category</label>
-      <select id="expCategory"><option>Hosting / Infrastructure</option><option>Software / Tools</option><option>Marketing</option><option>Contractors</option><option>Content Production</option><option>Legal / Admin</option><option>Other</option></select>
+      <select id="expCategory"><option>Hosting / Infrastructure</option><option>Software / Tools</option><option>Marketing</option><option>Contractors</option><option>Content Production</option><option>Legal / Admin</option><option>Payment Fees</option><option>Other</option></select>
     </div>
     <div class="fn-field"><label>Note</label><input type="text" id="expNote" placeholder="Optional description"></div>
     <div class="fn-field"><label>Receipt / Document (optional)</label><input type="file" id="expFile"></div>
@@ -100,6 +103,22 @@ window.deleteExpense = function(id){
 
 
 
+/* Services we pay for: [name, category]. Choosing one fills in the category and the note. */
+const SERVICES = [
+  ["AI and voice", [["Claude Pro subscription","Software / Tools"],["Claude API credits","Software / Tools"],["ChatGPT Go subscription","Software / Tools"],["OpenAI API credits","Software / Tools"],["ElevenLabs Creator subscription","Software / Tools",22],["ElevenLabs credits top-up","Software / Tools"],["Azure (speech, translator, AI)","Software / Tools"],["Soniox (speech to text)","Software / Tools"]]],
+  ["Hosting and infrastructure", [["Render (server)","Hosting / Infrastructure"],["Firebase (hosting, database, storage)","Hosting / Infrastructure"],["Domain name (saybonapp.com)","Hosting / Infrastructure"],["GitHub","Hosting / Infrastructure"],["Email service","Hosting / Infrastructure"]]],
+  ["Payment fees", [["Stripe fees","Payment Fees"],["Paystack fees","Payment Fees"],["PayPal fees","Payment Fees"]]],
+  ["Legal and admin", [["Business registration","Legal / Admin"],["Data protection registration","Legal / Admin"],["Lawyer / legal fees","Legal / Admin"],["Accountant / tax","Legal / Admin"],["Trademark / licences","Legal / Admin"]]],
+  ["Tools", [["Canva","Software / Tools"],["Google Workspace","Software / Tools"]]],
+  ["Marketing and content", [["Ads (Meta, Google, TikTok)","Marketing"],["Contractor / freelancer","Contractors"],["Illustration / content production","Content Production"]]],
+  ["Other", [["Other service (describe in the note)","Other"]]]
+];
+(function(){
+  const sel = document.getElementById("expService"); if(!sel) return;
+  SERVICES.forEach(function(g){ const og = document.createElement("optgroup"); og.label = g[0]; g[1].forEach(function(s){ const o = document.createElement("option"); o.value = s[0]; o.textContent = s[0]; o.dataset.cat = s[1]; if(s[2]) o.dataset.amt = s[2]; og.appendChild(o); }); sel.appendChild(og); });
+  sel.addEventListener("change", function(){ const o = sel.options[sel.selectedIndex]; const c = o && o.dataset ? o.dataset.cat : ""; if(c){ document.getElementById("expCategory").value = c; } const a = o && o.dataset ? o.dataset.amt : ""; const amt = document.getElementById("expAmount"); if(a && !amt.value){ amt.value = a; document.getElementById("expCurrency").value = "USD"; } });
+})();
+
 document.getElementById("expAddBtn").addEventListener("click", async function(){
   const status = document.getElementById("expStatus");
   const amount = document.getElementById("expAmount").value;
@@ -112,7 +131,7 @@ document.getElementById("expAddBtn").addEventListener("click", async function(){
     currency: document.getElementById("expCurrency").value,
     method: document.getElementById("expMethod").value,
     category: document.getElementById("expCategory").value,
-    note: document.getElementById("expNote").value,
+    note: (function(){ const s = document.getElementById("expService").value, n = document.getElementById("expNote").value.trim(); return s ? (n ? s + " - " + n : s) : n; })(),
     receiptUrl: null
   };
 
@@ -124,7 +143,7 @@ document.getElementById("expAddBtn").addEventListener("click", async function(){
   }
 
   fetch(API_BASE + "/api/financeExpenseAdd", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
-    .then(()=>{ status.textContent = "Added"; document.getElementById("expAmount").value=""; document.getElementById("expNote").value=""; document.getElementById("expFile").value=""; loadExpenses(); })
+    .then(()=>{ status.textContent = "Added"; document.getElementById("expAmount").value=""; document.getElementById("expNote").value=""; document.getElementById("expService").value=""; document.getElementById("expFile").value=""; loadExpenses(); })
     .catch(()=>{ status.textContent = "Failed to save"; });
 });
 
