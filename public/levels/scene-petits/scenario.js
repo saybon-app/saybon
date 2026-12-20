@@ -1,33 +1,42 @@
-/* SayBon scenario practice (Les Petits). A short dramatised scene built only from the words the lesson taught.
-   SBScenario.run('lp01-s1', function(result){ ... })  ->  result = { pct, beats:[{id,expected,points,tries,score,unscored}] }
-   Needs: a background, cut-out people (webp), optional voice clips. Works before the clips exist (falls back to the phone's voice). */
+/* SayBon scenario practice (Les Petits), version 2.
+   A short dramatised scene built only from the words the lesson taught.
+   SBScenario.run('lp01-s1', function(result){ ... })  ->  result = { pct, beats:[{id,expected,score,tries,unscored}] } or null if nothing could be scored.
+   The scene: the teacher sets it up, soft jazz plays, the background pans slowly with people chatting and strolling.
+   When someone comes to talk to the learner, everything else blurs and that person steps forward alone.
+   Every phrase gets its own real score; the total is the average of those scores. */
 (function () {
   'use strict';
   var API = 'https://saybonapp-server.onrender.com';
-  var AUD = '/assets/audio/lp/scenario/';
-  var CAST = '/assets/scenes/cast/';
-  var BG = '/assets/scenes/bg/';
+  var AUD = '/assets/audio/lp/scenario/', CAST = '/assets/scenes/cast/', BG = '/assets/scenes/bg/', UI = '/assets/scenes/ui/';
+  var JAZZ = '/assets/audio/lesson-jazz.mp3', V = '?v=2';
   var PRAISE = ['/audio/feedback/kids-k3-1.mp3', '/audio/feedback/kids-k3-2.mp3', '/audio/feedback/kids-k2-1.mp3'];
-  var PASS = 45, GOOD = 70;          // pronunciation score needed (0-100). Not yet calibrated on real children's voices.
-  var REC_MS = 3000;                 // how long the microphone listens after "your turn"
+  var PASS = 45, GOOD = 70;          /* pronunciation score needed (0-100). Not yet calibrated on real children's voices. */
+  var REC_MS = 3000;                 /* how long the microphone listens after "your turn" */
+  var P = 'lp01s1_v2_';
 
-  /* ---------- the scenes ---------- */
+  /* heights are fractions of the picture's height; a child at ground-line y is as tall as kidH(y), an adult 1.38 times that */
+  function kidH(y) { return (y - 0.42) * 0.52; }
+
   var SCENES = {
     'lp01-s1': {
-      lesson: 1, bg: 'school-entrance.webp', ambient: 'school',
-      /* people already there, chatting (cheerful background life). x = centre in % of screen width, y = feet in % of height, h = height in % of screen height */
+      lesson: 1, bg: 'school-entrance.webp',
+      /* people already there. x, y = where their feet are, as fractions of the whole picture. poses: the poses they swap between while chatting */
       extras: [
-        { img: 'C2-1_talk', x: 12, y: 77, h: 23, flip: 0 }, { img: 'C3-2_talk', x: 22, y: 77, h: 23, flip: 1 },
-        { img: 'C4-1_stand', x: 58, y: 69, h: 16, flip: 0 }, { img: 'C5-1_talk', x: 87, y: 76, h: 23, flip: 0 }, { img: 'C6-2_talk', x: 96, y: 76, h: 23, flip: 1 },
-        { img: 'AX3-2_stand', x: 47, y: 70, h: 25, flip: 1 }
+        { id: 'C3-2', x: .30, y: .90, flip: 1, poses: ['talk', 'stand'] }, { id: 'C5-1', x: .375, y: .90, flip: 0, poses: ['talk', 'stand'] },
+        { id: 'C2-1', x: .455, y: .85, flip: 0, poses: ['talk', 'stand'] }, { id: 'C8-2', x: .525, y: .85, flip: 1, poses: ['talk', 'stand'] },
+        { id: 'AX3-2', x: .645, y: .715, flip: 0, adult: 1, poses: ['stand', 'talk'] },
+        { id: 'C4-1', x: .775, y: .845, flip: 0, poses: ['talk', 'stand'] }, { id: 'X1-2', x: .85, y: .845, flip: 1, poses: ['talk', 'stand'] }
       ],
-      friend: { id: 'C1-2', h: 36, y: 80, stopX: 33 },
-      teacher: { id: 'AX2-1', h: 51, y: 79, stopX: 69 },
-      intro: { clip: 'lp01s1_intro', text: 'You are at school. Listen, then say the right word!' },
+      walkers: [{ id: 'C7-1', y: .80, x0: .33, x1: .62 }, { id: 'AX1-2', y: .88, x0: .90, x1: .42, adult: 1 }],
+      friend: { id: 'C1-2' }, teacher: { id: 'AX2-1', adult: 1 },
+      tasks: ['Say hello to your friend', 'Say hello to your teacher', 'Say goodbye to your friend'],
+      chips: ['Friend', 'Teacher', 'Goodbye'],
+      brief: [P + 'brief1', P + 'brief2', P + 'brief3'],
+      endGood: P + 'n_end_good', endOk: P + 'n_end_ok', retry: P + 'n_retry', louder: P + 'n_louder',
       beats: [
-        { id: 'friend', who: 'friend', from: 'left', expected: 'Salut', clip: 'lp01s1_friend', fr: 'Salut !', fb: 'Salut !', caption: 'A friend is coming!', prompt: 'Say hello to your friend' },
-        { id: 'teacher', who: 'teacher', from: 'right', expected: 'Bonjour', clip: 'lp01s1_teacher', fr: 'Bonjour !', fb: 'Bonjour !', caption: 'Your teacher is coming!', prompt: 'Say hello to your teacher' },
-        { id: 'leave', who: 'friend', leave: 'left', expected: 'Au revoir', clip: 'lp01s1_leave', fr: '', narrator: true, caption: 'Your friend is leaving!', prompt: 'Say goodbye' }
+        { id: 'friend', who: 'friend', from: 'left', expected: 'Salut', narr: P + 'n_friend', clip: P + 'friend', fr: 'Salut !', capt: 'Your friend is coming!', prompt: 'Say hello to your friend', task: 0 },
+        { id: 'teacher', who: 'teacher', from: 'right', expected: 'Bonjour', narr: P + 'n_teacher', clip: P + 'teacher', fr: 'Bonjour !', capt: 'Your teacher is coming!', prompt: 'Say hello to your teacher', task: 1 },
+        { id: 'leave', who: 'friend', again: true, expected: 'Au revoir', narr: P + 'n_leave', reply: P + 'friend_bye', replyFr: 'Au revoir !', capt: 'Your friend is about to leave!', prompt: 'Say goodbye to your friend', task: 2 }
       ]
     }
   };
@@ -35,34 +44,47 @@
   /* ---------- small helpers ---------- */
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  var reduced = false; try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var reduced = false; try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { }
 
-  var CSS = '@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap");' +
+  var CSS = '@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap");' +
     '.sbs{position:fixed;inset:0;z-index:99990;background:#0c1018;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:#fff;opacity:0;transition:opacity .5s}' +
     '.sbs.on{opacity:1}' +
-    '.sbs-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}' +
-    '.sbs-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 55%,rgba(8,10,16,.55) 100%);pointer-events:none}' +
-    '.sbs-stage{position:absolute;inset:0}' +
-    '.sbs-p{position:absolute;transform:translateX(-50%);will-change:left;pointer-events:none}' +
-    '.sbs-p img{display:block;height:100%;width:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.28))}' +
-    '.sbs-p .sbs-sh{position:absolute;left:50%;bottom:-1.2%;width:70%;height:5%;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.38),rgba(0,0,0,0) 70%);z-index:-1}' +
-    '.sbs-p.flip img{transform:scaleX(-1)}' +
-    '.sbs-p.walk img{animation:sbsbob .46s ease-in-out infinite alternate}' +
-    '@keyframes sbsbob{from{transform:translateY(0)}to{transform:translateY(-2.2%)}}' +
-    '.sbs-p.flip.walk img{animation-name:sbsbobf}' +
-    '@keyframes sbsbobf{from{transform:scaleX(-1) translateY(0)}to{transform:scaleX(-1) translateY(-2.2%)}}' +
-    '.sbs-top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 0;display:flex;justify-content:center;pointer-events:none}' +
-    '.sbs-cap{max-width:min(560px,92vw);padding:10px 20px;border-radius:999px;background:rgba(14,18,28,.52);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-weight:300;font-size:1.02rem;letter-spacing:.01em;text-align:center;opacity:0;transform:translateY(-6px);transition:all .35s}' +
+    '.sbs-cam{position:absolute;inset:0;overflow:hidden;transition:filter 1s ease}' +
+    '.sbs-cam.focus{filter:blur(8px) brightness(.62) saturate(.85)}' +
+    '.sbs-world{position:absolute;left:0;will-change:transform;animation:sbspan var(--pd,80s) ease-in-out infinite alternate}' +
+    '@keyframes sbspan{from{transform:translateX(var(--p0,0px))}to{transform:translateX(var(--p1,0px))}}' +
+    '.sbs-bg{position:absolute;inset:0;width:100%;height:100%;display:block}' +
+    '.sbs-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 55%,rgba(8,10,16,.5) 100%);pointer-events:none}' +
+    '.sbs-wp,.sbs-a{position:absolute;transform:translateX(-50%);pointer-events:none}' +
+    '.sbs-wp img,.sbs-a img{display:block;height:100%;width:auto}' +
+    '.sbs-wp.flip,.sbs-a.flip{transform:translateX(-50%) scaleX(-1)}' +
+    '.sbs-wp img{filter:drop-shadow(0 4px 5px rgba(0,0,0,.3));transform-origin:50% 100%;animation:sbssway 3.4s ease-in-out infinite alternate;animation-delay:var(--d,0s)}' +
+    '@keyframes sbssway{from{transform:rotate(-.9deg) scaleY(1)}to{transform:rotate(.9deg) scaleY(1.012)}}' +
+    '.sbs-a img{filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}' +
+    '.sbs-wp.walk img,.sbs-a.walk img{animation:sbsbob .44s ease-in-out infinite alternate;transform-origin:50% 100%}' +
+    '@keyframes sbsbob{from{transform:translateY(0)}to{transform:translateY(-2.6%)}}' +
+    '.sbs-front{position:absolute;inset:0;pointer-events:none}' +
+    '.sbs-top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 0;display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none}' +
+    '.sbs-cap{max-width:min(560px,92vw);padding:9px 20px;border-radius:999px;background:rgba(14,18,28,.52);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-weight:300;font-size:1rem;letter-spacing:.01em;text-align:center;opacity:0;transform:translateY(-6px);transition:all .35s}' +
     '.sbs-cap.on{opacity:1;transform:none}' +
-    '.sbs-dots{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 62px);display:flex;justify-content:center;gap:8px}' +
-    '.sbs-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28);transition:all .3s}' +
-    '.sbs-dots i.cur{background:#f0c36a;box-shadow:0 0 10px rgba(240,195,106,.7)}.sbs-dots i.ok{background:#8fe0a8}.sbs-dots i.no{background:rgba(255,255,255,.55)}' +
-    '.sbs-say{position:absolute;transform:translate(-50%,-100%);padding:9px 20px;border-radius:22px;background:rgba(255,255,255,.94);color:#1b2230;font-weight:700;font-size:1.5rem;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap}' +
-    '.sbs-say.on{opacity:1}.sbs-say:after{content:"";position:absolute;left:50%;bottom:-8px;width:16px;height:16px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:3px}' +
-    '.sbs-bot{position:absolute;left:0;right:0;bottom:0;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 22px);display:flex;flex-direction:column;align-items:center;gap:12px}' +
+    '.sbs-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}' +
+    '.sbs-chip{display:flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(14,18,28,.5);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-weight:600;font-size:.74rem;letter-spacing:.04em;color:rgba(255,255,255,.7);transition:all .3s}' +
+    '.sbs-chip b{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;background:rgba(255,255,255,.14);color:#fff}' +
+    '.sbs-chip.cur{color:#fff;border-color:#f0c36a}.sbs-chip.cur b{background:#f0c36a;color:#2b1a05}' +
+    '.sbs-chip.done{color:#fff;border-color:rgba(143,224,168,.7)}.sbs-chip.done b{background:#8fe0a8;color:#10321c}' +
+    '.sbs-say{position:absolute;padding:9px 20px;border-radius:22px;background:rgba(255,255,255,.95);color:#1b2230;font-weight:800;font-size:1.55rem;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transition:opacity .25s;white-space:nowrap;pointer-events:none;z-index:6}' +
+    '.sbs-say.on{opacity:1}.sbs-say:after{content:"";position:absolute;top:50%;width:16px;height:16px;background:inherit;transform:translateY(-50%) rotate(45deg);border-radius:3px}' +
+    '.sbs-say.r:after{left:-6px}.sbs-say.l:after{right:-6px}' +
+    '.sbs-sc{position:absolute;min-width:120px;padding:12px 22px 14px;border-radius:22px;background:rgba(14,18,28,.62);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);text-align:center;opacity:0;transform:scale(.85);transition:all .35s cubic-bezier(.2,.9,.3,1.3);pointer-events:none;z-index:6}' +
+    '.sbs-sc.on{opacity:1;transform:none}' +
+    '.sbs-sc small{display:block;font-weight:300;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}' +
+    '.sbs-sc b{display:block;font-weight:800;font-size:2.6rem;line-height:1.05}.sbs-sc b i{font-style:normal;font-size:.5em;font-weight:700;margin-left:2px;opacity:.8}' +
+    '.sbs-sc u{display:block;text-decoration:none;font-weight:600;font-size:.95rem;margin-top:2px}.sbs-sc em{font-style:normal}' +
+    '.sbs-sc.t3 b,.sbs-sc.t3 u{color:#8fe0a8}.sbs-sc.t2 b,.sbs-sc.t2 u{color:#f0c36a}.sbs-sc.t1 b,.sbs-sc.t1 u{color:#ffd0a0}.sbs-sc.t0 b,.sbs-sc.t0 u{color:#ffb3b3}' +
+    '.sbs-bot{position:absolute;left:0;right:0;bottom:0;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 22px);display:flex;flex-direction:column;align-items:center;gap:12px;z-index:5}' +
     '.sbs-prompt{padding:9px 22px;border-radius:999px;background:rgba(14,18,28,.55);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-weight:600;font-size:1rem;opacity:0;transform:translateY(6px);transition:all .3s}' +
     '.sbs-prompt.on{opacity:1;transform:none}' +
-    '.sbs-mic{position:relative;width:76px;height:76px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(14,18,28,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.8);transition:all .3s;pointer-events:none}' +
+    '.sbs-mic{position:relative;width:76px;height:76px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(14,18,28,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.8);transition:all .3s;pointer-events:none;padding:0}' +
     '.sbs-mic.on{opacity:1;transform:none;pointer-events:auto;cursor:pointer;border-color:#f0c36a}' +
     '.sbs-mic svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}' +
     '.sbs-mic.rec{background:rgba(240,195,106,.22)}' +
@@ -70,17 +92,33 @@
     '@keyframes sbsring{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}' +
     '.sbs-bar{width:min(240px,60vw);height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;opacity:0;transition:opacity .2s}.sbs-bar.on{opacity:1}' +
     '.sbs-bar i{display:block;height:100%;width:0;background:#f0c36a}' +
-    '.sbs-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(10,13,20,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:center;padding:24px;transition:opacity .4s}' +
-    '.sbs-start h2{margin:0;font-weight:300;font-size:1.7rem;letter-spacing:.02em}.sbs-start p{margin:0;font-weight:300;font-size:1.05rem;max-width:320px;opacity:.9}' +
+    '.sbs-tch{position:absolute;bottom:0;height:min(84vh,92vw*1.5);width:auto;left:2vw;transform:translateX(-120%);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;pointer-events:none;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45));z-index:4}' +
+    '.sbs-tch.on{transform:none;opacity:1}' +
+    '.sbs-tch.open{height:min(86vh,100vw*1.55)}' +
+    '.sbs-card{position:absolute;right:4vw;top:50%;transform:translateY(-50%) scale(.95);width:min(380px,44vw);padding:20px 22px;border-radius:24px;background:rgba(14,18,28,.62);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;transition:all .5s;pointer-events:none;z-index:5}' +
+    '.sbs-card.on{opacity:1;transform:translateY(-50%)}' +
+    '.sbs-card h3{margin:0 0 12px;font-weight:300;font-size:1.25rem;letter-spacing:.04em}' +
+    '.sbs-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.1);font-weight:600;font-size:1rem;opacity:0;transform:translateX(10px);transition:all .45s}' +
+    '.sbs-row.on{opacity:1;transform:none}' +
+    '.sbs-row b{width:26px;height:26px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f0c36a;color:#2b1a05;font-size:.85rem}' +
+    '.sbs-row em{margin-left:auto;font-style:normal;font-weight:800;font-size:1.1rem}' +
+    '.sbs-row u{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden;text-decoration:none;margin-top:5px}.sbs-row u i{display:block;height:100%;background:#f0c36a;width:0;transition:width 1s ease .3s}' +
+    '.sbs-row div{flex:1}.sbs-row div span{display:block}' +
+    '.sbs-tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;margin-top:4px;border-top:1px solid rgba(255,255,255,.25);font-weight:300;font-size:1.05rem;letter-spacing:.06em;opacity:0;transition:opacity .5s}.sbs-tot.on{opacity:1}' +
+    '.sbs-tot b{font-weight:800;font-size:1.8rem;color:#f0c36a}' +
+    '@media (orientation:portrait),(max-width:700px){.sbs-card{right:auto;left:50%;top:9%;width:min(92vw,400px);transform:translate(-50%,0) scale(.95)}.sbs-card.on{transform:translate(-50%,0)}' +
+    '.sbs-tch{left:50%;transform:translate(-50%,120%);height:min(52vh,120vw)}.sbs-tch.on{transform:translate(-50%,0)}.sbs-tch.open{height:min(60vh,130vw)}' +
+    '.sbs-card h3{font-size:1.05rem;margin-bottom:6px}.sbs-row{padding:6px 0;font-size:.92rem}.sbs-tot b{font-size:1.5rem}}' +
+    '.sbs.land .sbs-bot{left:auto;right:4vw;bottom:5vh;padding:0}.sbs.land .sbs-skip{left:14px;right:auto}.sbs-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(10,13,20,.5);text-align:center;padding:24px;transition:opacity .4s;z-index:9}' +
+    '.sbs-start h2{margin:0;font-weight:300;font-size:1.7rem;letter-spacing:.02em}.sbs-start p{margin:0;font-weight:300;font-size:1.05rem;max-width:330px;opacity:.9}' +
     '.sbs-btn{padding:13px 34px;border-radius:999px;border:1.5px solid #f0c36a;background:rgba(240,195,106,.12);color:#fff;font:600 1.02rem Nunito,system-ui,sans-serif;cursor:pointer}' +
-    '.sbs-skip{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);background:none;border:0;color:rgba(255,255,255,.5);font:300 .85rem Nunito,system-ui,sans-serif;cursor:pointer;padding:6px}' +
-    '.sbs-fb{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6);font-weight:700;font-size:2rem;opacity:0;pointer-events:none;text-shadow:0 4px 18px rgba(0,0,0,.45);transition:all .35s}' +
-    '.sbs-fb.on{opacity:1;transform:translate(-50%,-50%) scale(1)}';
+    '.sbs-btn.go{position:absolute;right:4vw;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);opacity:0;transition:opacity .5s;z-index:7}.sbs-btn.go.on{opacity:1}' +
+    '.sbs-skip{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);background:none;border:0;color:rgba(255,255,255,.5);font:300 .85rem Nunito,system-ui,sans-serif;cursor:pointer;padding:6px;z-index:8}';
 
   function injectCSS() { if (document.getElementById('sbs-css')) return; var s = el('style'); s.id = 'sbs-css'; s.textContent = CSS; document.head.appendChild(s); }
 
-  /* ---------- audio: voice clips (with the phone's own voice as a fallback), ambient, praise ---------- */
-  var cur = null;
+  /* ---------- audio: voice clips, soft jazz, crowd murmur, footsteps, praise ---------- */
+  var cur = null, jazz = null, ac = null, amb = null, stepT = 0;
   function playUrl(url) {
     return new Promise(function (res, rej) {
       var a = new Audio(url); cur = a; var done = false;
@@ -89,38 +127,53 @@
       var p = a.play(); if (p && p.catch) p.catch(function () { fin(false); });
     });
   }
-  function tts(text, lang) {
+  function tts(text) {
     return new Promise(function (res) {
-      try {
-        var u = new SpeechSynthesisUtterance(text); u.lang = lang || 'fr-FR'; u.rate = .9; u.onend = res; u.onerror = res;
-        window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
-        setTimeout(res, 3500);
-      } catch (e) { res(); }
+      try { var u = new SpeechSynthesisUtterance(text); u.lang = 'fr-FR'; u.rate = .9; u.onend = res; u.onerror = res; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); setTimeout(res, 3000); } catch (e) { res(); }
     });
   }
-  function speak(clip, fallbackText, lang) {
-    return playUrl(AUD + clip + '.mp3?v=1').catch(function () { return fallbackText ? tts(fallbackText, lang) : wait(900); });
+  /* a voice clip. If it is missing: French words use the phone's voice, the teacher's English lines just wait (the words stay on screen) */
+  function speak(clip, fr) {
+    duck(true);
+    return playUrl(AUD + clip + '.mp3' + V).catch(function () { return fr ? tts(fr) : wait(2200); }).then(function () { duck(false); });
   }
   function praise() { var u = PRAISE[Math.floor(Math.random() * PRAISE.length)]; return playUrl(u).catch(function () { }); }
 
-  var amb = null;
-  function ambientStart(kind) {
+  function bedStart() {
+    try { jazz = new Audio(JAZZ); jazz.loop = true; jazz.volume = 0; var p = jazz.play(); if (p && p.catch) p.catch(function () { }); fade(jazz, .075, 1800); } catch (e) { jazz = null; }
     try {
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      var ac = new AC(), len = ac.sampleRate * 4, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), b0 = 0, b1 = 0, b2 = 0, i;
+      ac = new AC(); var len = ac.sampleRate * 4, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), b0 = 0, b1 = 0, b2 = 0, i;
       for (i = 0; i < len; i++) { var w = Math.random() * 2 - 1; b0 = .99765 * b0 + w * .099046; b1 = .963 * b1 + w * .2965164; b2 = .57 * b2 + w * 1.0526913; d[i] = (b0 + b1 + b2 + w * .1848) * .11; }
       var src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
-      var bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = .5;
+      var bp = ac.createBiquadFilter(); bp.type = 'lowpass'; bp.frequency.value = 1500; bp.Q.value = .4;
       var g = ac.createGain(); g.gain.value = 0;
-      var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 3.3; lg.gain.value = .35; lfo.connect(lg);
-      var m = ac.createGain(); m.gain.value = .65; lg.connect(m.gain);       // gentle chatter-like wobble
+      var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 3.1; lg.gain.value = .3; lfo.connect(lg);
+      var m = ac.createGain(); m.gain.value = .7; lg.connect(m.gain);
       src.connect(bp); bp.connect(m); m.connect(g); g.connect(ac.destination);
-      src.start(); lfo.start(); g.gain.linearRampToValueAtTime(.20, ac.currentTime + 2);
-      amb = { ac: ac, g: g, src: src, lfo: lfo };
+      src.start(); lfo.start(); g.gain.linearRampToValueAtTime(.12, ac.currentTime + 2);
+      amb = { g: g, bp: bp, src: src, lfo: lfo };
     } catch (e) { amb = null; }
   }
-  function ambientStop() { if (!amb) return; try { amb.g.gain.linearRampToValueAtTime(0, amb.ac.currentTime + .6); var a = amb; setTimeout(function () { try { a.src.stop(); a.lfo.stop(); a.ac.close(); } catch (e) { } }, 800); } catch (e) { } amb = null; }
-  function duck(on) { if (amb) try { amb.g.gain.linearRampToValueAtTime(on ? .07 : .20, amb.ac.currentTime + .3); } catch (e) { } }
+  function fade(a, to, ms) { if (!a) return; var from = a.volume, t0 = Date.now(); (function s() { var k = Math.min(1, (Date.now() - t0) / ms); try { a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); } catch (e) { return; } if (k < 1) setTimeout(s, 60); })(); }
+  function duck(on) { if (jazz) fade(jazz, on ? .035 : .075, 400); }
+  function muffle(on) { if (amb && ac) try { amb.bp.frequency.linearRampToValueAtTime(on ? 420 : 1500, ac.currentTime + .8); amb.g.gain.linearRampToValueAtTime(on ? .06 : .12, ac.currentTime + .8); } catch (e) { } }
+  function steps(on) {
+    clearInterval(stepT); if (!on || !ac) return;
+    stepT = setInterval(function () {
+      try {
+        var n = Math.floor(ac.sampleRate * .06), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+        for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+        var s = ac.createBufferSource(); s.buffer = b; var f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 520; var g = ac.createGain(); g.gain.value = .22;
+        s.connect(f); f.connect(g); g.connect(ac.destination); s.start();
+      } catch (e) { }
+    }, 330);
+  }
+  function bedStop() {
+    clearInterval(stepT);
+    if (jazz) { var j = jazz; fade(j, 0, 700); setTimeout(function () { try { j.pause(); } catch (e) { } }, 800); jazz = null; }
+    if (amb) { var a = amb, c = ac; try { a.g.gain.linearRampToValueAtTime(0, c.currentTime + .6); } catch (e) { } setTimeout(function () { try { a.src.stop(); a.lfo.stop(); c.close(); } catch (e) { } }, 800); amb = null; ac = null; }
+  }
 
   /* ---------- the microphone and the scorer (same method the other lessons use) ---------- */
   function pickScore(d) {
@@ -131,9 +184,9 @@
   }
   function toWav(blob) {
     return blob.arrayBuffer().then(function (ab) {
-      var AC = window.AudioContext || window.webkitAudioContext, ac = new AC();
-      return new Promise(function (res, rej) { ac.decodeAudioData(ab, res, rej); }).then(function (buf) {
-        try { ac.close(); } catch (e) { }
+      var AC = window.AudioContext || window.webkitAudioContext, c = new AC();
+      return new Promise(function (res, rej) { c.decodeAudioData(ab, res, rej); }).then(function (buf) {
+        try { c.close(); } catch (e) { }
         var len = Math.max(1, Math.ceil(buf.duration * 16000)), oc = new OfflineAudioContext(1, len, 16000), s = oc.createBufferSource();
         s.buffer = buf; s.connect(oc.destination); s.start(); return oc.startRendering();
       });
@@ -151,51 +204,129 @@
       if (wav.pk < .012) return { quiet: true };
       return fetch(API + '/api/assessPronunciation?referenceText=' + encodeURIComponent(expected), { method: 'POST', body: wav })
         .then(function (r) { return r.json(); })
-        .then(function (j) { var s = pickScore(j); return { score: s === null ? 0 : s, raw: j }; });
+        .then(function (j) { var s = pickScore(j); return s === null ? { err: true } : { score: Math.max(0, Math.min(100, s)), raw: j }; });
     }).catch(function () { return { err: true }; });
   }
+  function tier(s) { return s >= 85 ? 3 : s >= 70 ? 2 : s >= 45 ? 1 : 0; }
+  function label(s) { return s >= 85 ? 'Excellent !' : s >= 70 ? 'Tr\u00e8s bien !' : s >= 55 ? 'Bien' : s >= 45 ? 'Pas mal' : 'Encore une fois'; }
 
   /* ---------- the scene player ---------- */
   function run(id, done) {
     var S = SCENES[id]; if (!S) { done && done(null); return; }
     injectCSS();
-    var root = el('div', 'sbs'), bg = el('img', 'sbs-bg'), vig = el('div', 'sbs-vig'), stage = el('div', 'sbs-stage');
-    bg.src = BG + S.bg + '?v=1'; bg.alt = '';
-    var top = el('div', 'sbs-top'), cap = el('div', 'sbs-cap'); top.appendChild(cap);
-    var dots = el('div', 'sbs-dots'); S.beats.forEach(function () { dots.appendChild(el('i')); });
-    var say = el('div', 'sbs-say');
+    var LAND = true, FY = .96, FH = .68, vw = 0, vh = 0, Ww = 0, Hw = 0, camTop = 0, dead = false, stream = null, results = [], timers = [];
+    var root = el('div', 'sbs'), cam = el('div', 'sbs-cam'), world = el('div', 'sbs-world'), bg = el('img', 'sbs-bg'), vig = el('div', 'sbs-vig'), front = el('div', 'sbs-front');
+    bg.src = BG + S.bg + V; bg.alt = ''; world.appendChild(bg); cam.appendChild(world);
+    var top = el('div', 'sbs-top'), cap = el('div', 'sbs-cap'), chips = el('div', 'sbs-chips'); top.appendChild(chips); top.appendChild(cap); chips.style.opacity = 0; chips.style.transition = 'opacity .6s';
+    S.chips.forEach(function (t, i) { chips.appendChild(el('div', 'sbs-chip', '<b>' + (i + 1) + '</b>' + t)); });
+    var say = el('div', 'sbs-say'), sc = el('div', 'sbs-sc');
     var bot = el('div', 'sbs-bot'), prompt = el('div', 'sbs-prompt'), mic = el('button', 'sbs-mic', '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'), bar = el('div', 'sbs-bar', '<i></i>');
     mic.setAttribute('aria-label', 'Say it'); bot.appendChild(prompt); bot.appendChild(bar); bot.appendChild(mic);
-    var fb = el('div', 'sbs-fb');
+    var tch = el('img', 'sbs-tch'); tch.alt = '';
+    var card = el('div', 'sbs-card'), cont = el('button', 'sbs-btn go', 'Continue');
     var skip = el('button', 'sbs-skip', 'Skip'), start = el('div', 'sbs-start');
-    start.innerHTML = '<h2>Scene time</h2><p>' + S.intro.text + '</p>';
+    start.innerHTML = '<h2>Scene time</h2><p>Your teacher will set the scene. Turn your sound on and say your words out loud!</p>';
     var go = el('button', 'sbs-btn', 'Start'); start.appendChild(go);
-    [bg, vig, stage, top, dots, say, bot, fb, skip, start].forEach(function (n) { root.appendChild(n); });
+    [cam, vig, front, top, say, sc, bot, tch, card, cont, skip, start].forEach(function (n) { root.appendChild(n); });
     document.body.appendChild(root); requestAnimationFrame(function () { root.classList.add('on'); });
+    cam.classList.add('focus');   /* while the teacher explains, the scene waits quietly behind her */
 
-    var dead = false, stream = null, results = [];
-    function setCap(t) { cap.classList.remove('on'); if (!t) return; setTimeout(function () { cap.textContent = t; cap.classList.add('on'); }, 120); }
-    function sprite(name) { return CAST + name + '.webp?v=1'; }
-    function person(spec, pose, xPct, flip, hPct, yPct) {
-      var p = el('div', 'sbs-p' + (flip ? ' flip' : '')); p.style.left = xPct + '%'; p.style.top = (yPct - hPct) + '%'; p.style.height = hPct + '%';
-      var im = el('img'); im.src = sprite(spec + '_' + pose); im.alt = ''; p.appendChild(el('div', 'sbs-sh')); p.appendChild(im); stage.appendChild(p); p._img = im; p._spec = spec; p._h = hPct; p._y = yPct;
-      p.z = function () { p.style.zIndex = Math.round(yPct * 10); }; p.z();
-      p.pose = function (n) { im.src = sprite(spec + '_' + n); };
-      p.face = function (flipped) { p.classList.toggle('flip', !!flipped); };
-      return p;
+    function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+    function sprite(idp, pose) { return CAST + idp + '_' + pose + '.webp' + V; }
+    function preload() {
+      var list = [], seen = {};
+      function add(i, p) { var k = i + '_' + p; if (!seen[k]) { seen[k] = 1; var im = new Image(); im.src = sprite(i, p); list.push(im); } }
+      S.extras.forEach(function (x) { x.poses.forEach(function (p) { add(x.id, p); }); });
+      S.walkers.forEach(function (w) { add(w.id, 'walk'); });
+      ['walk', 'stand', 'talk', 'wave'].forEach(function (p) { add(S.friend.id, p); add(S.teacher.id, p); });
+      [UI + 'teacher-clasp.webp', UI + 'teacher-open.webp'].forEach(function (u) { var im = new Image(); im.src = u; list.push(im); });
     }
-    function glide(p, xPct, secs) {
+    preload();
+
+    /* ----- the world: a picture wider than the screen that slowly pans, with people living in it ----- */
+    function layout() {
+      vw = window.innerWidth; vh = window.innerHeight;
+      var asp = 1672 / 941; Ww = Math.max(vw * 1.3, vh * asp); Hw = Ww / asp;
+      camTop = -(Hw - vh) * 0.8; root.classList.toggle('land', vw / vh > 1.25); LAND = vw / vh > 1.25; FY = LAND ? .96 : .80; FH = LAND ? .68 : .52;
+      world.style.width = Ww + 'px'; world.style.height = Hw + 'px'; world.style.top = camTop + 'px';
+      var range = Math.max(0, Ww - vw), lo = range * (range > vw ? .2 : .1), hi = range * (range > vw ? .8 : .9);
+      world.style.setProperty('--p0', -lo + 'px'); world.style.setProperty('--p1', -hi + 'px');
+      world.style.setProperty('--pd', Math.max(40, Math.round((hi - lo) / 14)) + 's');
+      if (reduced) world.style.animation = 'none';
+    }
+    layout(); window.addEventListener('resize', layout);
+    function camTx() { try { var m = getComputedStyle(world).transform; if (!m || m === 'none') return parseFloat(world.style.getPropertyValue('--p0')) || 0; var v = m.match(/matrix\(([^)]+)\)/); return v ? parseFloat(v[1].split(',')[4]) : 0; } catch (e) { return 0; } }
+
+    function wPerson(sp, pose) {
+      var h = sp.h || (kidH(sp.y) * (sp.adult ? 1.38 : 1));
+      var p = el('div', 'sbs-wp' + (sp.flip ? ' flip' : '')); p.style.left = sp.x * 100 + '%'; p.style.top = (sp.y - h) * 100 + '%'; p.style.height = h * 100 + '%'; p.style.zIndex = Math.round(sp.y * 1000);
+      p.style.setProperty('--d', (-Math.random() * 3).toFixed(2) + 's');
+      var im = el('img'); im.src = sprite(sp.id, pose); im.alt = ''; p.appendChild(im); world.appendChild(p); p._im = im; p._id = sp.id; return p;
+    }
+    var chatters = [];
+    S.extras.forEach(function (x) {
+      var p = wPerson(x, x.poses[0]), i = 0;
+      chatters.push(setInterval(function () { if (dead) return; i = (i + 1) % x.poses.length; p._im.src = sprite(x.id, x.poses[i]); }, 650 + Math.random() * 650));
+    });
+    function walker(w) {
+      var at = w.x0, p = wPerson({ id: w.id, x: at, y: w.y, adult: w.adult }, 'walk'); p.classList.add('walk');
+      (function go() {
+        if (dead) return;
+        var to = at === w.x0 ? w.x1 : w.x0, dist = Math.abs(to - at) * Ww, secs = Math.max(4, dist / 52);
+        p.classList.toggle('flip', to < at); p.classList.add('walk'); p._im.src = sprite(w.id, 'walk');
+        p.style.transition = 'left ' + secs + 's linear'; void p.offsetWidth; p.style.left = to * 100 + '%';
+        later(function () { at = to; p.classList.remove('walk'); p._im.src = sprite(w.id, 'walk'); later(go, 2500 + Math.random() * 3000); }, secs * 1000);
+      })();
+    }
+    if (!reduced) S.walkers.forEach(function (w, i) { later(function () { walker(w); }, 800 + i * 2200); });
+
+    /* ----- someone stepping forward onto the overlay (everything else is blurred behind them) ----- */
+    function mkActor(idp, adult) {
+      var a = { id: idp, adult: adult }, e = el('div', 'sbs-a'), im = el('img'); e.appendChild(im); front.appendChild(e); im.alt = ''; a.e = e; a.im = im; a.x = 0; a.y = 0; a.h = 0;
+      a.pose = function (n) { im.src = sprite(idp, n); a.cur = n; };
+      a.set = function (x, y, h) { a.x = x; a.y = y; a.h = h; e.style.left = x + 'px'; e.style.top = (y - h) + 'px'; e.style.height = h + 'px'; e.style.zIndex = 5; };
+      a.flip = function (b) { e.classList.toggle('flip', !!b); };
+      a.move = function (x, y, h, secs, ease) {
+        return new Promise(function (res) {
+          var s = reduced ? .01 : secs; e.style.transition = 'left ' + s + 's ' + (ease || 'ease-in-out') + ',top ' + s + 's ' + (ease || 'ease-in-out') + ',height ' + s + 's ' + (ease || 'ease-in-out');
+          void e.offsetWidth; a.set(x, y, h); later(function () { e.style.transition = ''; res(); }, s * 1000 + 40);
+        });
+      };
+      a.walking = function (on) { e.classList.toggle('walk', !!on); if (on) a.pose('walk'); steps(!!on); };
+      a.remove = function () { e.remove(); };
+      a.flap = function (on) { clearInterval(a._f); if (on) { var t = 0; a._f = setInterval(function () { t ^= 1; a.pose(t ? 'talk' : 'stand'); }, 190); } else a.pose('stand'); };
+      return a;
+    }
+    function demote(a, flip) {
+      var tx = camTx(), sp = { id: a.id, x: (a.x - tx) / Ww, y: (a.y - camTop) / Hw, h: a.h / Hw, flip: flip };
+      var p = wPerson(sp, 'stand'); a.remove(); return p;
+    }
+    function promote(p, adult) {
+      var r = p.getBoundingClientRect(), a = mkActor(p._id, adult); a.set(r.left + r.width / 2, r.bottom, r.height); a.flip(p.classList.contains('flip')); a.pose('stand'); p.remove(); return a;
+    }
+    function focus(on) { cam.classList.toggle('focus', !!on); muffle(!!on); return wait(on ? 1000 : 900); }
+
+    function bubble(a, text, on) {
+      if (!on) { say.classList.remove('on'); return; }
+      say.textContent = text; say.className = 'sbs-say'; var right = a.x < vw * .5 + 1;
+      say.classList.add(right ? 'r' : 'l');
+      var w = say.offsetWidth, x = a.x + (right ? 1 : -1) * (a.h * .27 + 26); x = right ? Math.min(x, vw - w - 12) : Math.max(x, w + 12);
+      say.style.left = (right ? x : x - w) + 'px'; say.style.top = (a.y - a.h * .86 - say.offsetHeight / 2) + 'px'; say.classList.add('on');
+    }
+    function showScore(a, word, s, tryAgain) {
       return new Promise(function (res) {
-        p.classList.add('walk'); p.pose('walk');
-        p.style.transition = 'left ' + (reduced ? .01 : secs) + 's linear'; void p.offsetWidth; p.style.left = xPct + '%';
-        setTimeout(function () { p.classList.remove('walk'); p.style.transition = ''; res(); }, (reduced ? 10 : secs * 1000) + 30);
+        var t = tier(s), right = a.x >= vw * .5;
+        sc.className = 'sbs-sc t' + t; sc.innerHTML = '<small>' + word + '</small><b><em class="n">0</em><i>%</i></b><u>' + (tryAgain ? 'Try again' : label(s)) + '</u>';
+        var w = sc.offsetWidth || 160, x = a.x + (right ? 1 : -1) * (a.h * .27 + 26); x = right ? Math.min(x, vw - w - 12) : Math.max(x, w + 12);
+        sc.style.left = (right ? x : x - w) + 'px'; sc.style.top = (a.y - a.h * .9 - 40) + 'px'; sc.classList.add('on');
+        var n = sc.querySelector('.n'), t0 = Date.now(), dur = reduced ? 10 : 700;
+        (function tick() { var k = Math.min(1, (Date.now() - t0) / dur); n.textContent = Math.round(s * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); })();
+        later(function () { sc.classList.remove('on'); res(); }, 2300);
       });
     }
-    function bubble(p, text, on) {
-      if (!on) { say.classList.remove('on'); return; }
-      say.textContent = text; say.style.left = p.style.left; say.style.top = (p._y - p._h - 2) + '%'; say.classList.add('on');
-    }
+    function setCap(t) { cap.classList.remove('on'); if (!t) return; later(function () { cap.textContent = t; cap.classList.add('on'); }, 120); }
     function micOn(on) { mic.classList.toggle('on', !!on); prompt.classList.toggle('on', !!on); }
+    function chipState(i, st) { var c = chips.children[i]; if (c) c.className = 'sbs-chip' + (st ? ' ' + st : ''); if (st === 'done' && c) c.firstChild.textContent = '\u2713'; }
 
     function record() {
       return new Promise(function (resolve) {
@@ -210,82 +341,117 @@
       });
     }
 
-    function playBeat(b, idx, actor) {
-      var tries = 0, points = 0, lastScore = null, unscored = false;
-      function attempt() {
-        tries++;
-        micOn(true); prompt.textContent = b.prompt;
-        return wait(350).then(record).then(function (blob) {
-          micOn(false);
-          if (!blob) return { err: true };
-          prompt.textContent = ''; prompt.classList.add('on'); prompt.textContent = 'Listening...';
-          return scoreBlob(blob, b.expected);
-        }).then(function (r) {
-          prompt.classList.remove('on');
-          if (dead) return;
-          if (r.quiet) { setCap('I could not hear you. Say it a bit louder!'); return retryOrEnd(false, r); }
-          if (r.err) { unscored = true; points = 70; return finish(true, r); }
-          lastScore = Math.round(r.score);
-          var ok = r.score >= PASS;
-          if (ok) { points = tries === 1 ? (r.score >= GOOD ? 100 : 80) : 60; return finish(true, r); }
-          return retryOrEnd(false, r);
-        });
-      }
-      function retryOrEnd(ok, r) {
-        if (tries >= 2) { points = 0; return finish(false, r); }
-        setCap('Listen again, then try!');
-        var again = b.narrator ? Promise.resolve() : speak(b.clip, b.fr, 'fr-FR');
-        return again.then(function () { return wait(250); }).then(attempt);
-      }
-      function finish(ok, r) {
-        dots.children[idx].className = ok ? 'ok' : 'no';
-        fb.textContent = ok ? (b.fb || 'Bravo !') : b.expected + ' !'; fb.style.color = ok ? '#bff0cf' : '#fff'; fb.classList.add('on');
-        if (ok && actor) actor.pose('wave');
-        return (ok ? praise() : Promise.resolve()).then(function () { return wait(ok ? 400 : 1300); }).then(function () {
-          fb.classList.remove('on');
-          results.push({ id: b.id, expected: b.expected, points: points, tries: tries, score: lastScore, unscored: unscored });
-        });
-      }
-      return attempt();
+    /* ----- the teacher explains the scene ----- */
+    async function briefing() {
+      tch.src = UI + 'teacher-clasp.webp'; tch.classList.remove('open'); void tch.offsetWidth; tch.classList.add('on');
+      await wait(900);
+      await speak(S.brief[0]);
+      card.innerHTML = '<h3>Your mission</h3>' + S.tasks.map(function (t, i) { return '<div class="sbs-row"><b>' + (i + 1) + '</b><div><span>' + t + '</span></div></div>'; }).join('');
+      card.classList.add('on');
+      var rows = card.querySelectorAll('.sbs-row'); rows.forEach(function (r, i) { later(function () { r.classList.add('on'); }, 500 + i * 1500); });
+      await speak(S.brief[1]);
+      await wait(300);
+      await speak(S.brief[2]);
+      card.classList.remove('on'); tch.classList.remove('on');
+      await wait(500);
     }
 
-    function scene() {
-      var actors = {};
-      S.extras.forEach(function (x) { var p = person(x.img.split('_')[0], x.img.split('_')[1], x.x, x.flip, x.h, x.y); });
-      return speak(S.intro.clip, S.intro.text, 'en-GB').then(function () { return wait(500); }).then(function () {
-        var chain = Promise.resolve();
-        S.beats.forEach(function (b, idx) {
-          chain = chain.then(function () {
-            if (dead) return;
-            dots.children[idx].className = 'cur'; setCap(b.caption);
-            var spec = S[b.who], actor = actors[b.who];
-            var seq = Promise.resolve();
-            if (!actor) {   /* first appearance: walks in from the edge */
-              var fromLeft = b.from === 'left', startX = fromLeft ? -14 : 114;
-              actor = actors[b.who] = person(spec.id, 'walk', startX, !fromLeft, spec.h, spec.y);
-              seq = glide(actor, spec.stopX, 3.1).then(function () { actor.face(false); actor.pose('stand'); });
-            } else { actor.pose('wave'); }
-            return seq.then(function () { return wait(250); }).then(function () {
-              if (b.leave) { actor.pose('wave'); return speak(b.clip, 'Your friend is leaving. Say goodbye!', 'en-GB'); }
-              actor.pose('talk'); bubble(actor, b.fr, true); duck(true);
-              return speak(b.clip, b.fr, 'fr-FR').then(function () { bubble(actor, '', false); duck(false); actor.pose('stand'); });
-            }).then(function () { return playBeat(b, idx, actor); }).then(function () {
-              if (b.leave && actor) { actor.face(true); return glide(actor, -16, 3).then(function () { actor.style.display = 'none'; }); }
-              if (b.who === 'teacher' && actor) { return wait(200); }
-            });
-          });
-        });
-        return chain;
+    /* ----- one phrase: someone comes over, the learner answers, and that answer is scored ----- */
+    async function ask(b, a) {
+      var best = null, tries = 0, quiet = 0, unscored = false;
+      for (;;) {
+        tries++;
+        micOn(true); prompt.textContent = b.prompt; await wait(350);
+        var blob = await record(); micOn(false);
+        if (dead) return null;
+        if (!blob) { unscored = true; break; }
+        prompt.classList.add('on'); prompt.textContent = 'Listening...';
+        var r = await scoreBlob(blob, b.expected); prompt.classList.remove('on');
+        if (dead) return null;
+        if (r.quiet) { if (quiet++ < 2) { tries--; setCap('Say it a little louder!'); await speak(S.louder); continue; } best = Math.max(best || 0, 0); break; }
+        if (r.err) { unscored = true; break; }
+        var s = Math.round(r.score); best = best === null ? s : Math.max(best, s);
+        var again = s < PASS && tries < 2;
+        if (s >= GOOD) { a.pose('wave'); praise(); }
+        await showScore(a, b.expected, s, again);
+        if (!again) break;
+        setCap('Listen again, then try!'); await speak(S.retry);
+        if (b.clip) { a.flap(true); bubble(a, b.fr, true); await speak(b.clip, b.fr); bubble(a, '', false); a.flap(false); }
+      }
+      return { id: b.id, expected: b.expected, score: (unscored && best === null) ? null : best, tries: tries, unscored: unscored && best === null };
+    }
+
+    /* a person in the world walks to a new spot; the ground line and size change together, so they really walk toward or away from us */
+    function wWalk(p, x, y, h, secs) {
+      return new Promise(function (res) {
+        var curx = parseFloat(p.style.left) / 100, s = reduced ? .01 : secs;
+        p.classList.toggle('flip', x < curx); p.classList.add('walk'); p._im.src = sprite(p._id, 'walk');
+        p.style.transition = 'left ' + s + 's linear,top ' + s + 's linear,height ' + s + 's linear'; void p.offsetWidth;
+        p.style.left = x * 100 + '%'; p.style.top = (y - h) * 100 + '%'; p.style.height = h * 100 + '%'; p.style.zIndex = Math.round(y * 1000);
+        later(function () { p.style.transition = ''; p.classList.remove('walk'); p._im.src = sprite(p._id, 'stand'); p.classList.remove('flip'); res(); }, s * 1000 + 40);
       });
+    }
+    var REST = { friend: { x: .22, y: .89 }, teacher: { x: .74, y: .745 } };
+
+    async function playBeat(b, idx) {
+      var A = S[b.who], a, fromLeft = b.from !== 'right', adult = !!A.adult;
+      chipState(idx, 'cur'); setCap(b.capt);
+      var told = speak(b.narr);                       /* the teacher's voice sets up the moment */
+      var p;
+      if (b.again) p = world.querySelector('.sbs-wp[data-who="friend"]');
+      else {                                          /* they stroll in from the edge of the scene */
+        var tx = camTx(), L = -tx / Ww, R = (-tx + vw) / Ww, y = b.who === 'friend' ? .88 : .80, h = kidH(y) * (adult ? 1.38 : 1);
+        p = wPerson({ id: A.id, x: fromLeft ? L - .09 : R + .09, y: y, h: h, adult: adult }, 'walk'); p.setAttribute('data-who', b.who);
+        await wWalk(p, ((fromLeft ? .30 : .70) * vw - tx) / Ww, y, h, 3.2);
+      }
+      var f = focus(true);                            /* everything else blurs; this person steps forward alone */
+      a = promote(p, adult); a.flip(a.x > vw * .5); a.walking(true);
+      await a.move(vw * .5, vh * FY, vh * FH, 1.6);
+      a.flip(false); a.walking(false); a.pose('stand'); await f;
+      await told;
+      if (dead) return null;
+      if (b.clip) { a.flap(true); bubble(a, b.fr, true); await speak(b.clip, b.fr); bubble(a, '', false); a.flap(false); }
+      else { a.pose('wave'); await wait(500); }
+      var res = await ask(b, a);
+      if (dead || !res) return null;
+      results.push(res); chipState(idx, 'done');
+      if (b.reply) { a.pose('wave'); bubble(a, b.replyFr, true); await speak(b.reply, b.replyFr); bubble(a, '', false); }
+      else { a.pose('wave'); await wait(700); }
+      /* they step back into the scene and the world comes back into focus */
+      var u = focus(false), w2 = demote(a, false); w2.setAttribute('data-who', b.who);
+      if (b.again) { var tx2 = camTx(); await wWalk(w2, -tx2 / Ww - .14, .90, kidH(.90), 2.8); w2.remove(); }
+      else { var r = REST[b.who]; await wWalk(w2, r.x, r.y, kidH(r.y) * (adult ? 1.38 : 1), 2.6); }
+      await u; setCap('');
+      return res;
+    }
+
+    async function ending() {
+      var rows = results.filter(function (r) { return r.score !== null; }), tot = rows.length ? Math.round(rows.reduce(function (s, r) { return s + r.score; }, 0) / rows.length) : null;
+      await focus(true);
+      tch.src = UI + 'teacher-open.webp'; tch.classList.add('open'); void tch.offsetWidth; tch.classList.add('on');
+      var html = '<h3>Your scene</h3>' + S.beats.map(function (b, i) {
+        var r = results.filter(function (x) { return x.id === b.id; })[0], v = r && r.score !== null ? r.score : null;
+        return '<div class="sbs-row"><b>' + (i + 1) + '</b><div><span>' + b.expected + '</span><u><i data-w="' + (v || 0) + '"></i></u></div><em>' + (v === null ? '--' : v + '%') + '</em></div>';
+      }).join('') + '<div class="sbs-tot"><span>Total</span><b>' + (tot === null ? '--' : tot + '%') + '</b></div>';
+      card.innerHTML = html; card.classList.add('on');
+      var rs = card.querySelectorAll('.sbs-row'); rs.forEach(function (r, i) { later(function () { r.classList.add('on'); var f = r.querySelector('u i'); if (f) f.style.width = f.getAttribute('data-w') + '%'; }, 600 + i * 700); });
+      later(function () { card.querySelector('.sbs-tot').classList.add('on'); }, 600 + rs.length * 700);
+      await speak(tot !== null && tot >= 60 ? S.endGood : S.endOk);
+      cont.classList.add('on');
+      await new Promise(function (res) { cont.onclick = res; });
+      return tot;
     }
 
     function finishAll() {
-      if (dead) return; dead = true; setCap(''); micOn(false); ambientStop();
+      if (dead) return; dead = true; setCap(''); micOn(false); bedStop();
+      timers.forEach(clearTimeout); chatters.forEach(clearInterval); window.removeEventListener('resize', layout);
       try { if (cur) cur.pause(); window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { }
       try { stream && stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { }
-      var total = 0; S.beats.forEach(function (b) { var r = results.filter(function (x) { return x.id === b.id; })[0]; total += r ? r.points : 0; });
-      var out = { pct: Math.round(total / S.beats.length), beats: results };
-      try { var k = 'psS:' + id; localStorage.setItem(k, JSON.stringify(out)); } catch (e) { }
+      /* a phrase that was skipped counts as zero; a phrase that could not be checked is left out of the average */
+      var rows = S.beats.map(function (b) { var r = results.filter(function (x) { return x.id === b.id; })[0]; return r || { id: b.id, expected: b.expected, score: 0, tries: 0, unscored: false, skipped: true }; });
+      var sc = rows.filter(function (r) { return r.score !== null; });
+      var out = sc.length ? { pct: Math.round(sc.reduce(function (s, r) { return s + r.score; }, 0) / sc.length), beats: rows } : null;
+      try { if (out) localStorage.setItem('psS:' + id, JSON.stringify(out)); } catch (e) { }
       root.classList.remove('on'); setTimeout(function () { root.remove(); done && done(out); }, 520);
     }
     skip.onclick = finishAll;
@@ -296,8 +462,12 @@
       ask.then(function (s) { stream = s; }).catch(function () { stream = null; }).then(function () {
         if (!stream) { start.innerHTML = '<h2>Microphone needed</h2><p>Please allow the microphone, then open this lesson again.</p>'; var c = el('button', 'sbs-btn', 'Close'); c.onclick = finishAll; start.appendChild(c); return; }
         start.style.opacity = 0; setTimeout(function () { start.remove(); }, 450);
-        ambientStart(S.ambient);
-        scene().then(finishAll).catch(function (e) { console.error('scenario', e); finishAll(); });
+        bedStart();
+        (async function () {
+          await briefing(); chips.style.opacity = 1; await focus(false);
+          for (var i = 0; i < S.beats.length; i++) { if (dead) return; var r = await playBeat(S.beats[i], i); if (!r) return; }
+          if (dead) return; await ending(); finishAll();
+        })().catch(function (e) { console.error('scenario', e); finishAll(); });
       });
     };
   }

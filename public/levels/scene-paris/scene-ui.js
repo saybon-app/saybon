@@ -432,7 +432,7 @@ window.__psUI=function(partNum,blocks,ctx){
    if(sc())sc().cheer();
    T(kNext,1400);
   }
-  fetch(dn+'.json?v=6').then(function(r){return r.json();}).then(function(j){
+  fetch(dn+'.json?v=7').then(function(r){return r.json();}).then(function(j){
    kGaps=j.gaps||[];kMax=kGaps.map(function(){return 0;});
    return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
   }).then(function(s2){
@@ -440,7 +440,7 @@ window.__psUI=function(partNum,blocks,ctx){
    stream=s2;
    try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();var ms2=actx.createMediaStreamSource(s2);mAn=actx.createAnalyser();mAn.fftSize=64;mData=new Uint8Array(mAn.frequencyBinCount);ms2.connect(mAn);}catch(e){mAn=null;}
    musicOff();
-   media=new Audio();media.preload='auto';media.__cue=1;media.src=dn+'.mp3?v=6';
+   media=new Audio();media.preload='auto';media.__cue=1;media.src=dn+'.mp3?v=7';
    media.addEventListener('playing',function(){kSpk.classList.add('on');var hx=kp.querySelector('.pc-hint');if(hx)hx.remove();if(sc())sc().listen();});
    media.addEventListener('pause',function(){if(!media.ended)kSpk.classList.remove('on');});
    media.addEventListener('ended',kEnd);
