@@ -395,7 +395,7 @@ window.__psUI=function(partNum,blocks,ctx){
  /* ---------- LES PETITS DRILL: one long teacher track, mic open from the start, wave only moves in the child's turns ---------- */
  var UK=!kids()?(UDR[((window.__psMeta||{}).level||'')+'-'+lessonNo()+'-'+partNum]||null):null,UQ=(!kids()&&!UK&&partNum>2&&UDR[((window.__psMeta||{}).level||'')+'-'+lessonNo()+'-'+'2'])?'skip':null;
  var DK=kids()?KDR[lessonNo()+'-'+partNum]:(UK?'upper':UQ);
- if(DK==='skip'){T(function(){window.lsGoNext();},30);return true;}
+ if(DK==='skip'){/*SBHIDEPC*/try{Array.prototype.forEach.call(document.querySelectorAll('.pc'),function(n){n.style.display='none';});if(sc()){sc().calm();sc().micState('');}}catch(e){}T(function(){window.lsGoNext();},30);return true;}
  if(DK){
   var dn=UK?'/assets/audio/lessons/'+UK:'/assets/audio/lp/lesson'+lessonNo()+'_drill_'+DK;
   var kp=swap(c,'<div class="pc-top"><div class="pc-hn">'+KDT[DK]+'</div><div class="pc-hi">Listen, then say it with me!</div><div class="pc-hp">Headphones work best</div></div><div class="pc-mid"><div class="pc-s1 pc-dl"><button type="button" class="pc-teach pc-spk" aria-label="Teacher">'+I.mic+'</button><div class="pc-hslot"></div><canvas class="pc-wv" width="560" height="88"></canvas></div></div><div class="pc-bot"><div class="pc-st"></div><div class="pc-res"></div></div>');
@@ -458,7 +458,7 @@ window.__psUI=function(partNum,blocks,ctx){
   /*SBPD*/if(kids()&&lessonNo()===1&&(DK==='bonjour'||DK==='salut'||DK==='aurevoir')){
    cancelAnimationFrame(raf);
    var _pdRun=function(){if(dead||!window.SBPairDrill)return;window.SBPairDrill.run({word:DK,partNum:partNum,kp:kp,spk:kSpk,st:kSt,res:kRes,cv:kCv,sc:sc,I:I,T:T,musicOff:musicOff,musicOn:musicOn,isDead:function(){return dead;},set:function(k,v){if(k==='media')media=v;else if(k==='stream')stream=v;else if(k==='actx')actx=v;},get:function(k){return k==='actx'?actx:(k==='stream'?stream:media);},next:kNext,restart:function(){window.__psUI(partNum,blocks,ctx);}});};
-   if(window.SBPairDrill)_pdRun();else{var _pds=document.createElement('script');_pds.src='/levels/scene-petits/pairdrill.js?v=4';_pds.onload=_pdRun;document.head.appendChild(_pds);}
+   if(window.SBPairDrill)_pdRun();else{var _pds=document.createElement('script');_pds.src='/levels/scene-petits/pairdrill.js?v=5';_pds.onload=_pdRun;document.head.appendChild(_pds);}
    return true;
   }
   fetch(dn+'.json?v=11').then(function(r){return r.json();}).then(function(j){

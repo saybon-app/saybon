@@ -120,10 +120,20 @@
     '.sbs-start h2{margin:0;font-weight:300;font-size:1.7rem;letter-spacing:.02em}.sbs-start p{margin:0;font-weight:300;font-size:1.05rem;max-width:330px;opacity:.9}' +
     '.sbs-btn{padding:13px 34px;border-radius:999px;border:1.5px solid #f0c36a;background:rgba(240,195,106,.12);color:#fff;font:600 1.02rem Nunito,system-ui,sans-serif;cursor:pointer}' +
     '.sbs-btn.go{position:absolute;right:4vw;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);opacity:0;transition:opacity .5s;z-index:7}.sbs-btn.go.on{opacity:1}' +
-    '.sbs-title{position:absolute;inset:0;z-index:12;background:#0c1018;overflow:hidden;opacity:0;transition:opacity .8s ease,transform 1.2s ease}' +
-    '.sbs-title img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform 3.6s ease-out}' +
-    '.sbs-title.on{opacity:1}.sbs-title.on img{transform:scale(1.12)}' +
-    '.sbs-title.open{opacity:0;transition:opacity 1.2s ease .1s}.sbs-title.open img{transform:scale(1.5);transition:transform 1.5s cubic-bezier(.5,0,.8,.4)}' +
+    '.sbs-title{position:absolute;inset:0;z-index:12;background:#0c1018;overflow:hidden;opacity:0;transition:opacity 1.8s ease}' +
+    '.sbs-title img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(2.3);transform-origin:50% 28%;transition:transform 5.2s cubic-bezier(.25,.55,.2,1) .35s}' +
+    '.sbs-title.on{opacity:1}.sbs-title.on img{transform:scale(1)}' +
+    '.sbs-title.open{opacity:0;transition:opacity 1.3s ease}' +
+    '.sbs-haze,.sbs-haze.on{display:none}' +
+    '.sbs-tch.on{animation:none}' +
+    '.sbs.talk .sbs-tch.on{animation:sbspulse 3.4s ease-in-out infinite;transform-origin:50% 85%}' +
+    '@keyframes sbspulse{0%,100%{scale:1}50%{scale:1.03}}' +
+    '.sbs-orb{position:absolute;z-index:3;border-radius:50%;pointer-events:none;opacity:0;transition:opacity 1s ease;transform:translate(-50%,-50%)}.sbs-orb.on{opacity:1}' +
+    '.sbs-orb .d{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.15),rgba(255,255,255,.045) 62%,rgba(255,255,255,0) 74%);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}' +
+    '.sbs-orb i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.78);opacity:0}' +
+    '.sbs.talk .sbs-orb i{animation:sbsrip 4.4s cubic-bezier(.2,.55,.3,1) infinite}.sbs.talk .sbs-orb i:nth-child(3){animation-delay:1.45s}.sbs.talk .sbs-orb i:nth-child(4){animation-delay:2.9s}' +
+    '@keyframes sbsrip{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.9);opacity:0}}' +
+    '.sbs.talk .sbs-orb .d{animation:sbspulse 3.4s ease-in-out infinite}' +
     '.sbs-tch.on{transition:transform 1.5s cubic-bezier(.4,0,.2,1),opacity .7s}' +
     '@media (orientation:portrait),(max-width:700px){.sbs-tch.on.mid{transform:translate(-50%,-19vh)}}' +
     '.sbs.ending .sbs-tch{left:30%}.sbs.ending .sbs-haze{left:30%}' +
@@ -148,9 +158,11 @@
     });
   }
   /* a voice clip. If it is missing: French words use the phone's voice, the teacher's English lines just wait (the words stay on screen) */
+  var talkN = 0;
+  function talk(d) { talkN = Math.max(0, talkN + d); var r = document.querySelector('.sbs'); if (r) r.classList.toggle('talk', talkN > 0); }
   function speak(clip, fr) {
-    duck(true);
-    return playUrl(AUD + clip + '.mp3' + V).catch(function () { return fr ? tts(fr) : wait(2200); }).then(function () { duck(false); });
+    duck(true); talk(1);
+    return playUrl(AUD + clip + '.mp3' + V).catch(function () { return fr ? tts(fr) : wait(2200); }).then(function () { duck(false); talk(-1); });
   }
   function praise() { var u = PRAISE[Math.floor(Math.random() * PRAISE.length)]; return playUrl(u).catch(function () { }); }
 
@@ -166,13 +178,13 @@
       var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 3.1; lg.gain.value = .3; lfo.connect(lg);
       var m = ac.createGain(); m.gain.value = .7; lg.connect(m.gain);
       src.connect(bp); bp.connect(m); m.connect(g); g.connect(ac.destination);
-      src.start(); lfo.start(); g.gain.linearRampToValueAtTime(.12, ac.currentTime + 2);
+      src.start(); lfo.start(); g.gain.linearRampToValueAtTime(0, ac.currentTime + 2);
       amb = { g: g, bp: bp, src: src, lfo: lfo };
     } catch (e) { amb = null; }
   }
   function fade(a, to, ms) { if (!a) return; var from = a.volume, t0 = Date.now(); (function s() { var k = Math.min(1, (Date.now() - t0) / ms); try { a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); } catch (e) { return; } if (k < 1) setTimeout(s, 60); })(); }
   function duck(on) { if (jazz) fade(jazz, on ? .035 : .075, 400); }
-  function muffle(on) { if (amb && ac) try { amb.bp.frequency.linearRampToValueAtTime(on ? 420 : 1500, ac.currentTime + .8); amb.g.gain.linearRampToValueAtTime(on ? .06 : .12, ac.currentTime + .8); } catch (e) { } }
+  function muffle(on) { if (amb && ac) try { amb.bp.frequency.linearRampToValueAtTime(on ? 420 : 1500, ac.currentTime + .8); amb.g.gain.linearRampToValueAtTime(0, ac.currentTime + .8); } catch (e) { } }
   function steps(on) {
     clearInterval(stepT); if (!on || !ac) return;
     stepT = setInterval(function () {
@@ -237,13 +249,14 @@
     var say = el('div', 'sbs-say'), sc = el('div', 'sbs-sc');
     var bot = el('div', 'sbs-bot'), prompt = el('div', 'sbs-prompt'), mic = el('button', 'sbs-mic', '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'), bar = el('div', 'sbs-bar', '<i></i>');
     mic.setAttribute('aria-label', 'Say it'); bot.appendChild(prompt); bot.appendChild(bar); bot.appendChild(mic);
-    var tch = el('img', 'sbs-tch'), haze = el('div', 'sbs-haze'); tch.alt = '';
+    var tch = el('img', 'sbs-tch'), haze = el('div', 'sbs-haze'), orb = el('div', 'sbs-orb', '<div class="d"></div><i></i><i></i><i></i>'); tch.alt = '';
     var card = el('div', 'sbs-card'), cont = el('button', 'sbs-btn go', 'Continue');
     var skip = el('button', 'sbs-skip', 'Skip'), start = el('div', 'sbs-start');
     start.innerHTML = '<h2>Scene time</h2><p>Your teacher will set the scene. Turn your sound on and say your words out loud!</p>';
     var go = el('button', 'sbs-btn', 'Start'); start.appendChild(go);
-    [cam, vig, front, top, say, sc, bot, haze, tch, card, cont, skip, start].forEach(function (n) { root.appendChild(n); });
+    [cam, vig, front, top, say, sc, bot, orb, haze, tch, card, cont, skip, start].forEach(function (n) { root.appendChild(n); });
     if (opts && opts.auto) root.style.transition = 'none';
+    (function orbLoop() { if (dead) return; try { var r = tch.getBoundingClientRect(), on = tch.classList.contains('on') && r.height > 40; orb.classList.toggle('on', on); if (on) { var d = Math.min(r.height * .8, window.innerWidth * .92); orb.style.width = d + 'px'; orb.style.height = d + 'px'; orb.style.left = (r.left + r.width / 2) + 'px'; orb.style.top = (r.top + r.height * .47) + 'px'; } } catch (e) { } requestAnimationFrame(orbLoop); })();
     document.body.appendChild(root); requestAnimationFrame(function () { root.classList.add('on'); });
     cam.classList.add('focus');   /* while the teacher explains, the scene waits quietly behind her */
 
@@ -372,10 +385,9 @@
     /* the opening picture: it settles into view while the teacher says welcome, then opens into the scene */
     async function opening() {
       var t = el('div', 'sbs-title'), im = el('img'); im.alt = ''; im.src = UI + ((window.innerWidth / window.innerHeight > 1) ? 'scenario-title-land.webp' : 'scenario-title-port.webp') + V;
-      if (opts && opts.auto) t.style.transition = 'none';
       t.appendChild(im); root.insertBefore(t, start);
       void t.offsetWidth; requestAnimationFrame(function () { t.classList.add('on'); });
-      await wait(reduced ? 600 : 3000);
+      await wait(reduced ? 600 : 5400);
       t.classList.add('open'); await wait(reduced ? 100 : 1300); t.remove();
     }
     /* run small actions at exact moments of the clip that is playing right now */

@@ -6,7 +6,7 @@
    SBPairDrill.run({word, kp, spk, st, res, cv, sc, I, T, musicOff, musicOn, isDead, set, get, next, restart}) */
 (function () {
   if (window.SBPairDrill) return;
-  var B = '/assets/audio/lp/pd/', V = '?v=4', PASS = 50, TRIES = 3;
+  var B = '/assets/audio/lp/pd/', V = '?v=5', PASS = 50, TRIES = 3;
   var W = { bonjour: { ref: 'Bonjour', end: 'end_bonjour' }, salut: { ref: 'Salut', end: 'end_salut' }, aurevoir: { ref: 'Au revoir', end: 'end_aurevoir' } };
   var OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4'];
   function u(n) { return B + n + '.mp3' + V; }
@@ -16,6 +16,15 @@
     var s = document.createElement('style'); s.id = 'pd-css';
     s.textContent =
       '.pd-s{display:inline-block;margin:0 7px;opacity:.42;font-weight:300;letter-spacing:.04em;transition:opacity .4s,color .4s}.pd-s.on{opacity:1;color:#f0c36a}' +
+      '.pd-th{padding:34px 46px 26px;background:radial-gradient(closest-side,rgba(12,16,28,.88) 55%,rgba(12,16,28,0));position:fixed;z-index:2147482000;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;color:#f8dc9c;font-weight:300;opacity:0;animation:pdthin .6s ease forwards}.pd-th.off{animation:pdthout .4s ease forwards}' +
+      '@keyframes pdthin{to{opacity:1}}@keyframes pdthout{from{opacity:1}to{opacity:0}}' +
+      '.pd-rg{position:absolute;left:50%;top:0;width:0;height:0}.pd-rg b{position:absolute;left:-60px;top:-30px;width:120px;height:120px;border-radius:50%;border:1.5px solid rgba(255,190,150,.55);opacity:0;animation:pdrg 2.4s ease-out infinite}.pd-rg b:nth-child(2){animation-delay:.8s}.pd-rg b:nth-child(3){animation-delay:1.6s}' +
+      '@keyframes pdrg{0%{transform:scale(.3);opacity:.7}100%{transform:scale(1.5);opacity:0}}' +
+      '.pd-ht{width:54px;height:54px;fill:#ff9f8a;filter:drop-shadow(0 0 14px rgba(255,150,120,.75));animation:pdbeat 1.15s ease-in-out infinite;position:relative}' +
+      '@keyframes pdbeat{0%,100%{transform:scale(1)}18%{transform:scale(1.2)}34%{transform:scale(.97)}50%{transform:scale(1.12)}70%{transform:scale(1)}}' +
+      '.pd-sp{position:absolute;left:50%;top:0;width:150px;height:90px;margin-left:-75px;overflow:visible}.pd-sp i{position:absolute;bottom:20px;width:5px;height:5px;border-radius:50%;background:#ffd98a;box-shadow:0 0 8px 2px rgba(255,217,138,.8);opacity:0;animation:pdsp 2.4s ease-in infinite}' +
+      '@keyframes pdsp{0%{transform:translateY(0) scale(.4);opacity:0}25%{opacity:.95}100%{transform:translateY(-70px) scale(1);opacity:0}}' +
+      '.pd-tx{font-size:.95rem;letter-spacing:.1em;opacity:.8;position:relative}' +
       '.pd-cd{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;background:rgba(7,10,18,.5);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);opacity:0;transition:opacity .38s;font-family:Nunito,system-ui,sans-serif;color:#fff}' +
       '.pd-cd.on{opacity:1}' +
       '.pd-cl{font-weight:300;font-size:min(5.2vmin,1.35rem);letter-spacing:.32em;text-transform:uppercase;opacity:.75}' +
@@ -124,8 +133,8 @@
         if (dead()) return null;
         await play(u(o.word + '_q'));
         st.textContent = 'Say it back!';
-        var rec = await record(3600); st.textContent = '';
-        var s = await score(rec.blob), j = judge(s);
+        var rec = await record(3600); st.textContent = ''; warm(true);
+        var s = await score(rec.blob), j = judge(s); await warm(false); if (dead()) return null;
         if (s.err) errs++; else if (!j.quiet) real = true;
         if (j.k !== null && (best === null || j.k > best)) best = j.k;
         lastQuiet = j.quiet;
@@ -161,8 +170,8 @@
         await countdown(); if (dead()) return null;
         await play(u('go'));
         st.textContent = 'Greet me!';
-        var rec = await record(4200); st.textContent = '';
-        var s = await score(rec.blob), j = judge(s);
+        var rec = await record(4200); st.textContent = ''; warm(true);
+        var s = await score(rec.blob), j = judge(s); await warm(false); if (dead()) return null;
         if (s.err) errs++; else if (!j.quiet) real = true;
         if (j.k !== null && (best === null || j.k > best)) best = j.k;
         lastQuiet = j.quiet;
@@ -209,7 +218,22 @@
       o.T(nxt, 4500);
     }
 
-    var nxt = function () { if (o.word === 'aurevoir') { try { kp.style.visibility = 'hidden'; kp.style.pointerEvents = 'none'; } catch (e) { } } o.next(); };
+    var nxt = function () { if (o.word === 'aurevoir') { try { Array.prototype.forEach.call(document.querySelectorAll('.pc'), function (n) { n.style.display = 'none'; }); var s0 = sc(); if (s0) { s0.calm(); s0.micState(''); } } catch (e) { } } o.next(); };
+    /* ---------- the warm pause: the teacher is taking in what she heard ---------- */
+    var warmEl = null, warmT = 0;
+    function warm(on) {
+      if (on) {
+        if (warmEl) return Promise.resolve();
+        var r = kp.getBoundingClientRect(), d = document.createElement('div'); d.className = 'pd-th';
+        d.style.cssText = 'left:' + (r.left + r.width / 2) + 'px;top:' + (r.top + r.height * .5) + 'px';
+        var sp = ''; for (var i = 0; i < 7; i++) sp += '<i style="left:' + (18 + i * 10) + '%;animation-delay:' + (i * .31) + 's;animation-duration:' + (2.1 + (i % 3) * .5) + 's"></i>';
+        d.innerHTML = '<div class="pd-rg"><b></b><b></b><b></b></div><svg class="pd-ht" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><div class="pd-sp">' + sp + '</div><span class="pd-tx">Mm-hmm\u2026</span>';
+        try { cv.style.transition = 'opacity .3s'; cv.style.opacity = '.1'; } catch (x) { } document.body.appendChild(d); warmEl = d; warmT = Date.now(); spkOn(false);
+        return Promise.resolve();
+      }
+      var left = Math.max(0, 1100 - (Date.now() - warmT));
+      return new Promise(function (res) { setTimeout(function () { if (warmEl) { try { cv.style.opacity = ''; } catch (x) { } var e = warmEl; warmEl = null; e.classList.add('off'); setTimeout(function () { try { e.remove(); } catch (x) { } }, 400); } res(); }, warmEl ? left : 0); });
+    }
     function wait(sec) { return new Promise(function (r) { setTimeout(r, sec * 1000); }); }
     async function pair() { var t0 = Date.now(); await play(u(o.word + '_q')); if (dead()) return 0; await wait(.3); await play(u(o.word + '_a')); return (Date.now() - t0) / 1000; }
     async function rounds() {
