@@ -1,4 +1,3 @@
-
 // SayBon teacher audio. Usage:
 //   node make-audio.mjs --level a0-les-petits --lesson 1 --script lesson1.txt [--dry]
 // Key: environment variable ELEVENLABS_API_KEY (never stored in the project).
@@ -92,5 +91,3 @@ run(["-f", "concat", "-safe", "0", "-i", list, "-codec:a", "libmp3lame", "-q:a",
 fs.rmSync(tmp, { recursive: true, force: true });
 if (gaps.length) { fs.writeFileSync(path.join(outDir, outName + ".json"), JSON.stringify({ dur: +cur.toFixed(2), gaps })); console.log(`\n${gaps.length} child turns marked`); }
 console.log(`\nDone: ${out}`);
-
-

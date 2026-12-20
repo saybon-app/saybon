@@ -13,7 +13,7 @@ node .\tools\audio\build-lp-pairs.mjs
 $code = $LASTEXITCODE
 if ($code -eq 42) { [Console]::Beep(880,600); Write-Host "Credits ran out. Top up and run this again." -ForegroundColor Yellow; exit 42 }
 if ($code -ne 0) { Write-Host "Stopped with an error (code $code). Send me the lines above." -ForegroundColor Red; exit $code }
-node .\tools\audio\build-scenarios.mjs
+node .\tools\audio\build-scenarios.mjs --force
 $code = $LASTEXITCODE
 if ($code -eq 42) { [Console]::Beep(880,600); Write-Host "Credits ran out. Top up and run this again." -ForegroundColor Yellow; exit 42 }
 if ($code -ne 0) { Write-Host "Stopped with an error (code $code). Send me the lines above." -ForegroundColor Red; exit $code }
