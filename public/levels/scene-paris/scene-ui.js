@@ -480,7 +480,7 @@ window.__psUI=function(partNum,blocks,ctx){
  if(pb)window.__psSkipIntro=0;
  if(!pb&&window.__psSkipIntro){T(function(){window.lsGoNext();},200);return true;}
  if(!pb){
-  var url=video||audioUrl,_m=window.__psMeta||{},ovr=false;if(!url&&!kids()&&UINTRO[((window.__psMeta||{}).level||'')+'-'+lessonNo()+'-'+partNum])url='/assets/audio/lessons/'+UINTRO[((window.__psMeta||{}).level||'')+'-'+lessonNo()+'-'+partNum]+'.mp3?v=1';if(!url&&kids()&&KINTRO[lessonNo()+'-'+partNum])url='/assets/audio/lp/lesson'+lessonNo()+'_part'+partNum+'.mp3?v=';if(!url&&kids()&&KINTRO[lessonNo()+'-'+partNum])url='/assets/audio/lp/lesson'+lessonNo()+'_part'+partNum+'.mp3?v=';if(isL1()&&!window.__psIntroUsed){window.__psIntroUsed=1;ovr=true;url=introUrl();video=null;}
+  var url=video||audioUrl,_m=window.__psMeta||{},ovr=false;if(!url&&!kids()&&UINTRO[((window.__psMeta||{}).level||'')+'-'+lessonNo()+'-'+partNum])url='/assets/audio/lessons/'+UINTRO[((window.__psMeta||{}).level||'')+'-'+lessonNo()+'-'+partNum]+'.mp3?v=1';if(!url&&kids()&&KINTRO[lessonNo()+'-'+partNum])url='/assets/audio/lp/lesson'+lessonNo()+'_part'+partNum+'.mp3?v=20261220';if(!url&&kids()&&KINTRO[lessonNo()+'-'+partNum])url='/assets/audio/lp/lesson'+lessonNo()+'_part'+partNum+'.mp3?v=20261220';if(isL1()&&!window.__psIntroUsed){window.__psIntroUsed=1;ovr=true;url=introUrl();video=null;}
   var lis=window.__psListen||null;if(lis){window.__psListen=null;url=lis.url;video=null;window.__psAdv=function(){l1Show(lis.next,ctx);};}
   if(ovr)window.__psAdv=function(){l1Show(U()?Math.min(l1Read(),lastStep()-1):0,ctx);};
   var p=swap(c,(window.__PRO_L1&&PRO.cur?'<div class="pc-top" style="position:absolute;top:0;left:0;right:0"><div class="pc-hn">'+esc(PRO.cur.h)+'</div></div>':'')+'<button type="button" class="pc-teach" aria-label="Teacher">'+I.mic+'</button><div class="pc-st"></div>');
@@ -601,7 +601,7 @@ window.__psUI=function(partNum,blocks,ctx){
  var L1i=(pb._l1!==undefined)?pb._l1:-1,dlgK=(pb._dlg!==undefined)?pb._dlg:-1;
  var lbl0=L1i>=0?(window.__PRO_L1&&PRO.cur?esc(PRO.cur.h):'Phrase '+FR[L1i]):phraseLabel(partNum);
  /*SBPRO4*/var KID=kids(),AUTO=KID||!!window.__PRO_L1,PRORP=!!window.__PRO_L1;
- if(KID&&L1i<0&&KAUD[lessonNo()+'-'+partNum])audioUrl='/assets/audio/lp/lesson'+lessonNo()+'_part'+partNum+'.mp3?v=';
+ if(KID&&L1i<0&&KAUD[lessonNo()+'-'+partNum])audioUrl='/assets/audio/lp/lesson'+lessonNo()+'_part'+partNum+'.mp3?v=20261220';
  if(L1i>=0){audioUrl=(window.__PRO_L1&&PRO.cur)?((PRO.cur.k==='listen'||PRO.cur.a)?proUrl(PRO.cur.a):null):(U()&&dlgK<0)?('/assets/audio/lessons/'+U().steps[L1i].a+'.mp3?v=3'):dlgK>=0?('/assets/audio/A0_TP_L1_dlg_'+L1D[dlgK][1]+'.mp3?v='):('/assets/audio/A0_TP_L'+lessonNo()+'_phrase'+(L1i+1)+'.mp3?v='+(lessonNo()===1?'n1':''));var stepI=dlgK>=0?5+dlgK:L1i;window.__psAdv=function(){l1Show(stepI+1,ctx);};}
  var p=swap(c,
   '<div class="pc-top"><div class="pc-hn">'+lbl0+'</div>'+(sayCfg?'<div class="pc-fr-phrase">'+esc(sayCfg.text)+'</div>':'')+'<div class="pc-hi">'+(dlgK>=0?'Listen to the teacher, then answer.':(kids()?'Listen, then say it!':(window.__PRO_L1?'Repeat after me.':'Listen attentively, and repeat when prompted.')))+'</div>'+(dlgK>=0?'<div class="pc-pg">'+(dlgK+1)+' / 5</div>':'')+(RS.welcome?'<div class="pc-wb">Welcome back \u2014 continuing from where you stopped</div>':'')+'</div>'+

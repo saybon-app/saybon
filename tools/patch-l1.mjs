@@ -53,6 +53,8 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
     const q2 = `<div class="pc-fb" data-sbq="1" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;padding:0 18px;box-sizing:border-box"><div class="pc-msg" style="text-align:center;margin:0">Je ne t\\u2019entends pas<small style="display:block;max-width:300px;margin:6px auto 0">I couldn\\u2019t hear you. Turn the volume up or use headphones, then try again.</small></div></div><div class="pc-acts" style="display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px"><button type="button" class="pc-rb pc-redo" aria-label="Try again">'+I.redo+'</button><button type="button" class="pc-go pc-next">Next '+I.next+'</button></div>`;
     if (t.includes(q1)) t = t.replace(q1, q2);
   }
+  /* the lesson-intro recordings were linked with an empty version number, so phones kept whatever copy they had first (even after a rollback). A real version number makes every phone fetch the file that is on the site now. */
+  t = t.split("_part'+partNum+'.mp3?v='").join("_part'+partNum+'.mp3?v=20261220'");
   save(o, t, "drill scoring (scene-ui.js)");
 }
 /* 2. the lesson engine: scenario, trophy with all scores, reset button */
@@ -62,11 +64,11 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
   const oldRun = 'window.SBScenario.run("lp01-s1",function(r){show(r?r.pct:pct);});';
   const newRun = 'window.SBScenario.run("lp01-s1",function(r){var P={};try{P=JSON.parse(localStorage.getItem("psP:1")||"{}")||{};}catch(e){}var mp=window.__kPct||{};Object.keys(mp).forEach(function(k){P[k]=mp[k];});var rows=[],tl=[];[["bonjour","Bonjour"],["salut","Salut"],["aurevoir","Au revoir"]].forEach(function(d){if(typeof P[d[0]]==="number"){rows.push({label:d[1],pct:P[d[0]]});tl.push(P[d[0]]);}});if(r){rows.push({label:"Scenario",pct:r.pct});tl.push(r.pct);}var tp=tl.length?Math.round(tl.reduce(function(a,b){return a+b;},0)/tl.length):pct;try{localStorage.removeItem("psP:1");}catch(e){}if(window.SBCelebrate)window.SBCelebrate.show({pct:tp,lesson:LESSON,next:next,rows:rows});});';
   if (t.includes(oldRun)) t = t.replace(oldRun, newRun); else need(t, 'localStorage.getItem("psP:1")', "trophy scores");
-  t = t.replace(/\/levels\/scene-petits\/scenario\.js\?v=\d+/, "/levels/scene-petits/scenario.js?v=6").replace(/\/levels\/scene-petits\/celebrate\.js\?v=\d+/, "/levels/scene-petits/celebrate.js?v=3").replace(/\/levels\/scene-paris\/scene-ui\.js\?v=\d+/, "/levels/scene-paris/scene-ui.js?v=67");
+  t = t.replace(/\/levels\/scene-petits\/scenario\.js\?v=\d+/, "/levels/scene-petits/scenario.js?v=6").replace(/\/levels\/scene-petits\/celebrate\.js\?v=\d+/, "/levels/scene-petits/celebrate.js?v=3").replace(/\/levels\/scene-paris\/scene-ui\.js\?v=\d+/, "/levels/scene-paris/scene-ui.js?v=68");
   if (!t.includes("admin-reset.js")) t = t.replace(/\s*$/, "\n") + 'try{import("/js/admin-reset.js?v=2");}catch(e){}\n';
   save(o, t, "lesson-engine.js (scenario, trophy scores, reset button)");
   const dir = path.join(root, "public", "levels", "A0", "les-petits");
-  for (const f of fs.readdirSync(dir).filter(x => /^lesson.*\.html$/i.test(x))) { const h = load("public/levels/A0/les-petits/" + f); save(h, h.text.replace(/lesson-engine\.js\?v=(\d+)/g, (m, v) => +v < 48 ? "lesson-engine.js?v=48" : m), f); }
+  for (const f of fs.readdirSync(dir).filter(x => /^lesson.*\.html$/i.test(x))) { const h = load("public/levels/A0/les-petits/" + f); save(h, h.text.replace(/lesson-engine\.js\?v=(\d+)/g, (m, v) => +v < 49 ? "lesson-engine.js?v=49" : m), f); }
 }
 /* 3. the reset button on the hubs */
 {
