@@ -30,6 +30,6 @@ for (const name of need) {
 }
 const missing = need.filter(n => !fs.existsSync(path.join(out, n + ".mp3")) || fs.statSync(path.join(out, n + ".mp3")).size < 2000);
 if (missing.length) { console.error("\nStill missing: " + missing.join(", ")); process.exit(1); }
-for (const f of ["bonjour", "salut", "aurevoir"]) for (const x of ["_p1.mp3", "_p1.json", "_q.mp3", "_a.mp3"]) if (!fs.existsSync(path.join(out, f + x))) { console.error("The French part is missing: " + f + x); process.exit(1); }
+for (const f of ["bonjour", "salut", "aurevoir"]) for (const x of ["_q.mp3", "_a.mp3"]) if (!fs.existsSync(path.join(out, f + x))) { console.error("The French part is missing: " + f + x); process.exit(1); }
 fs.writeFileSync(stamp, "Mira, American accent\n");
 console.log("\nAll " + need.length + " new teacher lines are ready (" + made + " recorded now).");

@@ -6,7 +6,7 @@
    SBPairDrill.run({word, kp, spk, st, res, cv, sc, I, T, musicOff, musicOn, isDead, set, get, next, restart}) */
 (function () {
   if (window.SBPairDrill) return;
-  var B = '/assets/audio/lp/pd/', V = '?v=2', PASS = 50, TRIES = 3;
+  var B = '/assets/audio/lp/pd/', V = '?v=3', PASS = 50, TRIES = 3;
   var W = { bonjour: { ref: 'Bonjour', end: 'end_bonjour' }, salut: { ref: 'Salut', end: 'end_salut' }, aurevoir: { ref: 'Au revoir', end: 'end_aurevoir' } };
   var OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4'];
   function u(n) { return B + n + '.mp3' + V; }
@@ -209,16 +209,26 @@
       o.T(o.next, 4500);
     }
 
+    function wait(sec) { return new Promise(function (r) { setTimeout(r, sec * 1000); }); }
+    async function pair() { var t0 = Date.now(); await play(u(o.word + '_q')); if (dead()) return 0; await wait(.3); await play(u(o.word + '_a')); return (Date.now() - t0) / 1000; }
+    async function rounds() {
+      await play(u('rep_intro')); if (dead()) return;
+      var after = [['rp_1', 'again'], ['rp_2', 'last'], ['rp_3']];
+      for (var i = 0; i < 3; i++) {
+        var d = await pair(); if (dead()) return;
+        recLive = true; await wait(Math.max(4, d * 1.7 + 1.5)); recLive = false; if (dead()) return;
+        await wait(.25);
+        for (var k = 0; k < after[i].length; k++) { await play(u(after[i][k])); if (dead()) return; }
+      }
+    }
+
     /* ---------- go ---------- */
     async function start() {
       o.musicOff(); requestAnimationFrame(loop);
       steps(1); say('Listen, then say both with me!');
       await play(u(o.word === 'bonjour' ? 'intro' : 'open_' + o.word));
       if (dead()) return;
-      var j = { gaps: [] };
-      try { j = await fetch(B + o.word + '_p1.json' + V).then(function (r) { return r.json(); }); } catch (e) { }
-      await play(B + o.word + '_p1.mp3' + V, j.gaps || []);
-      if (dead()) return;
+      await rounds(); if (dead()) return;
       var a = await step2(); if (dead()) return;
       var b = await step3(); if (dead()) return;
       finish(a, b);
