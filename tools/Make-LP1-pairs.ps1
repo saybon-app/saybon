@@ -1,4 +1,4 @@
-# Les Petits lesson 1: records the new introduction and the three greeting pairs (French in Eryn's voice, the voice your approved sound was made in), and updates the words on the first screen.
+# Les Petits lesson 1: records the new introduction, the three greeting pairs and the scene voices again, all marked as French (French in Eryn's voice, the voice your approved sound was made in), and updates the words on the first screen.
 # Run from C:\SayBon:  .\tools\Make-LP1-pairs.ps1      Asks for your ElevenLabs key (hidden, never saved). Safe to run again.
 $ErrorActionPreference = "Continue"
 Set-Location (Resolve-Path (Join-Path $PSScriptRoot ".."))
@@ -13,6 +13,10 @@ $code = $LASTEXITCODE
 if ($code -eq 42) { [Console]::Beep(880,600); Write-Host "Credits ran out. Top up and run this again." -ForegroundColor Yellow; exit 42 }
 if ($code -ne 0) { Write-Host "Stopped with an error (code $code). Send me the lines above." -ForegroundColor Red; exit $code }
 node .\tools\audio\build-lp-pairs.mjs
+$code = $LASTEXITCODE
+if ($code -eq 42) { [Console]::Beep(880,600); Write-Host "Credits ran out. Top up and run this again." -ForegroundColor Yellow; exit 42 }
+if ($code -ne 0) { Write-Host "Stopped with an error (code $code). Send me the lines above." -ForegroundColor Red; exit $code }
+node .\tools\audio\build-scenarios.mjs --force
 $code = $LASTEXITCODE
 if ($code -eq 42) { [Console]::Beep(880,600); Write-Host "Credits ran out. Top up and run this again." -ForegroundColor Yellow; exit 42 }
 if ($code -ne 0) { Write-Host "Stopped with an error (code $code). Send me the lines above." -ForegroundColor Red; exit $code }

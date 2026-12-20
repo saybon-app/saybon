@@ -64,13 +64,17 @@ async function creditGuard(text) {
   if (_left < 150) { console.log(`\nOUT OF CREDITS (about ${Math.max(0, Math.round(_left + need))} left) - stopped cleanly. Everything made so far is saved. Top up, then run the same command again.`); process.exit(42); }
 }
 async function speak(text, vn = voiceName) {
-  const h = crypto.createHash("sha1").update([vn, cfg.model, cfg.stability, cfg.similarity, text].join("|")).digest("hex").slice(0, 16);
+  const fr = /\[fr\]/i.test(text); if (fr) text = text.replace(/\s*\[fr\]\s*/gi, " ").trim();   // [fr] = a French line: tell ElevenLabs it is French (a lone word like Bonjour is otherwise read as English), same settings as the approved Professionals lessons
+  const h = crypto.createHash("sha1").update([vn, cfg.model, fr ? "fr" : cfg.stability, fr ? "" : cfg.similarity, text].join("|")).digest("hex").slice(0, 16);
   const f = path.join(cache, h + (a.dry ? ".dry.mp3" : ".mp3"));
   if (fs.existsSync(f)) return f;
   if (a.dry) { const words = text.replace(/\[[^\]]*\]/g, "").split(/\s+/).filter(Boolean).length; run(["-f", "lavfi", "-i", `sine=frequency=440:duration=${Math.max(.4, words * .35)}`, "-ar", "44100", "-ac", "1", f]); return f; }
   vids[vn] ||= await getVoice(vn);
   await creditGuard(text);
-  const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${vids[vn]}?output_format=mp3_44100_128`, { method: "POST", headers: { "xi-api-key": key, "Content-Type": "application/json" }, body: JSON.stringify({ text, model_id: cfg.model, voice_settings: { stability: cfg.stability, similarity_boost: cfg.similarity } }) });
+  const vs = fr ? { stability: cfg.stability } : { stability: cfg.stability, similarity_boost: cfg.similarity };
+  const go = (withLang) => fetch(`https://api.elevenlabs.io/v1/text-to-speech/${vids[vn]}?output_format=mp3_44100_128`, { method: "POST", headers: { "xi-api-key": key, "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ text, model_id: cfg.model, voice_settings: vs }, withLang ? { language_code: "fr" } : {})) });
+  let r = await go(fr);
+  if (fr && r.status === 400) { const b = await r.clone().text(); if (/language/i.test(b)) { console.log("  (this model does not take a language code; French is sent as it is)"); r = await go(false); } }
   if (r.status===401||r.status===402||r.status===429){const b=await r.text(); if(/quota|credit|limit/i.test(b)){ console.log("\nOUT OF CREDITS - stopped cleanly. Everything made so far is saved. Top up, then run the same command again."); process.exit(42);} throw new Error(`ElevenLabs error (${r.status}): ${b}`);}
   if (!r.ok) throw new Error(`ElevenLabs error (${r.status}): ${await r.text()}`);
   fs.writeFileSync(f, Buffer.from(await r.arrayBuffer())); return f;
