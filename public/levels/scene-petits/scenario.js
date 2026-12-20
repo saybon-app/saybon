@@ -8,7 +8,7 @@
   'use strict';
   var API = 'https://saybonapp-server.onrender.com';
   var AUD = '/assets/audio/lp/scenario/', CAST = '/assets/scenes/cast/', BG = '/assets/scenes/bg/', UI = '/assets/scenes/ui/';
-  var JAZZ = '/assets/audio/scenario-jazz.mp3?v=1', V = '?v=4';
+  var JAZZ = '/assets/audio/scenario-jazz.mp3?v=1', V = '?v=5';
   var PRAISE = ['/audio/feedback/kids-k3-1.mp3', '/audio/feedback/kids-k3-2.mp3', '/audio/feedback/kids-k2-1.mp3'];
   var PASS = 42, GOOD = 70;          /* scores are the kinder children's marks (see kid()). Not yet calibrated on real children's voices. */
   function kid(s) { s = Math.max(0, Math.min(100, +s || 0)); return Math.round(100 * Math.pow(s / 100, .62)); }
@@ -121,8 +121,8 @@
     '.sbs-btn{padding:13px 34px;border-radius:999px;border:1.5px solid #f0c36a;background:rgba(240,195,106,.12);color:#fff;font:600 1.02rem Nunito,system-ui,sans-serif;cursor:pointer}' +
     '.sbs-btn.go{position:absolute;right:4vw;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);opacity:0;transition:opacity .5s;z-index:7}.sbs-btn.go.on{opacity:1}' +
     '.sbs-title{position:absolute;inset:0;z-index:12;background:#0c1018;overflow:hidden;opacity:0;transition:opacity .8s ease,transform 1.2s ease}' +
-    '.sbs-title img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 3.4s cubic-bezier(.2,.7,.2,1)}' +
-    '.sbs-title.on{opacity:1}.sbs-title.on img{transform:scale(1)}' +
+    '.sbs-title img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1);transition:transform 3.6s ease-out}' +
+    '.sbs-title.on{opacity:1}.sbs-title.on img{transform:scale(1.12)}' +
     '.sbs-title.open{opacity:0;transition:opacity 1.2s ease .1s}.sbs-title.open img{transform:scale(1.5);transition:transform 1.5s cubic-bezier(.5,0,.8,.4)}' +
     '.sbs-tch.on{transition:transform 1.5s cubic-bezier(.4,0,.2,1),opacity .7s}' +
     '@media (orientation:portrait),(max-width:700px){.sbs-tch.on.mid{transform:translate(-50%,-19vh)}}' +
@@ -226,7 +226,7 @@
   function label(s) { return s >= 85 ? 'Excellent !' : s >= 68 ? 'Tr\u00e8s bien !' : s >= 55 ? 'Bien' : s >= 42 ? 'Pas mal' : 'Encore une fois'; }
 
   /* ---------- the scene player ---------- */
-  function run(id, done) {
+  function run(id, done, opts) {
     var S = SCENES[id]; if (!S) { done && done(null); return; }
     injectCSS();
     var LAND = true, FY = .96, FH = .68, vw = 0, vh = 0, Ww = 0, Hw = 0, camTop = 0, dead = false, stream = null, results = [], timers = [];
@@ -243,6 +243,7 @@
     start.innerHTML = '<h2>Scene time</h2><p>Your teacher will set the scene. Turn your sound on and say your words out loud!</p>';
     var go = el('button', 'sbs-btn', 'Start'); start.appendChild(go);
     [cam, vig, front, top, say, sc, bot, haze, tch, card, cont, skip, start].forEach(function (n) { root.appendChild(n); });
+    if (opts && opts.auto) root.style.transition = 'none';
     document.body.appendChild(root); requestAnimationFrame(function () { root.classList.add('on'); });
     cam.classList.add('focus');   /* while the teacher explains, the scene waits quietly behind her */
 
@@ -371,10 +372,10 @@
     /* the opening picture: it settles into view while the teacher says welcome, then opens into the scene */
     async function opening() {
       var t = el('div', 'sbs-title'), im = el('img'); im.alt = ''; im.src = UI + ((window.innerWidth / window.innerHeight > 1) ? 'scenario-title-land.webp' : 'scenario-title-port.webp') + V;
+      if (opts && opts.auto) t.style.transition = 'none';
       t.appendChild(im); root.insertBefore(t, start);
       void t.offsetWidth; requestAnimationFrame(function () { t.classList.add('on'); });
-      var said = speak(S.welcome), min = wait(reduced ? 600 : 3000);
-      await Promise.all([said, min]);
+      await wait(reduced ? 600 : 3000);
       t.classList.add('open'); await wait(reduced ? 100 : 1300); t.remove();
     }
     /* run small actions at exact moments of the clip that is playing right now */
@@ -388,6 +389,7 @@
       var portrait = !LAND;
       tch.src = UI + 'teacher-hello.webp'; if (portrait) tch.classList.add('mid'); haze.classList.add('on'); void tch.offsetWidth; tch.classList.add('on');
       await wait(900);
+      await speak(S.welcome);
       await speak(S.brief[0]);
       /* she glides down, then the list arrives one line at a time as she says it */
       if (portrait) tch.classList.remove('mid');
@@ -506,11 +508,11 @@
     }
     skip.onclick = finishAll;
 
-    go.onclick = function () {
-      go.disabled = true;
+    function begin() {
       var ask = (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) ? navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }) : Promise.reject();
       ask.then(function (s) { stream = s; }).catch(function () { stream = null; }).then(function () {
-        if (!stream) { start.innerHTML = '<h2>Microphone needed</h2><p>Please allow the microphone, then open this lesson again.</p>'; var c = el('button', 'sbs-btn', 'Close'); c.onclick = finishAll; start.appendChild(c); return; }
+        if (!stream && opts && opts.auto) { finishAll(); return; }
+        if (!stream) { start.style.display = ''; start.style.opacity = 1; start.innerHTML = '<h2>Microphone needed</h2><p>Please allow the microphone, then open this lesson again.</p>'; var c = el('button', 'sbs-btn', 'Close'); c.onclick = finishAll; start.appendChild(c); return; }
         start.style.opacity = 0; setTimeout(function () { start.remove(); }, 450);
         bedStart();
         (async function () {
@@ -519,7 +521,10 @@
           if (dead) return; await ending(); finishAll();
         })().catch(function (e) { console.error('scenario', e); finishAll(); });
       });
-    };
+    }
+    go.onclick = function () { go.disabled = true; begin(); };
+    /* straight after the last drill: no card at all, the opening picture comes by itself */
+    if (opts && opts.auto) { start.style.display = 'none'; begin(); }
   }
 
   window.SBScenario = { run: run, scenes: SCENES, _pass: PASS };
