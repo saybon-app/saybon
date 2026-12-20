@@ -258,7 +258,7 @@ function proSpeakLines(lines,done){
  }
  next();
 }
-function proFold(t){t=String(t||'').toLowerCase();try{t=t.normalize('NFD').replace(/[`-?]/g,'');}catch(e){}return t.replace(/[’']/g,"'");}
+function proFold(t){t=String(t||'').toLowerCase();try{t=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(e){}return t.replace(/[\u2019']/g,"'");}
 function proRenderSelect(c,cfg,ctx){
  var kind=cfg.kind||'profession',profile=proPersonalRead(),P=window.SBPRO_PERSONAL||{countries:[],jobs:[],places:[],play:function(){return Promise.resolve('err')},selSegs:function(){return []},stop:function(){}};
  var L={country:{list:P.countries,prompt:'Select your country to hear how it is said in French',ph:'Search your country',key:'country'},
