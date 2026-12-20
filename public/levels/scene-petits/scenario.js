@@ -8,7 +8,7 @@
   'use strict';
   var API = 'https://saybonapp-server.onrender.com';
   var AUD = '/assets/audio/lp/scenario/', CAST = '/assets/scenes/cast/', BG = '/assets/scenes/bg/', UI = '/assets/scenes/ui/';
-  var JAZZ = '/assets/audio/lesson-jazz.mp3', V = '?v=3';
+  var JAZZ = '/assets/audio/lesson-jazz.mp3', V = '?v=4';
   var PRAISE = ['/audio/feedback/kids-k3-1.mp3', '/audio/feedback/kids-k3-2.mp3', '/audio/feedback/kids-k2-1.mp3'];
   var PASS = 45, GOOD = 70;          /* pronunciation score needed (0-100). Not yet calibrated on real children's voices. */
   var REC_MS = 3000;                 /* how long the microphone listens after "your turn" */
@@ -245,7 +245,7 @@
       S.extras.forEach(function (x) { add(x.id, x.poses[0]); });
       S.walkers.forEach(function (w) { add(w.id, 'walk'); });
       ['walk', 'stand'].forEach(function (p) { add(S.friend.id, p); add(S.teacher.id, p); });
-      [UI + 'teacher-open.webp'].forEach(function (u) { var im = new Image(); im.src = u; list.push(im); });
+      [UI + 'teacher-hello.webp', UI + 'teacher-open.webp'].forEach(function (u) { var im = new Image(); im.src = u; list.push(im); });
     }
     preload();
 
@@ -359,7 +359,7 @@
 
     /* ----- the teacher explains the scene ----- */
     async function briefing() {
-      tch.src = UI + 'teacher-open.webp'; haze.classList.add('on'); void tch.offsetWidth; tch.classList.add('on');
+      tch.src = UI + 'teacher-hello.webp'; haze.classList.add('on'); void tch.offsetWidth; tch.classList.add('on');
       await wait(900);
       await speak(S.brief[0]);
       card.innerHTML = '<h3>Your mission</h3>' + S.tasks.map(function (t, i) { return '<div class="sbs-row"><b>' + (i + 1) + '</b><div><span>' + t + '</span></div></div>'; }).join('');

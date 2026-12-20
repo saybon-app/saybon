@@ -10,14 +10,14 @@ function save(o, t, what) { const out = o.crlf ? t.replace(/\n/g, "\r\n") : t; i
 {
   const o = load("public/levels/A0/les-petits/lesson-engine.js"); let t = o.text;
   if (!t.includes("SBScenario")) { console.error("\nThe scene is not installed yet (saybon-scenario1). Nothing was changed."); process.exit(1); }
-  t = t.replace(/\/levels\/scene-petits\/scenario\.js\?v=\d+/, "/levels/scene-petits/scenario.js?v=3").replace(/\/levels\/scene-petits\/celebrate\.js\?v=\d+/, "/levels/scene-petits/celebrate.js?v=2");
-  t = t.replace(/\/levels\/scene-paris\/scene-ui\.js\?v=63/, "/levels/scene-paris/scene-ui.js?v=64");
+  t = t.replace(/\/levels\/scene-petits\/scenario\.js\?v=\d+/, "/levels/scene-petits/scenario.js?v=4").replace(/\/levels\/scene-petits\/celebrate\.js\?v=\d+/, "/levels/scene-petits/celebrate.js?v=2");
+  t = t.replace(/\/levels\/scene-paris\/scene-ui\.js\?v=(63|64)/, "/levels/scene-paris/scene-ui.js?v=65");
   if (!t.includes("admin-reset.js")) t = t.replace(/\s*$/, "\n") + 'try{import("/js/admin-reset.js?v=2");}catch(e){}\n';
   else t = t.replace("/js/admin-reset.js?v=1", "/js/admin-reset.js?v=2");
   save(o, t, "lesson-engine.js: new versions and reset button");
   const su = load("public/levels/scene-paris/scene-ui.js"); let u = su.text;
-  if (!u.includes("dn+'.mp3?v=6'") && !u.includes("dn+'.mp3?v=7'")) { console.error("\nCould not find the couplet audio version. Nothing more was changed."); process.exit(1); }
-  u = u.replace("fetch(dn+'.json?v=6')", "fetch(dn+'.json?v=7')").replace("media.src=dn+'.mp3?v=6'", "media.src=dn+'.mp3?v=7'");
+  if (!/dn\+'\.mp3\?v=[678]'/.test(u)) { console.error("\nCould not find the couplet audio version. Nothing more was changed."); process.exit(1); }
+  u = u.replace(/dn\+'\.json\?v=[67]'/, "dn+'.json?v=8'").replace(/dn\+'\.mp3\?v=[67]'/, "dn+'.mp3?v=8'");
   save(su, u, "scene-ui.js: new couplet audio version");
   const dir = path.join(root, "public", "levels", "A0", "les-petits");
   for (const f of fs.readdirSync(dir).filter(x => /^lesson.*\.html$/i.test(x))) { const h = load("public/levels/A0/les-petits/" + f); save(h, h.text.replace(/lesson-engine\.js\?v=(\d+)/g, (m, v) => +v < 47 ? "lesson-engine.js?v=47" : m), f); }
