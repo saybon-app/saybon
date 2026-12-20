@@ -13,6 +13,9 @@ function norm(src, dst) {
   if (m) { const j = JSON.parse(m[0]); f += `:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true`; }
   run(["-i", src, "-af", f, "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "96k", dst]);
 }
+/* the lines were first recorded without an accent: re-record them once, in Mira with an American accent */
+const stamp = path.join(out, ".voice-american-mira");
+if (!fs.existsSync(stamp)) for (const n of need) { const f = path.join(out, n + ".mp3"); if (fs.existsSync(f)) fs.rmSync(f); }
 let made = 0;
 for (const name of need) {
   const dst = path.join(out, name + ".mp3");
@@ -28,4 +31,5 @@ for (const name of need) {
 const missing = need.filter(n => !fs.existsSync(path.join(out, n + ".mp3")) || fs.statSync(path.join(out, n + ".mp3")).size < 2000);
 if (missing.length) { console.error("\nStill missing: " + missing.join(", ")); process.exit(1); }
 for (const f of ["bonjour", "salut", "aurevoir"]) for (const x of ["_p1.mp3", "_p1.json", "_q.mp3", "_a.mp3"]) if (!fs.existsSync(path.join(out, f + x))) { console.error("The French part is missing: " + f + x); process.exit(1); }
+fs.writeFileSync(stamp, "Mira, American accent\n");
 console.log("\nAll " + need.length + " new teacher lines are ready (" + made + " recorded now).");

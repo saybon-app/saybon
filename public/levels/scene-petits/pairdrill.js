@@ -6,7 +6,7 @@
    SBPairDrill.run({word, kp, spk, st, res, cv, sc, I, T, musicOff, musicOn, isDead, set, get, next, restart}) */
 (function () {
   if (window.SBPairDrill) return;
-  var B = '/assets/audio/lp/pd/', V = '?v=1', PASS = 50, TRIES = 3;
+  var B = '/assets/audio/lp/pd/', V = '?v=2', PASS = 50, TRIES = 3;
   var W = { bonjour: { ref: 'Bonjour', end: 'end_bonjour' }, salut: { ref: 'Salut', end: 'end_salut' }, aurevoir: { ref: 'Au revoir', end: 'end_aurevoir' } };
   var OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4'];
   function u(n) { return B + n + '.mp3' + V; }
@@ -213,7 +213,7 @@
     async function start() {
       o.musicOff(); requestAnimationFrame(loop);
       steps(1); say('Listen, then say both with me!');
-      if (o.word === 'bonjour') await play(u('intro'));
+      await play(u(o.word === 'bonjour' ? 'intro' : 'open_' + o.word));
       if (dead()) return;
       var j = { gaps: [] };
       try { j = await fetch(B + o.word + '_p1.json' + V).then(function (r) { return r.json(); }); } catch (e) { }
