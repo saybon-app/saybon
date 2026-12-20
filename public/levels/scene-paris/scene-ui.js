@@ -401,7 +401,10 @@ window.__psUI=function(partNum,blocks,ctx){
   var kp=swap(c,'<div class="pc-top"><div class="pc-hn">'+KDT[DK]+'</div><div class="pc-hi">Listen, then say it with me!</div><div class="pc-hp">Headphones work best</div></div><div class="pc-mid"><div class="pc-s1 pc-dl"><button type="button" class="pc-teach pc-spk" aria-label="Teacher">'+I.mic+'</button><div class="pc-hslot"></div><canvas class="pc-wv" width="560" height="88"></canvas></div></div><div class="pc-bot"><div class="pc-st"></div><div class="pc-res"></div></div>');
   kp.classList.add('pc-pr');
   var kSpk=kp.querySelector('.pc-spk'),kSt=kp.querySelector('.pc-st'),kRes=kp.querySelector('.pc-res'),kCv=kp.querySelector('.pc-wv'),kG=kCv.getContext('2d');
-  var kH=[],kGaps=[],kMax=[],kIn=-1,kWent=false;
+  var kH=[],kGaps=[],kMax=[],kIn=-1,kWent=false;/*SBL1SCORE*/var kJobs=[],kCur=null,KREF=({bonjour:'Bonjour bonjour',salut:'Salut salut',aurevoir:'Au revoir au revoir'})[DK]||'';
+  if(kids()&&!window.SBPScore){try{var _ps=document.createElement('script');_ps.src='/levels/scene-petits/pscore.js?v=1';document.head.appendChild(_ps);}catch(e){}}
+  function kStartRec(){if(!kids()||!stream||!window.MediaRecorder)return;try{var ch=[],r=new MediaRecorder(stream),j={r:r};j.p=new Promise(function(res){r.onstop=function(){res(ch.length?new Blob(ch,{type:r.mimeType||'audio/webm'}):null);};});r.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data);};r.start();kJobs.push(j);kCur=j;}catch(e){}}
+  function kStopRec(){var j=kCur;kCur=null;if(!j)return;setTimeout(function(){try{if(j.r.state!=='inactive')j.r.stop();}catch(e){}},350);}
   for(var kq=0;kq<56;kq++)kH.push(0);
   function kDraw(){
    if(dead)return;raf=requestAnimationFrame(kDraw);
@@ -411,7 +414,7 @@ window.__psUI=function(partNum,blocks,ctx){
    kH.push(v);kH.shift();
    kG.clearRect(0,0,560,88);
    for(var j=0;j<kH.length;j++){var h=3+kH[j]*70,x=j*10+3;kG.fillStyle='rgba(255,214,140,'+(.35+.65*kH[j])+')';var y=44-h/2;kG.beginPath();if(kG.roundRect)kG.roundRect(x,y,5,h,2.5);else kG.rect(x,y,5,h);kG.fill();}
-   if(w!==kIn){kIn=w;kp.classList.toggle('is-rec',w>=0);if(sc())sc().micState(w>=0?'rec':'');}
+   if(w!==kIn){if(kIn>=0)kStopRec();kIn=w;if(w>=0)kStartRec();kp.classList.toggle('is-rec',w>=0);if(sc())sc().micState(w>=0?'rec':'');}
   }
   raf=requestAnimationFrame(kDraw);
   function kNext(){if(kWent)return;kWent=true;var mx3=(window.__psMax&&window.__psMax())||0;if(mx3&&partNum>=mx3)rsWrite(0);else if(partNum>rsRead())rsWrite(partNum);advance();}
@@ -425,14 +428,33 @@ window.__psUI=function(partNum,blocks,ctx){
     kRes.querySelector('.pc-redo').onclick=function(){window.__psUI(partNum,blocks,ctx);};
     kRes.querySelector('.pc-next').onclick=kNext;return;
    }
-   var r=hits/Math.max(1,kGaps.length),n=r>=.5?3:(r>=.25?2:1),hh='';
-   for(var q=0;q<3;q++)hh+='<span'+(q<n?'':' class="off"')+' style="animation-delay:'+(q*.18)+'s">\u2605</span>';
-   kRes.innerHTML='<div class="pc-fb"><div class="pc-stars">'+hh+'</div><div class="pc-msg">'+(n===3?'Bravo !<small>You said it with me \u2014 super!</small>':(n===2?'Tr\u00e8s bien !<small>Very good \u2014 well done!</small>':'Bon effort !<small>Good try \u2014 you\u2019ll get it</small>'))+'</div></div><div class="pc-acts"><button type="button" class="pc-go pc-next">Next '+I.next+'</button></div>';
-   kRes.querySelector('.pc-next').onclick=kNext;
-   if(sc())sc().cheer();
-   T(kNext,1400);
+   var r=hits/Math.max(1,kGaps.length),n=r>=.5?3:(r>=.25?2:1);
+   function kShow(pc){
+    var hh='',msg;
+    if(pc!==null){n=pc>=85?3:(pc>=70?2:(pc>=45?1:0));}
+    for(var q=0;q<3;q++)hh+='<span'+(q<n?'':' class="off"')+' style="animation-delay:'+(q*.18)+'s">\u2605</span>';
+    if(pc===null)msg=(n===3?'Bravo !<small>You said it with me \u2014 super!</small>':(n===2?'Tr\u00e8s bien !<small>Very good \u2014 well done!</small>':'Bon effort !<small>Good try \u2014 you\u2019ll get it</small>'));
+    else msg=(pc>=85?'Excellent !<small>You sounded just like me!</small>':(pc>=70?'Tr\u00e8s bien !<small>Very good \u2014 well done!</small>':(pc>=45?'Bien !<small>Good try \u2014 keep going</small>':'Encore une fois !<small>Listen again and copy the sound</small>')));
+    kRes.innerHTML='<div class="pc-fb"><div class="pc-stars">'+hh+'</div>'+(pc!==null?'<div class="pc-msg" style="font-size:2rem;font-weight:700;margin-bottom:2px">'+pc+'%</div>':'')+'<div class="pc-msg">'+msg+'</div></div><div class="pc-acts"><button type="button" class="pc-go pc-next">Next '+I.next+'</button></div>';
+    kRes.querySelector('.pc-next').onclick=kNext;
+    if(pc!==null){try{var _pk='psK:'+lessonNo(),_po={};try{_po=JSON.parse(localStorage.getItem(_pk)||'{}')||{};}catch(e1){}_po[partNum]=n;localStorage.setItem(_pk,JSON.stringify(_po));window.__kScores=_po;var _pp='psP:'+lessonNo(),_pq={};try{_pq=JSON.parse(localStorage.getItem(_pp)||'{}')||{};}catch(e2){}_pq[DK]=pc;localStorage.setItem(_pp,JSON.stringify(_pq));window.__kPct=window.__kPct||{};window.__kPct[DK]=pc;}catch(e3){}}
+    if(sc())sc().cheer();
+    T(kNext,pc!==null?4500:1400);
+   }
+   kSt.textContent='Checking how you sounded\u2026';
+   var _t0=Date.now();(function _wait(){if(window.SBPScore||Date.now()-_t0>3000){go();}else setTimeout(_wait,150);})();
+   function go(){
+    var all=Promise.all(kJobs.map(function(j){return j.p.then(function(b){if(!b)return {quiet:true};return window.SBPScore?window.SBPScore.score(b,KREF):{err:true};}).catch(function(){return {err:true};});}));
+    Promise.race([all,new Promise(function(res){setTimeout(function(){res(null);},12000);})]).then(function(rs){
+     kSt.textContent='';
+     var sc2=[];(rs||[]).forEach(function(x){if(x&&typeof x.score==='number')sc2.push(x.score);else if(x&&x.quiet)sc2.push(0);});
+     var real=(rs||[]).some(function(x){return x&&typeof x.score==='number';});
+     kShow(real?Math.round(sc2.reduce(function(a,b){return a+b;},0)/sc2.length):null);
+    });
+   }
+   
   }
-  fetch(dn+'.json?v=6').then(function(r){return r.json();}).then(function(j){
+  fetch(dn+'.json?v=7').then(function(r){return r.json();}).then(function(j){
    kGaps=j.gaps||[];kMax=kGaps.map(function(){return 0;});
    return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
   }).then(function(s2){
@@ -440,7 +462,7 @@ window.__psUI=function(partNum,blocks,ctx){
    stream=s2;
    try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();var ms2=actx.createMediaStreamSource(s2);mAn=actx.createAnalyser();mAn.fftSize=64;mData=new Uint8Array(mAn.frequencyBinCount);ms2.connect(mAn);}catch(e){mAn=null;}
    musicOff();
-   media=new Audio();media.preload='auto';media.__cue=1;media.src=dn+'.mp3?v=6';
+   media=new Audio();media.preload='auto';media.__cue=1;media.src=dn+'.mp3?v=7';
    media.addEventListener('playing',function(){kSpk.classList.add('on');var hx=kp.querySelector('.pc-hint');if(hx)hx.remove();if(sc())sc().listen();});
    media.addEventListener('pause',function(){if(!media.ended)kSpk.classList.remove('on');});
    media.addEventListener('ended',kEnd);

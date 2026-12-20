@@ -62,3 +62,4 @@ if(isAdmin){
     });
   }).catch(function(){ applyUnlocks(1); });
 }
+try{import("/js/admin-reset.js?v=2");}catch(e){}
