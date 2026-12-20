@@ -1,0 +1,75 @@
+// Les Petits lesson 1 (on top of the 19 Dec 20:34 state): reset button, scenario, real score after every phrase, trophy with all the scores.
+// Safe to run twice. Backs up to .saybon-backups\l1-<stamp>.
+import fs from "fs"; import path from "path";
+const root = path.resolve(process.argv[2] || process.cwd());
+const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14), bak = path.join(root, ".saybon-backups", "l1-" + stamp);
+function load(rel) { const f = path.join(root, rel); if (!fs.existsSync(f)) { console.error("Missing file: " + rel + ". Nothing more was changed."); process.exit(1); } const raw = fs.readFileSync(f, "utf8"); return { f, rel, raw, crlf: raw.includes("\r\n"), text: raw.replace(/\r\n/g, "\n") }; }
+function save(o, t, what) { const out = o.crlf ? t.replace(/\n/g, "\r\n") : t; if (out === o.raw) { console.log("  already done: " + what); return; } fs.mkdirSync(path.dirname(path.join(bak, o.rel)), { recursive: true }); fs.writeFileSync(path.join(bak, o.rel), o.raw); fs.writeFileSync(o.f, out); console.log("  changed: " + what); }
+function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not find the place to change (" + what + "). Nothing more was changed."); process.exit(1); } }
+
+/* 1. the drill: record each of the child's turns, score it for real, show the score at the end of the phrase */
+{
+  const o = load("public/levels/scene-paris/scene-ui.js"); let t = o.text;
+  if (!t.includes("/*SBL1SCORE*/")) {
+    const a1 = "var kH=[],kGaps=[],kMax=[],kIn=-1,kWent=false;"; need(t, a1, "drill start");
+    t = t.replace(a1, a1 + `/*SBL1SCORE*/var kJobs=[],kCur=null,KREF=({bonjour:'Bonjour bonjour',salut:'Salut salut',aurevoir:'Au revoir au revoir'})[DK]||'';
+  if(kids()&&!window.SBPScore){try{var _ps=document.createElement('script');_ps.src='/levels/scene-petits/pscore.js?v=1';document.head.appendChild(_ps);}catch(e){}}
+  function kStartRec(){if(!kids()||!stream||!window.MediaRecorder)return;try{var ch=[],r=new MediaRecorder(stream),j={r:r};j.p=new Promise(function(res){r.onstop=function(){res(ch.length?new Blob(ch,{type:r.mimeType||'audio/webm'}):null);};});r.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data);};r.start();kJobs.push(j);kCur=j;}catch(e){}}
+  function kStopRec(){var j=kCur;kCur=null;if(!j)return;setTimeout(function(){try{if(j.r.state!=='inactive')j.r.stop();}catch(e){}},350);}`);
+    const a2 = "if(w!==kIn){kIn=w;kp.classList.toggle('is-rec',w>=0);"; need(t, a2, "mic window");
+    t = t.replace(a2, "if(w!==kIn){if(kIn>=0)kStopRec();kIn=w;if(w>=0)kStartRec();kp.classList.toggle('is-rec',w>=0);");
+    const i1 = t.indexOf("var r=hits/Math.max(1,kGaps.length),n=r>=.5?3:(r>=.25?2:1),hh='';"), i2 = t.indexOf("T(kNext,1400);", i1);
+    if (i1 < 0 || i2 < 0) { console.error("\nCould not find the result screen of the drill. Nothing more was changed."); process.exit(1); }
+    const newEnd = `var r=hits/Math.max(1,kGaps.length),n=r>=.5?3:(r>=.25?2:1);
+   function kShow(pc){
+    var hh='',msg;
+    if(pc!==null){n=pc>=85?3:(pc>=70?2:(pc>=45?1:0));}
+    for(var q=0;q<3;q++)hh+='<span'+(q<n?'':' class="off"')+' style="animation-delay:'+(q*.18)+'s">\\u2605</span>';
+    if(pc===null)msg=(n===3?'Bravo !<small>You said it with me \\u2014 super!</small>':(n===2?'Tr\\u00e8s bien !<small>Very good \\u2014 well done!</small>':'Bon effort !<small>Good try \\u2014 you\\u2019ll get it</small>'));
+    else msg=(pc>=85?'Excellent !<small>You sounded just like me!</small>':(pc>=70?'Tr\\u00e8s bien !<small>Very good \\u2014 well done!</small>':(pc>=45?'Bien !<small>Good try \\u2014 keep going</small>':'Encore une fois !<small>Listen again and copy the sound</small>')));
+    kRes.innerHTML='<div class="pc-fb"><div class="pc-stars">'+hh+'</div>'+(pc!==null?'<div class="pc-msg" style="font-size:2rem;font-weight:700;margin-bottom:2px">'+pc+'%</div>':'')+'<div class="pc-msg">'+msg+'</div></div><div class="pc-acts"><button type="button" class="pc-go pc-next">Next '+I.next+'</button></div>';
+    kRes.querySelector('.pc-next').onclick=kNext;
+    if(pc!==null){try{var _pk='psK:'+lessonNo(),_po={};try{_po=JSON.parse(localStorage.getItem(_pk)||'{}')||{};}catch(e1){}_po[partNum]=n;localStorage.setItem(_pk,JSON.stringify(_po));window.__kScores=_po;var _pp='psP:'+lessonNo(),_pq={};try{_pq=JSON.parse(localStorage.getItem(_pp)||'{}')||{};}catch(e2){}_pq[DK]=pc;localStorage.setItem(_pp,JSON.stringify(_pq));window.__kPct=window.__kPct||{};window.__kPct[DK]=pc;}catch(e3){}}
+    if(sc())sc().cheer();
+    T(kNext,pc!==null?4500:1400);
+   }
+   kSt.textContent='Checking how you sounded\\u2026';
+   var _t0=Date.now();(function _wait(){if(window.SBPScore||Date.now()-_t0>3000){go();}else setTimeout(_wait,150);})();
+   function go(){
+    var all=Promise.all(kJobs.map(function(j){return j.p.then(function(b){if(!b)return {quiet:true};return window.SBPScore?window.SBPScore.score(b,KREF):{err:true};}).catch(function(){return {err:true};});}));
+    Promise.race([all,new Promise(function(res){setTimeout(function(){res(null);},12000);})]).then(function(rs){
+     kSt.textContent='';
+     var sc2=[];(rs||[]).forEach(function(x){if(x&&typeof x.score==='number')sc2.push(x.score);else if(x&&x.quiet)sc2.push(0);});
+     var real=(rs||[]).some(function(x){return x&&typeof x.score==='number';});
+     kShow(real?Math.round(sc2.reduce(function(a,b){return a+b;},0)/sc2.length):null);
+    });
+   }
+   `;
+    t = t.slice(0, i1) + newEnd + t.slice(i2 + "T(kNext,1400);".length);
+    t = t.replace("fetch(dn+'.json?v=6')", "fetch(dn+'.json?v=7')").replace("media.src=dn+'.mp3?v=6'", "media.src=dn+'.mp3?v=7'");
+  }
+  save(o, t, "drill scoring (scene-ui.js)");
+}
+/* 2. the lesson engine: scenario, trophy with all scores, reset button */
+{
+  const o = load("public/levels/A0/les-petits/lesson-engine.js"); let t = o.text;
+  if (!t.includes("SBScenario")) { console.error("\nThe scenario hook is missing from lesson-engine.js. Nothing more was changed."); process.exit(1); }
+  const oldRun = 'window.SBScenario.run("lp01-s1",function(r){show(r?r.pct:pct);});';
+  const newRun = 'window.SBScenario.run("lp01-s1",function(r){var P={};try{P=JSON.parse(localStorage.getItem("psP:1")||"{}")||{};}catch(e){}var mp=window.__kPct||{};Object.keys(mp).forEach(function(k){P[k]=mp[k];});var rows=[],tl=[];[["bonjour","Bonjour"],["salut","Salut"],["aurevoir","Au revoir"]].forEach(function(d){if(typeof P[d[0]]==="number"){rows.push({label:d[1],pct:P[d[0]]});tl.push(P[d[0]]);}});if(r){rows.push({label:"Scenario",pct:r.pct});tl.push(r.pct);}var tp=tl.length?Math.round(tl.reduce(function(a,b){return a+b;},0)/tl.length):pct;try{localStorage.removeItem("psP:1");}catch(e){}if(window.SBCelebrate)window.SBCelebrate.show({pct:tp,lesson:LESSON,next:next,rows:rows});});';
+  if (t.includes(oldRun)) t = t.replace(oldRun, newRun); else need(t, 'localStorage.getItem("psP:1")', "trophy scores");
+  t = t.replace(/\/levels\/scene-petits\/scenario\.js\?v=\d+/, "/levels/scene-petits/scenario.js?v=5").replace(/\/levels\/scene-petits\/celebrate\.js\?v=\d+/, "/levels/scene-petits/celebrate.js?v=3").replace(/\/levels\/scene-paris\/scene-ui\.js\?v=\d+/, "/levels/scene-paris/scene-ui.js?v=66");
+  if (!t.includes("admin-reset.js")) t = t.replace(/\s*$/, "\n") + 'try{import("/js/admin-reset.js?v=2");}catch(e){}\n';
+  save(o, t, "lesson-engine.js (scenario, trophy scores, reset button)");
+  const dir = path.join(root, "public", "levels", "A0", "les-petits");
+  for (const f of fs.readdirSync(dir).filter(x => /^lesson.*\.html$/i.test(x))) { const h = load("public/levels/A0/les-petits/" + f); save(h, h.text.replace(/lesson-engine\.js\?v=(\d+)/g, (m, v) => +v < 48 ? "lesson-engine.js?v=48" : m), f); }
+}
+/* 3. the reset button on the hubs */
+{
+  const o = load("public/levels/A0/les-petits/index.html"); let t = o.text;
+  if (!t.includes("admin-reset.js")) { need(t, "</body>", "hub end"); t = t.replace("</body>", '<script type="module" src="/js/admin-reset.js?v=2"></script>\n</body>'); }
+  save(o, t, "Les Petits hub: reset button");
+  const h = load("public/levels/hub-unlock-tp.js"); let u = h.text;
+  if (!u.includes("admin-reset.js")) u = u.replace(/\s*$/, "\n") + 'try{import("/js/admin-reset.js?v=2");}catch(e){}\n';
+  save(h, u, "other level hubs: reset button");
+}
+console.log("\nDone.");
