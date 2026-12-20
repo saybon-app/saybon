@@ -10,7 +10,7 @@ const html = '<div style="text-align:center;"><div style="font-size:46px;line-he
  + '<p ' + P + '>Today, we\'re learning three ways to greet people and say goodbye in French: <b>Bonjour</b>, <b>Salut</b> and <b>Au revoir</b>!</p>'
  + '<p ' + P + '>Here\'s how it works: I\'ll say a little question and its answer. Listen carefully, then say both after me. We\'ll practise together, one pair at a time.</p>'
  + '<p ' + P + '>We\'ll do this for all three expressions. And when we\'re done, it\'ll be your turn to step into a little French world, where you\'ll meet people and have your own conversation using everything you\'ve just learned!</p>'
- + '<p ' + P + '>Are you ready? <b>On y va !</b> \\uD83C\\uDDEB\\uD83C\\uDDF7</p></div>';
+ + '<p ' + P + '>Are you ready? <b>On y va !</b></p></div>';
 const snippet = '/*L1INTRO*/if(LEVEL==="a0-les-petits"&&LESSON===1){allAssets=allAssets.map(function(a){return(String(a.part)==="1"&&a.type==="text")?Object.assign({},a,{content:\'' + html.replace(/'/g, "\\'") + '\'}):a;});}';
 let out;
 if (t.includes("/*L1INTRO*/")) { out = t.replace(/\/\*L1INTRO\*\/[\s\S]*?:a;\}\);\}/, () => snippet); }
