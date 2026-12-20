@@ -423,11 +423,11 @@ window.__psUI=function(partNum,blocks,ctx){
    try{if(stream)stream.getTracks().forEach(function(t){t.stop();});}catch(e){}
    var hits=0;kMax.forEach(function(x){if(x>.12)hits++;});try{if(kids()){var _kr=hits/Math.max(1,kGaps.length),_ks=!hits?0:(_kr>=.5?3:(_kr>=.25?2:1)),_kk='psK:'+lessonNo(),_ko={};try{_ko=JSON.parse(localStorage.getItem(_kk)||'{}')||{};}catch(e1){}_ko[partNum]=_ks;try{localStorage.setItem(_kk,JSON.stringify(_ko));}catch(e2){}window.__kScores=_ko;}}catch(e0){}
    kSt.textContent='';kp.classList.add('scored');
-   if(!hits){
+   /*SBQUIET*/var kQuiet=function(){try{var _qk='psP:'+lessonNo(),_qo=JSON.parse(localStorage.getItem(_qk)||'{}')||{};delete _qo[DK];localStorage.setItem(_qk,JSON.stringify(_qo));if(window.__kPct)delete window.__kPct[DK];var _qs='psK:'+lessonNo(),_qt=JSON.parse(localStorage.getItem(_qs)||'{}')||{};_qt[partNum]=0;localStorage.setItem(_qs,JSON.stringify(_qt));window.__kScores=_qt;}catch(e){}
     kRes.innerHTML='<div class="pc-fb" data-sbq="1" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;padding:0 18px;box-sizing:border-box"><div class="pc-msg" style="text-align:center;margin:0">Je ne t\u2019entends pas<small style="display:block;max-width:300px;margin:6px auto 0">I couldn\u2019t hear you. Turn the volume up or use headphones, then try again.</small></div></div><div class="pc-acts" style="display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px"><button type="button" class="pc-rb pc-redo" aria-label="Try again">'+I.redo+'</button><button type="button" class="pc-go pc-next">Next '+I.next+'</button></div>';
     kRes.querySelector('.pc-redo').onclick=function(){window.__psUI(partNum,blocks,ctx);};
-    kRes.querySelector('.pc-next').onclick=kNext;return;
-   }
+    kRes.querySelector('.pc-next').onclick=kNext;};
+   if(!hits&&!kJobs.some(function(j){return j&&j.p;})){kQuiet();return;}
    var r=hits/Math.max(1,kGaps.length),n=r>=.5?3:(r>=.25?2:1);
    function kShow(pc){
     var hh='',msg;
@@ -447,8 +447,9 @@ window.__psUI=function(partNum,blocks,ctx){
     var all=Promise.all(kJobs.map(function(j){return j.p.then(function(b){if(!b)return {quiet:true};return window.SBPScore?window.SBPScore.score(b,KREF):{err:true};}).catch(function(){return {err:true};});}));
     Promise.race([all,new Promise(function(res){setTimeout(function(){res(null);},12000);})]).then(function(rs){
      kSt.textContent='';
-     var sc2=[];(rs||[]).forEach(function(x){if(x&&typeof x.score==='number')sc2.push(window.SBPScore&&window.SBPScore.kid?window.SBPScore.kid(x.score):x.score);else if(x&&x.quiet)sc2.push(0);});
+     var rawMax=0;(rs||[]).forEach(function(x){if(x&&typeof x.score==='number'&&x.score>rawMax)rawMax=x.score;});var sc2=[];(rs||[]).forEach(function(x){if(x&&typeof x.score==='number')sc2.push(window.SBPScore&&window.SBPScore.kid?window.SBPScore.kid(x.score):x.score);else if(x&&x.quiet)sc2.push(0);});
      var real=(rs||[]).some(function(x){return x&&typeof x.score==='number';});
+     if(!hits&&(!real||rawMax<12)){kQuiet();return;}
      kShow(real?Math.round(sc2.reduce(function(a,b){return a+b;},0)/sc2.length):null);
     });
    }

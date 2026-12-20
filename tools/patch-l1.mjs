@@ -57,6 +57,25 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
   t = t.replace(/_part'\+partNum\+'\.mp3\?v=\d*'/g, "_part'+partNum+'.mp3?v=20261221'");
   save(o, t, "drill scoring (scene-ui.js)");
 }
+/* 1b. "I couldn't hear you" must never appear next to a real score. The old test only looked at a rough volume meter; the child's actual recording is the truth. */
+{
+  const o = load("public/levels/scene-paris/scene-ui.js"); let t = o.text;
+  if (!t.includes("/*SBQUIET*/")) {
+    const rx1 = /if\(!hits\)\{(\s*)kRes\.innerHTML='(<div class="pc-fb" data-sbq="1")/;
+    need(t, 'data-sbq="1"', "quiet screen");
+    t = t.replace(rx1, (m, sp, d) => "/*SBQUIET*/var kQuiet=function(){try{var _qk='psP:'+lessonNo(),_qo=JSON.parse(localStorage.getItem(_qk)||'{}')||{};delete _qo[DK];localStorage.setItem(_qk,JSON.stringify(_qo));if(window.__kPct)delete window.__kPct[DK];var _qs='psK:'+lessonNo(),_qt=JSON.parse(localStorage.getItem(_qs)||'{}')||{};_qt[partNum]=0;localStorage.setItem(_qs,JSON.stringify(_qt));window.__kScores=_qt;}catch(e){}" + sp + "kRes.innerHTML='" + d);
+    const rx2 = /(kRes\.querySelector\('\.pc-redo'\)\.onclick=function\(\)\{window\.__psUI\(partNum,blocks,ctx\);\};\s*kRes\.querySelector\('\.pc-next'\)\.onclick=kNext;)return;(\s*\})/;
+    need(t, "pc-redo').onclick=function(){window.__psUI(partNum,blocks,ctx);};", "quiet screen buttons");
+    t = t.replace(rx2, (m, a, b) => a + "};\n   if(!hits&&!kJobs.some(function(j){return j&&j.p;})){kQuiet();return;}");
+    const a3 = "var sc2=[];(rs||[]).forEach(function(x){";
+    need(t, a3, "score collection");
+    t = t.replace(a3, "var rawMax=0;(rs||[]).forEach(function(x){if(x&&typeof x.score==='number'&&x.score>rawMax)rawMax=x.score;});var sc2=[];(rs||[]).forEach(function(x){");
+    const rx4 = /(\s*)kShow\(real\?Math\.round/;
+    need(t, "kShow(real?Math.round", "score show");
+    t = t.replace(rx4, (m, sp) => sp + "if(!hits&&(!real||rawMax<12)){kQuiet();return;}" + sp + "kShow(real?Math.round");
+  }
+  save(o, t, "no 'could not hear you' next to a real score");
+}
 /* 2. the lesson engine: scenario, trophy with all scores, reset button */
 {
   const o = load("public/levels/A0/les-petits/lesson-engine.js"); let t = o.text;
@@ -67,7 +86,7 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
   if (!t.includes("{auto:true}")) { need(t, "rows:rows});});", "scenario start"); t = t.replace("rows:rows});});", "rows:rows});},{auto:true});"); }
   /* the plain "Lesson complete / Bravo" card must never be seen in lesson 1: the scenario picture takes over straight away, so the card is kept invisible */
   { const k = 'padding:34px 22px 28px;">'; if (!t.includes("visibility:hidden;'")) { need(t, "render('<div class=\"ls-card\" style=\"text-align:center;" + k, "lesson complete card"); t = t.replace("render('<div class=\"ls-card\" style=\"text-align:center;" + k, "render('<div class=\"ls-card\" style=\"text-align:center;padding:34px 22px 28px;'+(LEVEL===\"a0-les-petits\"&&LESSON===1?'visibility:hidden;':'')+'\">"); } }
-  t = t.replace(/\/levels\/scene-petits\/scenario\.js\?v=\d+/, "/levels/scene-petits/scenario.js?v=8").replace(/\/levels\/scene-petits\/celebrate\.js\?v=\d+/, "/levels/scene-petits/celebrate.js?v=3").replace(/\/levels\/scene-paris\/scene-ui\.js\?v=\d+/, "/levels/scene-paris/scene-ui.js?v=69");
+  t = t.replace(/\/levels\/scene-petits\/scenario\.js\?v=\d+/, "/levels/scene-petits/scenario.js?v=8").replace(/\/levels\/scene-petits\/celebrate\.js\?v=\d+/, "/levels/scene-petits/celebrate.js?v=3").replace(/\/levels\/scene-paris\/scene-ui\.js\?v=\d+/, "/levels/scene-paris/scene-ui.js?v=70");
   if (!t.includes("admin-reset.js")) t = t.replace(/\s*$/, "\n") + 'try{import("/js/admin-reset.js?v=2");}catch(e){}\n';
   save(o, t, "lesson-engine.js (scenario, trophy scores, reset button)");
   const dir = path.join(root, "public", "levels", "A0", "les-petits");
