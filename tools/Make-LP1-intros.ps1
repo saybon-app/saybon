@@ -16,8 +16,6 @@ node .\tools\audio\build-scenarios.mjs
 $code = $LASTEXITCODE
 if ($code -eq 42) { [Console]::Beep(880,600); Write-Host "Credits ran out. Top up and run this again." -ForegroundColor Yellow; exit 42 }
 if ($code -ne 0) { Write-Host "Stopped with an error (code $code). Send me the lines above." -ForegroundColor Red; exit $code }
-# new version number so phones and browsers fetch the new recordings
-$f1 = ".\public\levels\scene-paris\scene-ui.js"; (Get-Content $f1 -Raw) -replace "(dn\+'\.(json|mp3)\?v=)\d+", '${1}8' | Set-Content $f1 -NoNewline
 git add -A
 git commit -m "Les Petits lesson 1: new introductions for Salut and Au revoir"
 git push

@@ -46,7 +46,7 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
    }
    `;
     t = t.slice(0, i1) + newEnd + t.slice(i2 + "T(kNext,1400);".length);
-    t = t.replace("fetch(dn+'.json?v=6')", "fetch(dn+'.json?v=7')").replace("media.src=dn+'.mp3?v=6'", "media.src=dn+'.mp3?v=7'");
+    t = t.replace("fetch(dn+'.json?v=6')", "fetch(dn+'.json?v=8')").replace("media.src=dn+'.mp3?v=6'", "media.src=dn+'.mp3?v=8'");
   }
   {
     const q1 = `<div class="pc-fb"><div class="pc-msg">Je ne t\\u2019entends pas<small>I couldn\\u2019t hear you \\u2014 turn the volume up or use headphones, then try again</small></div></div><div class="pc-acts"><button type="button" class="pc-rb pc-redo" aria-label="Try again">'+I.redo+'</button><button type="button" class="pc-go pc-next">Next '+I.next+'</button></div>`;
