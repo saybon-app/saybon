@@ -404,7 +404,7 @@ window.__sbKidsEnd=function(){
     var pct=Math.round(tot/Math.max(exp,keys.length));
     try{localStorage.removeItem("psK:"+LESSON);}catch(e){}
     var next=LESSON<25?"lesson"+(LESSON+1)+".html":"";
-    var go=function(){var show=function(p){if(window.SBCelebrate)window.SBCelebrate.show({pct:p,lesson:LESSON,next:next});};if(LESSON===1){var runSc=function(){window.SBScenario.run("lp01-s1",function(r){show(r?r.pct:pct);});};if(window.SBScenario){runSc();}else{var q=document.createElement("script");q.src="/levels/scene-petits/scenario.js?v=2";q.onload=runSc;q.onerror=function(){show(pct);};document.head.appendChild(q);}}else{show(pct);}};
+    var go=function(){var show=function(p){if(window.SBCelebrate)window.SBCelebrate.show({pct:p,lesson:LESSON,next:next});};if(LESSON===1){var runSc=function(){window.SBScenario.run("lp01-s1",function(r){show(r?r.pct:pct);});};if(window.SBScenario){runSc();}else{var q=document.createElement("script");q.src="/levels/scene-petits/scenario.js?v=3";q.onload=runSc;q.onerror=function(){show(pct);};document.head.appendChild(q);}}else{show(pct);}};
     if(window.SBCelebrate){go();}else{var s=document.createElement("script");s.src="/levels/scene-petits/celebrate.js?v=2";s.onload=go;document.head.appendChild(s);}
   }catch(e){console.error("celebration",e);}
 };
@@ -479,5 +479,4 @@ fetch(API_BASE + "/api/levelAssets?level=" + LEVEL + "&lesson=" + LESSON)
 
 
 ;(function(){try{if(!window.__sbXLoad){window.__sbXLoad=1;window.__sbCueVoice='mira';['lesson-cue.js'].forEach(function(n){var s=document.createElement('script');s.src='/levels/'+n+'?v=1';document.head.appendChild(s);});}}catch(e){}})();
-
-
+try{import("/js/admin-reset.js?v=2");}catch(e){}

@@ -8,10 +8,11 @@ var MINE = /^(ps[A-Za-z0-9]*:|saybon_[A-Za-z0-9]+_lesson|lessonbed_t|.*lesson.*(
 function wipe(store) { var n = 0; try { Object.keys(store).forEach(function (k) { if (MINE.test(k) && !KEEP.test(k)) { store.removeItem(k); n++; } }); } catch (e) { } return n; }
 function addButton() {
   if (document.getElementById("sbResetAll")) return;
-  var b = document.createElement("button"); b.id = "sbResetAll"; b.type = "button"; b.textContent = "Reset all lessons";
-  b.style.cssText = "position:fixed;left:14px;bottom:14px;z-index:9999;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(14,18,28,.55);color:rgba(255,255,255,.8);font:600 .74rem/1 Nunito,Poppins,system-ui,sans-serif;letter-spacing:.06em;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)";
+  var onLesson = /\/lesson[-_]?\d*\.html/i.test(location.pathname);
+  var b = document.createElement("button"); b.id = "sbResetAll"; b.type = "button"; b.textContent = onLesson ? "Reset and start afresh" : "Reset all lessons";
+  b.style.cssText = (onLesson ? "position:fixed;left:50%;top:12px;transform:translateX(-50%);" : "position:fixed;left:14px;bottom:14px;") + "z-index:9998;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(14,18,28,.55);color:rgba(255,255,255,.8);font:600 .74rem/1 Nunito,Poppins,system-ui,sans-serif;letter-spacing:.06em;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)";
   b.onclick = function () {
-    if (!confirm("Reset ALL lessons on this device so every lesson starts from scratch?")) return;
+    if (!confirm("Reset all lessons on this device so everything starts from scratch?")) return;
     var n = wipe(localStorage) + wipe(sessionStorage);
     b.textContent = "Done (" + n + " cleared)"; setTimeout(function () { location.reload(); }, 700);
   };

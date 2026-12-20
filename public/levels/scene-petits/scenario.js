@@ -8,7 +8,7 @@
   'use strict';
   var API = 'https://saybonapp-server.onrender.com';
   var AUD = '/assets/audio/lp/scenario/', CAST = '/assets/scenes/cast/', BG = '/assets/scenes/bg/', UI = '/assets/scenes/ui/';
-  var JAZZ = '/assets/audio/lesson-jazz.mp3', V = '?v=2';
+  var JAZZ = '/assets/audio/lesson-jazz.mp3', V = '?v=3';
   var PRAISE = ['/audio/feedback/kids-k3-1.mp3', '/audio/feedback/kids-k3-2.mp3', '/audio/feedback/kids-k2-1.mp3'];
   var PASS = 45, GOOD = 70;          /* pronunciation score needed (0-100). Not yet calibrated on real children's voices. */
   var REC_MS = 3000;                 /* how long the microphone listens after "your turn" */
@@ -56,13 +56,16 @@
     '.sbs-bg{position:absolute;inset:0;width:100%;height:100%;display:block}' +
     '.sbs-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 55%,rgba(8,10,16,.5) 100%);pointer-events:none}' +
     '.sbs-wp,.sbs-a{position:absolute;transform:translateX(-50%);pointer-events:none}' +
-    '.sbs-wp img,.sbs-a img{display:block;height:100%;width:auto}' +
     '.sbs-wp.flip,.sbs-a.flip{transform:translateX(-50%) scaleX(-1)}' +
-    '.sbs-wp img{filter:drop-shadow(0 4px 5px rgba(0,0,0,.3));transform-origin:50% 100%;animation:sbssway 3.4s ease-in-out infinite alternate;animation-delay:var(--d,0s)}' +
-    '@keyframes sbssway{from{transform:rotate(-.9deg) scaleY(1)}to{transform:rotate(.9deg) scaleY(1.012)}}' +
-    '.sbs-a img{filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}' +
-    '.sbs-wp.walk img,.sbs-a.walk img{animation:sbsbob .44s ease-in-out infinite alternate;transform-origin:50% 100%}' +
-    '@keyframes sbsbob{from{transform:translateY(0)}to{transform:translateY(-2.6%)}}' +
+    '.sbs-wp .b,.sbs-a .b{position:relative;height:100%;transform-origin:50% 100%;animation:sbssway 5.2s ease-in-out infinite alternate;animation-delay:var(--d,0s)}' +
+    '.sbs-wp .b img,.sbs-a .b img{display:block;height:100%;width:auto}' +
+    '.sbs-wp .b img{filter:drop-shadow(0 4px 5px rgba(0,0,0,.3))}.sbs-a .b img{filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}' +
+    '.b img.n{position:absolute;left:50%;bottom:0;transform:translateX(-50%);opacity:0;transition:opacity .4s ease}' +
+    '@keyframes sbssway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}' +
+    '.sbs-wp.walk .b,.sbs-a.walk .b{animation:sbsbob .95s ease-in-out infinite alternate}' +
+    '@keyframes sbsbob{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-1.2%) rotate(1deg)}}' +
+    '.sbs-a.nod .b{animation:sbsnod .8s ease-in-out}' +
+    '@keyframes sbsnod{0%,100%{transform:scale(1)}45%{transform:scale(1.035)}}' +
     '.sbs-front{position:absolute;inset:0;pointer-events:none}' +
     '.sbs-top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 0;display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none}' +
     '.sbs-cap{max-width:min(560px,92vw);padding:9px 20px;border-radius:999px;background:rgba(14,18,28,.52);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-weight:300;font-size:1rem;letter-spacing:.01em;text-align:center;opacity:0;transform:translateY(-6px);transition:all .35s}' +
@@ -92,9 +95,12 @@
     '@keyframes sbsring{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}' +
     '.sbs-bar{width:min(240px,60vw);height:3px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;opacity:0;transition:opacity .2s}.sbs-bar.on{opacity:1}' +
     '.sbs-bar i{display:block;height:100%;width:0;background:#f0c36a}' +
-    '.sbs-tch{position:absolute;bottom:0;height:min(84vh,92vw*1.5);width:auto;left:2vw;transform:translateX(-120%);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;pointer-events:none;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45));z-index:4}' +
-    '.sbs-tch.on{transform:none;opacity:1}' +
-    '.sbs-tch.open{height:min(86vh,100vw*1.55)}' +
+    '.sbs-haze{position:absolute;left:50%;bottom:0;width:min(72vw,680px);height:96vh;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 55%,rgba(255,206,110,.45),rgba(255,206,110,0) 66%);opacity:0;pointer-events:none;z-index:3;transition:opacity .8s}' +
+    '.sbs-haze.on{opacity:1;animation:sbshaze 2.6s ease-in-out infinite alternate}' +
+    '@keyframes sbshaze{from{opacity:.5;transform:translateX(-50%) scale(.96)}to{opacity:1;transform:translateX(-50%) scale(1.06)}}' +
+    '.sbs-tch{position:absolute;left:50%;bottom:1vh;height:min(86vh,100vw*1.5);width:auto;transform:translate(-50%,6%);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s;pointer-events:none;z-index:4}' +
+    '.sbs-tch.on{transform:translate(-50%,0);opacity:1;animation:sbsglow 2.6s ease-in-out .9s infinite alternate}' +
+    '@keyframes sbsglow{from{filter:drop-shadow(0 0 10px rgba(255,214,120,.45)) drop-shadow(0 0 26px rgba(255,190,90,.25))}to{filter:drop-shadow(0 0 22px rgba(255,224,140,.95)) drop-shadow(0 0 60px rgba(255,196,96,.6))}}' +
     '.sbs-card{position:absolute;right:4vw;top:50%;transform:translateY(-50%) scale(.95);width:min(380px,44vw);padding:20px 22px;border-radius:24px;background:rgba(14,18,28,.62);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;transition:all .5s;pointer-events:none;z-index:5}' +
     '.sbs-card.on{opacity:1;transform:translateY(-50%)}' +
     '.sbs-card h3{margin:0 0 12px;font-weight:300;font-size:1.25rem;letter-spacing:.04em}' +
@@ -107,7 +113,7 @@
     '.sbs-tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;margin-top:4px;border-top:1px solid rgba(255,255,255,.25);font-weight:300;font-size:1.05rem;letter-spacing:.06em;opacity:0;transition:opacity .5s}.sbs-tot.on{opacity:1}' +
     '.sbs-tot b{font-weight:800;font-size:1.8rem;color:#f0c36a}' +
     '@media (orientation:portrait),(max-width:700px){.sbs-card{right:auto;left:50%;top:9%;width:min(92vw,400px);transform:translate(-50%,0) scale(.95)}.sbs-card.on{transform:translate(-50%,0)}' +
-    '.sbs-tch{left:50%;transform:translate(-50%,120%);height:min(52vh,120vw)}.sbs-tch.on{transform:translate(-50%,0)}.sbs-tch.open{height:min(60vh,130vw)}' +
+    '.sbs-tch{height:min(58vh,125vw)}.sbs-haze{height:90vh}' +
     '.sbs-card h3{font-size:1.05rem;margin-bottom:6px}.sbs-row{padding:6px 0;font-size:.92rem}.sbs-tot b{font-size:1.5rem}}' +
     '.sbs.land .sbs-bot{left:auto;right:4vw;bottom:5vh;padding:0}.sbs.land .sbs-skip{left:14px;right:auto}.sbs-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(10,13,20,.5);text-align:center;padding:24px;transition:opacity .4s;z-index:9}' +
     '.sbs-start h2{margin:0;font-weight:300;font-size:1.7rem;letter-spacing:.02em}.sbs-start p{margin:0;font-weight:300;font-size:1.05rem;max-width:330px;opacity:.9}' +
@@ -222,12 +228,12 @@
     var say = el('div', 'sbs-say'), sc = el('div', 'sbs-sc');
     var bot = el('div', 'sbs-bot'), prompt = el('div', 'sbs-prompt'), mic = el('button', 'sbs-mic', '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'), bar = el('div', 'sbs-bar', '<i></i>');
     mic.setAttribute('aria-label', 'Say it'); bot.appendChild(prompt); bot.appendChild(bar); bot.appendChild(mic);
-    var tch = el('img', 'sbs-tch'); tch.alt = '';
+    var tch = el('img', 'sbs-tch'), haze = el('div', 'sbs-haze'); tch.alt = '';
     var card = el('div', 'sbs-card'), cont = el('button', 'sbs-btn go', 'Continue');
     var skip = el('button', 'sbs-skip', 'Skip'), start = el('div', 'sbs-start');
     start.innerHTML = '<h2>Scene time</h2><p>Your teacher will set the scene. Turn your sound on and say your words out loud!</p>';
     var go = el('button', 'sbs-btn', 'Start'); start.appendChild(go);
-    [cam, vig, front, top, say, sc, bot, tch, card, cont, skip, start].forEach(function (n) { root.appendChild(n); });
+    [cam, vig, front, top, say, sc, bot, haze, tch, card, cont, skip, start].forEach(function (n) { root.appendChild(n); });
     document.body.appendChild(root); requestAnimationFrame(function () { root.classList.add('on'); });
     cam.classList.add('focus');   /* while the teacher explains, the scene waits quietly behind her */
 
@@ -236,10 +242,10 @@
     function preload() {
       var list = [], seen = {};
       function add(i, p) { var k = i + '_' + p; if (!seen[k]) { seen[k] = 1; var im = new Image(); im.src = sprite(i, p); list.push(im); } }
-      S.extras.forEach(function (x) { x.poses.forEach(function (p) { add(x.id, p); }); });
+      S.extras.forEach(function (x) { add(x.id, x.poses[0]); });
       S.walkers.forEach(function (w) { add(w.id, 'walk'); });
-      ['walk', 'stand', 'talk', 'wave'].forEach(function (p) { add(S.friend.id, p); add(S.teacher.id, p); });
-      [UI + 'teacher-clasp.webp', UI + 'teacher-open.webp'].forEach(function (u) { var im = new Image(); im.src = u; list.push(im); });
+      ['walk', 'stand'].forEach(function (p) { add(S.friend.id, p); add(S.teacher.id, p); });
+      [UI + 'teacher-open.webp'].forEach(function (u) { var im = new Image(); im.src = u; list.push(im); });
     }
     preload();
 
@@ -257,33 +263,43 @@
     layout(); window.addEventListener('resize', layout);
     function camTx() { try { var m = getComputedStyle(world).transform; if (!m || m === 'none') return parseFloat(world.style.getPropertyValue('--p0')) || 0; var v = m.match(/matrix\(([^)]+)\)/); return v ? parseFloat(v[1].split(',')[4]) : 0; } catch (e) { return 0; } }
 
+    /* a person is one or two pictures: standing (legs together) or walking (legs apart). A change is a slow dissolve, never a flick. */
+    function mkBody(idp, pose) {
+      var b = el('div', 'b'), im = el('img'); im.src = sprite(idp, pose); im.alt = ''; b.appendChild(im); b._pose = pose; b._fin = null;
+      b.pose = function (n) {
+        if (n === b._pose) return; b._pose = n; if (b._fin) b._fin();
+        var old = b.querySelector('img:not(.n)'), nx = el('img', 'n'); nx.alt = '';
+        var fin = function () { if (b._fin !== fin) return; b._fin = null; nx.className = ''; nx.style.opacity = ''; if (old && old.parentNode) old.remove(); };
+        b._fin = fin; var go = function () { void nx.offsetWidth; nx.style.opacity = 1; later(fin, 430); };
+        nx.src = sprite(idp, n); b.appendChild(nx); if (nx.complete) go(); else nx.onload = go;
+      };
+      return b;
+    }
     function wPerson(sp, pose) {
       var h = sp.h || (kidH(sp.y) * (sp.adult ? 1.38 : 1));
       var p = el('div', 'sbs-wp' + (sp.flip ? ' flip' : '')); p.style.left = sp.x * 100 + '%'; p.style.top = (sp.y - h) * 100 + '%'; p.style.height = h * 100 + '%'; p.style.zIndex = Math.round(sp.y * 1000);
       p.style.setProperty('--d', (-Math.random() * 3).toFixed(2) + 's');
-      var im = el('img'); im.src = sprite(sp.id, pose); im.alt = ''; p.appendChild(im); world.appendChild(p); p._im = im; p._id = sp.id; return p;
+      p._b = mkBody(sp.id, pose); p.appendChild(p._b); p.pose = function (n) { p._b.pose(n); }; world.appendChild(p); p._id = sp.id; return p;
     }
     var chatters = [];
-    S.extras.forEach(function (x) {
-      var p = wPerson(x, x.poses[0]), i = 0;
-      chatters.push(setInterval(function () { if (dead) return; i = (i + 1) % x.poses.length; p._im.src = sprite(x.id, x.poses[i]); }, 650 + Math.random() * 650));
-    });
+    S.extras.forEach(function (x) { wPerson(x, x.poses[0]); });
     function walker(w) {
-      var at = w.x0, p = wPerson({ id: w.id, x: at, y: w.y, adult: w.adult }, 'walk'); p.classList.add('walk');
+      var at = w.x0, p = wPerson({ id: w.id, x: at, y: w.y, adult: w.adult }, 'stand');
       (function go() {
         if (dead) return;
         var to = at === w.x0 ? w.x1 : w.x0, dist = Math.abs(to - at) * Ww, secs = Math.max(4, dist / 52);
-        p.classList.toggle('flip', to < at); p.classList.add('walk'); p._im.src = sprite(w.id, 'walk');
+        p.classList.toggle('flip', to < at); p.classList.add('walk'); p.pose('walk');
         p.style.transition = 'left ' + secs + 's linear'; void p.offsetWidth; p.style.left = to * 100 + '%';
-        later(function () { at = to; p.classList.remove('walk'); p._im.src = sprite(w.id, 'walk'); later(go, 2500 + Math.random() * 3000); }, secs * 1000);
+        later(function () { at = to; p.classList.remove('walk'); p.classList.remove('flip'); p.pose('stand'); later(go, 3500 + Math.random() * 3500); }, secs * 1000);
       })();
     }
     if (!reduced) S.walkers.forEach(function (w, i) { later(function () { walker(w); }, 800 + i * 2200); });
 
     /* ----- someone stepping forward onto the overlay (everything else is blurred behind them) ----- */
-    function mkActor(idp, adult) {
-      var a = { id: idp, adult: adult }, e = el('div', 'sbs-a'), im = el('img'); e.appendChild(im); front.appendChild(e); im.alt = ''; a.e = e; a.im = im; a.x = 0; a.y = 0; a.h = 0;
-      a.pose = function (n) { im.src = sprite(idp, n); a.cur = n; };
+    function mkActor(idp, adult, pose) {
+      var a = { id: idp, adult: adult }, e = el('div', 'sbs-a'), body = mkBody(idp, pose || 'stand'); e.appendChild(body); front.appendChild(e); a.e = e; a.b = body; a.x = 0; a.y = 0; a.h = 0;
+      a.pose = function (n) { body.pose(n); a.cur = n; };
+      a.nod = function () { e.classList.remove('nod'); void e.offsetWidth; e.classList.add('nod'); };
       a.set = function (x, y, h) { a.x = x; a.y = y; a.h = h; e.style.left = x + 'px'; e.style.top = (y - h) + 'px'; e.style.height = h + 'px'; e.style.zIndex = 5; };
       a.flip = function (b) { e.classList.toggle('flip', !!b); };
       a.move = function (x, y, h, secs, ease) {
@@ -294,15 +310,15 @@
       };
       a.walking = function (on) { e.classList.toggle('walk', !!on); if (on) a.pose('walk'); steps(!!on); };
       a.remove = function () { e.remove(); };
-      a.flap = function (on) { clearInterval(a._f); if (on) { var t = 0; a._f = setInterval(function () { t ^= 1; a.pose(t ? 'talk' : 'stand'); }, 190); } else a.pose('stand'); };
+      a.flap = function () { };
       return a;
     }
-    function demote(a, flip) {
-      var tx = camTx(), sp = { id: a.id, x: (a.x - tx) / Ww, y: (a.y - camTop) / Hw, h: a.h / Hw, flip: flip };
-      var p = wPerson(sp, 'stand'); a.remove(); return p;
+    function demote(a) {
+      var tx = camTx(), sp = { id: a.id, x: (a.x - tx) / Ww, y: (a.y - camTop) / Hw, h: a.h / Hw, flip: a.e.classList.contains('flip') };
+      var p = wPerson(sp, a.b._pose); a.remove(); return p;
     }
     function promote(p, adult) {
-      var r = p.getBoundingClientRect(), a = mkActor(p._id, adult); a.set(r.left + r.width / 2, r.bottom, r.height); a.flip(p.classList.contains('flip')); a.pose('stand'); p.remove(); return a;
+      var r = p.getBoundingClientRect(), a = mkActor(p._id, adult, p._b._pose); a.set(r.left + r.width / 2, r.bottom, r.height); a.flip(p.classList.contains('flip')); if (p.classList.contains('walk')) a.e.classList.add('walk'); p.remove(); return a;
     }
     function focus(on) { cam.classList.toggle('focus', !!on); muffle(!!on); return wait(on ? 1000 : 900); }
 
@@ -343,7 +359,7 @@
 
     /* ----- the teacher explains the scene ----- */
     async function briefing() {
-      tch.src = UI + 'teacher-clasp.webp'; tch.classList.remove('open'); void tch.offsetWidth; tch.classList.add('on');
+      tch.src = UI + 'teacher-open.webp'; haze.classList.add('on'); void tch.offsetWidth; tch.classList.add('on');
       await wait(900);
       await speak(S.brief[0]);
       card.innerHTML = '<h3>Your mission</h3>' + S.tasks.map(function (t, i) { return '<div class="sbs-row"><b>' + (i + 1) + '</b><div><span>' + t + '</span></div></div>'; }).join('');
@@ -352,7 +368,7 @@
       await speak(S.brief[1]);
       await wait(300);
       await speak(S.brief[2]);
-      card.classList.remove('on'); tch.classList.remove('on');
+      card.classList.remove('on'); tch.classList.remove('on'); haze.classList.remove('on');
       await wait(500);
     }
 
@@ -372,23 +388,23 @@
         if (r.err) { unscored = true; break; }
         var s = Math.round(r.score); best = best === null ? s : Math.max(best, s);
         var again = s < PASS && tries < 2;
-        if (s >= GOOD) { a.pose('wave'); praise(); }
+        if (s >= GOOD) { a.nod(); praise(); }
         await showScore(a, b.expected, s, again);
         if (!again) break;
         setCap('Listen again, then try!'); await speak(S.retry);
-        if (b.clip) { a.flap(true); bubble(a, b.fr, true); await speak(b.clip, b.fr); bubble(a, '', false); a.flap(false); }
+        if (b.clip) { bubble(a, b.fr, true); await speak(b.clip, b.fr); bubble(a, '', false); }
       }
       return { id: b.id, expected: b.expected, score: (unscored && best === null) ? null : best, tries: tries, unscored: unscored && best === null };
     }
 
     /* a person in the world walks to a new spot; the ground line and size change together, so they really walk toward or away from us */
-    function wWalk(p, x, y, h, secs) {
+    function wWalk(p, x, y, h, secs, keepWalking) {
       return new Promise(function (res) {
         var curx = parseFloat(p.style.left) / 100, s = reduced ? .01 : secs;
-        p.classList.toggle('flip', x < curx); p.classList.add('walk'); p._im.src = sprite(p._id, 'walk');
+        p.classList.toggle('flip', x < curx); p.classList.add('walk'); p.pose('walk');
         p.style.transition = 'left ' + s + 's linear,top ' + s + 's linear,height ' + s + 's linear'; void p.offsetWidth;
         p.style.left = x * 100 + '%'; p.style.top = (y - h) * 100 + '%'; p.style.height = h * 100 + '%'; p.style.zIndex = Math.round(y * 1000);
-        later(function () { p.style.transition = ''; p.classList.remove('walk'); p._im.src = sprite(p._id, 'stand'); p.classList.remove('flip'); res(); }, s * 1000 + 40);
+        later(function () { p.style.transition = ''; if (!keepWalking) { p.classList.remove('walk'); p.classList.remove('flip'); p.pose('stand'); } res(); }, s * 1000 + 40);
       });
     }
     var REST = { friend: { x: .22, y: .89 }, teacher: { x: .74, y: .745 } };
@@ -402,23 +418,23 @@
       else {                                          /* they stroll in from the edge of the scene */
         var tx = camTx(), L = -tx / Ww, R = (-tx + vw) / Ww, y = b.who === 'friend' ? .88 : .80, h = kidH(y) * (adult ? 1.38 : 1);
         p = wPerson({ id: A.id, x: fromLeft ? L - .09 : R + .09, y: y, h: h, adult: adult }, 'walk'); p.setAttribute('data-who', b.who);
-        await wWalk(p, ((fromLeft ? .30 : .70) * vw - tx) / Ww, y, h, 3.2);
+        await wWalk(p, ((fromLeft ? .30 : .70) * vw - tx) / Ww, y, h, 3.4, true);
       }
       var f = focus(true);                            /* everything else blurs; this person steps forward alone */
-      a = promote(p, adult); a.flip(a.x > vw * .5); a.walking(true);
-      await a.move(vw * .5, vh * FY, vh * FH, 1.6);
-      a.flip(false); a.walking(false); a.pose('stand'); await f;
+      a = promote(p, adult); if (b.again) a.flip(a.x > vw * .5); a.walking(true);
+      await a.move(vw * .5, vh * FY, vh * FH, 2, 'cubic-bezier(.3,.7,.4,1)');
+      a.walking(false); a.pose('stand'); await f;
       await told;
       if (dead) return null;
-      if (b.clip) { a.flap(true); bubble(a, b.fr, true); await speak(b.clip, b.fr); bubble(a, '', false); a.flap(false); }
-      else { a.pose('wave'); await wait(500); }
+      if (b.clip) { bubble(a, b.fr, true); await speak(b.clip, b.fr); bubble(a, '', false); }
+      else { a.nod(); await wait(600); }
       var res = await ask(b, a);
       if (dead || !res) return null;
       results.push(res); chipState(idx, 'done');
-      if (b.reply) { a.pose('wave'); bubble(a, b.replyFr, true); await speak(b.reply, b.replyFr); bubble(a, '', false); }
-      else { a.pose('wave'); await wait(700); }
+      if (b.reply) { a.nod(); bubble(a, b.replyFr, true); await speak(b.reply, b.replyFr); bubble(a, '', false); }
+      else { a.nod(); await wait(900); }
       /* they step back into the scene and the world comes back into focus */
-      var u = focus(false), w2 = demote(a, false); w2.setAttribute('data-who', b.who);
+      var u = focus(false), w2 = demote(a); w2.setAttribute('data-who', b.who);
       if (b.again) { var tx2 = camTx(); await wWalk(w2, -tx2 / Ww - .14, .90, kidH(.90), 2.8); w2.remove(); }
       else { var r = REST[b.who]; await wWalk(w2, r.x, r.y, kidH(r.y) * (adult ? 1.38 : 1), 2.6); }
       await u; setCap('');
@@ -428,7 +444,7 @@
     async function ending() {
       var rows = results.filter(function (r) { return r.score !== null; }), tot = rows.length ? Math.round(rows.reduce(function (s, r) { return s + r.score; }, 0) / rows.length) : null;
       await focus(true);
-      tch.src = UI + 'teacher-open.webp'; tch.classList.add('open'); void tch.offsetWidth; tch.classList.add('on');
+      tch.src = UI + 'teacher-open.webp'; haze.classList.add('on'); void tch.offsetWidth; tch.classList.add('on');
       var html = '<h3>Your scene</h3>' + S.beats.map(function (b, i) {
         var r = results.filter(function (x) { return x.id === b.id; })[0], v = r && r.score !== null ? r.score : null;
         return '<div class="sbs-row"><b>' + (i + 1) + '</b><div><span>' + b.expected + '</span><u><i data-w="' + (v || 0) + '"></i></u></div><em>' + (v === null ? '--' : v + '%') + '</em></div>';

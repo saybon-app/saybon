@@ -7,12 +7,13 @@ const outJson = path.join(here, "scene-voices.json"), prev = path.join(here, "vo
 const cfg = fs.existsSync(outJson) ? JSON.parse(fs.readFileSync(outJson, "utf8")) : JSON.parse(fs.readFileSync(path.join(here, "scene-voices.default.json"), "utf8"));
 const H = { "xi-api-key": key, "Content-Type": "application/json" };
 const WANT = [
-  { tok: "BOY", name: "SB Boy", gender: "male", age: "young", queries: ["boy child", "kid boy", "young boy", "child"], must: /\b(boy|child|kid|little)\b/i, not: /\b(old|elder|grand|teen|deep|villain|announcer)\b/i },
-  { tok: "GIRL", name: "SB Girl", gender: "female", age: "young", queries: ["girl child", "kid girl", "young girl", "child"], must: /\b(girl|child|kid|little)\b/i, not: /\b(old|elder|grand|teen|villain|announcer)\b/i },
+  /* chosen by Adelaide from the Voice Library: Miguel for the boys, Brittney for the girls */
+  { tok: "BOY", name: "Miguel", exact: /^Miguel - American English/i, gender: "male", age: "young", queries: ["Miguel American English", "Miguel"] },
+  { tok: "GIRL", name: "Brittney", exact: /^Brittney - Social Media Voice/i, gender: "female", age: "young", queries: ["Brittney Social Media Voice", "Brittney"] },
   { tok: "WOMAN", name: "SB Woman", gender: "female", age: "middle_aged", queries: ["warm friendly teacher", "friendly woman french", "warm woman"], must: /(warm|friendly|teacher|kind|gentle|calm|pleasant)/i, not: /(villain|horror|whisper|asmr|sexy|seduct)/i },
   { tok: "MAN", name: "SB Man", gender: "male", age: "middle_aged", queries: ["warm friendly man", "friendly teacher man", "kind man french"], must: /(warm|friendly|teacher|kind|gentle|calm|pleasant)/i, not: /(villain|horror|whisper|asmr|deep trailer|announcer)/i }
 ];
-async function mine(name) { const r = await fetch(`https://api.elevenlabs.io/v2/voices?search=${encodeURIComponent(name)}&page_size=50`, { headers: H }); if (!r.ok) return null; const j = await r.json(); return (j.voices || []).find(v => v.name.toLowerCase() === name.toLowerCase()) || null; }
+async function mine(name) { const r = await fetch(`https://api.elevenlabs.io/v2/voices?search=${encodeURIComponent(name)}&page_size=50`, { headers: H }); if (!r.ok) return null; const j = await r.json(); return (j.voices || []).find(v => v.name.toLowerCase().startsWith(name.toLowerCase())) || null; }
 async function shared(q, w) {
   const u = `https://api.elevenlabs.io/v1/shared-voices?page_size=60&search=${encodeURIComponent(q)}&gender=${w.gender}&age=${w.age}&sort=usage_character_count_1y`;
   const r = await fetch(u, { headers: H }); if (!r.ok) throw new Error("Voice Library search failed (" + r.status + "): " + (await r.text()).slice(0, 200)); return (await r.json()).voices || [];
@@ -24,11 +25,11 @@ for (const w of WANT) {
   let pool = [], seen = new Set();
   for (const q of w.queries) { try { for (const v of await shared(q, w)) if (!seen.has(v.voice_id)) { seen.add(v.voice_id); pool.push(v); } } catch (e) { console.log("  (" + e.message + ")"); } if (pool.length > 40) break; }
   const txt = v => [v.name, v.description, v.descriptive, v.use_case, ...(v.labels ? Object.values(v.labels) : [])].filter(Boolean).join(" ");
-  const ok = pool.filter(v => v.preview_url && w.must.test(txt(v)) && !w.not.test(txt(v)) && (w.tok !== "BOY" && w.tok !== "GIRL" ? true : /\b(boy|girl|child|kid|little)\b/i.test(txt(v))));
+  const ok = pool.filter(v => v.preview_url && (w.exact ? w.exact.test(v.name) : (w.must.test(txt(v)) && !w.not.test(txt(v)))));
   ok.sort((a, b) => (b.usage_character_count_1y || 0) - (a.usage_character_count_1y || 0));
   const pick = ok[0];
   if (!pick) { console.log(w.name + ": nothing suitable found in the Voice Library; keeping " + cfg[w.tok] + " for now."); continue; }
-  const r = await fetch(`https://api.elevenlabs.io/v1/voices/add/${pick.public_owner_id}/${pick.voice_id}`, { method: "POST", headers: H, body: JSON.stringify({ new_name: w.name }) });
+  const r = await fetch(`https://api.elevenlabs.io/v1/voices/add/${pick.public_owner_id}/${pick.voice_id}`, { method: "POST", headers: H, body: JSON.stringify({ new_name: w.exact ? pick.name : w.name }) });
   if (!r.ok) { console.log(w.name + ": could not add \"" + pick.name + "\" (" + r.status + ") " + (await r.text()).slice(0, 160) + "; keeping " + cfg[w.tok]); continue; }
   console.log(w.name + ": added \"" + pick.name + "\" - " + String(pick.description || pick.descriptive || "").slice(0, 90));
   cfg[w.tok] = w.name; changed = true;
