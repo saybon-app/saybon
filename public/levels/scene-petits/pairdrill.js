@@ -6,7 +6,7 @@
    SBPairDrill.run({word, kp, spk, st, res, cv, sc, I, T, musicOff, musicOn, isDead, set, get, next, restart}) */
 (function () {
   if (window.SBPairDrill) return;
-  var B = '/assets/audio/lp/pd/', V = '?v=3', PASS = 50, TRIES = 3;
+  var B = '/assets/audio/lp/pd/', V = '?v=4', PASS = 50, TRIES = 3;
   var W = { bonjour: { ref: 'Bonjour', end: 'end_bonjour' }, salut: { ref: 'Salut', end: 'end_salut' }, aurevoir: { ref: 'Au revoir', end: 'end_aurevoir' } };
   var OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4'];
   function u(n) { return B + n + '.mp3' + V; }
@@ -119,7 +119,7 @@
       steps(2); say('Your turn: say it back!');
       var best = null, real = false, errs = 0, lastQuiet = false;
       for (var k = 0; k < TRIES && !dead(); k++) {
-        if (k === 0) await play(u('p2_intro'));
+        if (k === 0) await play(u(o.word === 'bonjour' ? 'p2_intro' : 'p2_intro_' + o.word));
         else { if (lastQuiet) await play(u('louder')); await play(u('listen_again')); await play(u(o.word + '_q')); await play(u(o.word + '_a')); await play(u('try_again')); }
         if (dead()) return null;
         await play(u(o.word + '_q'));
@@ -156,7 +156,7 @@
       steps(3); say('Now you start!');
       var best = null, real = false, errs = 0, lastQuiet = false;
       for (var k = 0; k < TRIES && !dead(); k++) {
-        if (k === 0) await play(u('p3_intro')); else { if (lastQuiet) await play(u('louder')); await play(u('p3_again')); }
+        if (k === 0) await play(u(o.word === 'bonjour' ? 'p3_intro' : 'p3_intro_' + o.word)); else { if (lastQuiet) await play(u('louder')); await play(u('p3_again')); }
         if (dead()) return null;
         await countdown(); if (dead()) return null;
         await play(u('go'));
@@ -196,7 +196,7 @@
         store(0, null);
         res.innerHTML = '<div class="pc-fb" data-sbq="1" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;padding:0 18px;box-sizing:border-box"><div class="pc-msg" style="text-align:center;margin:0">Je ne t\u2019entends pas<small style="display:block;max-width:300px;margin:6px auto 0">I couldn\u2019t hear you. Turn the volume up or use headphones, then try again.</small></div></div><div class="pc-acts" style="display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px"><button type="button" class="pc-rb pc-redo" aria-label="Try again">' + o.I.redo + '</button><button type="button" class="pc-go pc-next">Next ' + o.I.next + '</button></div>';
         res.querySelector('.pc-redo').onclick = function () { o.restart(); };
-        res.querySelector('.pc-next').onclick = o.next; return;
+        res.querySelector('.pc-next').onclick = nxt; return;
       }
       var pc = vals.length ? Math.round(vals.reduce(function (x, y) { return x + y; }, 0) / vals.length) : null;
       var n = pc === null ? 2 : (pc >= 85 ? 3 : (pc >= 68 ? 2 : (pc >= 42 ? 1 : 0))), hh = '';
@@ -204,11 +204,12 @@
       var msg = pc === null ? 'Bravo !<small>You said it with me \u2014 super!</small>' : (pc >= 85 ? 'Excellent !<small>You sounded just like me!</small>' : (pc >= 68 ? 'Tr\u00e8s bien !<small>Very good \u2014 well done!</small>' : (pc >= 42 ? 'Bien !<small>Good try \u2014 keep going</small>' : 'Encore une fois !<small>Listen again and copy the sound</small>')));
       store(n, pc);
       res.innerHTML = '<div class="pc-fb" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;width:100%"><div class="pc-stars" style="display:flex;justify-content:center;gap:12px;font-size:2.1rem;line-height:1;margin:0">' + hh + '</div>' + (pc !== null ? '<div style="font-family:Nunito,system-ui,sans-serif;font-size:3rem;font-weight:300;line-height:1.05;margin:6px 0 2px;letter-spacing:.02em">' + pc + '<span style="font-size:1.4rem;opacity:.7">%</span></div>' : '') + '<div class="pc-msg" style="text-align:center;margin:0">' + msg + '</div></div><div class="pc-acts" style="display:flex;justify-content:center;margin-top:10px"><button type="button" class="pc-go pc-next">Next ' + o.I.next + '</button></div>';
-      res.querySelector('.pc-next').onclick = o.next;
+      res.querySelector('.pc-next').onclick = nxt;
       if (sc() && sc().cheer) sc().cheer();
-      o.T(o.next, 4500);
+      o.T(nxt, 4500);
     }
 
+    var nxt = function () { if (o.word === 'aurevoir') { try { kp.style.visibility = 'hidden'; kp.style.pointerEvents = 'none'; } catch (e) { } } o.next(); };
     function wait(sec) { return new Promise(function (r) { setTimeout(r, sec * 1000); }); }
     async function pair() { var t0 = Date.now(); await play(u(o.word + '_q')); if (dead()) return 0; await wait(.3); await play(u(o.word + '_a')); return (Date.now() - t0) / 1000; }
     async function rounds() {

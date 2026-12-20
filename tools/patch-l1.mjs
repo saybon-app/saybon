@@ -86,12 +86,12 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
   /*SBPD*/if(kids()&&lessonNo()===1&&(DK==='bonjour'||DK==='salut'||DK==='aurevoir')){
    cancelAnimationFrame(raf);
    var _pdRun=function(){if(dead||!window.SBPairDrill)return;window.SBPairDrill.run({word:DK,partNum:partNum,kp:kp,spk:kSpk,st:kSt,res:kRes,cv:kCv,sc:sc,I:I,T:T,musicOff:musicOff,musicOn:musicOn,isDead:function(){return dead;},set:function(k,v){if(k==='media')media=v;else if(k==='stream')stream=v;else if(k==='actx')actx=v;},get:function(k){return k==='actx'?actx:(k==='stream'?stream:media);},next:kNext,restart:function(){window.__psUI(partNum,blocks,ctx);}});};
-   if(window.SBPairDrill)_pdRun();else{var _pds=document.createElement('script');_pds.src='/levels/scene-petits/pairdrill.js?v=3';_pds.onload=_pdRun;document.head.appendChild(_pds);}
+   if(window.SBPairDrill)_pdRun();else{var _pds=document.createElement('script');_pds.src='/levels/scene-petits/pairdrill.js?v=4';_pds.onload=_pdRun;document.head.appendChild(_pds);}
    return true;
   }`;
     t = t.slice(0, at) + hook + t.slice(at);
   }
-  t = t.replace(/pairdrill\.js\?v=\d/, "pairdrill.js?v=3");
+  t = t.replace(/pairdrill\.js\?v=\d/, "pairdrill.js?v=4");
   save(o, t, "three-step greeting drill hook (scene-ui.js)");
 }
 /* 2. the lesson engine: scenario, trophy with all scores, reset button */
