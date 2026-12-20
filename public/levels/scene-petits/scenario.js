@@ -8,9 +8,10 @@
   'use strict';
   var API = 'https://saybonapp-server.onrender.com';
   var AUD = '/assets/audio/lp/scenario/', CAST = '/assets/scenes/cast/', BG = '/assets/scenes/bg/', UI = '/assets/scenes/ui/';
-  var JAZZ = '/assets/audio/lesson-jazz.mp3', V = '?v=4';
+  var JAZZ = '/assets/audio/scenario-jazz.mp3?v=1', V = '?v=4';
   var PRAISE = ['/audio/feedback/kids-k3-1.mp3', '/audio/feedback/kids-k3-2.mp3', '/audio/feedback/kids-k2-1.mp3'];
-  var PASS = 45, GOOD = 70;          /* pronunciation score needed (0-100). Not yet calibrated on real children's voices. */
+  var PASS = 42, GOOD = 70;          /* scores are the kinder children's marks (see kid()). Not yet calibrated on real children's voices. */
+  function kid(s) { s = Math.max(0, Math.min(100, +s || 0)); return Math.round(100 * Math.pow(s / 100, .62)); }
   var REC_MS = 3000;                 /* how long the microphone listens after "your turn" */
   var P = 'lp01s1_v2_';
 
@@ -31,7 +32,7 @@
       friend: { id: 'C1-2' }, teacher: { id: 'AX2-1', adult: 1 },
       tasks: ['Say hello to your friend', 'Say hello to your teacher', 'Say goodbye to your friend'],
       chips: ['Friend', 'Teacher', 'Goodbye'],
-      brief: [P + 'brief1', P + 'brief2', P + 'brief3'],
+      welcome: P + 'welcome', brief: [P + 'brief1', P + 'brief2', P + 'brief3'],
       endGood: P + 'n_end_good', endOk: P + 'n_end_ok', retry: P + 'n_retry', louder: P + 'n_louder',
       beats: [
         { id: 'friend', who: 'friend', from: 'left', expected: 'Salut', narr: P + 'n_friend', clip: P + 'friend', fr: 'Salut !', capt: 'Your friend is coming!', prompt: 'Say hello to your friend', task: 0 },
@@ -119,6 +120,14 @@
     '.sbs-start h2{margin:0;font-weight:300;font-size:1.7rem;letter-spacing:.02em}.sbs-start p{margin:0;font-weight:300;font-size:1.05rem;max-width:330px;opacity:.9}' +
     '.sbs-btn{padding:13px 34px;border-radius:999px;border:1.5px solid #f0c36a;background:rgba(240,195,106,.12);color:#fff;font:600 1.02rem Nunito,system-ui,sans-serif;cursor:pointer}' +
     '.sbs-btn.go{position:absolute;right:4vw;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);opacity:0;transition:opacity .5s;z-index:7}.sbs-btn.go.on{opacity:1}' +
+    '.sbs-title{position:absolute;inset:0;z-index:12;background:#0c1018;overflow:hidden;opacity:0;transition:opacity .8s ease,transform 1.2s ease}' +
+    '.sbs-title img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 3.4s cubic-bezier(.2,.7,.2,1)}' +
+    '.sbs-title.on{opacity:1}.sbs-title.on img{transform:scale(1)}' +
+    '.sbs-title.open{opacity:0;transition:opacity 1.2s ease .1s}.sbs-title.open img{transform:scale(1.5);transition:transform 1.5s cubic-bezier(.5,0,.8,.4)}' +
+    '.sbs-tch.on{transition:transform 1.5s cubic-bezier(.4,0,.2,1),opacity .7s}' +
+    '@media (orientation:portrait),(max-width:700px){.sbs-tch.on.mid{transform:translate(-50%,-19vh)}}' +
+    '.sbs.ending .sbs-tch{left:30%}.sbs.ending .sbs-haze{left:30%}' +
+    '@media (orientation:portrait),(max-width:700px){.sbs.ending .sbs-tch{left:50%;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 2vh);height:min(52vh,118vw)}.sbs.ending .sbs-haze{left:50%;bottom:auto;top:0;height:62vh}.sbs.ending .sbs-card{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 13vh)}}' +
     '.sbs-skip{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);background:none;border:0;color:rgba(255,255,255,.5);font:300 .85rem Nunito,system-ui,sans-serif;cursor:pointer;padding:6px;z-index:8}';
 
   function injectCSS() { if (document.getElementById('sbs-css')) return; var s = el('style'); s.id = 'sbs-css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -213,8 +222,8 @@
         .then(function (j) { var s = pickScore(j); return s === null ? { err: true } : { score: Math.max(0, Math.min(100, s)), raw: j }; });
     }).catch(function () { return { err: true }; });
   }
-  function tier(s) { return s >= 85 ? 3 : s >= 70 ? 2 : s >= 45 ? 1 : 0; }
-  function label(s) { return s >= 85 ? 'Excellent !' : s >= 70 ? 'Tr\u00e8s bien !' : s >= 55 ? 'Bien' : s >= 45 ? 'Pas mal' : 'Encore une fois'; }
+  function tier(s) { return s >= 85 ? 3 : s >= 68 ? 2 : s >= 42 ? 1 : 0; }
+  function label(s) { return s >= 85 ? 'Excellent !' : s >= 68 ? 'Tr\u00e8s bien !' : s >= 55 ? 'Bien' : s >= 42 ? 'Pas mal' : 'Encore une fois'; }
 
   /* ---------- the scene player ---------- */
   function run(id, done) {
@@ -310,6 +319,7 @@
       };
       a.walking = function (on) { e.classList.toggle('walk', !!on); if (on) a.pose('walk'); steps(!!on); };
       a.remove = function () { e.remove(); };
+      a.fadeOut = function () { e.style.transition = 'opacity .5s ease'; e.style.opacity = 0; };
       a.flap = function () { };
       return a;
     }
@@ -358,14 +368,34 @@
     }
 
     /* ----- the teacher explains the scene ----- */
+    /* the opening picture: it settles into view while the teacher says welcome, then opens into the scene */
+    async function opening() {
+      var t = el('div', 'sbs-title'), im = el('img'); im.alt = ''; im.src = UI + ((window.innerWidth / window.innerHeight > 1) ? 'scenario-title-land.webp' : 'scenario-title-port.webp') + V;
+      t.appendChild(im); root.insertBefore(t, start);
+      void t.offsetWidth; requestAnimationFrame(function () { t.classList.add('on'); });
+      var said = speak(S.welcome), min = wait(reduced ? 600 : 3000);
+      await Promise.all([said, min]);
+      t.classList.add('open'); await wait(reduced ? 100 : 1300); t.remove();
+    }
+    /* run small actions at exact moments of the clip that is playing right now */
+    function cues(list) {
+      var a = cur, done = {}, iv = setInterval(function () {
+        if (!a) return; list.forEach(function (c, i) { if (!done[i] && a.currentTime >= c.t) { done[i] = 1; c.fn(); } });
+      }, 50);
+      return function () { clearInterval(iv); list.forEach(function (c, i) { if (!done[i]) { done[i] = 1; c.fn(); } }); };
+    }
     async function briefing() {
-      tch.src = UI + 'teacher-hello.webp'; haze.classList.add('on'); void tch.offsetWidth; tch.classList.add('on');
+      var portrait = !LAND;
+      tch.src = UI + 'teacher-hello.webp'; if (portrait) tch.classList.add('mid'); haze.classList.add('on'); void tch.offsetWidth; tch.classList.add('on');
       await wait(900);
       await speak(S.brief[0]);
+      /* she glides down, then the list arrives one line at a time as she says it */
+      if (portrait) tch.classList.remove('mid');
       card.innerHTML = '<h3>Your mission</h3>' + S.tasks.map(function (t, i) { return '<div class="sbs-row"><b>' + (i + 1) + '</b><div><span>' + t + '</span></div></div>'; }).join('');
-      card.classList.add('on');
-      var rows = card.querySelectorAll('.sbs-row'); rows.forEach(function (r, i) { later(function () { r.classList.add('on'); }, 500 + i * 1500); });
-      await speak(S.brief[1]);
+      var rows = card.querySelectorAll('.sbs-row');
+      var sp = speak(S.brief[1]);
+      var all = cues([{ t: portrait ? 1.0 : .4, fn: function () { card.classList.add('on'); } }, { t: 2.55, fn: function () { rows[0].classList.add('on'); } }, { t: 5.15, fn: function () { rows[1].classList.add('on'); } }, { t: 7.7, fn: function () { rows[2].classList.add('on'); } }]);
+      await sp; all();
       await wait(300);
       await speak(S.brief[2]);
       card.classList.remove('on'); tch.classList.remove('on'); haze.classList.remove('on');
@@ -386,7 +416,7 @@
         if (dead) return null;
         if (r.quiet) { if (quiet++ < 2) { tries--; setCap('Say it a little louder!'); await speak(S.louder); continue; } best = Math.max(best || 0, 0); break; }
         if (r.err) { unscored = true; break; }
-        var s = Math.round(r.score); best = best === null ? s : Math.max(best, s);
+        var s = kid(r.score); best = best === null ? s : Math.max(best, s);
         var again = s < PASS && tries < 2;
         if (s >= GOOD) { a.nod(); praise(); }
         await showScore(a, b.expected, s, again);
@@ -433,17 +463,21 @@
       results.push(res); chipState(idx, 'done');
       if (b.reply) { a.nod(); bubble(a, b.replyFr, true); await speak(b.reply, b.replyFr); bubble(a, '', false); }
       else { a.nod(); await wait(900); }
-      /* they step back into the scene and the world comes back into focus */
-      var u = focus(false), w2 = demote(a); w2.setAttribute('data-who', b.who);
-      if (b.again) { var tx2 = camTx(); await wWalk(w2, -tx2 / Ww - .14, .90, kidH(.90), 2.8); w2.remove(); }
-      else { var r = REST[b.who]; await wWalk(w2, r.x, r.y, kidH(r.y) * (adult ? 1.38 : 1), 2.6); }
+      /* they fade away on the overlay while the world comes back into focus; nobody walks through anybody */
+      var u;
+      if (b.again) { a.fadeOut(); await wait(600); a.remove(); u = focus(false); }
+      else {
+        var r = REST[b.who], rp = wPerson({ id: A.id, x: r.x, y: r.y, h: kidH(r.y) * (adult ? 1.38 : 1), adult: adult }, 'stand');
+        rp.setAttribute('data-who', b.who); rp.style.opacity = 0; rp.style.transition = 'opacity .8s ease';
+        a.fadeOut(); await wait(550); a.remove(); u = focus(false); void rp.offsetWidth; rp.style.opacity = 1; later(function () { rp.style.transition = ''; rp.style.opacity = ''; }, 900);
+      }
       await u; setCap('');
       return res;
     }
 
     async function ending() {
       var rows = results.filter(function (r) { return r.score !== null; }), tot = rows.length ? Math.round(rows.reduce(function (s, r) { return s + r.score; }, 0) / rows.length) : null;
-      await focus(true);
+      await focus(true); root.classList.add('ending');
       tch.src = UI + 'teacher-open.webp'; haze.classList.add('on'); void tch.offsetWidth; tch.classList.add('on');
       var html = '<h3>Your scene</h3>' + S.beats.map(function (b, i) {
         var r = results.filter(function (x) { return x.id === b.id; })[0], v = r && r.score !== null ? r.score : null;
@@ -480,7 +514,7 @@
         start.style.opacity = 0; setTimeout(function () { start.remove(); }, 450);
         bedStart();
         (async function () {
-          await briefing(); chips.style.opacity = 1; await focus(false);
+          await opening(); await briefing(); chips.style.opacity = 1; await focus(false);
           for (var i = 0; i < S.beats.length; i++) { if (dead) return; var r = await playBeat(S.beats[i], i); if (!r) return; }
           if (dead) return; await ending(); finishAll();
         })().catch(function (e) { console.error('scenario', e); finishAll(); });

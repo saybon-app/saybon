@@ -33,5 +33,7 @@
         .then(function (j) { var s = pickScore(j); return s === null ? { err: true } : { score: Math.max(0, Math.min(100, s)) }; });
     }).catch(function () { return { err: true }; });
   }
-  window.SBPScore = { score: score };
+  /* kinder marking for Les Petits: a gentle curve, so a raw 58 shows as about 71 and a raw 40 as about 57. 0 stays 0 and 100 stays 100. */
+  function kid(s) { s = Math.max(0, Math.min(100, +s || 0)); return Math.round(100 * Math.pow(s / 100, .62)); }
+  window.SBPScore = { score: score, kid: kid };
 })();

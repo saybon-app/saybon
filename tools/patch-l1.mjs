@@ -13,7 +13,7 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
   if (!t.includes("/*SBL1SCORE*/")) {
     const a1 = "var kH=[],kGaps=[],kMax=[],kIn=-1,kWent=false;"; need(t, a1, "drill start");
     t = t.replace(a1, a1 + `/*SBL1SCORE*/var kJobs=[],kCur=null,KREF=({bonjour:'Bonjour bonjour',salut:'Salut salut',aurevoir:'Au revoir au revoir'})[DK]||'';
-  if(kids()&&!window.SBPScore){try{var _ps=document.createElement('script');_ps.src='/levels/scene-petits/pscore.js?v=1';document.head.appendChild(_ps);}catch(e){}}
+  if(kids()&&!window.SBPScore){try{var _ps=document.createElement('script');_ps.src='/levels/scene-petits/pscore.js?v=2';document.head.appendChild(_ps);}catch(e){}}
   function kStartRec(){if(!kids()||!stream||!window.MediaRecorder)return;try{var ch=[],r=new MediaRecorder(stream),j={r:r};j.p=new Promise(function(res){r.onstop=function(){res(ch.length?new Blob(ch,{type:r.mimeType||'audio/webm'}):null);};});r.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data);};r.start();kJobs.push(j);kCur=j;}catch(e){}}
   function kStopRec(){var j=kCur;kCur=null;if(!j)return;setTimeout(function(){try{if(j.r.state!=='inactive')j.r.stop();}catch(e){}},350);}`);
     const a2 = "if(w!==kIn){kIn=w;kp.classList.toggle('is-rec',w>=0);"; need(t, a2, "mic window");
@@ -23,11 +23,11 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
     const newEnd = `var r=hits/Math.max(1,kGaps.length),n=r>=.5?3:(r>=.25?2:1);
    function kShow(pc){
     var hh='',msg;
-    if(pc!==null){n=pc>=85?3:(pc>=70?2:(pc>=45?1:0));}
+    if(pc!==null){n=pc>=85?3:(pc>=68?2:(pc>=42?1:0));}
     for(var q=0;q<3;q++)hh+='<span'+(q<n?'':' class="off"')+' style="animation-delay:'+(q*.18)+'s">\\u2605</span>';
     if(pc===null)msg=(n===3?'Bravo !<small>You said it with me \\u2014 super!</small>':(n===2?'Tr\\u00e8s bien !<small>Very good \\u2014 well done!</small>':'Bon effort !<small>Good try \\u2014 you\\u2019ll get it</small>'));
-    else msg=(pc>=85?'Excellent !<small>You sounded just like me!</small>':(pc>=70?'Tr\\u00e8s bien !<small>Very good \\u2014 well done!</small>':(pc>=45?'Bien !<small>Good try \\u2014 keep going</small>':'Encore une fois !<small>Listen again and copy the sound</small>')));
-    kRes.innerHTML='<div class="pc-fb"><div class="pc-stars">'+hh+'</div>'+(pc!==null?'<div class="pc-msg" style="font-size:2rem;font-weight:700;margin-bottom:2px">'+pc+'%</div>':'')+'<div class="pc-msg">'+msg+'</div></div><div class="pc-acts"><button type="button" class="pc-go pc-next">Next '+I.next+'</button></div>';
+    else msg=(pc>=85?'Excellent !<small>You sounded just like me!</small>':(pc>=68?'Tr\\u00e8s bien !<small>Very good \\u2014 well done!</small>':(pc>=42?'Bien !<small>Good try \\u2014 keep going</small>':'Encore une fois !<small>Listen again and copy the sound</small>')));
+    kRes.innerHTML='<div class="pc-fb" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;width:100%"><div class="pc-stars" style="display:flex;justify-content:center;gap:12px;font-size:2.1rem;line-height:1;margin:0">'+hh+'</div>'+(pc!==null?'<div style="font-family:Nunito,system-ui,sans-serif;font-size:3rem;font-weight:300;line-height:1.05;margin:6px 0 2px;letter-spacing:.02em">'+pc+'<span style="font-size:1.4rem;opacity:.7">%</span></div>':'')+'<div class="pc-msg" style="text-align:center;margin:0">'+msg+'</div></div><div class="pc-acts" style="display:flex;justify-content:center;margin-top:10px"><button type="button" class="pc-go pc-next">Next '+I.next+'</button></div>';
     kRes.querySelector('.pc-next').onclick=kNext;
     if(pc!==null){try{var _pk='psK:'+lessonNo(),_po={};try{_po=JSON.parse(localStorage.getItem(_pk)||'{}')||{};}catch(e1){}_po[partNum]=n;localStorage.setItem(_pk,JSON.stringify(_po));window.__kScores=_po;var _pp='psP:'+lessonNo(),_pq={};try{_pq=JSON.parse(localStorage.getItem(_pp)||'{}')||{};}catch(e2){}_pq[DK]=pc;localStorage.setItem(_pp,JSON.stringify(_pq));window.__kPct=window.__kPct||{};window.__kPct[DK]=pc;}catch(e3){}}
     if(sc())sc().cheer();
@@ -39,7 +39,7 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
     var all=Promise.all(kJobs.map(function(j){return j.p.then(function(b){if(!b)return {quiet:true};return window.SBPScore?window.SBPScore.score(b,KREF):{err:true};}).catch(function(){return {err:true};});}));
     Promise.race([all,new Promise(function(res){setTimeout(function(){res(null);},12000);})]).then(function(rs){
      kSt.textContent='';
-     var sc2=[];(rs||[]).forEach(function(x){if(x&&typeof x.score==='number')sc2.push(x.score);else if(x&&x.quiet)sc2.push(0);});
+     var sc2=[];(rs||[]).forEach(function(x){if(x&&typeof x.score==='number')sc2.push(window.SBPScore&&window.SBPScore.kid?window.SBPScore.kid(x.score):x.score);else if(x&&x.quiet)sc2.push(0);});
      var real=(rs||[]).some(function(x){return x&&typeof x.score==='number';});
      kShow(real?Math.round(sc2.reduce(function(a,b){return a+b;},0)/sc2.length):null);
     });
@@ -47,6 +47,11 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
    `;
     t = t.slice(0, i1) + newEnd + t.slice(i2 + "T(kNext,1400);".length);
     t = t.replace("fetch(dn+'.json?v=6')", "fetch(dn+'.json?v=7')").replace("media.src=dn+'.mp3?v=6'", "media.src=dn+'.mp3?v=7'");
+  }
+  {
+    const q1 = `<div class="pc-fb"><div class="pc-msg">Je ne t\\u2019entends pas<small>I couldn\\u2019t hear you \\u2014 turn the volume up or use headphones, then try again</small></div></div><div class="pc-acts"><button type="button" class="pc-rb pc-redo" aria-label="Try again">'+I.redo+'</button><button type="button" class="pc-go pc-next">Next '+I.next+'</button></div>`;
+    const q2 = `<div class="pc-fb" data-sbq="1" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;padding:0 18px;box-sizing:border-box"><div class="pc-msg" style="text-align:center;margin:0">Je ne t\\u2019entends pas<small style="display:block;max-width:300px;margin:6px auto 0">I couldn\\u2019t hear you. Turn the volume up or use headphones, then try again.</small></div></div><div class="pc-acts" style="display:flex;justify-content:center;align-items:center;gap:14px;margin-top:16px"><button type="button" class="pc-rb pc-redo" aria-label="Try again">'+I.redo+'</button><button type="button" class="pc-go pc-next">Next '+I.next+'</button></div>`;
+    if (t.includes(q1)) t = t.replace(q1, q2);
   }
   save(o, t, "drill scoring (scene-ui.js)");
 }
@@ -57,7 +62,7 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
   const oldRun = 'window.SBScenario.run("lp01-s1",function(r){show(r?r.pct:pct);});';
   const newRun = 'window.SBScenario.run("lp01-s1",function(r){var P={};try{P=JSON.parse(localStorage.getItem("psP:1")||"{}")||{};}catch(e){}var mp=window.__kPct||{};Object.keys(mp).forEach(function(k){P[k]=mp[k];});var rows=[],tl=[];[["bonjour","Bonjour"],["salut","Salut"],["aurevoir","Au revoir"]].forEach(function(d){if(typeof P[d[0]]==="number"){rows.push({label:d[1],pct:P[d[0]]});tl.push(P[d[0]]);}});if(r){rows.push({label:"Scenario",pct:r.pct});tl.push(r.pct);}var tp=tl.length?Math.round(tl.reduce(function(a,b){return a+b;},0)/tl.length):pct;try{localStorage.removeItem("psP:1");}catch(e){}if(window.SBCelebrate)window.SBCelebrate.show({pct:tp,lesson:LESSON,next:next,rows:rows});});';
   if (t.includes(oldRun)) t = t.replace(oldRun, newRun); else need(t, 'localStorage.getItem("psP:1")', "trophy scores");
-  t = t.replace(/\/levels\/scene-petits\/scenario\.js\?v=\d+/, "/levels/scene-petits/scenario.js?v=5").replace(/\/levels\/scene-petits\/celebrate\.js\?v=\d+/, "/levels/scene-petits/celebrate.js?v=3").replace(/\/levels\/scene-paris\/scene-ui\.js\?v=\d+/, "/levels/scene-paris/scene-ui.js?v=66");
+  t = t.replace(/\/levels\/scene-petits\/scenario\.js\?v=\d+/, "/levels/scene-petits/scenario.js?v=6").replace(/\/levels\/scene-petits\/celebrate\.js\?v=\d+/, "/levels/scene-petits/celebrate.js?v=3").replace(/\/levels\/scene-paris\/scene-ui\.js\?v=\d+/, "/levels/scene-paris/scene-ui.js?v=67");
   if (!t.includes("admin-reset.js")) t = t.replace(/\s*$/, "\n") + 'try{import("/js/admin-reset.js?v=2");}catch(e){}\n';
   save(o, t, "lesson-engine.js (scenario, trophy scores, reset button)");
   const dir = path.join(root, "public", "levels", "A0", "les-petits");
