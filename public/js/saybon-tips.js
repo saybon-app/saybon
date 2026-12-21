@@ -82,3 +82,4 @@
   document.addEventListener("focusout", hide, true);
   ["pointerdown", "keydown", "scroll", "wheel", "resize", "blur"].forEach(function (n) { window.addEventListener(n, hide, true); });
 })();
+try{var _ww=document.createElement("script");_ww.src="/js/warm-wait.js?v=1";(document.head||document.documentElement).appendChild(_ww);}catch(e){}

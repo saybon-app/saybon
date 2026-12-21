@@ -6,7 +6,7 @@
    SBPairDrill.run({word, kp, spk, st, res, cv, sc, I, T, musicOff, musicOn, isDead, set, get, next, restart}) */
 (function () {
   if (window.SBPairDrill) return;
-  var B = '/assets/audio/lp/pd/', V = '?v=5', PASS = 50, TRIES = 3;
+  var B = '/assets/audio/lp/pd/', V = '?v=6', PASS = 50, TRIES = 3;
   var W = { bonjour: { ref: 'Bonjour', end: 'end_bonjour' }, salut: { ref: 'Salut', end: 'end_salut' }, aurevoir: { ref: 'Au revoir', end: 'end_aurevoir' } };
   var OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4'];
   function u(n) { return B + n + '.mp3' + V; }
@@ -241,7 +241,7 @@
       var after = [['rp_1', 'again'], ['rp_2', 'last'], ['rp_3']];
       for (var i = 0; i < 3; i++) {
         var d = await pair(); if (dead()) return;
-        recLive = true; await wait(Math.max(4, d * 1.7 + 1.5)); recLive = false; if (dead()) return;
+        recLive = true; await wait(Math.max(4, d * 1.7 + 1.5)); recLive = false; if (dead()) return; await warm(true); await warm(false); if (dead()) return;
         await wait(.25);
         for (var k = 0; k < after[i].length; k++) { await play(u(after[i][k])); if (dead()) return; }
       }

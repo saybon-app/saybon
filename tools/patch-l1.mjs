@@ -86,13 +86,13 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
   /*SBPD*/if(kids()&&lessonNo()===1&&(DK==='bonjour'||DK==='salut'||DK==='aurevoir')){
    cancelAnimationFrame(raf);
    var _pdRun=function(){if(dead||!window.SBPairDrill)return;window.SBPairDrill.run({word:DK,partNum:partNum,kp:kp,spk:kSpk,st:kSt,res:kRes,cv:kCv,sc:sc,I:I,T:T,musicOff:musicOff,musicOn:musicOn,isDead:function(){return dead;},set:function(k,v){if(k==='media')media=v;else if(k==='stream')stream=v;else if(k==='actx')actx=v;},get:function(k){return k==='actx'?actx:(k==='stream'?stream:media);},next:kNext,restart:function(){window.__psUI(partNum,blocks,ctx);}});};
-   if(window.SBPairDrill)_pdRun();else{var _pds=document.createElement('script');_pds.src='/levels/scene-petits/pairdrill.js?v=5';_pds.onload=_pdRun;document.head.appendChild(_pds);}
+   if(window.SBPairDrill)_pdRun();else{var _pds=document.createElement('script');_pds.src='/levels/scene-petits/pairdrill.js?v=6';_pds.onload=_pdRun;document.head.appendChild(_pds);}
    return true;
   }`;
     t = t.slice(0, at) + hook + t.slice(at);
   }
   { const so = "if(DK==='skip'){T(function(){window.lsGoNext();},30);return true;}"; if (t.includes(so) && !t.includes("/*SBHIDEPC*/")) t = t.replace(so, "if(DK==='skip'){/*SBHIDEPC*/try{Array.prototype.forEach.call(document.querySelectorAll('.pc'),function(n){n.style.display='none';});if(sc()){sc().calm();sc().micState('');}}catch(e){}T(function(){window.lsGoNext();},30);return true;}"); }
-  t = t.replace(/pairdrill\.js\?v=\d/, "pairdrill.js?v=5");
+  t = t.replace(/pairdrill\.js\?v=\d/, "pairdrill.js?v=6");
   save(o, t, "three-step greeting drill hook (scene-ui.js)");
 }
 /* 2. the lesson engine: scenario, trophy with all scores, reset button */
@@ -120,5 +120,11 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
   const h = load("public/levels/hub-unlock-tp.js"); let u = h.text;
   if (!u.includes("admin-reset.js")) u = u.replace(/\s*$/, "\n") + 'try{import("/js/admin-reset.js?v=2");}catch(e){}\n';
   save(h, u, "other level hubs: reset button");
+}
+/* 4. a warm "I am listening" heartbeat wherever a recording is being graded (shared script loaded on every page) */
+{
+  const o = load("public/js/saybon-tips.js"); let t = o.text;
+  if (!t.includes("warm-wait.js")) t = t.replace(/\s*$/, "\n") + 'try{var _ww=document.createElement("script");_ww.src="/js/warm-wait.js?v=1";(document.head||document.documentElement).appendChild(_ww);}catch(e){}\n';
+  save(o, t, "saybon-tips.js (loads the grading heartbeat)");
 }
 console.log("\nDone.");
