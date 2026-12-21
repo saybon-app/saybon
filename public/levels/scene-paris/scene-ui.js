@@ -459,7 +459,7 @@ window.__psUI=function(partNum,blocks,ctx){
   /*SBPD*/if(kids()&&lessonNo()===1&&(DK==='bonjour'||DK==='salut'||DK==='aurevoir')){
    cancelAnimationFrame(raf);
    var _pdRun=function(){if(dead||!window.SBPairDrill)return;window.SBPairDrill.run({word:DK,partNum:partNum,kp:kp,spk:kSpk,st:kSt,res:kRes,cv:kCv,sc:sc,I:I,T:T,musicOff:musicOff,musicOn:musicOn,isDead:function(){return dead;},set:function(k,v){if(k==='media')media=v;else if(k==='stream')stream=v;else if(k==='actx')actx=v;},get:function(k){return k==='actx'?actx:(k==='stream'?stream:media);},next:kNext,restart:function(){window.__psUI(partNum,blocks,ctx);}});};
-   if(window.SBPairDrill)_pdRun();else{var _pds=document.createElement('script');_pds.src='/levels/scene-petits/pairdrill.js?v=7';_pds.onload=_pdRun;document.head.appendChild(_pds);}
+   if(window.SBPairDrill)_pdRun();else{var _pds=document.createElement('script');_pds.src='/levels/scene-petits/pairdrill.js?v=8';_pds.onload=_pdRun;document.head.appendChild(_pds);}
    return true;
   }
   fetch(dn+'.json?v=11').then(function(r){return r.json();}).then(function(j){

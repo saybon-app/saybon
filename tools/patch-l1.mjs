@@ -86,14 +86,14 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
   /*SBPD*/if(kids()&&lessonNo()===1&&(DK==='bonjour'||DK==='salut'||DK==='aurevoir')){
    cancelAnimationFrame(raf);
    var _pdRun=function(){if(dead||!window.SBPairDrill)return;window.SBPairDrill.run({word:DK,partNum:partNum,kp:kp,spk:kSpk,st:kSt,res:kRes,cv:kCv,sc:sc,I:I,T:T,musicOff:musicOff,musicOn:musicOn,isDead:function(){return dead;},set:function(k,v){if(k==='media')media=v;else if(k==='stream')stream=v;else if(k==='actx')actx=v;},get:function(k){return k==='actx'?actx:(k==='stream'?stream:media);},next:kNext,restart:function(){window.__psUI(partNum,blocks,ctx);}});};
-   if(window.SBPairDrill)_pdRun();else{var _pds=document.createElement('script');_pds.src='/levels/scene-petits/pairdrill.js?v=7';_pds.onload=_pdRun;document.head.appendChild(_pds);}
+   if(window.SBPairDrill)_pdRun();else{var _pds=document.createElement('script');_pds.src='/levels/scene-petits/pairdrill.js?v=8';_pds.onload=_pdRun;document.head.appendChild(_pds);}
    return true;
   }`;
     t = t.slice(0, at) + hook + t.slice(at);
   }
   { const so = "if(DK==='skip'){T(function(){window.lsGoNext();},30);return true;}"; if (t.includes(so) && !t.includes("/*SBHIDEPC*/")) t = t.replace(so, "if(DK==='skip'){/*SBHIDEPC*/try{Array.prototype.forEach.call(document.querySelectorAll('.pc'),function(n){n.style.display='none';});if(sc()){sc().calm();sc().micState('');}}catch(e){}T(function(){window.lsGoNext();},30);return true;}"); }
   { const sa = "  advance();\n });\n if(window.__PRO_L1){try{if(!document.getElementById('pc-restart-css'))"; if (!t.includes("/*SBSKIPSAVE*/")) { need(t, sa, "skip button"); t = t.replace(sa, "  /*SBSKIPSAVE*/if(kids()){var _mx=(window.__psMax&&window.__psMax())||0;if(_mx&&partNum>=_mx)rsWrite(0);else if(partNum>rsRead())rsWrite(partNum);}\n" + sa); } }
-  t = t.replace(/pairdrill\.js\?v=\d/, "pairdrill.js?v=7");
+  t = t.replace(/pairdrill\.js\?v=\d/, "pairdrill.js?v=8");
   save(o, t, "three-step greeting drill hook (scene-ui.js)");
 }
 /* 2. the lesson engine: scenario, trophy with all scores, reset button */
@@ -108,7 +108,7 @@ function need(t, s, what) { if (!t.includes(s)) { console.error("\nCould not fin
   { const k = 'padding:34px 22px 28px;">'; if (!t.includes("visibility:hidden;'")) { need(t, "render('<div class=\"ls-card\" style=\"text-align:center;" + k, "lesson complete card"); t = t.replace("render('<div class=\"ls-card\" style=\"text-align:center;" + k, "render('<div class=\"ls-card\" style=\"text-align:center;padding:34px 22px 28px;'+(LEVEL===\"a0-les-petits\"&&LESSON===1?'visibility:hidden;':'')+'\">"); } }
   if (!t.includes("LESSON!==1))return;")) { const kk = "if(!exp||!keys.length)return;"; need(t, kk, "lesson end check"); t = t.replace(kk, "if(!exp||(!keys.length&&LESSON!==1))return;"); }
   if (!t.includes("/*SBHIDEPC*/")) { need(t, "var runSc=function(){", "scenario start"); t = t.replace("var runSc=function(){", "var runSc=function(){/*SBHIDEPC*/try{Array.prototype.forEach.call(document.querySelectorAll('.pc'),function(n){n.style.display='none';});}catch(e){}"); }
-  t = t.replace(/\/levels\/scene-petits\/scenario\.js\?v=\d+/, "/levels/scene-petits/scenario.js?v=9").replace(/\/levels\/scene-petits\/celebrate\.js\?v=\d+/, "/levels/scene-petits/celebrate.js?v=3").replace(/\/levels\/scene-paris\/scene-ui\.js\?v=\d+/, "/levels/scene-paris/scene-ui.js?v=74");
+  t = t.replace(/\/levels\/scene-petits\/scenario\.js\?v=\d+/, "/levels/scene-petits/scenario.js?v=10").replace(/\/levels\/scene-petits\/celebrate\.js\?v=\d+/, "/levels/scene-petits/celebrate.js?v=3").replace(/\/levels\/scene-paris\/scene-ui\.js\?v=\d+/, "/levels/scene-paris/scene-ui.js?v=74");
   if (!t.includes("admin-reset.js")) t = t.replace(/\s*$/, "\n") + 'try{import("/js/admin-reset.js?v=2");}catch(e){}\n';
   save(o, t, "lesson-engine.js (scenario, trophy scores, reset button)");
   const dir = path.join(root, "public", "levels", "A0", "les-petits");

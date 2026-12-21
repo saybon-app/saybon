@@ -428,7 +428,7 @@
         prompt.classList.add('on'); prompt.textContent = 'Listening...';
         var r = await scoreBlob(blob, b.expected); prompt.classList.remove('on');
         if (dead) return null;
-        if (r.quiet) { if (quiet++ < 2) { tries--; setCap('Say it a little louder!'); await speak(S.louder); continue; } best = Math.max(best || 0, 0); break; }
+        if (r.quiet) { quiet++; tries--; setCap("Sorry, I didn't catch that. Say it again!"); await speak(S.louder); continue; }   /* nothing heard: ask again until she speaks, or skips */
         if (r.err) { unscored = true; break; }
         var s = kid(r.score); best = best === null ? s : Math.max(best, s);
         var again = s < PASS && tries < 2;

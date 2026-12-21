@@ -6,7 +6,7 @@
    SBPairDrill.run({word, kp, spk, st, res, cv, sc, I, T, musicOff, musicOn, isDead, set, get, next, restart}) */
 (function () {
   if (window.SBPairDrill) return;
-  var B = '/assets/audio/lp/pd/', V = '?v=7', PASS = 50, TRIES = 3;
+  var B = '/assets/audio/lp/pd/', V = '?v=8', PASS = 50, TRIES = 3;
   var W = { bonjour: { ref: 'Bonjour', end: 'end_bonjour' }, salut: { ref: 'Salut', end: 'end_salut' }, aurevoir: { ref: 'Au revoir', end: 'end_aurevoir' } };
   var OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4'];
   function u(n) { return B + n + '.mp3' + V; }
@@ -96,7 +96,7 @@
         var ch = [], r, t0 = Date.now(), lastLoud = 0, heard = false, stopping = false, iv;
         try { r = new MediaRecorder(stream); } catch (e) { resolve({ blob: null }); return; }
         r.ondataavailable = function (e) { if (e.data && e.data.size) ch.push(e.data); };
-        r.onstop = function () { clearInterval(iv); recLive = false; resolve({ blob: ch.length ? new Blob(ch, { type: r.mimeType || 'audio/webm' }) : null }); };
+        r.onstop = function () { clearInterval(iv); recLive = false; resolve({ heard: heard, blob: ch.length ? new Blob(ch, { type: r.mimeType || 'audio/webm' }) : null }); };
         function stop() { if (stopping) return; stopping = true; setTimeout(function () { try { if (r.state !== 'inactive') r.stop(); } catch (e) { } }, 280); }
         peak = 0; recLive = true; r.start();
         iv = setInterval(function () {
@@ -125,22 +125,24 @@
     function praise() { var n = (window.__pdN = (window.__pdN || 0) + 1) - 1; var s = sc(); if (s && s.cheer) s.cheer(); return play(u(OKS[n % OKS.length])); }
 
     /* ---------- step 2: answer me ---------- */
+    function isSilent(s, j, rec) { return !!(j.quiet || (s.err && !rec.heard)); }
     async function step2() {
       steps(2); say('Your turn: say it back!');
-      var best = null, real = false, errs = 0, lastQuiet = false;
-      for (var k = 0; k < TRIES && !dead(); k++) {
-        if (k === 0) await play(u(o.word === 'bonjour' ? 'p2_intro' : 'p2_intro_' + o.word));
-        else { if (lastQuiet) await play(u('louder')); await play(u('listen_again')); await play(u(o.word + '_q')); await play(u(o.word + '_a')); await play(u('try_again')); }
+      var best = null, real = false, errs = 0, k = 0, mode = 'intro', sil = 0;
+      while (k < TRIES && !dead()) {
+        if (mode === 'intro') await play(u(o.word === 'bonjour' ? 'p2_intro' : 'p2_intro_' + o.word));
+        else if (mode === 'retry') { await play(u('listen_again')); await play(u(o.word + '_q')); await play(u(o.word + '_a')); await play(u('try_again')); }
         if (dead()) return null;
         await play(u(o.word + '_q'));
         st.textContent = 'Say it back!';
         var rec = await record(3600); st.textContent = ''; warm(true);
         var s = await score(rec.blob), j = judge(s); await warm(false); if (dead()) return null;
-        if (s.err) errs++; else if (!j.quiet) real = true;
+        if (isSilent(s, j, rec)) { sil++; await play(u(sil % 2 ? 'sorry' : 'louder')); mode = 'silent'; continue; }   /* nothing heard: never counted, never skipped */
+        if (s.err) errs++; else real = true;
         if (j.k !== null && (best === null || j.k > best)) best = j.k;
-        lastQuiet = j.quiet;
         if (j.ok) { await praise(); break; }
         if (k === TRIES - 1) await play(u('move_on'));
+        k++; mode = 'retry';
       }
       return { best: best, real: real, errs: errs };
     }
@@ -164,23 +166,24 @@
     }
     async function step3() {
       steps(3); say('Now you start!');
-      var best = null, real = false, errs = 0, lastQuiet = false;
-      for (var k = 0; k < TRIES && !dead(); k++) {
-        if (k === 0) await play(u(o.word === 'bonjour' ? 'p3_intro' : 'p3_intro_' + o.word)); else { if (lastQuiet) await play(u('louder')); await play(u('p3_again')); }
+      var best = null, real = false, errs = 0, k = 0, mode = 'intro', sil = 0;
+      while (k < TRIES && !dead()) {
+        if (mode === 'intro') await play(u(o.word === 'bonjour' ? 'p3_intro' : 'p3_intro_' + o.word)); else await play(u('p3_again'));
         if (dead()) return null;
         await countdown(); if (dead()) return null;
         await play(u('go'));
         st.textContent = 'Greet me!';
         var rec = await record(4200); st.textContent = ''; warm(true);
         var s = await score(rec.blob), j = judge(s); await warm(false); if (dead()) return null;
-        if (s.err) errs++; else if (!j.quiet) real = true;
+        if (isSilent(s, j, rec)) { sil++; await play(u(sil % 2 ? 'sorry' : 'louder')); mode = 'silent'; continue; }   /* nothing heard: say sorry and ask again */
+        if (s.err) errs++; else real = true;
         if (j.k !== null && (best === null || j.k > best)) best = j.k;
-        lastQuiet = j.quiet;
         if (j.ok || k === TRIES - 1) {
           await play(u(o.word + '_a'));                 /* the teacher answers before any score is shown */
           await play(u(j.ok ? D.end : 'move_on'));
           break;
         }
+        k++; mode = 'retry';
       }
       return { best: best, real: real, errs: errs };
     }
