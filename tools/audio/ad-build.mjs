@@ -8,6 +8,9 @@ let ffmpeg = "ffmpeg"; try { ffmpeg = (await import("ffmpeg-static")).default ||
 const lpPd = path.join(root, "public", "assets", "audio", "lp", "pd"), lpSc = path.join(root, "public", "assets", "audio", "lp", "scenario");
 const tmp = path.join(here, "ad-tmp"); fs.mkdirSync(tmp, { recursive: true });
 const only = process.env.AD_NOREC ? [] : (process.argv[2] && TRACKS.includes(process.argv[2]) ? [process.argv[2]] : TRACKS);
+const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const netDown = () => spawnSync("node", ["-e", "require('dns').lookup('api.elevenlabs.io',e=>process.exit(e?1:0))"], { timeout: 15000 }).status !== 0;
+let offline = false;
 function run(args) { const r = spawnSync(ffmpeg, ["-y", "-loglevel", "error", ...args]); if (r.status) throw new Error("ffmpeg: " + r.stderr); }
 function norm(src, dst) {
   const p = spawnSync(ffmpeg, ["-nostats", "-i", src, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"]), s = String(p.stderr);
@@ -36,16 +39,27 @@ for (let r = 0; r < rounds && !stopped; r++) {
   for (const t of only) {
     if (stopped) break;
     const ln = order[t][r]; if (ln === undefined) continue;
-    const sd = path.join(here, "scripts-ad", t);
+    const SM = (JSON.parse(fs.readFileSync(path.join(here, "ad-meta.json"), "utf8"))[t] || {})[ln], master = SM && SM.same ? SM.same : null;
     for (const name of G[t].files[ln]) {
       if (ok(t, name)) continue;
-      console.log("\n=== round " + (r + 1) + ", " + t.toUpperCase() + " lesson " + ln + ": recording " + name);
-      const rr = spawnSync("node", [path.join(here, "make-audio.mjs"), "--level", "a0-les-petits", "--lesson", "1", "--name", "ad_" + t + "_" + name, "--script", path.join(sd, name + ".txt"), "--outdir", tmp, "--notag"], { stdio: "inherit", env: process.env });
+      /* a lesson that is the same in several tracks (the shared Professionals core) is recorded once, in its master track, then copied */
+      if (master && ok(master, name)) { fs.copyFileSync(path.join(dirOf(master, name), name + ".mp3"), path.join(dirOf(t, name), name + ".mp3")); continue; }
+      const rt = master || t, sd = path.join(here, "scripts-ad", rt);
+      console.log("\n=== round " + (r + 1) + ", " + t.toUpperCase() + " lesson " + ln + ": recording " + name + (master ? " (shared with " + master.toUpperCase() + ")" : ""));
+      const attempt = () => spawnSync("node", [path.join(here, "make-audio.mjs"), "--level", "a0-les-petits", "--lesson", "1", "--name", "ad_" + rt + "_" + name, "--script", path.join(sd, name + ".txt"), "--outdir", tmp, "--notag"], { stdio: "inherit", env: process.env });
+      let rr = attempt();
+      for (let k = 0; k < 2 && rr.status && rr.status !== 42; k++) {
+        /* a failure is often just the internet dropping: wait until the connection is back (up to 5 minutes), then try again */
+        let up = !netDown(); for (let w = 0; !up && w < 15; w++) { if (w === 0) console.log("\nThe internet connection seems to be down. Waiting for it to come back..."); sleep(20000); up = !netDown(); }
+        if (!up) { offline = true; stopped = true; break; }
+        console.log("\nTrying " + name + " again..."); rr = attempt();
+      }
+      if (offline) break;
       if (rr.status === 42) { stopped = true; break; }
       if (rr.status) { console.log("\nA recording failed (" + name + "). Moving on to the next lesson."); break; }
-      const raw = path.join(tmp, "ad_" + t + "_" + name + ".mp3");
+      const raw = path.join(tmp, "ad_" + rt + "_" + name + ".mp3");
       if (!fs.existsSync(raw)) { console.log("Recording missing for " + name); break; }
-      norm(raw, path.join(dirOf(t, name), name + ".mp3")); made++;
+      norm(raw, path.join(dirOf(rt, name), name + ".mp3")); if (rt !== t) fs.copyFileSync(path.join(dirOf(rt, name), name + ".mp3"), path.join(dirOf(t, name), name + ".mp3")); made++;
     }
   }
 }
@@ -68,4 +82,4 @@ for (const t of TRACKS) {
 }
 fs.writeFileSync(path.join(outDir, "ready.js"), "/* Which new lessons are live, per level. Written by tools/audio/ad-build.mjs */\nwindow.SBAD_READY=" + JSON.stringify(READY) + ";\nwindow.SBAD_TOTAL=" + JSON.stringify(TOTAL) + ";\nwindow.SBAD_SILENT=" + JSON.stringify(SILENT) + ";\n");
 fs.writeFileSync(path.join(root, "tools", "audio", "AD-STATUS.txt"), status.join("\n") + "\n");
-console.log("\n" + (stopped ? "Credits ran out. " : "") + made + " lines recorded now.\n" + status.join("\n"));
+console.log("\n" + (offline ? "The internet connection dropped, so recording stopped. Nothing is lost: connect again and run the same block, and it carries on from here. " : "") + (stopped && !offline ? "Credits ran out. " : "") + made + " lines recorded now.\n" + status.join("\n"));

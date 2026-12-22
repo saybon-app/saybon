@@ -22,12 +22,18 @@ node .\tools\patch-split.mjs
 if ($LASTEXITCODE -ne 0) { Write-Host "The reading/writing split could not be added. Everything else will still be published. Send me the lines above." -ForegroundColor Yellow }
 node .\tools\patch-schools-progress.mjs
 if ($LASTEXITCODE -ne 0) { Write-Host "Schools lessons 26 to 100 could not be set up to save. Everything else will still be published. Send me the lines above." -ForegroundColor Yellow }
+if (Test-Path .\tools\patch-schools.mjs) { node .\tools\patch-schools.mjs }
+if ((Test-Path .\tools\patch-schools.mjs) -and ($LASTEXITCODE -ne 0)) { Write-Host "Schools A0 (100 lessons) could not be added. Everything else will still be published. Send me the lines above." -ForegroundColor Yellow }
 if ($LASTEXITCODE -ne 0) { Write-Host "Grow with SayBon could not be added. Everything else will still be published. Send me the lines above." -ForegroundColor Yellow }
+if (Test-Path .\tools\patch-referral.mjs) { node .\tools\patch-referral.mjs }
+if ((Test-Path .\tools\patch-referral.mjs) -and ($LASTEXITCODE -ne 0)) { Write-Host "Personal referral links could not be added. Everything else will still be published. Send me the lines above." -ForegroundColor Yellow }
+if (-not (Test-Path .\functions\.env) -or -not (Select-String -Path .\functions\.env -Pattern "BREVO_API_KEY" -Quiet)) { $bk = Read-Host "Optional: your Brevo key, so thank-you certificates are emailed (just press Enter to skip)" -AsSecureString; $bp = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($bk)); if ($bp) { Add-Content -Path .\functions\.env -Value ("BREVO_API_KEY=" + $bp + "`nMAIL_FROM=saybon.fr@gmail.com"); Write-Host "Mail key saved for the functions only." -ForegroundColor Green } }
+if (-not (Select-String -Path .\.gitignore -Pattern "functions/.env" -Quiet -ErrorAction SilentlyContinue)) { Add-Content -Path .\.gitignore -Value "`nfunctions/.env" }
 git add -A
 git commit -m "New three-step dialogue lessons: Les Petits and the regular levels (as far as credits reached)"
 git push
 for ($i = 1; $i -le 20; $i++) { firebase deploy --only hosting; if ($LASTEXITCODE -eq 0) { Write-Host "Deploy complete." -ForegroundColor Green; break }; Write-Host "Deploy crashed, retrying..." -ForegroundColor Yellow }
-firebase deploy --only "functions:referralTrack,functions:referralList,functions:schoolsProgress"
+firebase deploy --only "functions:referralTrack,functions:referralList,functions:schoolsProgress,functions:refMine,functions:refClaim"
 if ($LASTEXITCODE -ne 0) { Write-Host "The referral tracker could not be published yet. The Grow with SayBon button and links work, but joins will not be counted until it is. Tell me and I will fix it." -ForegroundColor Yellow }
 Remove-Item ".\tools\audio\ad-tmp" -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item ".\tools\audio\pd-tmp" -Recurse -Force -ErrorAction SilentlyContinue

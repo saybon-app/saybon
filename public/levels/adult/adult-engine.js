@@ -25,7 +25,7 @@ document.addEventListener("ended", function(e){
   }
 }, true);
 const LEVEL = "a0-les-petits";
-const LESSON = parseInt(new URLSearchParams(location.search).get("n") || "1");
+const LESSON = parseInt(window.__LS_LESSON || new URLSearchParams(location.search).get("n") || "1");
 
 var root = document.getElementById("lsRoot");
 var allAssets = [];

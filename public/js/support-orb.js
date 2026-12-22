@@ -28,11 +28,12 @@
   function show() { clearTimeout(hideT); card.classList.add("on"); }
   function hide() { if (pinned) return; hideT = setTimeout(function () { card.classList.remove("on"); }, 220); }
   function note(t) { var n = card.querySelector("#sboN"); if (!n) return; n.textContent = t; setTimeout(function () { n.textContent = ""; }, 2400); }
+  function mine() { try { return window.__sbMyLink || localStorage.getItem("sb_mylink") || SITE; } catch (e) { return SITE; } }
   function share() {
     var msg = "I am learning French with SayBon and enjoying it. Have a look:";
-    if (navigator.share) { navigator.share({ title: "SayBon", text: msg, url: SITE }).catch(function () { }); return; }
+    if (navigator.share) { navigator.share({ title: "SayBon", text: msg, url: mine() }).catch(function () { }); return; }
     var done = function () { note("Link copied. Thank you for sharing!"); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SITE).then(done, function () { note(SITE); }); else note(SITE);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mine()).then(done, function () { note(mine()); }); else note(mine());
   }
   function build() {
     if (document.querySelector(".sbo-btn")) return;

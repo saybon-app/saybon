@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Share SayBon</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:#fff;background:radial-gradient(1200px 700px at 20% 0%,#2a1b3d,#0d0a18 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card{width:min(520px,calc(100vw - 28px));max-height:calc(100vh - 28px);padding:28px 26px;border-radius:24px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);text-align:center}
+h1{font-weight:300;font-size:1.6rem;margin:0 0 8px;letter-spacing:.02em}h1 b{color:#f4d98a;font-weight:600}
+p{font-weight:300;line-height:1.55;margin:0 0 16px;color:rgba(255,255,255,.86);font-size:.95rem}
+.link{display:flex;gap:8px;margin:0 0 14px}.link input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:.85rem}
+button,a.b{cursor:pointer;padding:11px 16px;border-radius:12px;border:1px solid rgba(244,217,138,.6);background:rgba(255,255,255,.08);color:#f4d98a;font:600 .9rem Nunito,sans-serif;text-decoration:none;display:inline-block}
+button:hover,a.b:hover{background:rgba(255,255,255,.16)}
+.n{font-size:2.4rem;font-weight:300;color:#f4d98a;margin:4px 0 0}.l{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);margin:0 0 14px}
+#cert{display:none;margin-top:6px}
+@media print{body{background:#fff;color:#222}.card{border:3px double #b8892b;background:#fff;color:#222;backdrop-filter:none}.link,#pr,#share{display:none}h1,.n{color:#8a6414}p{color:#333}}
+</style></head><body>
+<div class="card">
+ <h1>Share <b>SayBon</b></h1>
+ <p id="intro">Loading your personal link…</p>
+ <div class="link"><input id="lk" readonly><button id="cp">Copy</button></div>
+ <div class="n" id="ct">0</div><div class="l">people joined through you</div>
+ <div id="cert"><p>Thank you for sharing SayBon. This certificate is for you.</p><button id="pr">Print your certificate</button></div>
+ <button id="share">Share my link</button>
+</div>
+<script type="module">
+import {auth,onAuthStateChanged} from "/js/firebase-core.js";
+const FN="https://us-central1-saybon-3e3c2.cloudfunctions.net/";
+const $=id=>document.getElementById(id);
+onAuthStateChanged(auth,async u=>{
+ if(!u){ $("intro").textContent="Please sign in to see your personal link."; setTimeout(()=>location.href="/auth/login.html",1500); return; }
+ try{
+  const tok=await u.getIdToken(), r=await fetch(FN+"refMine",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:"{}"}), j=await r.json();
+  $("lk").value=j.link; $("ct").textContent=j.count||0;
+  $("intro").textContent="Anyone who joins SayBon through your link is counted for you automatically. Even one friend earns you a thank-you certificate.";
+  try{localStorage.setItem("sb_mylink",j.link)}catch(e){}
+  if((j.count||0)>=1){ $("cert").style.display="block"; $("cert").insertAdjacentHTML("afterbegin","<h1 style='font-size:1.2rem'>Certificate of thanks</h1><p><b>"+(u.displayName||u.email||"")+"</b></p>"); }
+  $("cp").onclick=()=>{navigator.clipboard.writeText(j.link);$("cp").textContent="Copied"};
+  $("share").onclick=()=>{ if(navigator.share) navigator.share({title:"SayBon",text:"I am learning French with SayBon. Have a look:",url:j.link}).catch(()=>{}); else {navigator.clipboard.writeText(j.link);$("share").textContent="Link copied"} };
+  $("pr").onclick=()=>window.print();
+ }catch(e){ $("intro").textContent="Could not load your link just now. Please try again in a moment."; }
+});
+</script></body></html>

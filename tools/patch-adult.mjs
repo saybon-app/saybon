@@ -27,7 +27,7 @@ for (const [id, pose] of [["AX3-2", "walk"], ["AX1-2", "talk"], ["AX3-2", "wave"
 const src = rd(L("A0", "les-petits", "lesson-engine.js"));
 let e = src;
 const sw = (a, b, label) => { if (!e.includes(a)) { problems.push("engine: " + label); return; } e = e.split(a).join(b); };
-sw('const LESSON = parseInt((location.pathname.match(/lesson(\\d+)\\.html/) || [null, "1"])[1]);', 'const LESSON = parseInt(new URLSearchParams(location.search).get("n") || "1");', "lesson number");
+sw('const LESSON = parseInt((location.pathname.match(/lesson(\\d+)\\.html/) || [null, "1"])[1]);', 'const LESSON = parseInt(window.__LS_LESSON || new URLSearchParams(location.search).get("n") || "1");', "lesson number");
 sw('fetch(API_BASE + "/api/levelAssets?level=" + LEVEL + "&lesson=" + LESSON)\n  .then(function(res){ return res.json(); })', 'Promise.resolve([1,2,3,4,5].map(function(p){return {part:p,type:"text",content:" "};}))', "assets");
 sw('var next=LESSON<25?"lesson"+(LESSON+1)+".html":"";', 'var next=window.__adNext?window.__adNext(LESSON):"";', "next link");
 sw('window.SBScenario.run("lp"+("0"+LESSON).slice(-2)+"-s1"', 'window.SBScenario.run("ad"+("0"+LESSON).slice(-2)+"-s1"', "scenario id");

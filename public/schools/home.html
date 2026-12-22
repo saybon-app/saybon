@@ -84,7 +84,7 @@ import { openPaywall } from "/schools/schools-paywall.js";
 import { schoolAccess } from "/schools/schools-access.js";
 const $ = id => document.getElementById(id);
 const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const ORDER = ["a0", "a1", "a2", "b1", "b2"], BUILT = ["a0", "a1", "a2"], NAMES = { a0: "Absolute beginner", a1: "Beginner", a2: "Elementary", b1: "Intermediate", b2: "Upper intermediate" };
+const ORDER = ["a0", "a1", "a2", "b1", "b2"], BUILT = ["a0", "a1", "a2", "b1", "b2"], NAMES = { a0: "Absolute beginner", a1: "Beginner", a2: "Elementary", b1: "Intermediate", b2: "Upper intermediate" };
 const LOCK = '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg>', TL = '<svg class="lp-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A2.5 2.5 0 0 1 20 12.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-7A2.5 2.5 0 0 1 6.5 10H7zm2.2 0h5.6V7.5a2.8 2.8 0 0 0-5.6 0V10zM12 14a1.7 1.7 0 0 0-.9 3.15V18.5h1.8v-1.35A1.7 1.7 0 0 0 12 14z"/></svg>', STAR = '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
 $("toApp").onclick = () => location.href = staff ? "/dashboard/" : "/schools/home.html";
 $("out").onclick = async () => { await signOut(auth); location.replace("/schools/"); };
@@ -120,11 +120,12 @@ function paywall(l, why) {
 const LABEL = { a0: "Absolute Beginner", a1: "Beginner", a2: "Elementary", b1: "Intermediate", b2: "Upper Intermediate" };
 const CH = '<svg class="ch" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>', STACK = '<svg class="st" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg>', SPARK = '<svg class="sp" viewBox="0 0 50 46"><path d="M4 10l5 14M21 4l-1 17M38 12l-10 11"/></svg>';
 const setLabel = k => "Set " + (k + 1) + " (" + (k * 25 + 1) + "–" + (k * 25 + 25) + ")";
+const LESSONS_BY = { a0: 100, a1: 100, a2: 100, b1: 100, b2: 100 }; /*SBSCH100*/
 async function render() {
-  const built = BUILT.includes(level), unlocked = canOpen(level), full = hasFull(level);
-  let total = 0; for (let i = 1; i <= 25; i++) if (done[level + "_" + i]) total++;
-  const next = (() => { for (let i = 1; i <= 25; i++) if (!done[level + "_" + i]) return i; return 0; })();
-  const real = built && setIdx === 0;
+  const built = BUILT.includes(level), unlocked = canOpen(level), full = hasFull(level), LESSONS = LESSONS_BY[level] || 25;
+  let total = 0; for (let i = 1; i <= LESSONS; i++) if (done[level + "_" + i]) total++;
+  const next = (() => { for (let i = 1; i <= LESSONS; i++) if (!done[level + "_" + i]) return i; return 0; })();
+  const real = built && setIdx * 25 < LESSONS;
   let tiles = "";
   for (let i = 0; i < 25; i++) {
     const k = setIdx * 25 + i + 1;
@@ -137,10 +138,10 @@ async function render() {
   }
   let notes = "";
   if (!viewer && built && !full && level === acc.start && setIdx === 0) { let f = 0; for (let i = 1; i <= 10; i++) if (done[level + "_" + i]) f++; if (f === 10) notes += '<div class="note"><span><b>You finished the 10 free lessons. Bravo !</b> Lessons 11 to 25 are locked until your school unlocks them.</span></div>'; }
-  if (level === (qs.get("done") || "") && total === 25) notes += '<div class="note"><span>Bravo ! You finished every lesson available in ' + level.toUpperCase() + ".</span></div>";
-  if (!viewer && built && total === 25 && setIdx === 0) { const nx = ORDER[ORDER.indexOf(level) + 1]; if (nx && BUILT.includes(nx) && canOpen(nx)) notes += '<div class="note"><span><b>Next: ' + nx.toUpperCase() + " • " + LABEL[nx] + '</b></span><button class="btn" data-go="' + nx + '">Open ' + nx.toUpperCase() + "</button></div>"; }
+  if (level === (qs.get("done") || "") && total === LESSONS) notes += '<div class="note"><span>Bravo ! You finished every lesson available in ' + level.toUpperCase() + ".</span></div>";
+  if (!viewer && built && total === LESSONS && setIdx === 0) { const nx = ORDER[ORDER.indexOf(level) + 1]; if (nx && BUILT.includes(nx) && canOpen(nx)) notes += '<div class="note"><span><b>Next: ' + nx.toUpperCase() + " • " + LABEL[nx] + '</b></span><button class="btn" data-go="' + nx + '">Open ' + nx.toUpperCase() + "</button></div>"; }
   const lvlItems = ORDER.map(l => { const ok = canOpen(l) || !BUILT.includes(l); return '<button data-l="' + l + '" class="' + (l === level ? "on" : "") + '"><span>' + l.toUpperCase() + " • " + LABEL[l] + "</span>" + (ok ? "" : LOCK) + "</button>"; }).join("");
-  const setItems = [0, 1, 2, 3].map(k => (k < 2 || staff) ? '<button data-set="' + k + '" class="' + (k === setIdx ? "on" : "") + '"><span>' + setLabel(k) + "</span></button>" : '<button class="dis" disabled><span>' + setLabel(k) + "</span>" + LOCK + "</button>").join("");
+  const setItems = [0, 1, 2, 3].map(k => (k * 25 < LESSONS || staff) ? '<button data-set="' + k + '" class="' + (k === setIdx ? "on" : "") + '"><span>' + setLabel(k) + "</span></button>" : '<button class="dis" disabled><span>' + setLabel(k) + "</span>" + LOCK + "</button>").join("");
   $("body").innerHTML = '<div class="hub"><div class="pw" id="pwl"><button class="lvlbtn" id="lvlb" aria-haspopup="true"><span>' + level.toUpperCase() + " • " + LABEL[level] + "</span>" + CH + '</button></div><div class="pw" id="pws"><button class="setbtn" id="setb" aria-haspopup="true">' + STACK + "<span>" + setLabel(setIdx) + "</span><i class=\"bar\"></i>" + CH + '</button></div><div class="dd" id="ddl">' + lvlItems + '</div><div class="dd" id="dds">' + setItems + '</div><div class="gpanel"><div class="ggrid">' + tiles + "</div></div>" + notes + "</div>";
   const hub = document.querySelector(".hub"), closeAll = () => { document.querySelectorAll(".dd").forEach(p => p.classList.remove("open")); hub.classList.remove("mo"); };
   [["lvlb", "ddl"], ["setb", "dds"]].forEach(([b, p]) => { $(b).onclick = e => { e.stopPropagation(); const was = $(p).classList.contains("open"); closeAll(); if (!was) { $(p).classList.add("open"); hub.classList.add("mo"); } }; });

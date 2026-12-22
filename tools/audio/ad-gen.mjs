@@ -2,7 +2,7 @@
 import fs from "fs"; import path from "path"; import { fileURLToPath } from "url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const META = JSON.parse(fs.readFileSync(path.join(here, "ad-meta.json"), "utf8"));
-export const TRACKS = ["c2", "c1", "b2", "b1", "a2", "a1", "tp"]; // recording order: emptiest first
+export const TRACKS = ["sa0", "sa1", "sa2", "sb1", "sb2", "c2", "c1", "b2", "b1", "a2", "a1", "tp"]; // recording order: emptiest first
 export const TOTAL = Object.fromEntries(Object.entries(META).map(([k, v]) => [k, Object.keys(v).length]));
 const A = "[American accent] ", BGS = ["classroom", "library", "paris-square", "school-entrance"];
 const PLACE = { "paris-square": "a sunny square in Paris", library: "a quiet library", classroom: "a classroom", "school-entrance": "the school entrance" };
