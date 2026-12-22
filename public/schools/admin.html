@@ -520,7 +520,7 @@ setTimeout(() => document.body.classList.add("rdy"), 9000);
 async function load() {
   try { data = await api("/api/schools/students"); }
   catch (e) { if (e.status === 401 || e.status === 403) return location.replace("/schools/"); throw e; }
-  const s = data.school; $("schoolName").textContent = s.name; $("who").textContent = me.kind === "saybon" ? "SayBon staff view" : "School administrator"; if (me.kind === "saybon") $("toConsole").style.display = "block";
+  const s = data.school; window.SBGrowCtx = { kind: "school", id: s.id, name: s.name }; /*SBGROW*/ $("schoolName").textContent = s.name; $("who").textContent = me.kind === "saybon" ? "SayBon staff view" : "School administrator"; if (me.kind === "saybon") $("toConsole").style.display = "block";
 }
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => go(b.dataset.t));
 function go(t) { if (t === "lessons") { location.href = "/schools/home.html"; return; } tab = t; document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x.dataset.t === t)); $("side").classList.remove("open"); $("menu").classList.remove("on"); $("mainx").scrollTop = 0; render(); }
@@ -747,7 +747,8 @@ function printSheets(rows) {
   const by = {}; rows.forEach(r => (by[r.className || "No class"] = by[r.className || "No class"] || []).push(r));
   const school = data.school.name, w = window.open("", "_blank"); if (!w) return toast("Allow pop-ups to print the sheets.");
   w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Student keys - ' + E(school) + '</title><style>body{font-family:Georgia,serif;color:#16342a;margin:0}h1{font-size:20px;margin:0 0 2px}.pg{padding:16mm;page-break-after:always}.sub{font:12px Arial;color:#5b7a6e;margin-bottom:12px}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.c{border:1px solid #14513c;border-radius:6px;padding:9px 12px;break-inside:avoid}.n{font-weight:bold;font-size:14px}.k{font:bold 17px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;margin-top:4px;color:#14513c}.m{font:11px Arial;color:#5b7a6e;margin-top:3px}.f{font:11px Arial;color:#5b7a6e;margin-top:12px;border-top:1px solid #ccc;padding-top:6px}@media print{.pg:last-child{page-break-after:auto}}</style></head><body>' +
-    Object.keys(by).sort().map(c => '<div class="pg"><h1>' + E(school) + '</h1><div class="sub">French for Schools · ' + E(c) + ' · ' + by[c].length + ' students</div><div class="g">' + by[c].map(r => '<div class="c"><div class="n">' + E(r.name) + '</div><div class="k">' + E(r.key) + '</div><div class="m">Level ' + E((r.level || "a0").toUpperCase()) + '</div></div>').join("") + '</div><div class="f">To sign in: go to saybonapp.com/schools and type your key exactly as printed. Keep this key private. If you lose it, ask your school administrator.</div></div>').join("") + '<script>setTimeout(function(){window.print()},300)<\/script></body></html>');
+    Object.keys(by).sort().map(c => '<div class="pg"><h1>' + E(school) + '</h1><div class="sub">French for Schools · ' + E(c) + ' · ' + by[c].length + ' students</div><div class="g">' + by[c].map(r => '<div class="c"><div class="n">' + E(r.name) + '</div><div class="k">' + E(r.key) + '</div><div class="m">Level ' + E((r.level || "a0").toUpperCase()) + '</div></div>').join("") + '</div><div class="f">To sign in: go to saybonapp.com/schools and type your key exactly as printed. Keep this key private. If you lose it, ask your school administrator.</div></div>').join("") + '<script>setTimeout(function(){window.print()},300)<\/script><script src="/partner/grow.js?v=1"></script>
+</body></html>');
   w.document.close();
 }
 

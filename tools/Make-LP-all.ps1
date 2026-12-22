@@ -1,4 +1,4 @@
-# Les Petits: moves old audio to the right lessons, records the new three-step lessons (stops cleanly if credits run out), then publishes what is finished.
+# Les Petits lessons (recorded as far as your credits reach) and Grow with SayBon (referral link, tracker and ambassador badge), then publishes everything that is finished.
 # Asks for your ElevenLabs key (hidden, never saved). Safe to run again: it carries on where it stopped.
 $ErrorActionPreference = "Continue"
 Set-Location (Resolve-Path (Join-Path $PSScriptRoot ".."))
@@ -13,9 +13,13 @@ if (-not $env:ELEVENLABS_API_KEY) { Write-Host "No key entered. The audio was mo
 if ($env:ELEVENLABS_API_KEY) { node .\tools\audio\build-lp.mjs; if ($LASTEXITCODE -ne 0) { Write-Host "Recording stopped with an error. Send me the lines above." -ForegroundColor Red; exit 1 } }
 node .\tools\patch-lp-all.mjs
 if ($LASTEXITCODE -ne 0) { Write-Host "Could not switch the pages. Nothing was published. Send me the lines above." -ForegroundColor Red; exit 1 }
+node .\tools\patch-grow.mjs
+if ($LASTEXITCODE -ne 0) { Write-Host "Grow with SayBon could not be added. Everything else will still be published. Send me the lines above." -ForegroundColor Yellow }
 git add -A
-git commit -m "Les Petits: old audio moved to the right lessons, new three-step lessons (as far as credits reached)"
+git commit -m "Les Petits: new three-step dialogue lessons (as far as credits reached)"
 git push
 for ($i = 1; $i -le 20; $i++) { firebase deploy --only hosting; if ($LASTEXITCODE -eq 0) { Write-Host "Deploy complete." -ForegroundColor Green; break }; Write-Host "Deploy crashed, retrying..." -ForegroundColor Yellow }
+firebase deploy --only "functions:referralTrack,functions:referralList"
+if ($LASTEXITCODE -ne 0) { Write-Host "The referral tracker could not be published yet. The Grow with SayBon button and links work, but joins will not be counted until it is. Tell me and I will fix it." -ForegroundColor Yellow }
 Remove-Item ".\tools\audio\pd-tmp" -Recurse -Force -ErrorAction SilentlyContinue
 if (Test-Path ".\tools\audio\LP-STATUS.txt") { Get-Content ".\tools\audio\LP-STATUS.txt"; explorer.exe /select,"$((Resolve-Path '.\tools\audio\LP-STATUS.txt').Path)" }

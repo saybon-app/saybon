@@ -239,7 +239,7 @@
 
   /* ---------- the scene player ---------- */
   function run(id, done, opts) {
-    var S = SCENES[id]; if (!S) { done && done(null); return; }
+    var S = SCENES[id] || lpScene(id); if (!S) { done && done(null); return; }
     injectCSS();
     var LAND = true, FY = .96, FH = .68, vw = 0, vh = 0, Ww = 0, Hw = 0, camTop = 0, dead = false, stream = null, results = [], timers = [];
     var root = el('div', 'sbs'), cam = el('div', 'sbs-cam'), world = el('div', 'sbs-world'), bg = el('img', 'sbs-bg'), vig = el('div', 'sbs-vig'), front = el('div', 'sbs-front');
@@ -408,7 +408,7 @@
       card.innerHTML = '<h3>Your mission</h3>' + S.tasks.map(function (t, i) { return '<div class="sbs-row"><b>' + (i + 1) + '</b><div><span>' + t + '</span></div></div>'; }).join('');
       var rows = card.querySelectorAll('.sbs-row');
       var sp = speak(S.brief[1]);
-      var all = cues([{ t: portrait ? 1.0 : .4, fn: function () { card.classList.add('on'); } }, { t: 2.55, fn: function () { rows[0].classList.add('on'); } }, { t: 5.15, fn: function () { rows[1].classList.add('on'); } }, { t: 7.7, fn: function () { rows[2].classList.add('on'); } }]);
+      var all = cues([{ t: portrait ? 1.0 : .4, fn: function () { card.classList.add('on'); } }, { t: (S.cues || [2.55, 5.15, 7.7])[0], fn: function () { rows[0].classList.add('on'); } }, { t: (S.cues || [2.55, 5.15, 7.7])[1], fn: function () { rows[1].classList.add('on'); } }, { t: (S.cues || [2.55, 5.15, 7.7])[2], fn: function () { rows[2].classList.add('on'); } }]);
       await sp; all();
       await wait(300);
       await speak(S.brief[2]);
@@ -539,5 +539,6 @@
     if (opts && opts.auto) { start.style.display = 'none'; begin(); }
   }
 
+/*SBLPSC*/function lpScene(id){var m=/^lp(\d\d)-s1$/.exec(id);if(!m)return null;var n=+m[1],c=(window.SBPD_SCN||{})[n];if(!c)return null;var W=window.SBPD_WORDS||{},N=window.SBPD_NEW||{},ks=[N[n+'-2'],N[n+'-3'],N[n+'-4']],i;for(i=0;i<3;i++){if(!W[ks[i]])return null;}var P2='sc'+m[1]+'_',beats=[];var who=['friend','teacher','friend'],from=['left','right','left'],capt=['Your friend is coming!','Your teacher is coming!','Your friend has one more question!'];for(i=0;i<3;i++){beats.push({id:ks[i],who:who[i],from:from[i],again:i===2,expected:W[ks[i]].refA,narr:P2+'n'+(i+1),clip:'../pd/'+ks[i]+'_q',fr:W[ks[i]].refQ,capt:capt[i],prompt:'Answer in French',task:i});}return SCENES[id]={lesson:n,bg:c.bg+'.webp',extras:[],walkers:[],friend:{id:n%2?'C1-2':'C7-1'},teacher:{id:'AX2-1',adult:1},tasks:c.tasks,chips:c.chips,cues:[2.6,6.0,9.6],welcome:P2+'welcome',brief:[P2+'brief1',P2+'brief2',P2+'brief3'],endGood:'sc_end_good',endOk:'sc_end_ok',retry:'sc_retry',louder:'sc_louder',beats:beats};}
   window.SBScenario = { run: run, scenes: SCENES, _pass: PASS };
 })();

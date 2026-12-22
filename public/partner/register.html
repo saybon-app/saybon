@@ -68,7 +68,7 @@ canvas{display:block;width:100%;height:104px;border-radius:14px;background:#fff;
  <div class="ft" id="ft"></div>
 </div></div>
 <script>
-var API="https://saybonapp-server.onrender.com",Q=new URLSearchParams(location.search),KIND=Q.get("kind")==="school"?"school":"company";
+var API="https://saybonapp-server.onrender.com",Q=new URLSearchParams(location.search),KIND=Q.get("kind")==="school"?"school":"company";/*SBGROW*/var REF=(function(){var r=String(Q.get("ref")||"").toLowerCase();try{if(/^[a-f0-9]{10}$/.test(r))localStorage.setItem("sb_ref",r);else r=localStorage.getItem("sb_ref")||"";}catch(e){}return /^[a-f0-9]{10}$/.test(r)?r:""})();
 var $=function(i){return document.getElementById(i)},esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 var C=null,step=0,D={rows:[{dept:"",field:"",n:"",level:""}],levels:["A0"],lv:{},unsure:false},hasInk=false,pdf64="";
 $("bk").onclick=function(e){if(history.length>1){e.preventDefault();history.back()}};
@@ -167,6 +167,7 @@ async function send(){keep();D.agreed=$("agree").checked;
   var body={kind:KIND,org:D.org,orgType:D.orgType,address:D.address,city:D.city,country:D.country,adminName:D.adminName,adminRole:D.adminRole,email:D.email,phone:D.phone,whatsapp:D.whatsapp,count:D.count,levels:KIND==="school"?(D.unsure?"Not sure yet: students will take the placement test":(D.levels||[]).join(", ")):lvString(),rows:KIND==="school"?[]:D.rows,notes:D.notes,agreed:true,signerName:D.signerName,signerTitle:D.signerTitle,signature:$("cv").toDataURL("image/png")};
   var r=await fetch(API+"/api/register/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}),d=await r.json().catch(function(){return{}});
   if(!r.ok)throw new Error(d.error||"Could not send. Please try again.");
+  if(REF&&d.id){try{fetch("https://us-central1-saybon-3e3c2.cloudfunctions.net/referralTrack",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({regId:d.id,ref:REF}),keepalive:true}).catch(function(){});localStorage.removeItem("sb_ref")}catch(e){}}
   pdf64=d.pdf||"";EMAILED=d.emailed!==false;done()
  }catch(e){err(e.message);b.disabled=false;b.textContent="Sign and send"}
 }
