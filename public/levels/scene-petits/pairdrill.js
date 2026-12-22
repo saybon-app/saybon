@@ -6,7 +6,7 @@
    SBPairDrill.run({word, kp, spk, st, res, cv, sc, I, T, musicOff, musicOn, isDead, set, get, next, restart}) */
 (function () {
   if (window.SBPairDrill) return;
-  var B = '/assets/audio/lp/pd/', V = '?v=9', PASS = 50, TRIES = 3;
+  var B = (window.__sbAB || '/assets/audio/lp/') + 'pd/', V = '?v=9', PASS = 50, TRIES = 3;
   var W = { bonjour: { ref: 'Bonjour', end: 'end_bonjour' }, salut: { ref: 'Salut', end: 'end_salut' }, aurevoir: { ref: 'Au revoir', end: 'end_aurevoir', last: true } };
   W.bonjour.names = { open: 'intro', p2: 'p2_intro', p3: 'p3_intro' }; W.bonjour.refA = W.bonjour.refQ = 'Bonjour'; W.salut.refA = W.salut.refQ = 'Salut'; W.aurevoir.refA = W.aurevoir.refQ = 'Au revoir';
   var OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4'];
