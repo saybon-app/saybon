@@ -6,8 +6,9 @@
    SBPairDrill.run({word, kp, spk, st, res, cv, sc, I, T, musicOff, musicOn, isDead, set, get, next, restart}) */
 (function () {
   if (window.SBPairDrill) return;
-  var B = '/assets/audio/lp/pd/', V = '?v=8', PASS = 50, TRIES = 3;
-  var W = { bonjour: { ref: 'Bonjour', end: 'end_bonjour' }, salut: { ref: 'Salut', end: 'end_salut' }, aurevoir: { ref: 'Au revoir', end: 'end_aurevoir' } };
+  var B = '/assets/audio/lp/pd/', V = '?v=9', PASS = 50, TRIES = 3;
+  var W = { bonjour: { ref: 'Bonjour', end: 'end_bonjour' }, salut: { ref: 'Salut', end: 'end_salut' }, aurevoir: { ref: 'Au revoir', end: 'end_aurevoir', last: true } };
+  W.bonjour.names = { open: 'intro', p2: 'p2_intro', p3: 'p3_intro' }; W.bonjour.refA = W.bonjour.refQ = 'Bonjour'; W.salut.refA = W.salut.refQ = 'Salut'; W.aurevoir.refA = W.aurevoir.refQ = 'Au revoir';
   var OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4'];
   function u(n) { return B + n + '.mp3' + V; }
 
@@ -41,7 +42,10 @@
   }
 
   function run(o) {
-    var D = W[o.word]; if (!D) return;
+    var D = W[o.word] || (window.SBPD_WORDS || {})[o.word]; if (!D) return;
+    /* names of the lines for this word: lesson 1's bonjour keeps its original names */
+    var N = D.names || { open: 'open_' + o.word, p2: 'p2_intro_' + o.word, p3: 'p3_intro_' + o.word };
+    var LNO = o.lesson || 1;
     css();
     var kp = o.kp, spk = o.spk, st = o.st, res = o.res, cv = o.cv, g = cv.getContext('2d');
     var hi = kp.querySelector('.pc-hi'), hp = kp.querySelector('.pc-hp');
@@ -109,9 +113,9 @@
       });
     }
     function ready() { return new Promise(function (resolve) { var t0 = Date.now(); (function w() { if (window.SBPScore || Date.now() - t0 > 3000) resolve(); else setTimeout(w, 120); })(); }); }
-    function score(blob) {
+    function score(blob, ref) {
       if (!blob) return Promise.resolve({ quiet: true });
-      return ready().then(function () { return window.SBPScore ? window.SBPScore.score(blob, D.ref) : { err: true }; }).then(function (r) {
+      return ready().then(function () { return window.SBPScore ? window.SBPScore.score(blob, ref || D.ref) : { err: true }; }).then(function (r) {
         if (r && typeof r.score === 'number') return { score: window.SBPScore.kid ? window.SBPScore.kid(r.score) : r.score, raw: r.score };
         return { err: true };
       }).catch(function () { return { err: true }; });
@@ -130,13 +134,13 @@
       steps(2); say('Your turn: say it back!');
       var best = null, real = false, errs = 0, k = 0, mode = 'intro', sil = 0;
       while (k < TRIES && !dead()) {
-        if (mode === 'intro') await play(u(o.word === 'bonjour' ? 'p2_intro' : 'p2_intro_' + o.word));
+        if (mode === 'intro') await play(u(N.p2));
         else if (mode === 'retry') { await play(u('listen_again')); await play(u(o.word + '_q')); await play(u(o.word + '_a')); await play(u('try_again')); }
         if (dead()) return null;
         await play(u(o.word + '_q'));
         st.textContent = 'Say it back!';
         var rec = await record(3600); st.textContent = ''; warm(true);
-        var s = await score(rec.blob), j = judge(s); await warm(false); if (dead()) return null;
+        var s = await score(rec.blob, D.refA), j = judge(s); await warm(false); if (dead()) return null;
         if (isSilent(s, j, rec)) { sil++; await play(u(sil % 2 ? 'sorry' : 'louder')); mode = 'silent'; continue; }   /* nothing heard: never counted, never skipped */
         if (s.err) errs++; else real = true;
         if (j.k !== null && (best === null || j.k > best)) best = j.k;
@@ -168,13 +172,13 @@
       steps(3); say('Now you start!');
       var best = null, real = false, errs = 0, k = 0, mode = 'intro', sil = 0;
       while (k < TRIES && !dead()) {
-        if (mode === 'intro') await play(u(o.word === 'bonjour' ? 'p3_intro' : 'p3_intro_' + o.word)); else await play(u('p3_again'));
+        if (mode === 'intro') await play(u(N.p3)); else await play(u('p3_again'));
         if (dead()) return null;
         await countdown(); if (dead()) return null;
         await play(u('go'));
-        st.textContent = 'Greet me!';
+        st.textContent = D.say3 || 'Greet me!';
         var rec = await record(4200); st.textContent = ''; warm(true);
-        var s = await score(rec.blob), j = judge(s); await warm(false); if (dead()) return null;
+        var s = await score(rec.blob, D.refQ), j = judge(s); await warm(false); if (dead()) return null;
         if (isSilent(s, j, rec)) { sil++; await play(u(sil % 2 ? 'sorry' : 'louder')); mode = 'silent'; continue; }   /* nothing heard: say sorry and ask again */
         if (s.err) errs++; else real = true;
         if (j.k !== null && (best === null || j.k > best)) best = j.k;
@@ -196,7 +200,7 @@
       st.textContent = ''; kp.classList.add('scored');
       var vals = [a && a.best, b && b.best].filter(function (x) { return typeof x === 'number'; });
       var anyReal = !!((a && a.real) || (b && b.real)), anyErr = !!((a && a.errs) || (b && b.errs));
-      var pk = 'psP:1', sk = 'psK:1';
+      var pk = 'psP:' + LNO, sk = 'psK:' + LNO;
       function store(n, pc) {
         try { var po = JSON.parse(localStorage.getItem(sk) || '{}') || {}; po[o.partNum] = n; localStorage.setItem(sk, JSON.stringify(po)); window.__kScores = po; } catch (e) { }
         try {
@@ -219,10 +223,10 @@
       res.innerHTML = '<div class="pc-fb" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;width:100%"><div class="pc-stars" style="display:flex;justify-content:center;gap:12px;font-size:2.1rem;line-height:1;margin:0">' + hh + '</div>' + (pc !== null ? '<div style="font-family:Nunito,system-ui,sans-serif;font-size:3rem;font-weight:300;line-height:1.05;margin:6px 0 2px;letter-spacing:.02em">' + pc + '<span style="font-size:1.4rem;opacity:.7">%</span></div>' : '') + '<div class="pc-msg" style="text-align:center;margin:0">' + msg + '</div></div><div class="pc-acts" style="display:flex;justify-content:center;margin-top:10px"><button type="button" class="pc-go pc-next">Next ' + o.I.next + '</button></div>';
       res.querySelector('.pc-next').onclick = nxt;
       if (sc() && sc().cheer) sc().cheer();
-      if (o.word !== 'aurevoir') o.T(nxt, 4500);
+      if (!D.last) o.T(nxt, 4500);
     }
 
-    var nxt = function () { if (o.word === 'aurevoir') { try { Array.prototype.forEach.call(document.querySelectorAll('.pc'), function (n) { n.style.display = 'none'; }); var s0 = sc(); if (s0) { s0.calm(); s0.micState(''); } } catch (e) { } } o.next(); };
+    var nxt = function () { if (D.last) { try { Array.prototype.forEach.call(document.querySelectorAll('.pc'), function (n) { n.style.display = 'none'; }); var s0 = sc(); if (s0) { s0.calm(); s0.micState(''); } } catch (e) { } } o.next(); };
     /* ---------- the warm pause: the teacher is taking in what she heard ---------- */
     var warmEl = null, warmT = 0;
     function warm(on) {
@@ -256,7 +260,7 @@
     async function start() {
       o.musicOff(); requestAnimationFrame(loop);
       steps(1); say('Listen, then say both with me!');
-      await play(u(o.word === 'bonjour' ? 'intro' : 'open_' + o.word));
+      await play(u(N.open));
       if (dead()) return;
       await rounds(); if (dead()) return;
       var a = await step2(); if (dead()) return;
