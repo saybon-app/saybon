@@ -4,7 +4,7 @@ import fs from "fs"; import path from "path";
 const root = process.cwd(); let bad = 0;
 function patch(rel, pairs, marker) {
   const f = path.join(root, rel); if (!fs.existsSync(f)) { console.error("Missing file: " + rel); bad++; return; }
-  let t = fs.readFileSync(f, "utf8"); if (t.indexOf(marker) >= 0) { console.log("Already done: " + rel); return; }
+  let t = fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n"); if (t.indexOf(marker) >= 0) { console.log("Already done: " + rel); return; }
   for (const [a, b] of pairs) { if (t.indexOf(a) < 0) { console.error("Could not find the right place in " + rel + ": " + a.slice(0, 60)); bad++; return; } t = t.replace(a, b); }
   fs.writeFileSync(f, t); console.log("Updated: " + rel);
 }
@@ -18,7 +18,7 @@ patch("public/partner/register.html", [
 const ff = path.join(root, "functions", "index.js");
 if (!fs.existsSync(ff)) { console.error("Missing file: functions/index.js"); bad++; }
 else {
-  let t = fs.readFileSync(ff, "utf8");
+  let t = fs.readFileSync(ff, "utf8").replace(/\r\n/g, "\n");
   if (t.indexOf("exports.referralTrack") >= 0) console.log("Already done: functions/index.js");
   else {
     t += `

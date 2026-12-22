@@ -391,11 +391,12 @@ function progSum(P) { var f = P.fixed.length + P.lkF.length, s = P.still.length 
 /* one short line + a button that opens the full list */
 function sumHtml(c, title) { var n = coachCount(c); return (title ? "<h3>" + title + "</h3>" : "") + '<div class="psum"><span>' + (n === 1 ? T.n1 : T.nn.replace("{n}", n)) + '</span><button class="pbtn" type="button" data-pd="1">' + T.see + '</button></div><div class="pdet">' + coachHtml(c) + "</div>"; }
 function bindDet(root) { var bt = root.querySelector("[data-pd]"); if (!bt) return; bt.onclick = function() { var d = root.querySelector(".pdet"), on = d.classList.toggle("on"); bt.textContent = on ? T.hide : T.see; if (on) { try { d.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {} } }; }
+var SPW = !RDO && /^(a1|a2|b1|b2|c1|c2)$/.test(LEVEL) && [6, 12, 18, 24].indexOf(LESSON) >= 0;
 function complete() {
   try { if (RDO && RDO.onDone) RDO.onDone(uid); } catch (e) {}
   try { if (uid && !RDO) fetch(API + "/api/levelProgressComplete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ uid: uid, level: LEVEL, lesson: LESSON }) }).catch(function() {}); } catch (e) {} stopStream();
-  root.innerHTML = '<div class="rd2"><div class="fin"><h2>' + T.done + '</h2><p class="dir on" style="min-height:0">' + T.well + '</p><div class="btns"><button class="pri" id="rdRedo">' + T.redo + '</button><button id="rdBack">' + T.back + '</button></div></div></div>';
-  document.getElementById("rdRedo").onclick = function() { location.reload(); }; document.getElementById("rdBack").onclick = function() { location.href = RDO && RDO.back ? RDO.back : "./"; };
+  root.innerHTML = '<div class="rd2"><div class="fin"><h2>' + T.done + '</h2><p class="dir on" style="min-height:0">' + T.well + '</p><div class="btns">' + (SPW ? '<button class="pri" id="rdWr">' + (EN ? "Next: writing" : "Suite : \u00e9criture") + "</button>" : "") + '<button class="' + (SPW ? "" : "pri") + '" id="rdRedo">' + T.redo + '</button><button id="rdBack">' + T.back + '</button></div></div></div>';
+  var rw = document.getElementById("rdWr"); if (rw) rw.onclick = function() { location.href = "/levels/writing.html?l=" + LEVEL + "&n=" + LESSON; }; document.getElementById("rdRedo").onclick = function() { location.reload(); }; document.getElementById("rdBack").onclick = function() { location.href = RDO && RDO.back ? RDO.back : "./"; };
 }
 
 /* ---------------- scenery: same moving background as the other lessons ---------------- */
@@ -540,6 +541,6 @@ function introCard() {
     for (var i = 0; i < units.length; i++) await unit(units[i], i, units.length);
   }
   /* typed writing practice that follows the reading (built only from the lessons before it) */
-  try { stopStream(); } catch (e) {} try { var WM = await import("/levels/writing-engine.js?v=1"); await WM.runWriting({ root: root, key: KEY, lang: EN ? "en" : "fr" }); } catch (e) {}
+  try { stopStream(); } catch (e) {} if (RDO) { try { var WM = await import("/levels/writing-engine.js?v=1"); await WM.runWriting({ root: root, key: KEY, lang: EN ? "en" : "fr" }); } catch (e) {} } /*SBSPLIT*/
   complete();
 })();

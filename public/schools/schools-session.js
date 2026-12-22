@@ -21,7 +21,8 @@ export async function api(path, opts){
   opts = opts || {};
   var u = auth.currentUser; if (!u) throw Object.assign(new Error("not signed in"), { status: 401 });
   var tok = await u.getIdToken();
-  var r = await fetch(SCHOOLS_API + path, { method: opts.method || "GET", headers: { "Authorization": "Bearer " + tok, "Content-Type": "application/json" }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  var base = SCHOOLS_API; /*SBPROG100*/ if (path === "/api/schools/progress" && opts.method === "POST" && opts.body && +opts.body.lesson > 25) { base = "https://us-central1-saybon-3e3c2.cloudfunctions.net"; path = "/schoolsProgress"; }
+  var r = await fetch(base + path, { method: opts.method || "GET", headers: { "Authorization": "Bearer " + tok, "Content-Type": "application/json" }, body: opts.body ? JSON.stringify(opts.body) : undefined });
   var d = await r.json().catch(function(){ return {}; });
   if (!r.ok) { var e = new Error(d.error || "Something went wrong."); e.status = r.status; e.code = d.code; throw e; }
   return d;

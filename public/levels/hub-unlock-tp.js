@@ -12,7 +12,7 @@ function applyUnlocks(maxUnlocked){
   buttons.forEach(function(btn){
     var numSpan = btn.querySelector(".tp-num");
     if(!numSpan) return;
-    var num = parseInt(numSpan.textContent);
+    if(btn.getAttribute("data-w")) return; var num = parseInt(btn.getAttribute("data-old") || numSpan.textContent);
     var lockIcon = btn.querySelector(".tp-lock");
     if(num <= maxUnlocked){
       btn.classList.remove("locked");

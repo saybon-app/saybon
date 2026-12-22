@@ -158,3 +158,34 @@ exports.referralList = functions.https.onRequest(async (req, res) => {
     res.json({ code: code, total: out.length, joined: out.filter(x => x.status === "joined").length, referrals: out });
   } catch (e) { console.error("referralList", e); res.status(500).json({ error: "failed" }); }
 });
+
+
+/* ---- French for Schools: save progress for lessons 26 to 100 (the server only takes 1 to 25) ---- */
+exports.schoolsProgress = functions.https.onRequest(async (req, res) => {
+  res.set("Access-Control-Allow-Origin", "*"); res.set("Access-Control-Allow-Headers", "Content-Type, Authorization"); res.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+  if (req.method === "OPTIONS") return res.status(204).send("");
+  if (req.method !== "POST") return res.status(405).json({ error: "not allowed" });
+  try {
+    const h = req.headers.authorization || "", tok = h.indexOf("Bearer ") === 0 ? h.slice(7) : "";
+    if (!tok) return res.status(401).json({ error: "sign in first" });
+    let d; try { d = await admin.auth().verifyIdToken(tok); } catch (e) { return res.status(401).json({ error: "sign in again" }); }
+    if (!(d.school && d.role === "student" && d.student)) return res.status(403).json({ error: "students only" });
+    const b = req.body || {}, lv = String(b.level || ""), n = parseInt(b.lesson, 10), stars = parseInt(b.stars, 10);
+    const LEVELS = ["a0", "a1", "a2", "b1", "b2"];
+    if (LEVELS.indexOf(lv) < 0 || !(n >= 1 && n <= 100) || !(stars >= 1 && stars <= 3)) return res.status(400).json({ error: "bad progress" });
+    const sref = db.collection("schools").doc(d.school), sd = await sref.get();
+    if (!sd.exists || sd.data().disabled) return res.status(403).json({ error: "school not active", code: "disabled" });
+    const stRef = sref.collection("students").doc(d.student), st = await stRef.get();
+    if (!st.exists || st.data().status !== "active") return res.status(403).json({ error: "key switched off" });
+    const s = st.data(), start = s.startLevel || s.level || "a0", unlocked = s.unlocked || [];
+    if (!(unlocked.indexOf(lv) >= 0 || (lv === start && n <= 10))) return res.status(402).json({ error: "this lesson is locked until your school unlocks it", code: "locked" });
+    const done = s.done || {}, key = lv + "_" + n, prev = done[key] || { stars: 0, tries: 0 }, sk = b.skills || {};
+    const cur = { speaking: +sk.speaking || null, reading: +sk.reading || null, building: +sk.building || null, writing: +sk.writing || null }, bestSk = prev.skills || {}, best = {};
+    ["speaking", "reading", "building", "writing"].forEach((k) => { best[k] = Math.max(bestSk[k] || 0, cur[k] || 0) || null; });
+    const day = new Date().toISOString().slice(0, 10);
+    done[key] = { stars: Math.max(prev.stars, stars), tries: prev.tries + 1, skills: best, lastSkills: cur, lastStars: stars, at: day };
+    const log = (s.log || []).concat([{ l: lv, n: n, stars: stars, sk: cur, at: new Date().toISOString() }]).slice(-80);
+    await stRef.update({ done: done, log: log, lastActive: day });
+    res.json({ ok: true, stars: done[key].stars });
+  } catch (e) { console.error("schoolsProgress", e); res.status(500).json({ error: "failed" }); }
+});

@@ -3,8 +3,8 @@
 import fs from "fs"; import path from "path";
 const root = process.cwd();
 /* ---- 2. the lesson page ---- */
-const f = path.join(root, "public", "levels", "scene-paris", "scene-ui.js"); let s = fs.readFileSync(f, "utf8");
-const words = fs.readFileSync(path.join(root, "public", "levels", "scene-petits", "lp-words.js"), "utf8");
+const f = path.join(root, "public", "levels", "scene-paris", "scene-ui.js"); let s = fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n");
+const words = fs.readFileSync(path.join(root, "public", "levels", "scene-petits", "lp-words.js"), "utf8").replace(/\r\n/g, "\n");
 const block = "/*SBLPALL*/(function(){" + words.replace(/\/\*[^]*?\*\//g, "") + "var k,p,l,done={};for(k in window.SBPD_NEW){p=k.split('-');done[p[0]]=1;}for(k in KDR){p=k.split('-');if(done[p[0]])delete KDR[k];}for(k in window.SBPD_NEW){KDR[k]=window.SBPD_NEW[k];p=k.split('-');KINTRO[p[0]+'-1']=1;}for(k in window.SBPD_TITLES)KDT[k]=window.SBPD_TITLES[k];window.__lpScn=function(n){return n===1||(window.SBPD_READY||[]).indexOf(n)>=0;};window.__lpRows=function(n){var r=[],i,q;for(i=2;i<=4;i++){q=(window.SBPD_NEW||{})[n+'-'+i];if(q)r.push([q,(window.SBPD_TITLES||{})[q]||q]);}return r.length?r:null;};})();";
 const bi = s.indexOf("/*SBLPALL*/");
 if (bi >= 0) { const e = s.indexOf("})();", bi) + 5; s = s.slice(0, bi) + block + s.slice(e); }
@@ -20,7 +20,7 @@ console.log("Lesson page updated.");
 
 /* ---- 3. the scenario player: scenes for every finished lesson ---- */
 function edit(file, pairs, label) {
-  let t = fs.readFileSync(file, "utf8"), changed = 0;
+  let t = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n"), changed = 0;
   for (const [a, b] of pairs) { if (t.indexOf(a) >= 0) { t = t.split(a).join(b); changed++; } }
   fs.writeFileSync(file, t); return t;
 }

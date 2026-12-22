@@ -1,0 +1,4 @@
+/* Which new lessons are live, per level. Written by tools/audio/ad-build.mjs */
+window.SBAD_READY={"c2":[2],"c1":[1],"b2":[1],"b1":[1],"a2":[1],"a1":[1],"tp":[1]};
+window.SBAD_TOTAL={"tp":51,"a1":41,"a2":39,"b1":25,"b2":25,"c1":25,"c2":25};
+window.SBAD_SILENT={"tp":[6,12,18,24,30,36],"a1":[6,12,18,24,30,36],"a2":[6,12,18,24,30,36],"b1":[6,12,18,24],"b2":[6,12,18,24],"c1":[6,12,18,24],"c2":[6,12,18,24]};
