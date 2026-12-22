@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>French for Professionals · Dialogue lessons</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="/js/auth-gate.js"></script><script src="/levels/adult/ready.js"></script><script type="module" src="/js/auth-guard.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Nunito,system-ui,sans-serif;color:#fff;background:radial-gradient(1200px 700px at 15% 0%,#12382c,#08140f 70%) fixed;min-height:100vh}
+header{padding:22px 18px 6px;max-width:980px;margin:0 auto}h1{font-weight:300;font-size:1.7rem;margin:0}h1 b{font-weight:700;color:#f4d98a}
+.sub{font-weight:300;opacity:.8;margin:6px 0 14px;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.chip{cursor:pointer;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font:600 .82rem Nunito,sans-serif}
+.chip.on{border-color:#f4d98a;color:#f4d98a;background:rgba(244,217,138,.1)}
+main{max-width:980px;margin:0 auto;padding:6px 18px 60px}
+.blk{margin:0 0 12px;padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bt{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#f4d98a;margin:0 0 8px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:700px){.row{grid-template-columns:repeat(2,1fr)}}
+.t{position:relative;display:block;text-decoration:none;color:#fff;padding:10px 10px 9px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);min-height:78px}
+.t .n{font-size:.7rem;opacity:.7}.t .w{font-size:.68rem;opacity:.7;margin-top:2px}.t .ti{font-weight:600;font-size:.82rem;line-height:1.25;margin-top:3px}
+.t.open:hover{border-color:#f4d98a}.t.done{border-color:rgba(110,240,176,.6)}.t.done .n:after{content:" ✓";color:#6ef0b0}
+.t.lock{opacity:.45}.t.rec{opacity:.55;border-style:dashed}
+.lit{display:block;margin-top:8px;text-align:center;padding:8px;border-radius:10px;border:1px dashed rgba(244,217,138,.5);color:#f4d98a;text-decoration:none;font-weight:600;font-size:.82rem}.lit:hover{background:rgba(244,217,138,.1)}
+.note{font-size:.8rem;opacity:.75;margin:10px 2px}
+</style></head><body>
+<header><h1>French for <b>Professionals</b></h1><p class="sub" id="sub">Choose your field and level.</p><div class="chips" id="fc"></div><div class="chips" id="lc"></div></header>
+<main id="m"></main>
+<script>
+(function(){
+var LVS=["a0","a1","a2","b1","b2","c1","c2"],TK=function(l){return l==="a0"?"0":l==="a1"?"1":l};var q=new URLSearchParams(location.search),F=q.get("f")||(function(){try{return localStorage.getItem("sbpro_field")}catch(e){return null}})()||"bus",L=LVS.indexOf(q.get("l"))>=0?q.get("l"):"a0",D=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function lit(b){try{return localStorage.getItem('sb_lit_p'+TK(L)+F+'_'+b)}catch(e){return null}}
+function render(){
+ var TR="p"+TK(L)+F,R=(window.SBAD_READY||{})[TR]||[],un=1;try{un=parseInt(localStorage.getItem("sb_adunlock_"+TR)||"1",10)||1}catch(e){}
+ var fc=document.getElementById("fc");fc.innerHTML=Object.keys(D.fields).map(function(c){return '<button class="chip'+(c===F?' on':'')+'" data-f="'+c+'">'+esc(D.fields[c])+'</button>'}).join("");
+ document.getElementById("lc").innerHTML=LVS.map(function(l){return '<button class="chip'+(l===L?' on':'')+'" data-l="'+l+'">'+l.toUpperCase()+'</button>'}).join("");
+ var lv=D.levels[L],h="",ready=0;
+ for(var b=1;b<=25;b++){
+  var base=4*b-3,tiles=[[base,lv.core[b-1],"With a colleague"],[base+1,lv.core[b-1],"With the public"],[base+2,lv.field[b-1],"With a colleague"],[base+3,lv.field[b-1],"With the public"]];
+  h+='<section class="blk"><p class="bt">Block '+b+'</p><div class="row">'+tiles.map(function(t){var n=t[0],isR=R.indexOf(n)>=0;if(isR)ready++;var st=!isR?"rec":(n>un?"lock":(n<un?"done":"open"));
+   var tag=st==="rec"?'<a class="t rec" href="#" onclick="return false">':st==="lock"?'<a class="t lock" href="#" onclick="return false">':'<a class="t '+st+'" href="/professional/dialogue.html?f='+F+'&l='+L+'&n='+n+'">';
+   return tag+'<div class="n">Lesson '+n+'</div><div class="ti">'+esc(t[1])+'</div><div class="w">'+t[2]+(st==="rec"?' · being recorded':'')+'</div></a>'}).join("")+'</div><a class="lit" href="/professional/literacy.html?f='+F+'&l='+L+'&b='+b+'">'+(lit(b)?'✓ ':'')+'Reading and writing</a></section>';
+ }
+ document.getElementById("m").innerHTML=h+'<p class="note">'+ready+' of 100 lessons are recorded so far. The rest appear here as they are finished.</p>';
+ document.getElementById("sub").textContent=D.fields[F]+" · "+L.toUpperCase()+" · 25 blocks of 4 lessons: everyday French, then your field, each with a colleague and with the public.";
+ fc.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){F=b.dataset.f;try{localStorage.setItem("sbpro_field",F)}catch(e){}history.replaceState(null,"","?f="+F+"&l="+L);render()}});
+ document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){L=b.dataset.l;history.replaceState(null,"","?f="+F+"&l="+L);render()}});
+}
+fetch("/professional/pro-path-data.json").then(function(r){return r.json()}).then(function(d){D=d;if(!D.fields[F])F="bus";render()});
+})();
+</script></body></html>

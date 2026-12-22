@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reading and writing · French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="/js/auth-gate.js"></script><script type="module" src="/js/auth-guard.js"></script>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:#fff;background:radial-gradient(1200px 700px at 15% 0%,#12382c,#08140f 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.back{position:fixed;top:16px;left:16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px}
+.card{width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;padding:24px 22px;border-radius:24px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.eb{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#f4d98a;margin:0 0 6px}h1{font-weight:300;font-size:1.4rem;margin:0 0 12px}
+.ln{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}.ln:last-child{border:0}
+.ln .f{flex:1}.ln .fr{font-weight:600;font-size:.98rem}.ln .en{font-weight:300;font-size:.82rem;opacity:.7}
+button,a.b{cursor:pointer;padding:10px 16px;border-radius:12px;border:1px solid rgba(244,217,138,.6);background:rgba(255,255,255,.08);color:#f4d98a;font:600 .88rem Nunito,sans-serif;text-decoration:none;display:inline-block}
+button:hover,a.b:hover{background:rgba(255,255,255,.16)}.sm{padding:6px 10px;font-size:.78rem}
+.acc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.acc button{padding:6px 10px;font-size:.9rem}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff;font:600 1rem Nunito,sans-serif}
+.p{font-weight:300;line-height:1.5;margin:0 0 10px}.ok{color:#6ef0b0}.bad{color:#ff9a8a}.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.bar{height:5px;border-radius:5px;background:rgba(255,255,255,.12);margin:0 0 14px;overflow:hidden}.bar i{display:block;height:100%;background:#f4d98a;width:0;transition:width .3s}
+</style></head><body>
+<a class="back" id="bk" href="#" aria-label="Back">‹</a>
+<div class="card" id="c"><p class="p">Loading…</p></div>
+<script>
+(function(){
+var LVS=["a0","a1","a2","b1","b2","c1","c2"],TK=function(l){return l==="a0"?"0":l==="a1"?"1":l};var q=new URLSearchParams(location.search),F=(q.get("f")||"bus").replace(/[^a-z]/g,""),L=LVS.indexOf(q.get("l"))>=0?q.get("l"):"a0",B=Math.min(25,Math.max(1,parseInt(q.get("b")||"1",10)||1)),TR="p"+TK(L)+F;
+var back="/professional/path.html?f="+F+"&l="+L;document.getElementById("bk").href=back;
+var c=document.getElementById("c"),D,items=[],i=0,score=0;
+function esc(s){return String(s).replace(/[&<>"]/g,function(x){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]})}
+function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function norm(s){return String(s).toLowerCase().replace(/[’']/g,"'").replace(/[.!?,;:]+$/g,"").replace(/\s+/g," ").trim()}
+function plain(s){return norm(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function reading(){
+ c.innerHTML='<p class="eb">Block '+B+' · Reading</p><h1>Read and listen</h1>'+D.lines.map(function(l,k){return '<div class="ln"><div class="f"><div class="fr">'+esc(l[0])+'</div><div class="en">'+esc(l[1])+'</div></div><button class="sm" data-k="'+k+'">Listen</button></div>'}).join("")+'<div class="row"><button id="go">Next: writing</button></div>';
+ c.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){say(D.lines[+b.dataset.k][0])}});document.getElementById("go").onclick=writing;
+}
+function writing(){
+ items=D.copy.map(function(x){return{k:"copy",fr:x[0],en:x[1]}}).concat(D.mem.map(function(x){return{k:"mem",fr:x[0],en:x[1]}}));i=0;score=0;item();
+}
+function item(){
+ if(i>=items.length)return done();var it=items[i];
+ c.innerHTML='<p class="eb">Block '+B+' · Writing '+(i+1)+' of '+items.length+'</p><div class="bar"><i style="width:'+(i/items.length*100)+'%"></i></div>'
+ +'<h1>'+(it.k==="copy"?'Copy this sentence':'Write it from memory')+'</h1><p class="p">'+esc(it.en)+'</p>'+(it.k==="copy"?'<p class="p"><b>'+esc(it.fr)+'</b> <button class="sm" id="ls">Listen</button></p>':'<p class="p"><button class="sm" id="ls">Listen</button> <button class="sm" id="pk">Peek</button> <span id="pkv"></span></p>')
+ +'<input id="in" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="acc">'+"é è ê à â ç î ô û ù œ".split(" ").map(function(a){return '<button type="button" data-a="'+a+'">'+a+'</button>'}).join("")+'</div><div id="fb" class="p"></div><div class="row"><button id="ck">Check</button></div>';
+ var inp=document.getElementById("in");inp.focus();c.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){var s=inp.selectionStart||inp.value.length;inp.value=inp.value.slice(0,s)+b.dataset.a+inp.value.slice(s);inp.focus()}});
+ document.getElementById("ls").onclick=function(){say(it.fr)};var pk=document.getElementById("pk");if(pk)pk.onclick=function(){document.getElementById("pkv").textContent=it.fr};
+ var tries=0;function check(){var v=inp.value,fb=document.getElementById("fb");
+  if(norm(v)===norm(it.fr)){fb.innerHTML='<span class="ok">Correct!</span>';if(!tries)score++;i++;setTimeout(item,700);return}
+  if(plain(v)===plain(it.fr)){fb.innerHTML='<span class="bad">Nearly! Check your accents.</span>';tries++;return}
+  tries++;fb.innerHTML='<span class="bad">Not quite. Try again'+(tries>1?': '+esc(it.fr):'')+'.</span>'}
+ document.getElementById("ck").onclick=check;inp.onkeydown=function(e){if(e.key==="Enter")check()};
+}
+function done(){try{localStorage.setItem("sb_lit_"+TR+"_"+B,"1")}catch(e){}
+ c.innerHTML='<p class="eb">Block '+B+' · Done</p><h1>Well done!</h1><p class="p">'+score+' of '+items.length+' right the first time.</p><div class="row"><a class="b" href="'+back+'">Back to my lessons</a></div>'}
+fetch("/professional/pro-literacy.json").then(function(r){return r.json()}).then(function(j){D=((j[L]||{})[F]||[])[B-1];if(!D){c.innerHTML='<p class="p">This card is not available.</p>';return}reading()}).catch(function(){c.innerHTML='<p class="p">Could not load this card. Please try again.</p>'});
+})();
+</script></body></html>

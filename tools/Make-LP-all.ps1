@@ -29,6 +29,8 @@ if (Test-Path .\tools\patch-referral.mjs) { node .\tools\patch-referral.mjs }
 if ((Test-Path .\tools\patch-referral.mjs) -and ($LASTEXITCODE -ne 0)) { Write-Host "Personal referral links could not be added. Everything else will still be published. Send me the lines above." -ForegroundColor Yellow }
 if (-not (Test-Path .\functions\.env) -or -not (Select-String -Path .\functions\.env -Pattern "BREVO_API_KEY" -Quiet)) { $bk = Read-Host "Optional: your Brevo key, so thank-you certificates are emailed (just press Enter to skip)" -AsSecureString; $bp = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($bk)); if ($bp) { Add-Content -Path .\functions\.env -Value ("BREVO_API_KEY=" + $bp + "`nMAIL_FROM=saybon.fr@gmail.com"); Write-Host "Mail key saved for the functions only." -ForegroundColor Green } }
 if (-not (Select-String -Path .\.gitignore -Pattern "functions/.env" -Quiet -ErrorAction SilentlyContinue)) { Add-Content -Path .\.gitignore -Value "`nfunctions/.env" }
+if (Test-Path .\tools\patch-pro-link.mjs) { node .\tools\patch-pro-link.mjs }
+if ((Test-Path .\tools\patch-pro-link.mjs) -and ($LASTEXITCODE -ne 0)) { Write-Host "The Professionals link could not be added. Everything else will still be published. Send me the lines above." -ForegroundColor Yellow }
 git add -A
 git commit -m "New three-step dialogue lessons: Les Petits and the regular levels (as far as credits reached)"
 git push
