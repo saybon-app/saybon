@@ -5,12 +5,12 @@ const root = process.cwd(); let bad = 0;
 function patch(rel, pairs, marker) {
   const f = path.join(root, rel); if (!fs.existsSync(f)) { console.error("Missing file: " + rel); bad++; return; }
   let t = fs.readFileSync(f, "utf8").replace(/\r\n/g, "\n"); if (t.indexOf(marker) >= 0) { console.log("Already done: " + rel); return; }
-  for (const [a, b] of pairs) { if (t.indexOf(a) < 0) { console.error("Could not find the right place in " + rel + ": " + a.slice(0, 60)); bad++; return; } t = t.replace(a, b); }
+  for (const [a, b, last] of pairs) { if (t.indexOf(a) < 0) { console.error("Could not find the right place in " + rel + ": " + a.slice(0, 60)); bad++; return; } if (last) { const k = t.lastIndexOf(a); t = t.slice(0, k) + b + t.slice(k + a.length); } else t = t.replace(a, () => b); }
   fs.writeFileSync(f, t); console.log("Updated: " + rel);
 }
 const TAG = '<script src="/partner/grow.js?v=1"></script>\n';
-patch("public/schools/admin.html", [["const s = data.school; $(\"schoolName\").textContent = s.name;", "const s = data.school; window.SBGrowCtx = { kind: \"school\", id: s.id, name: s.name }; /*SBGROW*/ $(\"schoolName\").textContent = s.name;"], ["</body></html>", TAG + "</body></html>"]], "/*SBGROW*/");
-patch("public/professional/company/index.html", [["function render(){\n var S=D.staff.filter(", "function render(){\n window.SBGrowCtx={kind:\"company\",id:D.company.id||CO,name:D.company.name};/*SBGROW*/\n var S=D.staff.filter("], ["</body></html>", TAG + "</body></html>"]], "/*SBGROW*/");
+patch("public/schools/admin.html", [["const s = data.school; $(\"schoolName\").textContent = s.name;", "const s = data.school; window.SBGrowCtx = { kind: \"school\", id: s.id, name: s.name }; /*SBGROW*/ $(\"schoolName\").textContent = s.name;"], ["</body></html>", TAG + "</body></html>", true]], "/*SBGROW*/");
+patch("public/professional/company/index.html", [["function render(){\n var S=D.staff.filter(", "function render(){\n window.SBGrowCtx={kind:\"company\",id:D.company.id||CO,name:D.company.name};/*SBGROW*/\n var S=D.staff.filter("], ["</body></html>", TAG + "</body></html>", true]], "/*SBGROW*/");
 patch("public/partner/register.html", [
   ["KIND=Q.get(\"kind\")===\"school\"?\"school\":\"company\";", "KIND=Q.get(\"kind\")===\"school\"?\"school\":\"company\";/*SBGROW*/var REF=(function(){var r=String(Q.get(\"ref\")||\"\").toLowerCase();try{if(/^[a-f0-9]{10}$/.test(r))localStorage.setItem(\"sb_ref\",r);else r=localStorage.getItem(\"sb_ref\")||\"\";}catch(e){}return /^[a-f0-9]{10}$/.test(r)?r:\"\"})();"],
   ["pdf64=d.pdf||\"\";EMAILED=d.emailed!==false;done()", "if(REF&&d.id){try{fetch(\"https://us-central1-saybon-3e3c2.cloudfunctions.net/referralTrack\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:JSON.stringify({regId:d.id,ref:REF}),keepalive:true}).catch(function(){});localStorage.removeItem(\"sb_ref\")}catch(e){}}\n  pdf64=d.pdf||\"\";EMAILED=d.emailed!==false;done()"]], "/*SBGROW*/");
