@@ -11,7 +11,6 @@ $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
 try { $plain = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr) } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
 $env:ELEVENLABS_API_KEY = $plain.Trim()
 if (-not $env:ELEVENLABS_API_KEY) { Write-Host "No key entered. The audio was moved, but no new lessons were recorded." -ForegroundColor Yellow }
-if ($env:ELEVENLABS_API_KEY -and (Test-Path .\tools\audio\build-writing-intro.mjs)) { node .\tools\audio\build-writing-intro.mjs }
 if ($env:ELEVENLABS_API_KEY) { node .\tools\audio\build-lp.mjs; if ($LASTEXITCODE -ne 0) { Write-Host "Recording stopped with an error. Send me the lines above." -ForegroundColor Red; exit 1 } }
 if ($env:ELEVENLABS_API_KEY) { node .\tools\audio\ad-build.mjs; if ($LASTEXITCODE -ne 0) { Write-Host "The regular-level recording stopped with an error. Send me the lines above." -ForegroundColor Red } } else { $env:AD_NOREC = "1"; node .\tools\audio\ad-build.mjs; Remove-Item Env:\AD_NOREC }
 node .\tools\patch-lp-all.mjs
@@ -27,7 +26,7 @@ node .\tools\patch-schools-progress.mjs
 if ($LASTEXITCODE -ne 0) { Write-Host "Schools lessons 26 to 100 could not be set up to save. Everything else will still be published. Send me the lines above." -ForegroundColor Yellow }
 if (Test-Path .\tools\patch-schools.mjs) { node .\tools\patch-schools.mjs }
 if ((Test-Path .\tools\patch-schools.mjs) -and ($LASTEXITCODE -ne 0)) { Write-Host "Schools A0 (100 lessons) could not be added. Everything else will still be published. Send me the lines above." -ForegroundColor Yellow }
-if (Test-Path .\tools\patch-write-audio.mjs) { node .\tools\patch-write-audio.mjs; if ($LASTEXITCODE -ne 0) { Write-Host "The spoken writing introduction could not be added. Everything else will still be published." -ForegroundColor Yellow } }
+if (Test-Path .\tools\patch-write-design.mjs) { node .\tools\patch-write-design.mjs; if ($LASTEXITCODE -ne 0) { Write-Host "The new writing look could not be added. Everything else will still be published." -ForegroundColor Yellow } }
 if ($LASTEXITCODE -ne 0) { Write-Host "Grow with SayBon could not be added. Everything else will still be published. Send me the lines above." -ForegroundColor Yellow }
 if (Test-Path .\tools\patch-referral.mjs) { node .\tools\patch-referral.mjs }
 if ((Test-Path .\tools\patch-referral.mjs) -and ($LASTEXITCODE -ne 0)) { Write-Host "Personal referral links could not be added. Everything else will still be published. Send me the lines above." -ForegroundColor Yellow }

@@ -3292,15 +3292,7 @@ function startMusic() {
   } catch (e) {}
 }
 function fadeMusic(to) { if (!music) return; const t = setInterval(() => { const d = to - music.volume; if (Math.abs(d) < 0.02) { clearInterval(t); return; } music.volume = Math.max(0, Math.min(1, music.volume + (d > 0 ? 0.02 : -0.02))); }, 120); }
-function welcome() {
-  root.innerHTML =
-    '<div class="card welcome"><div class="top"><span class="chip">' + LV.toUpperCase() + ' \u2022 WRITING</span></div>' +
-    '<img class="art" src="/assets/schools/writing/welcome-art.webp" alt="Bonjour! Your French writing lesson. Read the word, type it, then type it from memory.">' +
-    '<p class="ready">' + (who ? 'Ready, ' + E(who) + '? ' : '') + 'Take your time and have fun!</p><p class="tip">Tip: you can type with your own keyboard too. Use ours just for the French accents: \u00e9 \u00e8 \u00ea \u00e0 \u00e7 \u0153 and friends.</p>' +
-    '<button class="lw" id="start" aria-label="Let\'s write"><img src="/assets/schools/writing/btn-letswrite.webp" alt="Let\'s write!"></button></div>';
-  document.getElementById("start").onclick = begin;
-  /*SBWA*/ try { import("/js/write-intro.js?v=1").then(function () { var b = document.createElement("button"); b.type = "button"; b.style.cssText = "display:none!important;margin:8px auto 0;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font:700 .9rem Nunito,sans-serif;cursor:pointer"; b.textContent = "Listen to the welcome"; var card = root.querySelector(".welcome"); if (card) card.appendChild(b); window.SBWI.start("W_sch_intro", b); }); } catch (e) { }
-}
+/*SBWD*/ function welcome() { import("/js/write-landing.js?v=1").then(function (WL) { return WL.show({ root: root, kind: "sch", lang: "en", tag: LV.toUpperCase() + " \u00b7 Writing", bg: true, lesson: N }); }).then(function () { begin(); }).catch(function () { begin(); }); }
 function begin() { try { window.SBWI && window.SBWI.stop(); } catch (e) { } if (started) return; started = true; startMusic(); draw("Tip: use your own keyboard too. Ours is for the accents!"); }
 
 async function boot() {
