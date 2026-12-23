@@ -12,6 +12,7 @@ try { $plain = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr) } final
 $env:ELEVENLABS_API_KEY = $plain.Trim()
 if (-not $env:ELEVENLABS_API_KEY) { Write-Host "No key entered. The audio was moved, but no new lessons were recorded." -ForegroundColor Yellow }
 if ($env:ELEVENLABS_API_KEY) { node .\tools\audio\build-lp.mjs; if ($LASTEXITCODE -ne 0) { Write-Host "Recording stopped with an error. Send me the lines above." -ForegroundColor Red; exit 1 } }
+if ($env:ELEVENLABS_API_KEY -and (Test-Path .\tools\audio\build-schools-read-intro.mjs)) { node .\tools\audio\build-schools-read-intro.mjs }
 if ($env:ELEVENLABS_API_KEY) { node .\tools\audio\ad-build.mjs; if ($LASTEXITCODE -ne 0) { Write-Host "The regular-level recording stopped with an error. Send me the lines above." -ForegroundColor Red } } else { $env:AD_NOREC = "1"; node .\tools\audio\ad-build.mjs; Remove-Item Env:\AD_NOREC }
 node .\tools\patch-lp-all.mjs
 if ($LASTEXITCODE -eq 0) { node .\tools\patch-adult.mjs }
