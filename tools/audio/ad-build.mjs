@@ -35,12 +35,13 @@ let stopped = false, made = 0;
 /* rounds: one lesson from each level in turn (emptiest level first), so every level moves forward together */
 const order = {}; for (const t of only) order[t] = Object.keys(G[t].files).map(Number).sort((a, b) => a - b);
 const rounds = Math.max(0, ...only.map(t => order[t].length));
-for (let r = 0; r < rounds && !stopped; r++) {
+for (let pass = 0; pass < 2 && !stopped; pass++) for (let r = 0; r < rounds && !stopped; r++) {
+  /* pass 0 records the lessons; pass 1 adds the "long sentence in pieces" clips once every lesson is done */
   for (const t of only) {
     if (stopped) break;
     const ln = order[t][r]; if (ln === undefined) continue;
     const SM = (JSON.parse(fs.readFileSync(path.join(here, "ad-meta.json"), "utf8"))[t] || {})[ln], master = SM && SM.same ? SM.same : null;
-    for (const name of G[t].files[ln]) {
+    for (const name of (pass ? (G[t].extra[ln] || []) : G[t].files[ln])) {
       if (ok(t, name)) continue;
       /* a lesson that is the same in several tracks (the shared Professionals core) is recorded once, in its master track, then copied */
       if (master && ok(master, name)) { fs.copyFileSync(path.join(dirOf(master, name), name + ".mp3"), path.join(dirOf(t, name), name + ".mp3")); continue; }
@@ -72,7 +73,7 @@ for (const t of TRACKS) {
   const W = {}, NEW = {}, T = {}, SC = {};
   for (const ln of ready) {
     for (const k of Object.keys(M.NEWMAP)) if (k.startsWith(ln + "-")) NEW[k] = M.NEWMAP[k];
-    for (const k of [2, 3, 4]) { const w = M.NEWMAP[ln + "-" + k]; W[w] = M.W[w]; T[w] = M.titles[w]; }
+    for (const k of [2, 3, 4]) { const w = M.NEWMAP[ln + "-" + k]; W[w] = M.W[w]; T[w] = M.titles[w]; if (W[w].pieces) { const pc = W[w].pieces, nm = []; for (let i = 1; i <= pc.q; i++) nm.push(w + "_q_p" + i); for (let i = 1; i <= pc.a; i++) nm.push(w + "_a_p" + i); if (!nm.every(n => ok(t, n))) { W[w] = Object.assign({}, W[w]); delete W[w].pieces; } } }
     fs.copyFileSync(path.join(dirOf(t, M.INTRO[ln]), M.INTRO[ln] + ".mp3"), path.join(base(t), "lesson" + ln + "_part1.mp3"));
     SC[ln] = M.SCN[ln];
   }

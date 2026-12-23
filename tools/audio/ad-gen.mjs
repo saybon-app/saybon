@@ -23,13 +23,28 @@ export function load(t) {
   }
   return L;
 }
+/* Long sentences are taught in pieces: a sentence of eight words or more is cut at a comma or a joining word into two or three short pieces. */
+const JOIN = new Set(["et", "mais", "puis", "car", "parce", "quand", "si", "que", "qui", "où", "pour", "avec", "donc", "alors", "ensuite", "sauf"]);
+export function chunks(s) {
+  const w = s.trim().split(/\s+/); if (w.length < 8) return [s.trim()];
+  const n = w.length >= 13 ? 3 : 2, ok = [];
+  for (let i = 3; i <= w.length - 3; i++) if (/[,;:]$/.test(w[i - 1]) || JOIN.has(w[i].toLowerCase().replace(/[^a-zéèêàâîôûç]/g, ""))) ok.push(i);
+  const cuts = [];
+  for (let k = 1; k < n; k++) {
+    const ideal = Math.round(w.length * k / n); let best = ideal, bd = 99;
+    for (const i of ok) { const d = Math.abs(i - ideal); if (d < bd && (!cuts.length || i - cuts[cuts.length - 1] >= 3) && w.length - i >= 3) { best = i; bd = d; } }
+    if (!cuts.length || best - cuts[cuts.length - 1] >= 3) cuts.push(best);
+  }
+  const out = []; let a = 0; for (const c of cuts.concat([w.length])) { out.push(w.slice(a, c).join(" ").replace(/[,;:]+$/, "")); a = c; }
+  return out.filter(Boolean);
+}
 export function gen(t, outRoot) {
   const L = load(t), sd = path.join(outRoot, "scripts-ad", t); fs.mkdirSync(sd, { recursive: true });
   const put = (n, s) => fs.writeFileSync(path.join(sd, n + ".txt"), s + "\n");
-  const W = {}, NEWMAP = {}, INTRO = {}, titles = {}, files = {}, SCN = {};
+  const W = {}, NEWMAP = {}, INTRO = {}, titles = {}, files = {}, extra = {}, SCN = {};
   for (const [ns, words] of Object.entries(L)) {
     const n = +ns, nn = pad(n), m = META[t][n], reg = m.reg.startsWith("Inf") ? "tu" : m.reg.startsWith("For") ? "vous" : "mix";
-    const bg = BGS[(n - 1) % 4], f = [];
+    const bg = BGS[(n - 1) % 4], f = [], ex = [];
     const regLine = reg === "tu" ? "This is the friendly way, with tu." : reg === "vous" ? "This is the polite, formal way, with vous." : "";
     put("intro_l" + nn, A + "[warm] [cheerful] Hello, and welcome to lesson " + n + ". Today's goal: " + m.goal.toLowerCase() + ". You will hear three short exchanges. Listen, repeat, and then try them yourself. At the end, we will use them in a real conversation, so listen well, and don't worry if it sounds fast. Ready? Let's go!"); f.push("intro_l" + nn);
     words.forEach((w, i) => {
@@ -41,7 +56,11 @@ export function gen(t, outRoot) {
       put("p3_intro_" + id, A + "[cheerful] " + (i === 0 ? "Now it is your turn to start! You say it to me, and I will answer. I will count down. When it ends, go ahead!" : "Just like before, it is your turn to start! Wait for the countdown, then go ahead!"));
       put("end_" + id, A + "[proud] [warm] " + praise[i]);
       f.push(id + "_q", id + "_a", "open_" + id, "p2_intro_" + id, "p3_intro_" + id, "end_" + id);
+      const qp = chunks(w.qFr), ap = chunks(w.aFr), pieces = { q: qp.length > 1 ? qp.length : 0, a: ap.length > 1 ? ap.length : 0 };
+      if (pieces.q) qp.forEach((x, k) => { put(id + "_q_p" + (k + 1), "[cheerful, questioning] " + x); ex.push(id + "_q_p" + (k + 1)); });
+      if (pieces.a) ap.forEach((x, k) => { put(id + "_a_p" + (k + 1), "[softly, lightly, sing-song] " + x); ex.push(id + "_a_p" + (k + 1)); });
       W[id] = { qEn: w.qEn, ref: w.aFr, refA: w.aFr, refQ: w.qFr, end: "end_" + id, last, say3: "Ask me!", names: { open: "open_" + id, p2: "p2_intro_" + id, p3: "p3_intro_" + id } };
+      if (pieces.q || pieces.a) W[id].pieces = pieces;
       NEWMAP[n + "-" + (i + 2)] = id; titles[id] = w.qEn.replace(/[?!.]+$/, "");
     });
     NEWMAP[n + "-5"] = "skip"; INTRO[n] = "intro_l" + nn;
@@ -54,9 +73,9 @@ export function gen(t, outRoot) {
     put("sc" + nn + "_brief3", A + "[warm] [cheerful] Listen carefully, and answer in French. Ready? Let's go!");
     who.forEach((w, i) => put("sc" + nn + "_n" + (i + 1), A + "[warm] [cheerful] " + nar(w)));
     f.push("sc" + nn + "_welcome", "sc" + nn + "_brief1", "sc" + nn + "_brief2", "sc" + nn + "_brief3", "sc" + nn + "_n1", "sc" + nn + "_n2", "sc" + nn + "_n3");
-    files[n] = f;
+    files[n] = f; extra[n] = ex;
     SCN[n] = { bg, who, friend: n % 2 ? "AX3-2" : "AX1-2", tasks: words.map(w => "Answer: " + w.qEn), chips: ["Question 1", "Question 2", "Question 3"], capt: who.map(capt) };
   }
-  return { W, NEWMAP, titles, INTRO, files, SCN, spoken: Object.keys(L).map(Number) };
+  return { W, NEWMAP, titles, INTRO, files, extra, SCN, spoken: Object.keys(L).map(Number) };
 }
 if (process.argv[1] && process.argv[1].endsWith("ad-gen.mjs")) { for (const t of TRACKS) { const r = gen(t, here); console.log(t + ": " + r.spoken.length + " spoken lessons, " + Object.keys(r.W).length + " exchanges"); } }

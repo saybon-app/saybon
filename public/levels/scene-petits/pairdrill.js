@@ -245,8 +245,24 @@
     }
     function wait(sec) { return new Promise(function (r) { setTimeout(r, sec * 1000); }); }
     async function pair() { var t0 = Date.now(); await play(u(o.word + '_q')); if (dead()) return 0; await wait(.3); await play(u(o.word + '_a')); return (Date.now() - t0) / 1000; }
+    /*SBPIECES*/
+    async function piecesRound() {
+      var P = D.pieces || {}, parts = [['q', 'question'], ['a', 'answer']];
+      for (var pi = 0; pi < parts.length; pi++) {
+        var key = parts[pi][0], n = P[key] || 0; if (!n) continue;
+        for (var k = 1; k <= n; k++) {
+          say('This one is long, so we take it in pieces. Piece ' + k + ' of ' + n + ' of the ' + parts[pi][1] + ': listen, then say it.');
+          var t0 = Date.now(); await play(u(o.word + '_' + key + '_p' + k)); if (dead()) return;
+          var d0 = (Date.now() - t0) / 1000;
+          recLive = true; await wait(Math.max(2.5, d0 * 1.7 + 1)); recLive = false; if (dead()) return;
+          await wait(.3);
+        }
+      }
+      say('Now the whole thing, together.');
+    }
     async function rounds() {
       await play(u('rep_intro')); if (dead()) return;
+      try { if (D.pieces && (D.pieces.q || D.pieces.a)) { await piecesRound(); if (dead()) return; } } catch (e) { }
       var after = [['rp_1', 'again'], ['rp_2', 'last'], ['rp_3']];
       for (var i = 0; i < 3; i++) {
         var d = await pair(); if (dead()) return;
@@ -257,9 +273,22 @@
     }
 
     /* ---------- go ---------- */
+    /*SBPREVIEW*/
+    async function previewRound() {
+      var A = window.__AD; if (!A || !A.NEW) return;
+      var ids = [2, 3, 4].map(function (k) { return A.NEW[LNO + '-' + k]; });
+      if (!ids[0] || ids[0] !== o.word) return;
+      for (var i = 0; i < ids.length; i++) {
+        var w = (window.SBPD_WORDS || {})[ids[i]]; if (!w) return;
+        say('By the end of this lesson you will have this conversation. Just listen. ' + (i + 1) + ' of ' + ids.length + ': ' + (w.qEn || ''));
+        await play(u(ids[i] + '_q')); if (dead()) return; await wait(.3);
+        await play(u(ids[i] + '_a')); if (dead()) return; await wait(.5);
+      }
+    }
     async function start() {
       o.musicOff(); requestAnimationFrame(loop);
       steps(1); say('Listen, then say both with me!');
+      try { await previewRound(); if (dead()) return; steps(1); say('Listen, then say both with me!'); } catch (e) { }
       await play(u(N.open));
       if (dead()) return;
       await rounds(); if (dead()) return;

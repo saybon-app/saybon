@@ -1,0 +1,53 @@
+/* Grown-up skin for the regular levels' reading and writing: calm frosted glass, slim Nunito, thin gold lines, left-aligned text.
+   It only overrides colours, fonts and shapes; nothing about how the lessons work changes. Loaded after the lesson styles. */
+html body .wr2, html body .rd2 { font-family: 'Nunito', system-ui, sans-serif; color: #f4f1ea; }
+/* ---- writing ---- */
+html body .wr2 { text-align: left; max-width: 700px; }
+html body .wr2 .tag { font: 600 .7rem 'Nunito', sans-serif; letter-spacing: .2em; color: #e8c27a; }
+html body .wr2 h2 { font: 300 clamp(1.4rem, 3.6vw, 1.85rem) 'Nunito', sans-serif; letter-spacing: .005em; }
+html body .wr2 .sub { font-weight: 300; opacity: .8; margin-left: 0; max-width: 600px; }
+html body .wr2 .card { background: rgba(255,255,255,.05); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; box-shadow: none; padding: 24px 26px 22px; }
+html body .wr2 .dots { justify-content: flex-start; gap: 5px; }
+html body .wr2 .dots i { height: 3px; width: 26px; border-radius: 2px; background: rgba(255,255,255,.14); }
+html body .wr2 .dots i.on { background: #e8c27a; } html body .wr2 .dots i.done { background: rgba(232,194,122,.5); }
+html body .wr2 .model { background: transparent; color: #f4f1ea; border-radius: 0; border-left: 2px solid #e8c27a; padding: 4px 0 4px 16px; font: 300 clamp(1.2rem, 3.2vw, 1.55rem) 'Nunito', sans-serif; }
+html body .wr2 .en { font-weight: 300; opacity: .65; }
+html body .wr2 .q, html body .wr2 .cz { font: 300 clamp(1.15rem, 3.4vw, 1.5rem) 'Nunito', sans-serif; }
+html body .wr2 input.t, html body .wr2 textarea.t { background: rgba(0,0,0,.28); color: #f4f1ea; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; font: 400 clamp(1.05rem, 3vw, 1.25rem) 'Nunito', sans-serif; }
+html body .wr2 input.t:focus, html body .wr2 textarea.t:focus { border-color: #e8c27a; box-shadow: none; }
+html body .wr2 .acc { justify-content: flex-start; }
+html body .wr2 .acc button { min-width: 38px; height: 36px; border-radius: 9px; border: 1px solid rgba(255,255,255,.22); background: transparent; font: 400 1rem 'Nunito', sans-serif; }
+html body .wr2 .msg { font-weight: 300; }
+html body .wr2 .btns { justify-content: flex-start; }
+html body .wr2 button.pri, html body .wr2 button.sec { font: 600 .9rem 'Nunito', sans-serif; border-radius: 10px; padding: 10px 22px; letter-spacing: .02em; }
+html body .wr2 button.pri { background: #e8c27a; border-color: #e8c27a; color: #1d1d26; }
+html body .wr2 button.sec { border-color: rgba(232,194,122,.55); color: #e8c27a; }
+html body .wr2 .tray, html body .wr2 .bank { justify-content: flex-start; }
+html body .wr2 .tray { background: rgba(0,0,0,.25); border: 1px dashed rgba(255,255,255,.3); border-radius: 12px; }
+html body .wr2 .tl { background: rgba(255,255,255,.08); color: #f4f1ea; border: 1px solid rgba(232,194,122,.45); box-shadow: none; border-radius: 9px; font: 400 1.05rem 'Nunito', sans-serif; height: 40px; }
+html body .wr2 .tray .tl { background: rgba(232,194,122,.14); }
+html body .wr2 .tl.ok { background: rgba(110,240,176,.18); border-color: #6ef0b0; color: #f4f1ea; }
+html body .wr2 .tl.no { background: rgba(255,154,138,.18); border-color: #ff9a8a; color: #f4f1ea; }
+html body .wr2 .tl:disabled { color: #f4f1ea; }
+/* ---- reading ---- */
+html body .rd2 h2 { font-family: 'Nunito', sans-serif; font-weight: 300; }
+html body .rd2 .lv { font-weight: 600; color: #e8c27a; opacity: 1; }
+html body .rd2 .frame { box-shadow: none; }
+html body .rd2 .bd-in { background: rgba(255,255,255,.06); color: #f4f1ea; border: 1px solid rgba(255,255,255,.14); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); text-align: left; }
+html body .rd2 .ln { font-family: 'Nunito', sans-serif; font-weight: 400; }
+html body .rd2 .ln.cur, html body .rd2 .ln.seen { color: #e8c27a; }
+html body .rd2 .ln.ok { color: #9fd3a8; }
+html body .rd2 .w.bad { color: #ff9a8a; text-decoration-color: #ff9a8a; }
+html body .rd2 button { font-family: 'Nunito', sans-serif; border-radius: 10px; }
+html body .rd2 button.pri { background: #e8c27a; color: #1d1d26; }
+html body .rd2 .pc h3, html body .rd2 .pw b, html body .rd2 .pn em, html body .rd2 .lfi em, html body .rd2 .lf h3 { font-family: 'Nunito', sans-serif; font-weight: 600; }
+html body .rd2 .big { font-family: 'Nunito', sans-serif; font-weight: 300; }
+html body .rd2 .pc { background: rgba(255,255,255,.05); border-radius: 14px; }
+
+/* lesson corner icons: always visible, above the moving scene (back at left, dashboard at right; the Support icon sits beside the dashboard) */
+html body .tp-corner-icon{position:fixed!important;top:16px;z-index:60!important;width:40px;height:40px;margin:0;padding:0;border-radius:50%;background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(244,217,138,.55);color:#f4d98a;display:flex!important;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:transform .2s,border-color .2s}
+html body .tp-corner-icon:hover{transform:scale(1.07);border-color:#f4d98a}
+html body .tp-corner-icon svg{width:20px;height:20px;display:block}
+html body .tp-corner-back{left:16px;right:auto}
+html body .tp-corner-dash{right:16px;left:auto}
+@media (max-width:700px){html body .tp-corner-icon{top:12px;width:44px;height:44px}}

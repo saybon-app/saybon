@@ -139,9 +139,13 @@ export async function runWriting(opts) {
     return h + "</div>";
   }
 
-  /* ---- intro with pointers ---- */
-  frame('<h2>' + L.title + '</h2><p class="sub">' + L.sub + '</p><div class="ptr"><div>' + L.p1 + "</div><div>" + L.p2 + "</div><div>" + L.p3 + '</div></div><div class="btns"><button class="pri" id="wGo">' + L.go + "</button></div>", -1, L.tag);
+  /*SBWA*/ try { if (!window.SBWI) await import("/js/write-intro.js?v=1"); } catch (e) {}
+  var isFr = (opts && opts.lang) === "fr";
+  var SPK = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5h4.5L16 7v18l-6.5-5.5H5z"/><path d="M20.5 11.5a6 6 0 0 1 0 9M23.5 8.5a10 10 0 0 1 0 15"/></svg>';
+  frame('<div class="wr-intro"><h2>' + L.title + '</h2><p class="sub">' + L.sub + '</p><div class="wr-hero"><button type="button" class="wr-listen" id="wListen" aria-label="' + (isFr ? "Écouter" : "Listen") + '" style="display:none!important"><i></i><i></i><span>' + SPK + '</span></button><div class="wr-cap">' + (isFr ? "Écoutez l\'introduction" : "Listen to the introduction") + '</div></div><details class="wr-tips"><summary>' + L.pT + '</summary><div class="ptr"><div>' + L.p1 + "</div><div>" + L.p2 + "</div><div>" + L.p3 + '</div></div></details><div class="btns" style="justify-content:center"><button class="pri" id="wGo">' + L.go + "</button></div></div>", -1, L.tag);
+  try { window.SBWI && window.SBWI.start(isFr ? "W_fr_intro" : "W_en_intro", root.querySelector("#wListen")); } catch (e) {}
   await waitClick([["#wGo", 1]]);
+  try { window.SBWI && window.SBWI.stop(); } catch (e) {}
 
   /* ---- one item at a time ---- */
   async function itemTyped(it, idx) {
