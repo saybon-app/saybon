@@ -5,7 +5,7 @@
    A lesson only supplies data: SBFlow.run({ id, title, level, lessonNo, intro, goal, phrases:[{id,fr,en,refQ,refA}], scenario:{turns:[...]}, progress, back }) */
 (function () {
   if (window.SBFlow) return;
-  var V = '?v=6', PASS = 60, LOW = 45, TRIES = 3, OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4', 'ok_5', 'ok_6'];
+  var V = '?v=7', PASS = 60, LOW = 45, TRIES = 3, OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4', 'ok_5', 'ok_6'];
   var I = {
     mic: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="10.5" y="2.5" width="11" height="17" rx="5.5" fill="currentColor" stroke="none"/><path d="M11.6 7.2h8.8M11 10.4h10M11 13.6h10M11.6 16.6h8.8" stroke="rgba(40,14,0,.55)" stroke-width="1.15"/><path d="M6.6 14v1.2a9.4 9.4 0 0 0 18.8 0V14"/><path d="M16 24.6v3.4M11.2 28.4h9.6"/></svg>',
     redo: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 16a10 10 0 1 1-3.4-7.5"/><path d="M26 6v6h-6"/></svg>',
@@ -274,9 +274,9 @@
     }
     /* intro, with the SayBon theme under the teacher's voice. What appears on screen follows what is being said. */
     async function intro() {
-      var p = swap('<div class="pc-top"><div class="pc-hn">Welcome</div><div class="pc-hi">Listen first, then we begin</div></div><div class="pc-mid"><div class="pc-s1 pc-dl"><button type="button" class="pc-teach pc-spk" aria-label="Teacher">' + I.mic + '</button><div class="fl-nt"></div></div></div><div class="pc-bot"><div class="pc-st"></div></div>');
+      var p = swap('<div class="pc-top"><div class="pc-hn">Welcome</div><div class="pc-hi">Listen first, then we begin</div></div><div class="pc-mid"><div class="pc-s1 pc-dl"><button type="button" class="pc-teach pc-spk" aria-label="Teacher">' + I.mic + '</button>' + ((L.introNotes && L.introNotes.length) ? '<div class="fl-nt"></div>' : '') + '</div></div><div class="pc-bot"><div class="pc-st"></div></div>');
       spk = $('.pc-spk', p); kp = p; hiEl = null; hpEl = null; stEl = $('.pc-st', p); cv = null; g = null;
-      var a = new Audio(url('intro', 1)); cur = a; setSpk(true); var tm = [], box = $('.fl-nt', p), T = L.introText || '', last = null;
+      var a = new Audio(url('intro', 1)); cur = a; setSpk(true); var tm = [], box = $('.fl-nt', p) || document.createElement('div'), T = L.introText || '', last = null;
       function hide() { if (last) { var o = last; last = null; o.classList.remove('on'); setTimeout(function () { if (o.parentNode) o.remove(); }, 700); } }
       var IC = { music: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', heart: '<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>' };
       function show(n) { hide(); var d = document.createElement('div'); d.className = 'fl-note'; d.innerHTML = '<i class="fl-ic"><svg viewBox="0 0 24 24">' + (IC[n.icon] || IC.music) + '</svg></i><div class="fl-tx"><span>' + n.kicker + '</span><p>' + n.html + '</p></div>'; box.appendChild(d); last = d; void d.offsetWidth; d.classList.add('on'); }
