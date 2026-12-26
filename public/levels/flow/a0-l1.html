@@ -23,9 +23,11 @@
   </button>
   <div id="lsRoot" class="ls-stage"></div>
 <script src="/levels/scene-paris/scene-paris.js?v=27"></script>
-<script src="/levels/flow/flow.js?v=2"></script>
+<script src="/levels/flow/flow.js?v=3"></script>
 <script>
 (function () {
+  window.__sbAB = '/assets/audio/flow/a0-l1/';
+  var INTRO = "Well, hello, friend! And welcome to SayBon. I'm so glad you're here. Today we'll learn four friendly ways to say hello and goodbye: Bonjour, Bonsoir, Au revoir, and À bientôt. I'll say a question and its answer together, like a pair. You listen to both, then say both. Now, one thing to know: French is rhythmic and sing-song, so the melody and the accent count just as much as the words. That's why it's important that what you say sounds as close as possible to what you hear me say. When you pronounce it with the right accent, it gets much easier to understand fast French later, because your ear has learned how it really sounds. So don't worry if it feels funny at first. Just trust the process. Ready? Let's begin!";
   try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
   SBFlow.run({
     id: 'a0-l1', level: 'A0', lessonNo: 1, cardTitle: 'Les salutations', title: 'Everyday Greetings',
@@ -37,7 +39,18 @@
       { id: 'aurevoir', fr: 'Au revoir', en: 'Goodbye',              refQ: 'Au revoir', refA: 'Au revoir' },
       { id: 'abientot', fr: 'À bientôt', en: 'See you soon',         refQ: 'À bientôt', refA: 'À bientôt' }
     ],
-    scenario: { turns: ['bonjour', 'bonsoir', 'aurevoir', 'abientot'] }
+    introText: INTRO,
+    introCues: [{ at: 'pair', text: 'A question and its answer, as a pair' }, { at: 'rhythmic', text: 'Same melody \u00b7 same rhythm \u00b7 same accent' }, { at: 'trust', text: 'Just trust the process' }],
+    scenario: { id: 'a0-s1', scene: {
+      lesson: 1, bg: 'paris-square.webp', extras: [], walkers: [],
+      friend: { id: 'AX1-2', adult: 1 }, teacher: { id: 'AX2-1', adult: 1 },
+      tasks: ['Greet the shopkeeper', 'Say good evening to a customer', 'Say goodbye'], chips: ['Morning', 'Evening', 'Goodbye'], cues: [0.4, 2.3, 5.2],
+      welcome: 'welcome', brief: ['brief2', 'brief1', 'brief3'], endGood: 'end_good', endOk: 'end_ok', retry: 'retry', louder: 'louder',
+      beats: [
+        { id: 'bonjour', who: 'teacher', from: 'right', expected: 'Bonjour', narr: 'n1', clip: '../bonjour_q', fr: 'Bonjour ?', capt: 'The shopkeeper greets you!', prompt: 'Greet the shopkeeper', task: 0 },
+        { id: 'bonsoir', who: 'friend', from: 'left', expected: 'Bonsoir', narr: 'n2', clip: '../bonsoir_q', fr: 'Bonsoir ?', capt: 'It is evening. A customer is coming!', prompt: 'Say good evening', task: 1 },
+        { id: 'leave', who: 'friend', again: true, expected: 'Au revoir', narr: 'n3', reply: '../abientot_a', replyFr: '\u00c0 bient\u00f4t !', capt: 'Time to say goodbye!', prompt: 'Say goodbye', task: 2 }
+      ] } }
   });
 })();
 </script>

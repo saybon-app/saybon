@@ -19,6 +19,7 @@ function add(dir, out, skipNames = []) { if (!fs.existsSync(dir)) return; fs.mkd
 add(path.join(root, "common"), path.join(audio, "common"));
 add(path.join(root, lesson, "en"), path.join(audio, lesson), ["intro"]);
 add(path.join(root, lesson, "fr"), path.join(audio, lesson));
+add(path.join(root, lesson, "scenario"), path.join(audio, lesson, "scenario"));
 const ok = f => fs.existsSync(f) && fs.statSync(f).size > 2000;
 let made = 0;
 function record(name, txt, dst, doNorm = true) {

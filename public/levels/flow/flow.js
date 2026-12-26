@@ -5,7 +5,7 @@
    A lesson only supplies data: SBFlow.run({ id, title, level, lessonNo, intro, goal, phrases:[{id,fr,en,refQ,refA}], scenario:{turns:[...]}, progress, back }) */
 (function () {
   if (window.SBFlow) return;
-  var V = '?v=2', PASS = 55, TRIES = 3, OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4', 'ok_5', 'ok_6'];
+  var V = '?v=3', PASS = 55, LOW = 35, TRIES = 3, OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4', 'ok_5', 'ok_6'];
   var I = {
     mic: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="10.5" y="2.5" width="11" height="17" rx="5.5" fill="currentColor" stroke="none"/><path d="M11.6 7.2h8.8M11 10.4h10M11 13.6h10M11.6 16.6h8.8" stroke="rgba(40,14,0,.55)" stroke-width="1.15"/><path d="M6.6 14v1.2a9.4 9.4 0 0 0 18.8 0V14"/><path d="M16 24.6v3.4M11.2 28.4h9.6"/></svg>',
     redo: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 16a10 10 0 1 1-3.4-7.5"/><path d="M26 6v6h-6"/></svg>',
@@ -26,8 +26,9 @@
       '.pd-r1{stroke:#f0c36a;stroke-width:1.6;stroke-dasharray:289;stroke-dashoffset:289;filter:drop-shadow(0 0 3px rgba(240,195,106,.7));animation:pdring 1s linear forwards}@keyframes pdring{to{stroke-dashoffset:0}}' +
       '.pd-cn b{font-weight:200;font-size:min(34vmin,210px);line-height:1;color:#f8dc9c;text-shadow:0 0 30px rgba(240,195,106,.55);transform:scale(.6);opacity:0}.pd-cn b.pop{animation:pdpop 1s cubic-bezier(.2,.8,.2,1) forwards}' +
       '@keyframes pdpop{0%{transform:scale(.55);opacity:0}25%{transform:scale(1.04);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(.92);opacity:.25}}' +
-      '.fl-ck{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:340px;margin-top:6px}.fl-ck div{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(32,12,2,.5);border:1px solid rgba(255,230,190,.22);font:500 .66rem/1.25 Poppins,system-ui,sans-serif;color:rgba(255,255,255,.55);text-align:left;transition:all .5s}' +
-      '.fl-ck div.on{color:#fff;border-color:rgba(246,200,95,.7)}.fl-ck u{flex:none;width:16px;height:16px;border-radius:5px;border:1.6px solid rgba(255,255,255,.4);position:relative;text-decoration:none}.fl-ck div.on u{background:#f6c85f;border-color:#f6c85f}.fl-ck div.on u:after{content:"";position:absolute;left:4.5px;top:1px;width:4px;height:8px;border:solid #3a1600;border-width:0 2px 2px 0;transform:rotate(45deg)}' +
+      '.fl-pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:330px;margin-top:4px}.fl-pg div{padding:8px 10px;border-radius:12px;background:rgba(32,12,2,.42);border:1px solid rgba(255,230,190,.2);text-align:center;opacity:0;transform:translateY(8px);transition:all .6s}' +
+      '.fl-pg div.on{opacity:1;transform:none;border-color:rgba(246,200,95,.7)}.fl-pg b{display:block;font:600 .8rem/1.2 Poppins,system-ui,sans-serif;color:#fff;letter-spacing:.04em}.fl-pg small{display:block;font:400 .6rem/1.2 Poppins,system-ui,sans-serif;color:rgba(255,255,255,.65);margin-top:2px}' +
+      '.fl-bn{min-height:30px;margin-top:8px;font:500 .72rem/1.3 Poppins,system-ui,sans-serif;letter-spacing:.06em;color:#f8dc9c;text-align:center;opacity:0;transition:opacity .6s}.fl-bn.on{opacity:1}' +
       '.pc-sub{font:300 .62rem/1.3 Poppins,system-ui,sans-serif;letter-spacing:.1em;color:rgba(255,255,255,.7);margin-top:4px}';
     document.head.appendChild(s);
   }
@@ -95,7 +96,7 @@
         r.onstop = function () { clearInterval(iv); recLive = false; if (stEl) stEl.textContent = ''; resolve({ heard: heard, blob: ch.length && !skip ? new Blob(ch, { type: r.mimeType || 'audio/webm' }) : null, skipped: skip }); };
         function stop() { if (stopping) return; stopping = true; setTimeout(function () { try { if (r.state !== 'inactive') r.stop(); } catch (e) { } }, 280); }
         waiters.push(stop); recLive = true; r.start(); if (stEl) stEl.textContent = 'Your turn';
-        iv = setInterval(function () { if (dead) return stop(); var now = Date.now(); if (level > .12) { heard = true; lastLoud = now; } if (now - t0 >= maxMs) stop(); else if (heard && now - lastLoud > 850 && now - t0 > 1300) stop(); }, 80);
+        iv = setInterval(function () { if (dead) return stop(); var now = Date.now(); if (level > .12) { heard = true; lastLoud = now; } if (now - t0 >= maxMs) stop(); else if (heard && now - lastLoud > 700 && now - t0 > 1100) stop(); }, 80);
       });
     }
     function ready() { return new Promise(function (resolve) { var t0 = Date.now(); (function w() { if (window.SBPScore || Date.now() - t0 > 3000) resolve(); else setTimeout(w, 120); })(); }); }
@@ -131,6 +132,16 @@
     }
     function praise() { var n; do { n = OKS[Math.floor(Math.random() * OKS.length)]; } while (n === lastOk); lastOk = n; var s = sc(); if (s && s.cheer) s.cheer(); return play(n); }
 
+    /* ---- honest feedback: praise only when it was earned; coach when it was not ---- */
+    var lastCo = '';
+    function coach(sc, kind) {
+      var set = sc < LOW ? ['dir_1', 'dir_2', 'dir_3', 'dir_4'] : ['enc_1', 'enc_2', 'enc_3'], n, t = 0;
+      do { n = set[Math.floor(Math.random() * set.length)]; t++; } while (n === lastCo && t < 8); lastCo = n; return play(n);
+    }
+    function feedback(s) { if (!s || s.err) return Promise.resolve(); if (s.score >= PASS) return praise(); return coach(s.score); }
+    function wc(t) { return String(t || '').split(/\s+/).filter(Boolean).length; }
+    function turnMs(ref) { return Math.min(5200, 2500 + 450 * wc(ref)); }
+
     /* ---- one phrase: three parts ---- */
     async function pair(P) { var t0 = Date.now(); await play(P.id + '_q', 1); if (skip) return 0; await wait(300); await play(P.id + '_a', 1); return (Date.now() - t0) / 1000; }
     async function part1(P, first) {
@@ -139,22 +150,24 @@
       for (var i = 0; i < 3; i++) {
         if (i === 1) await play('again'); else if (i === 2) await play('last'); if (skip) return;
         var d = await pair(P); if (skip) return;
-        if (stEl) stEl.textContent = 'Say both with me'; recLive = true; await wait(Math.max(4000, d * 1700 + 1500)); recLive = false; if (stEl) stEl.textContent = ''; if (skip) return;
-        await warm(true); await warm(false); if (skip) return;
-        if (i < 2) { await praise(); if (skip) return; }
+        var rec = await record(Math.round(d * 1250 + 900)); if (skip) return;
+        if (!rec.blob) { if (!rec.heard) { await play('louder'); } continue; }
+        await warm(true); var s = await score(rec.blob, P.refRep || (P.refQ + ' ' + P.refA)); await warm(false); if (skip) return;
+        if (s.quiet) { await play('louder'); continue; }
+        await feedback(s); if (skip) return;
       }
-      await praise();
     }
     async function part2(P, first) {
       steps(2); say('Your turn: say it back!'); var best = null, real = false, k = 0, sil = 0, mode = 'intro';
       while (k < TRIES && !dead && !skip) {
         if (mode === 'intro' && first) await play('p2_intro'); else if (mode === 'retry') { await play('listen_again'); await play(P.id + '_q', 1); await play(P.id + '_a', 1); await play('try_again'); } if (skip) break;
         await play(P.id + '_q', 1); if (skip) break;
-        var rec = await record(3800); if (skip) break; await warm(true); var s = await score(rec.blob, P.refA); await warm(false); if (skip) break;
+        var rec = await record(turnMs(P.refA)); if (skip) break; await warm(true); var s = await score(rec.blob, P.refA); await warm(false); if (skip) break;
         if (s.quiet || (s.err && !rec.heard)) { sil++; await play(sil % 2 ? 'sorry' : 'louder'); mode = 'silent'; continue; }
-        if (!s.err) { real = true; if (best === null || s.score > best) best = s.score; }
-        if (s.err || s.score >= PASS) { await praise(); break; }
-        if (k === TRIES - 1) await play('move_on'); k++; mode = 'retry';
+        if (s.err) break;
+        real = true; if (best === null || s.score > best) best = s.score;
+        if (s.score >= PASS) { await praise(); break; }
+        await coach(s.score); if (k === TRIES - 1) { await play('move_on'); } k++; mode = 'retry';
       }
       return { best: best, real: real };
     }
@@ -163,11 +176,11 @@
       while (k < TRIES && !dead && !skip) {
         await play(first && k === 0 ? 'p3_intro' : 'p3_again'); if (skip) break;
         await countdown(); if (skip) break;
-        var rec = await record(4200); if (skip) break; await warm(true); var s = await score(rec.blob, P.refQ); await warm(false); if (skip) break;
+        var rec = await record(turnMs(P.refQ)); if (skip) break; await warm(true); var s = await score(rec.blob, P.refQ); await warm(false); if (skip) break;
         if (s.quiet || (s.err && !rec.heard)) { sil++; await play(sil % 2 ? 'sorry' : 'louder'); continue; }
         if (!s.err) { real = true; if (best === null || s.score > best) best = s.score; }
-        if (s.err || s.score >= PASS || k === TRIES - 1) { await play(P.id + '_a', 1); if (!skip) await (s.err || s.score >= PASS ? praise() : play('move_on')); break; }
-        k++;
+        if (s.err || s.score >= PASS || k === TRIES - 1) { await play(P.id + '_a', 1); if (!skip) { if (s.err) { } else if (s.score >= PASS) await praise(); else { await coach(s.score); await play('move_on'); } } break; }
+        await coach(s.score); k++;
       }
       return { best: best, real: real };
     }
@@ -181,7 +194,7 @@
         for (var q2 = 0; q2 < 3; q2++) hh += '<span' + (q2 < n ? '' : ' class="off"') + ' style="animation-delay:' + (q2 * .18) + 's">\u2605</span>';
         function f(x) { return x && typeof x.best === 'number' ? x.best + '%' : '\u2013'; }
         steps(0); say(P.fr + ' \u00b7 ' + P.en); if (kp) { kp.classList.add('scored'); var mm = $('.pc-mid', kp); if (mm) mm.style.display = 'none'; } setSpk(false);
-        resEl.innerHTML = '<div class="pc-fb" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;width:100%"><div class="pc-stars" style="display:flex;justify-content:center;gap:12px;font-size:2.1rem;line-height:1;margin:0">' + hh + '</div>' + (pc !== null ? '<div style="font-family:Nunito,system-ui,sans-serif;font-size:3rem;font-weight:300;line-height:1.05;margin:6px 0 2px;letter-spacing:.02em">' + pc + '<span style="font-size:1.4rem;opacity:.7">%</span></div>' : '') + '<div class="pc-msg" style="text-align:center;margin:0">' + msg + '</div><div class="pc-sub">Answer ' + f(a) + ' \u00b7 Start ' + f(b) + '</div></div><div class="pc-acts" style="display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px"><button type="button" class="pc-rb pc-redo" aria-label="Try again">' + I.redo + '</button><button type="button" class="pc-go pc-next">' + (isLast ? 'Conversation' : 'Next') + ' ' + I.next + '</button></div>';
+        resEl.innerHTML = '<div class="pc-fb" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;width:100%"><div class="pc-stars" style="display:flex;justify-content:center;gap:12px;font-size:2.1rem;line-height:1;margin:0">' + hh + '</div>' + (pc !== null ? '<div style="font-family:Nunito,system-ui,sans-serif;font-size:3rem;font-weight:300;line-height:1.05;margin:6px 0 2px;letter-spacing:.02em">' + pc + '<span style="font-size:1.4rem;opacity:.7">%</span></div>' : '') + '<div class="pc-msg" style="text-align:center;margin:0">' + msg + '</div><div class="pc-sub">Answer ' + f(a) + ' \u00b7 Start ' + f(b) + '</div></div><div class="pc-acts" style="display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px"><button type="button" class="pc-rb pc-redo" aria-label="Try again">' + I.redo + '</button><button type="button" class="pc-go pc-next">' + 'Next' + ' ' + I.next + '</button></div>';
         var s0 = sc(); if (s0 && s0.cheer) s0.cheer();
         function done(v) { skipHook = null; resolve(v); }
         $('.pc-redo', resEl).onclick = function () { done('again'); }; $('.pc-next', resEl).onclick = function () { done('next'); }; skipHook = function () { done('next'); };
@@ -190,27 +203,31 @@
     async function phrase(P, idx) {
       var first = idx === 0, again = false;
       while (!dead) {
+        saveState(idx);
         drillPanel(P.fr, 'Listen, then say both with me!', ''); skip = false; steps(0);
         if (!again) await play('open_' + (idx + 1), 1); skip = false;
         await part1(P, first && !again); skip = false;
         var a = await part2(P, first && !again); skip = false;
         var b = await part3(P, first && !again); skip = false; recLive = false;
         var r = await card(P, a, b, idx === L.phrases.length - 1); skip = false;
-        if (r === 'next') return; again = true;
+        if (r === 'next') { saveState(idx + 1); return; } again = true;
       }
     }
-    /* scenario: replaces any separate conversation step */
-    async function scenario() {
-      drillPanel('Conversation', 'In a shop', ''); steps(0); skip = false;
-      await play('sc_brief', 1); skip = false; var sc2 = [], i, T = L.scenario.turns;
-      for (i = 0; i < T.length && !dead; i++) {
-        var P = L.phrases.filter(function (x) { return x.id === T[i]; })[0]; skip = false;
-        say('You say: ' + P.fr + ' ?'); await wait(700); if (skip) { sc2.push(null); continue; }
-        var rec = await record(4200); if (skip) { sc2.push(null); continue; } await warm(true); var s = await score(rec.blob, P.refQ); await warm(false);
-        if (s.quiet || (s.err && !rec.heard)) { await play('sorry'); i--; continue; }
-        sc2.push(s.err ? null : s.score); await play(P.id + '_a', 1);
-      }
-      skip = false; await play('sc_end', 1); skip = false; return sc2;
+    /* where the learner was, so a refresh puts them back (this browser) */
+    function saveState(i) { try { localStorage.setItem('sbflow_st_' + L.id, JSON.stringify({ i: i, r: results })); } catch (e) { } }
+    function loadState() { try { var o = JSON.parse(localStorage.getItem('sbflow_st_' + L.id) || 'null'); return o && typeof o.i === 'number' && o.i > 0 ? o : null; } catch (e) { return null; } }
+    function clearState() { try { localStorage.removeItem('sbflow_st_' + L.id); } catch (e) { } }
+    /* the scenario scene you already built (SBScenario): the shopkeeper, the customer, the goodbye */
+    function scenario() {
+      return new Promise(function (resolve) {
+        saveState(L.phrases.length);
+        function runIt() {
+          try { window.SBScenario.scenes[L.scenario.id] = L.scenario.scene; window.SBScenario.run(L.scenario.id, function (r) { resolve(r); }, { auto: true }); }
+          catch (e) { resolve(null); }
+        }
+        if (window.SBScenario) return runIt();
+        var q = document.createElement('script'); q.src = '/levels/scene-petits/scenario.js?v=ad1'; q.onload = runIt; q.onerror = function () { resolve(null); }; document.head.appendChild(q);
+      });
     }
     function saveProgress() {
       if (!L.progress) return;
@@ -224,35 +241,47 @@
         }).catch(function () { });
       } catch (e) { }
     }
-    function trophy(sc2) {
+    function trophy(sr) {
+      var sc2 = sr && typeof sr.pct === 'number' ? [sr.pct] : [];
       var all = L.phrases.map(function (p) { return results[p.id]; }).concat(sc2).filter(function (x) { return typeof x === 'number'; }), avg = all.length ? Math.round(all.reduce(function (x, y) { return x + y; }, 0) / all.length) : null;
       var p = swap('<div class="pc-top"><div class="pc-hn">Lesson complete</div></div><div class="pc-mid"><div class="pc-fin">Bravo !<small>' + (avg === null ? 'You finished ' + L.cardTitle : 'Lesson score: ' + avg + '%') + ' \u2014 well done</small></div></div><div class="pc-bot"><button type="button" class="pc-go pc-back">Back to lessons</button><button type="button" class="pc-redo-l" style="display:block;width:100%;max-width:300px;margin:10px auto 0;padding:14px 20px;border-radius:999px;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;border:1.5px solid rgba(255,214,140,.7);background:transparent;color:#ffd68c;">Retake</button></div>');
       $('.pc-skip', cardEl).style.display = 'none';
       $('.pc-back', p).onclick = function () { location.href = L.back || './'; }; $('.pc-redo-l', p).onclick = function () { location.reload(); };
       var s0 = sc(); if (s0) { s0.cheer(); s0.calm(); s0.micState(''); }
-      saveProgress(); try { localStorage.setItem('sbflow_' + L.id, JSON.stringify({ avg: avg, at: Date.now() })); } catch (e) { }
+      clearState(); saveProgress(); try { localStorage.setItem('sbflow_' + L.id, JSON.stringify({ avg: avg, at: Date.now() })); } catch (e) { }
     }
-    /* intro, with the SayBon theme under the teacher's voice */
+    /* intro, with the SayBon theme under the teacher's voice. What appears on screen follows what is being said. */
     async function intro() {
-      var p = swap('<div class="pc-top"><div class="pc-hn">Welcome</div><div class="pc-hi">Listen first, then we begin</div></div><div class="pc-mid"><div class="pc-s1 pc-dl"><button type="button" class="pc-teach pc-spk" aria-label="Teacher" style="width:96px;height:96px">' + I.mic + '</button><div class="fl-ck"><div><u></u><span>' + L.goal + '</span></div><div><u></u><span>' + L.phrases.length + ' phrases to learn</span></div><div><u></u><span>Question and answer, as a pair</span></div><div><u></u><span>Copy my sound exactly</span></div></div></div></div><div class="pc-bot"><div class="pc-st"></div></div>');
+      var p = swap('<div class="pc-top"><div class="pc-hn">Welcome</div><div class="pc-hi">Listen first, then we begin</div></div><div class="pc-mid"><div class="pc-s1 pc-dl"><button type="button" class="pc-teach pc-spk" aria-label="Teacher" style="width:76px;height:76px">' + I.mic + '</button><div class="fl-pg">' + L.phrases.map(function (x) { return '<div><b>' + x.fr + '</b><small>' + x.en + '</small></div>'; }).join('') + '</div><div class="fl-bn"></div></div></div><div class="pc-bot"><div class="pc-st"></div></div>');
       spk = $('.pc-spk', p); kp = p; hiEl = null; hpEl = null; stEl = $('.pc-st', p); cv = null; g = null;
-      var a = new Audio(url('intro', 1)); cur = a; setSpk(true); var tm = [], boxes = [].slice.call(p.querySelectorAll('.fl-ck div'));
+      var a = new Audio(url('intro', 1)); cur = a; setSpk(true); var tm = [], cells = [].slice.call(p.querySelectorAll('.fl-pg div')), bn = $('.fl-bn', p), T = L.introText || '';
       await new Promise(function (resolve) {
         var done = false; function fin() { if (done) return; done = true; tm.forEach(clearTimeout); setSpk(false); resolve(); } waiters.push(fin);
         a.addEventListener('ended', fin); a.addEventListener('error', fin);
-        a.addEventListener('loadedmetadata', function () { var d = Math.max(12, a.duration - 8); boxes.forEach(function (b, i) { tm.push(setTimeout(function () { b.classList.add('on'); }, 3000 + d * i / 4 * 1000)); }); });
+        a.addEventListener('loadedmetadata', function () {
+          var v0 = 2.8, v1 = Math.max(v0 + 6, a.duration - 9.0), n = Math.max(1, T.length);
+          function at(word) { var k = T.indexOf(word); return k < 0 ? null : (v0 + (k / n) * (v1 - v0)) * 1000 - 250; }
+          cells.forEach(function (c, i) { var t = at(L.phrases[i].fr); if (t === null) t = (v0 + 4 + i) * 1000; tm.push(setTimeout(function () { c.classList.add('on'); }, Math.max(0, t))); });
+          (L.introCues || []).forEach(function (cu) { var t = at(cu.at); if (t === null) return; tm.push(setTimeout(function () { bn.textContent = cu.text; bn.classList.add('on'); }, Math.max(0, t))); });
+        });
         var pp = a.play(); if (pp && pp.catch) pp.catch(fin);
       });
       skip = false;
     }
-    async function go() {
-      requestAnimationFrame(loop); await intro(); if (dead) return;
-      for (var i = 0; i < L.phrases.length && !dead; i++) await phrase(L.phrases[i], i);
-      var s2 = await scenario(); trophy(s2);
+    async function go(resume) {
+      requestAnimationFrame(loop);
+      var st = resume ? loadState() : null, from = 0;
+      if (st) { from = st.i; if (st.r) results = st.r; } else clearState();
+      if (!st) await intro(); if (dead) return;
+      var sr = null;
+      if (from < L.phrases.length) { for (var i = from; i < L.phrases.length && !dead; i++) await phrase(L.phrases[i], i); }
+      sr = await scenario(); trophy(sr);
     }
     /* start: one tap opens sound and microphone */
     ensureCard();
-    var gate = swap('<div class="pc-top"><div class="pc-hn">' + L.title + '</div><div class="pc-hi">Headphones work best</div></div><div class="pc-mid"><div class="pc-s1"><button type="button" class="pc-go pc-begin">Begin ' + I.next + '</button><div class="pc-hint" style="display:block;margin-top:10px">The microphone opens by itself on your turn</div></div></div><div class="pc-bot"><div class="pc-st"></div></div>');
+    var saved = loadState(), where = saved ? (saved.i >= L.phrases.length ? 'the conversation' : L.phrases[saved.i].fr) : '';
+    var gate = swap('<div class="pc-top"><div class="pc-hn">' + L.title + '</div><div class="pc-hi">' + (saved ? 'Pick up where you stopped: ' + where : 'Headphones work best') + '</div></div><div class="pc-mid"><div class="pc-s1"><button type="button" class="pc-go pc-begin">' + (saved ? 'Continue' : 'Begin') + ' ' + I.next + '</button>' + (saved ? '<button type="button" class="pc-hint pc-fresh" style="display:block;margin:10px auto 0;background:none;border:0;cursor:pointer;text-decoration:underline">Start from the beginning</button>' : '<div class="pc-hint" style="display:block;margin-top:10px">The microphone opens by itself on your turn</div>') + '</div></div><div class="pc-bot"><div class="pc-st"></div></div>');
+    var fresh = false, fb = $('.pc-fresh', gate); if (fb) fb.onclick = function () { fresh = true; beginB.click(); };
     var beginB = $('.pc-begin', gate);
     beginB.onclick = function () {
       beginB.disabled = true; $('.pc-st', gate).textContent = 'Opening the microphone\u2026';
@@ -260,7 +289,7 @@
       ask.then(function (s) {
         stream = s; try { var AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); if (actx.state === 'suspended') actx.resume(); var src = actx.createMediaStreamSource(s); an = actx.createAnalyser(); an.fftSize = 64; adata = new Uint8Array(an.frequencyBinCount); src.connect(an); } catch (e) { an = null; }
         if (!window.SBPScore) { var ps = document.createElement('script'); ps.src = '/levels/scene-petits/pscore.js?v=2'; document.head.appendChild(ps); }
-        go();
+        go(!fresh && !!saved);
       }).catch(function () { beginB.disabled = false; $('.pc-st', gate).textContent = 'Microphone blocked \u2014 allow it, then press again'; });
     };
   }
