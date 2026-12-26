@@ -67,7 +67,7 @@
         if (skip) return resolve();
         var d = el('div', 'fl-cd', '<div class="fl-cl">Get ready</div><b></b>'); document.body.appendChild(d); var b = d.querySelector('b'), n = 3, t, fin = function () { clearTimeout(t); d.remove(); resolve(); };
         waiters.push(fin); requestAnimationFrame(function () { d.classList.add('on'); });
-        (function tick() { if (n === 0) return fin(); b.textContent = n; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); beep(n === 1 ? 880 : 660); n--; t = setTimeout(tick, 1000); })();
+        (function tick() { if (n === 0) { b.textContent = 'Go!'; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); beep(990); t = setTimeout(fin, 800); return; } b.textContent = n; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); beep(n === 1 ? 880 : 660); n--; t = setTimeout(tick, 1000); })();
       });
     }
     function praise() { var n; do { n = OKS[Math.floor(Math.random() * OKS.length)]; } while (n === lastOk); lastOk = n; return play(n); }
@@ -103,7 +103,7 @@
       steps(3); say('Now you start: ask me'); var best = null, real = false, k = 0, sil = 0;
       while (k < TRIES && !dead && !skip) {
         await play(first && k === 0 ? 'p3_intro' : 'p3_again'); if (skip) break;
-        await countdown(); if (skip) break; await play('go'); if (skip) break;
+        await countdown(); if (skip) break;
         var rec = await record(4200); if (skip) break; thinking(true); var s = await score(rec.blob, P.refQ); thinking(false); if (skip) break;
         if (s.quiet || (s.err && !rec.heard)) { sil++; await play(sil % 2 ? 'sorry' : 'louder'); continue; }
         if (!s.err) { real = true; if (best === null || s.score > best) best = s.score; }
