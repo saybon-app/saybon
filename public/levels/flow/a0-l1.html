@@ -1,6 +1,8 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SayBon · A0 Lesson 1 · new format (test)</title>
+<html lang="en"><head><script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lesson 1 - Tout Public</title>
 <style>
 *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}
 body{font-family:Nunito,system-ui,Segoe UI,sans-serif;color:#f4efe4;background:radial-gradient(120% 90% at 50% 0%,#1d2740 0%,#0e1424 60%,#080b15 100%);display:flex;justify-content:center}
@@ -44,7 +46,7 @@ body{font-family:Nunito,system-ui,Segoe UI,sans-serif;color:#f4efe4;background:r
 .fl-cd b.pop{animation:flpop 1s cubic-bezier(.2,.8,.2,1) forwards}@keyframes flpop{0%{transform:scale(.55);opacity:0}25%{transform:scale(1.04);opacity:1}80%{opacity:1}100%{transform:scale(.92);opacity:.25}}
 </style></head><body>
 <div id="fl-app">
-  <div class="fl-top"><div id="fl-bar"></div><button id="fl-skip">Skip ›</button></div>
+  <div class="fl-top"><button id="fl-back" onclick="location.href='/levels/A0/tout-public/'" aria-label="Back" style="border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#f4efe4;font:inherit;width:34px;height:34px;border-radius:50%;cursor:pointer">‹</button><div id="fl-bar"></div><button id="fl-skip">Skip ›</button></div>
   <div id="fl-stage">
     <div id="fl-t">Everyday Greetings</div><div id="fl-s"></div>
     <div id="fl-intro"></div>
@@ -57,7 +59,7 @@ body{font-family:Nunito,system-ui,Segoe UI,sans-serif;color:#f4efe4;background:r
 <script src="/levels/flow/flow.js?v=1"></script>
 <script>
 SBFlow.run({
-  id: 'a0-l1', title: 'Everyday Greetings',
+  id: 'a0-l1', title: 'Everyday Greetings', progress: { level: 'a0-tout-public', lesson: 1 }, back: '/levels/A0/tout-public/',
   goal: 'Greet people and say goodbye, morning and evening.',
   phrases: [
     { id: 'bonjour',  fr: 'Bonjour',   en: 'Good morning · hello', refQ: 'Bonjour',   refA: 'Bonjour' },

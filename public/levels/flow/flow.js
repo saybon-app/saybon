@@ -157,8 +157,22 @@
       var all = L.phrases.map(function (p) { return results[p.id]; }).concat(sc).filter(function (x) { return typeof x === 'number'; }), avg = all.length ? Math.round(all.reduce(function (x, y) { return x + y; }, 0) / all.length) : null;
       chips(L.phrases.length + 2); title('Lesson complete', ''); steps(0); say(''); skipB.style.display = 'none';
       var rows = L.phrases.map(function (p) { return '<div class="fl-row"><span>' + p.fr + '</span><b>' + (typeof results[p.id] === 'number' ? results[p.id] + '%' : '–') + '</b></div>'; }).join('');
-      stage.appendChild(el('div', 'fl-card on', '<div class="fl-cin"><div class="fl-troph">🏆</div><div class="fl-msg">' + (avg === null ? 'You finished the lesson' : 'Lesson score: ' + avg + '%') + '<small>First words spoken!</small></div><div class="fl-rows">' + rows + '</div><div class="fl-acts"><button class="fl-b1" onclick="location.reload()">Do it again</button></div></div>'));
+      stage.appendChild(el('div', 'fl-card on', '<div class="fl-cin"><div class="fl-troph">🏆</div><div class="fl-msg">' + (avg === null ? 'You finished the lesson' : 'Lesson score: ' + avg + '%') + '<small>First words spoken!</small></div><div class="fl-rows">' + rows + '</div><div class="fl-acts"><button class="fl-b2" onclick="location.reload()">Do it again</button>' + (L.back ? '<button class="fl-b1" onclick="location.href=\'' + L.back + '\'">Back to lessons</button>' : '') + '</div></div>'));
+      saveProgress();
       try { localStorage.setItem('sbflow_' + L.id, JSON.stringify({ avg: avg, at: Date.now() })); } catch (e) { }
+    }
+    /* tell the server the lesson is done, so the next lesson unlocks */
+    function saveProgress() {
+      if (!L.progress) return;
+      try {
+        import('/js/firebase-core.js').then(function (m) {
+          var sent = false;
+          m.onAuthStateChanged(m.auth, function (u) {
+            if (sent || !u) return; sent = true;
+            fetch('https://saybonapp-server.onrender.com/api/levelProgressComplete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: u.uid, level: L.progress.level, lesson: L.progress.lesson }) }).catch(function () { });
+          });
+        }).catch(function () { });
+      } catch (e) { }
     }
     /* intro */
     async function intro() {
