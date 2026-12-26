@@ -53,7 +53,7 @@
     '.sbs-cam{position:absolute;inset:0;overflow:hidden;transition:filter 1s ease}' +
     '.sbs-cam.focus{filter:blur(8px) brightness(.62) saturate(.85)}' +
     '.sbs-world{position:absolute;left:0;will-change:transform;animation:sbspan var(--pd,80s) ease-in-out infinite alternate}' +
-    '@keyframes sbspan{from{transform:translateX(var(--p0,0px))}to{transform:translateX(var(--p1,0px))}}' +
+    '@keyframes sbspan{from{transform:translateX(var(--p0,0px))}to{transform:translateX(var(--p1,0px))}}@keyframes sbspany{from{top:var(--y0,0px)}to{top:var(--y1,0px)}}' +
     '.sbs-bg{position:absolute;inset:0;width:100%;height:100%;display:block}' +
     '.sbs-vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(0,0,0,0) 55%,rgba(8,10,16,.5) 100%);pointer-events:none}' +
     '.sbs-wp,.sbs-a{position:absolute;transform:translateX(-50%);pointer-events:none}' +
@@ -261,7 +261,7 @@
     cam.classList.add('focus');   /* while the teacher explains, the scene waits quietly behind her */
 
     function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
-    function sprite(idp, pose) { return CAST + idp + '_' + pose + '.webp' + V; }
+    function sprite(idp, pose) { return CAST + idp + '_' + (/^PB/.test(idp) ? 'wave' : pose) + '.webp' + V; }
     function preload() {
       var list = [], seen = {};
       function add(i, p) { var k = i + '_' + p; if (!seen[k]) { seen[k] = 1; var im = new Image(); im.src = sprite(i, p); list.push(im); } }
@@ -281,6 +281,13 @@
       var range = Math.max(0, Ww - vw), lo = range * (range > vw ? .2 : .1), hi = range * (range > vw ? .8 : .9);
       world.style.setProperty('--p0', -lo + 'px'); world.style.setProperty('--p1', -hi + 'px');
       world.style.setProperty('--pd', Math.max(40, Math.round((hi - lo) / 14)) + 's');
+      if (S.prebaked) {   /* a finished picture with its people in it: wander across it left, right, up and down so everyone feels alive */
+        Ww = Math.max(vw * 1.55, vh * asp * 1.28); Hw = Ww / asp; var ry = Math.max(0, Hw - vh);
+        world.style.width = Ww + 'px'; world.style.height = Hw + 'px';
+        var rx = Math.max(0, Ww - vw); world.style.setProperty('--p0', -rx * .08 + 'px'); world.style.setProperty('--p1', -rx * .92 + 'px');
+        world.style.setProperty('--y0', -ry * .1 + 'px'); world.style.setProperty('--y1', -ry * .9 + 'px'); world.style.top = -ry * .1 + 'px'; camTop = -ry * .1;
+        world.style.animation = 'sbspan 31s ease-in-out infinite alternate, sbspany 19s ease-in-out -7s infinite alternate';
+      }
       if (reduced) world.style.animation = 'none';
     }
     layout(); window.addEventListener('resize', layout);
@@ -463,6 +470,18 @@
       var A = S[b.who], a, fromLeft = b.from !== 'right', adult = !!A.adult;
       chipState(idx, 'cur'); setCap(b.capt);
       var told = speak(b.narr);                       /* the teacher's voice sets up the moment */
+      if (S.prebaked) {
+        var f0 = focus(true); a = mkActor(A.id, adult, 'stand'); a.set(vw * .5, vh * FY, vh * FH);
+        a.e.style.opacity = 0; a.e.style.marginTop = '34px'; a.e.style.transition = 'opacity .8s ease, margin-top .9s cubic-bezier(.2,.9,.25,1.12)';
+        void a.e.offsetWidth; a.e.style.opacity = 1; a.e.style.marginTop = '0px'; await f0; await told;
+        if (dead) return null;
+        if (b.clip) { bubble(a, b.fr, true); await speak(b.clip, b.fr); bubble(a, '', false); } else { a.nod(); await wait(600); }
+        var res0 = await ask(b, a); if (dead || !res0) return null;
+        results.push(res0); chipState(idx, 'done');
+        if (b.reply) { a.nod(); bubble(a, b.replyFr, true); await speak(b.reply, b.replyFr); bubble(a, '', false); } else { a.nod(); await wait(900); }
+        a.e.style.transition = 'opacity .7s ease, margin-top .7s ease'; a.e.style.opacity = 0; a.e.style.marginTop = '-20px'; await wait(650); a.remove();
+        var u0 = focus(false); await u0; setCap(''); return res0;
+      }
       var p;
       if (b.again) p = world.querySelector('.sbs-wp[data-who="' + b.who + '"]');
       else {                                          /* they stroll in from the edge of the scene */

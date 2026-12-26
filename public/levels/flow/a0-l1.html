@@ -23,7 +23,7 @@
   </button>
   <div id="lsRoot" class="ls-stage"></div>
 <script src="/levels/scene-paris/scene-paris.js?v=27"></script>
-<script src="/levels/flow/flow.js?v=7"></script>
+<script src="/levels/flow/flow.js?v=12"></script>
 <script>
 (function () {
   window.__sbAB = '/assets/audio/flow/a0-l1/';
@@ -41,17 +41,17 @@
     ],
     introText: INTRO,
     scenario: { id: 'a0-s1', scene: {
-      lesson: 1, bg: 'paris-square.webp', extras: [], walkers: [],
-      friend: { id: 'AX1-2', adult: 1 }, teacher: { id: 'AX2-1', adult: 1 },
-      tasks: ['Say good morning to the woman', 'Say good evening to the man', 'Say goodbye to the woman', 'Say see you soon to the man'],
-      briefText: 'First, say good morning to the woman. Then, say good evening to the man. Next, say goodbye to the woman. And last, say see you soon to the man.',
+      lesson: 1, prebaked: true, bg: 'cafe-de-la-place.webp', extras: [], walkers: [],
+      friend: { id: 'PB2', adult: 1 }, teacher: { id: 'PB1', adult: 1 },
+      tasks: ['Say good morning to the woman with the baguettes', 'Say good evening to the young man', 'Say goodbye to the woman', 'Say see you soon to the young man'],
+      briefText: 'First, say good morning to the woman with the baguettes. Then, say good evening to the young man. Next, say goodbye to the woman. And last, say see you soon to the young man.',
       chips: ['Morning', 'Evening', 'Goodbye', 'See you soon'],
-      welcome: 'welcome', brief: ['brief2', 'tasks', 'brief3'], endGood: 'end_good', endOk: 'end_ok', retry: 'retry', louder: 'louder',
+      welcome: 'welcome', brief: ['setup', 'tasks2', 'brief3'], endGood: 'end_good', endOk: 'end_ok', retry: 'retry', louder: 'louder',
       beats: [
-        { id: 'bonjour', who: 'teacher', from: 'right', expected: 'Bonjour', narr: 'm1', clip: '../bonjour_q', fr: 'Bonjour ?', capt: 'A woman says hello!', prompt: 'Say good morning', task: 0 },
-        { id: 'bonsoir', who: 'friend', from: 'left', expected: 'Bonsoir', narr: 'm2', clip: '../bonsoir_q', fr: 'Bonsoir ?', capt: 'It is evening. A man is coming!', prompt: 'Say good evening', task: 1 },
-        { id: 'aurevoir', who: 'teacher', again: true, expected: 'Au revoir', narr: 'm3', reply: '../aurevoir_a', replyFr: 'Au revoir !', capt: 'The woman is leaving!', prompt: 'Say goodbye', task: 2 },
-        { id: 'abientot', who: 'friend', again: true, expected: '\u00c0 bient\u00f4t', narr: 'm4', reply: '../abientot_a', replyFr: '\u00c0 bient\u00f4t !', capt: 'The man is leaving too!', prompt: 'Say see you soon', task: 3 }
+        { id: 'bonjour', who: 'teacher', expected: 'Bonjour', narr: 'p1', clip: '../bonjour_q', fr: 'Bonjour ?', capt: 'A woman with baguettes says hello!', prompt: 'Say good morning', task: 0 },
+        { id: 'bonsoir', who: 'friend', expected: 'Bonsoir', narr: 'p2', clip: '../bonsoir_q', fr: 'Bonsoir ?', capt: 'It is evening. A young man is coming!', prompt: 'Say good evening', task: 1 },
+        { id: 'aurevoir', who: 'teacher', expected: 'Au revoir', narr: 'p3', reply: '../aurevoir_a', replyFr: 'Au revoir !', capt: 'The woman is leaving!', prompt: 'Say goodbye', task: 2 },
+        { id: 'abientot', who: 'friend', expected: '\u00c0 bient\u00f4t', narr: 'p4', reply: '../abientot_a', replyFr: '\u00c0 bient\u00f4t !', capt: 'The young man is leaving too!', prompt: 'Say see you soon', task: 3 }
       ] } }
   });
 })();

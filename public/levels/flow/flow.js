@@ -5,7 +5,7 @@
    A lesson only supplies data: SBFlow.run({ id, title, level, lessonNo, intro, goal, phrases:[{id,fr,en,refQ,refA}], scenario:{turns:[...]}, progress, back }) */
 (function () {
   if (window.SBFlow) return;
-  var V = '?v=7', PASS = 60, LOW = 45, TRIES = 3, OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4', 'ok_5', 'ok_6'];
+  var V = '?v=11', PASS = 60, LOW = 45, TRIES = 3, OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4', 'ok_5', 'ok_6'];
   var I = {
     mic: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="10.5" y="2.5" width="11" height="17" rx="5.5" fill="currentColor" stroke="none"/><path d="M11.6 7.2h8.8M11 10.4h10M11 13.6h10M11.6 16.6h8.8" stroke="rgba(40,14,0,.55)" stroke-width="1.15"/><path d="M6.6 14v1.2a9.4 9.4 0 0 0 18.8 0V14"/><path d="M16 24.6v3.4M11.2 28.4h9.6"/></svg>',
     redo: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 16a10 10 0 1 1-3.4-7.5"/><path d="M26 6v6h-6"/></svg>',
@@ -30,6 +30,8 @@
       '.fl-pg div.on{opacity:1;transform:none;border-color:rgba(246,200,95,.7)}.fl-pg b{display:block;font:600 .8rem/1.2 Poppins,system-ui,sans-serif;color:#fff;letter-spacing:.04em}.fl-pg small{display:block;font:400 .6rem/1.2 Poppins,system-ui,sans-serif;color:rgba(255,255,255,.65);margin-top:2px}' +
       '.fl-bn{min-height:30px;margin-top:8px;font:500 .72rem/1.3 Poppins,system-ui,sans-serif;letter-spacing:.06em;color:#f8dc9c;text-align:center;opacity:0;transition:opacity .6s}.fl-bn.on{opacity:1}' +
       '.pc-sub{font:300 .62rem/1.3 Poppins,system-ui,sans-serif;letter-spacing:.1em;color:rgba(255,255,255,.7);margin-top:4px}' +
+      '.fl-tr{display:flex;flex-direction:column;align-items:center;gap:8px}.fl-tr{--th:clamp(76px,15.5vh,116px)}.fl-trw{position:relative;height:var(--th);aspect-ratio:900/822}.fl-trs{position:absolute;left:50%;top:73.5%;transform:translate(-50%,-50%);font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:calc(var(--th)*.15);line-height:1;color:#fff6dc;letter-spacing:.03em;text-shadow:0 1px 2px rgba(70,0,25,.7);animation:fltrs 1.3s ease .5s both}@keyframes fltrs{from{opacity:0}to{opacity:1}}.fl-tr img{height:100%;width:auto;filter:drop-shadow(0 6px 18px rgba(246,200,95,.45));animation:fltr 1.1s cubic-bezier(.2,.9,.25,1.2) both}@keyframes fltr{0%{opacity:0;transform:translateY(14px) scale(.7)}100%{opacity:1;transform:none}}.fl-tr .pc-fin small strong{font:800 1rem Nunito,system-ui,sans-serif;color:#ffd68c;letter-spacing:.02em}' +
+      '.fl-chs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:440px}.fl-chs span{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:5px 9px;border-radius:12px;background:rgba(32,12,2,.42);border:1px solid rgba(255,230,190,.22)}.fl-chs em{font:600 .56rem/1.1 Nunito,system-ui,sans-serif;font-style:normal;letter-spacing:.06em;color:rgba(255,255,255,.7);white-space:nowrap}.fl-chs b{font:800 .86rem/1.2 Nunito,system-ui,sans-serif;color:#ffd68c}@media(max-height:700px){.fl-chs{display:none}}' +
       '.fl-nt{position:relative;width:100%;height:78px;margin-top:10px}.fl-note{position:absolute;top:0;left:50%;transform:translate(-50%,10px);width:min(520px,calc(100vw - 64px));box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:12px 20px 12px 14px;border-radius:20px;background:linear-gradient(100deg,rgba(40,16,4,.62),rgba(40,16,4,.4));border:1px solid rgba(246,200,95,.5);box-shadow:0 8px 26px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .6s ease,transform .6s ease;font-family:Nunito,system-ui,sans-serif}.fl-note.on{opacity:1;transform:translate(-50%,0)}' +
       '.fl-ic{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#ffd68c,#f0a93c);color:#3a1a00;box-shadow:0 3px 12px rgba(240,169,60,.45)}.fl-ic svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}' +
       '.fl-tx{min-width:0;text-align:left}.fl-tx span{display:block;font:800 .62rem/1 Nunito,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#ffd68c;margin-bottom:5px}.fl-tx p{margin:0;font:600 clamp(.98rem,3.8vw,1.2rem)/1.3 Nunito,system-ui,sans-serif;color:#fff}' +
@@ -237,7 +239,7 @@
     }
     /* where the learner was, so a refresh puts them back (this browser) */
     function saveState(i) { try { localStorage.setItem('sbflow_st_' + L.id, JSON.stringify({ i: i, r: results })); } catch (e) { } }
-    function loadState() { try { var o = JSON.parse(localStorage.getItem('sbflow_st_' + L.id) || 'null'); return o && typeof o.i === 'number' && o.i > 0 ? o : null; } catch (e) { return null; } }
+    function loadState() { try { var o = JSON.parse(localStorage.getItem('sbflow_st_' + L.id) || 'null'); return o && typeof o.i === 'number' && o.i >= 0 ? o : null; } catch (e) { return null; } }
     function clearState() { try { localStorage.removeItem('sbflow_st_' + L.id); } catch (e) { } }
     /* the scenario scene you already built (SBScenario): the shopkeeper, the customer, the goodbye */
     function scenario() {
@@ -248,7 +250,7 @@
           catch (e) { resolve(null); }
         }
         if (window.SBScenarioFlow) return runIt();
-        var q = document.createElement('script'); q.src = '/levels/flow/flow-scenario.js?v=1'; q.onload = runIt; q.onerror = function () { resolve(null); }; document.head.appendChild(q);
+        var q = document.createElement('script'); q.src = '/levels/flow/flow-scenario.js?v=2'; q.onload = runIt; q.onerror = function () { resolve(null); }; document.head.appendChild(q);
       });
     }
     function saveProgress() {
@@ -266,7 +268,9 @@
     function trophy(sr) {
       var sc2 = sr && typeof sr.pct === 'number' ? [sr.pct] : [];
       var all = L.phrases.map(function (p) { return results[p.id]; }).concat(sc2).filter(function (x) { return typeof x === 'number'; }), avg = all.length ? Math.round(all.reduce(function (x, y) { return x + y; }, 0) / all.length) : null;
-      var p = swap('<div class="pc-top"><div class="pc-hn">Lesson complete</div></div><div class="pc-mid"><div class="pc-fin">Bravo !<small>' + (avg === null ? 'You finished ' + L.cardTitle : 'Lesson score: ' + avg + '%') + ' \u2014 well done</small></div></div><div class="pc-bot"><button type="button" class="pc-go pc-back">Back to lessons</button><button type="button" class="pc-redo-l" style="display:block;width:100%;max-width:300px;margin:10px auto 0;padding:14px 20px;border-radius:999px;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;border:1.5px solid rgba(255,214,140,.7);background:transparent;color:#ffd68c;">Retake</button></div>');
+      var chs = L.phrases.map(function (x) { return [x.fr, results[x.id]]; }); if (sc2.length) chs.push(['Scene', sr.pct]);
+      var chH = chs.map(function (c) { return '<span><em>' + c[0] + '</em><b>' + (typeof c[1] === 'number' ? c[1] + '%' : '\u2013') + '</b></span>'; }).join('');
+      var p = swap('<div class="pc-top"><div class="pc-hn">Lesson complete</div></div><div class="pc-mid"><div class="fl-tr"><div class="fl-trw"><img src="/assets/placement-v3/p-trophy.webp?v=1" alt="">' + (avg === null ? '' : '<span class="fl-trs">' + avg + '%</span>') + '</div><div class="pc-fin">Bravo !<small>' + (avg === null ? 'You finished ' + L.cardTitle : 'Lesson score') + '</small></div></div></div><div class="pc-bot"><button type="button" class="pc-go pc-back">Back to lessons</button><button type="button" class="pc-redo-l" style="display:block;width:100%;max-width:300px;margin:10px auto 0;padding:14px 20px;border-radius:999px;font:600 1rem Poppins,system-ui,sans-serif;cursor:pointer;border:1.5px solid rgba(255,214,140,.7);background:transparent;color:#ffd68c;">Retake</button></div>');
       $('.pc-skip', cardEl).style.display = 'none';
       $('.pc-back', p).onclick = function () { location.href = L.back || './'; }; $('.pc-redo-l', p).onclick = function () { location.reload(); };
       var s0 = sc(); if (s0) { s0.cheer(); s0.calm(); s0.micState(''); }
