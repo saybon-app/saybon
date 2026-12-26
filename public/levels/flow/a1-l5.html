@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 5 - A1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a1-l5/';
+  var INTRO = "Bonjour ! Today you describe your routine. French uses reflexive verbs for daily actions, such as se lever, to get up. The small word me, te or se comes before the verb. It looks odd at first, but you will hear it everywhere. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a1-l5", level: "A1", lessonNo: 5, cardTitle: "Reflexive verbs", title: "Reflexive verbs",
+    goal: "Reflexive verbs",
+    progress: { level: "a1", lesson: 5 }, back: '/levels/A1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Parlez-moi de votre matin. Vous vous levez à quelle heure ?",
+  "en": "Tell me about your morning. What time do you get up?",
+  "refQ": "Parlez-moi de votre matin. Vous vous levez à quelle heure ?",
+  "refA": "Je me lève à six heures.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    7
+   ],
+   [
+    "qc2",
+    7
+   ],
+   [
+    "qs",
+    11
+   ],
+   [
+    "q",
+    11
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Et ensuite ?",
+  "en": "And then?",
+  "refQ": "Et ensuite ?",
+  "refA": "Je me lave et je m'habille.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Vous prenez le petit déjeuner ?",
+  "en": "Do you have breakfast?",
+  "refQ": "Vous prenez le petit déjeuner ?",
+  "refA": "Oui, je mange du pain et je bois du thé.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Et le soir, vous vous couchez tôt ?",
+  "en": "And in the evening, do you go to bed early?",
+  "refQ": "Et le soir, vous vous couchez tôt ?",
+  "refA": "Je me couche à dix heures.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qs",
+    8
+   ],
+   [
+    "q",
+    8
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a1-s5", scene: {"lesson": 5, "prebaked": true, "bg": "house-cutaway.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, say: I get up at six", "Answer your friend, the woman with the red scarf, say: I wash and I get dressed", "Answer your friend, the young man in the yellow hoodie, say: Yes, I eat bread and drink tea", "Answer your friend, the woman with the red scarf, say: I go to bed at ten"], "briefText": "First, answer your friend, the young man in the yellow hoodie, say: I get up at six. Then, answer your friend, the woman with the red scarf, say: I wash and I get dressed. Next, answer your friend, the young man in the yellow hoodie, say: Yes, I eat bread and drink tea. And last, answer your friend, the woman with the red scarf, say: I go to bed at ten.", "chips": ["I get", "I wash", "Yes I", "I go"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Je me lève à six heures.", "narr": "p1", "clip": "../k1_q", "fr": "Parlez-moi de votre matin. Vous vous levez à quelle heure ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: I get up at six.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Je me lave et je m'habille.", "narr": "p2", "clip": "../k2_q", "fr": "Et ensuite ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: I wash and I get dressed.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Oui, je mange du pain et je bois du thé.", "narr": "p3", "clip": "../k3_q", "fr": "Vous prenez le petit déjeuner ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: Yes, I eat bread and drink tea.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Je me couche à dix heures.", "narr": "p4", "clip": "../k4_q", "fr": "Et le soir, vous vous couchez tôt ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: I go to bed at ten.", "task": 3}], "bgPhone": "house-cutaway-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

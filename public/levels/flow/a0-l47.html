@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 47 - Tout Public</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A0/tout-public/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a0-l47/';
+  var INTRO = "Welcome back, friend! Today we stay with the topic: asking the way. This time you are talking with someone you do not know well, or someone older, so we use the polite way of speaking, with vous. We will learn four pairs of question and answer. I say a question and its answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a0-l47", level: 'A0', lessonNo: 47, cardTitle: "Demander son chemin", title: "Asking the way (polite)",
+    goal: "Asking the way (politely)",
+    progress: { level: 'a0-tout-public', lesson: 47 }, back: '/levels/A0/tout-public/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Excusez-moi, où est la gare ?",
+  "en": "Excuse me, where is the station?",
+  "refQ": "Excusez-moi, où est la gare ?",
+  "refA": "Tout droit, puis à gauche.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    5
+   ],
+   [
+    "a",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Pardon, c'est loin ?",
+  "en": "Pardon, is it far?",
+  "refQ": "Pardon, c'est loin ?",
+  "refA": "Non, c'est tout près.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Je cherche la poste, s'il vous plaît.",
+  "en": "I'm looking for the post office, please.",
+  "refQ": "Je cherche la poste, s'il vous plaît.",
+  "refA": "C'est à droite.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    1
+   ],
+   [
+    "ac2",
+    1
+   ],
+   [
+    "as",
+    3
+   ],
+   [
+    "a",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Merci beaucoup, monsieur.",
+  "en": "Thank you very much, sir.",
+  "refQ": "Merci beaucoup, monsieur.",
+  "refA": "Je vous en prie.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a0-s47", scene: {"lesson": 47, "prebaked": true, "bg": "town-street.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Ask the woman with the baguettes: Excuse me, where is the station", "Ask the older gentleman: Pardon, is it far", "Ask the woman with the baguettes: I'm looking for the post office, please", "Ask the older gentleman: Thank you very much, sir"], "briefText": "First, ask the woman with the baguettes: Excuse me, where is the station. Then, ask the older gentleman: Pardon, is it far. Next, ask the woman with the baguettes: I'm looking for the post office, please. And last, ask the older gentleman: Thank you very much, sir.", "chips": ["Excuse me", "Pardon is", "I'm looking", "Thank you"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Excusez-moi, où est la gare ?", "narr": "p1", "reply": "../k1_a", "replyFr": "Tout droit, puis à gauche.", "capt": "Your turn to ask!", "prompt": "Ask: Excuse me, where is the station?", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Pardon, c'est loin ?", "narr": "p2", "reply": "../k2_a", "replyFr": "Non, c'est tout près.", "capt": "Your turn to ask!", "prompt": "Ask: Pardon, is it far?", "task": 1}, {"id": "k3", "who": "friend", "expected": "Je cherche la poste, s'il vous plaît.", "narr": "p3", "reply": "../k3_a", "replyFr": "C'est à droite.", "capt": "Your turn to ask!", "prompt": "Ask: I'm looking for the post office, please.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Merci beaucoup, monsieur.", "narr": "p4", "reply": "../k4_a", "replyFr": "Je vous en prie.", "capt": "Your turn to ask!", "prompt": "Ask: Thank you very much, sir.", "task": 3}], "bgPhone": "town-street-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

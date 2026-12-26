@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 15 - B1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/B1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/B1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/b1-l13/';
+  var INTRO = "Bonjour ! Aujourd'hui, les problèmes en voyage et la façon de les résoudre. Vous avez déjà vu des situations simples. Maintenant, vous expliquez le problème avec précision, vous exprimez votre mécontentement avec calme, et vous proposez une solution. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "b1-l13", level: "B1", lessonNo: 15, cardTitle: "Voyager et s'adapter", title: "Voyager et s'adapter",
+    goal: "Voyager et s'adapter",
+    progress: { level: "b1", lesson: 13 }, back: '/levels/B1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour, comment puis-je vous aider ?",
+  "en": "Hello, how can I help you?",
+  "refQ": "Bonjour, comment puis-je vous aider ?",
+  "refA": "Bonjour. Mes bagages n'étaient pas sur le tapis à mon arrivée.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Je suis désolée. Pouvez-vous décrire votre valise ?",
+  "en": "I'm sorry. Can you describe your suitcase?",
+  "refQ": "Je suis désolée. Pouvez-vous décrire votre valise ?",
+  "refA": "Elle est grande, noire, avec un ruban rouge.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qs",
+    8
+   ],
+   [
+    "q",
+    8
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Nous allons la chercher. Elle sera livrée à votre hôtel.",
+  "en": "We'll look for it. It will be delivered to your hotel.",
+  "refQ": "Nous allons la chercher. Elle sera livrée à votre hôtel.",
+  "refA": "Quand pensez-vous que ce sera ?",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    6
+   ],
+   [
+    "qc2",
+    6
+   ],
+   [
+    "qs",
+    10
+   ],
+   [
+    "q",
+    10
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Dans les vingt-quatre heures.",
+  "en": "Within twenty-four hours.",
+  "refQ": "Dans les vingt-quatre heures.",
+  "refA": "D'accord. Si ce n'est pas le cas, je souhaite être remboursé.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "b1-s13", scene: {"lesson": 13, "prebaked": true, "bg": "park.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, say: Hello. My luggage wasn't on the belt when I arrived", "Answer your friend, the woman with the red scarf, say: It's large, black, with a red ribbon", "Answer your friend, the young man in the yellow hoodie, say: When do you think that will be", "Answer your friend, the woman with the red scarf, say: All right. If not, I'd like a refund"], "briefText": "First, answer your friend, the young man in the yellow hoodie, say: Hello. My luggage wasn't on the belt when I arrived. Then, answer your friend, the woman with the red scarf, say: It's large, black, with a red ribbon. Next, answer your friend, the young man in the yellow hoodie, say: When do you think that will be. And last, answer your friend, the woman with the red scarf, say: All right. If not, I'd like a refund.", "chips": ["Hello My", "It's large", "When do", "All right"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Bonjour. Mes bagages n'étaient pas sur le tapis à mon arrivée.", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour, comment puis-je vous aider ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: Hello. My luggage wasn't on the belt when I arrived.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Elle est grande, noire, avec un ruban rouge.", "narr": "p2", "clip": "../k2_q", "fr": "Je suis désolée. Pouvez-vous décrire votre valise ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: It's large, black, with a red ribbon.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Quand pensez-vous que ce sera ?", "narr": "p3", "clip": "../k3_q", "fr": "Nous allons la chercher. Elle sera livrée à votre hôtel.", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: When do you think that will be?", "task": 2}, {"id": "k4", "who": "teacher", "expected": "D'accord. Si ce n'est pas le cas, je souhaite être remboursé.", "narr": "p4", "clip": "../k4_q", "fr": "Dans les vingt-quatre heures.", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: All right. If not, I'd like a refund.", "task": 3}], "bgPhone": "park-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

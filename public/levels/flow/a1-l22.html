@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 25 - A1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a1-l22/';
+  var INTRO = "Hello! Today you leave a voice message. It's like a short monologue: you say who you are, why you call and when to call back. There's no answer from the other side, so you must organise your speech clearly. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a1-l22", level: "A1", lessonNo: 25, cardTitle: "Dictating a message", title: "Dictating a message",
+    goal: "Dictating a message",
+    progress: { level: "a1", lesson: 22 }, back: '/levels/A1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Imaginez : vous entendez un répondeur. Que dites-vous d'abord ?",
+  "en": "Imagine: you hear an answering machine. What do you say first?",
+  "refQ": "Imaginez : vous entendez un répondeur. Que dites-vous d'abord ?",
+  "refA": "Bonjour, c'est Alex.",
+  "teach": [
+   [
+    "qc1",
+    6
+   ],
+   [
+    "qc1",
+    6
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    10
+   ],
+   [
+    "q",
+    10
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "as",
+    3
+   ],
+   [
+    "a",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Pourquoi vous appelez ?",
+  "en": "Why are you calling?",
+  "refQ": "Pourquoi vous appelez ?",
+  "refA": "Je vous appelle pour confirmer le rendez-vous de lundi.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Et si vous voulez une réponse ?",
+  "en": "And if you want an answer?",
+  "refQ": "Et si vous voulez une réponse ?",
+  "refA": "Pouvez-vous me rappeler, s'il vous plaît ?",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Et pour finir ?",
+  "en": "And to finish?",
+  "refQ": "Et pour finir ?",
+  "refA": "Mon numéro est le zéro six, douze, trente-quatre. Merci, à bientôt !",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    12
+   ],
+   [
+    "a",
+    12
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a1-s22", scene: {"lesson": 22, "prebaked": true, "bg": "park.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, say: Hello, it's Alex", "Answer your friend, the woman with the red scarf, say: I'm calling to confirm Monday's appointment", "Answer your friend, the young man in the yellow hoodie, say: Can you call me back, please", "Answer your friend, the woman with the red scarf, say: My number is zero six, twelve, thirty-four. Thank you, see you soon"], "briefText": "First, answer your friend, the young man in the yellow hoodie, say: Hello, it's Alex. Then, answer your friend, the woman with the red scarf, say: I'm calling to confirm Monday's appointment. Next, answer your friend, the young man in the yellow hoodie, say: Can you call me back, please. And last, answer your friend, the woman with the red scarf, say: My number is zero six, twelve, thirty-four. Thank you, see you soon.", "chips": ["Hello it's", "I'm calling", "Can you", "My number"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Bonjour, c'est Alex.", "narr": "p1", "clip": "../k1_q", "fr": "Imaginez : vous entendez un répondeur. Que dites-vous d'abord ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: Hello, it's Alex.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Je vous appelle pour confirmer le rendez-vous de lundi.", "narr": "p2", "clip": "../k2_q", "fr": "Pourquoi vous appelez ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: I'm calling to confirm Monday's appointment.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Pouvez-vous me rappeler, s'il vous plaît ?", "narr": "p3", "clip": "../k3_q", "fr": "Et si vous voulez une réponse ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: Can you call me back, please?", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Mon numéro est le zéro six, douze, trente-quatre. Merci, à bientôt !", "narr": "p4", "clip": "../k4_q", "fr": "Et pour finir ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: My number is zero six, twelve, thirty-four. Thank you, see you soon!", "task": 3}], "bgPhone": "park-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

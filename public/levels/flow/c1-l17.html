@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 19 - C1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/C1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/C1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/c1-l17/';
+  var INTRO = "Bonjour. Aujourd'hui, expliquer simplement : la vulgarisation. Rendre un sujet complexe accessible sans le trahir. On utilise des images, des analogies, des exemples du quotidien, des phrases courtes. Si votre voisin comprend, vous avez réussi. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "c1-l17", level: "C1", lessonNo: 19, cardTitle: "Expliquer simplement", title: "Expliquer simplement",
+    goal: "Expliquer simplement",
+    progress: { level: "c1", lesson: 17 }, back: '/levels/C1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Expliquez-moi l'inflation comme à un enfant.",
+  "en": "",
+  "refQ": "Expliquez-moi l'inflation comme à un enfant.",
+  "refA": "Pour faire simple, imaginez que vos bonbons coûtent de plus en plus cher avec la même pièce.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    14
+   ],
+   [
+    "ac2",
+    14
+   ],
+   [
+    "as",
+    17
+   ],
+   [
+    "a",
+    17
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Pourquoi cela arrive-t-il ?",
+  "en": "",
+  "refQ": "Pourquoi cela arrive-t-il ?",
+  "refA": "C'est un peu comme si tout le monde avait plus d'argent, mais qu'il n'y avait pas plus de bonbons à acheter.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    11
+   ],
+   [
+    "ac1",
+    11
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "as",
+    21
+   ],
+   [
+    "a",
+    21
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Un exemple concret ?",
+  "en": "",
+  "refQ": "Un exemple concret ?",
+  "refA": "Prenons un cas : le pain coûtait un euro, il en coûte maintenant un euro cinquante.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "as",
+    16
+   ],
+   [
+    "a",
+    16
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Qu'avez-vous compris de l'idée ?",
+  "en": "",
+  "refQ": "Qu'avez-vous compris de l'idée ?",
+  "refA": "En un mot, l'inflation, c'est quand votre argent achète moins qu'avant.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "c1-s17", scene: {"lesson": 17, "prebaked": true, "bg": "cafe-interior.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, in your own words", "Answer your friend, the woman with the red scarf, in your own words", "Answer your friend, the young man in the yellow hoodie, in your own words", "Answer your friend, the woman with the red scarf, in your own words"], "briefText": "First, answer your friend, the young man in the yellow hoodie, in your own words. Then, answer your friend, the woman with the red scarf, in your own words. Next, answer your friend, the young man in the yellow hoodie, in your own words. And last, answer your friend, the woman with the red scarf, in your own words.", "chips": ["Pour faire", "C'est un", "Prenons un", "En un"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Pour faire simple, imaginez que vos bonbons coûtent de plus en plus cher avec la même pièce.", "narr": "p1", "clip": "../k1_q", "fr": "Expliquez-moi l'inflation comme à un enfant.", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Your turn: answer", "task": 0}, {"id": "k2", "who": "teacher", "expected": "C'est un peu comme si tout le monde avait plus d'argent, mais qu'il n'y avait pas plus de bonbons à acheter.", "narr": "p2", "clip": "../k2_q", "fr": "Pourquoi cela arrive-t-il ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Your turn: answer", "task": 1}, {"id": "k3", "who": "friend", "expected": "Prenons un cas : le pain coûtait un euro, il en coûte maintenant un euro cinquante.", "narr": "p3", "clip": "../k3_q", "fr": "Un exemple concret ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Your turn: answer", "task": 2}, {"id": "k4", "who": "teacher", "expected": "En un mot, l'inflation, c'est quand votre argent achète moins qu'avant.", "narr": "p4", "clip": "../k4_q", "fr": "Qu'avez-vous compris de l'idée ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Your turn: answer", "task": 3}], "bgPhone": "cafe-interior-phone.webp", "counter": {"wide": {"img": "PBCOUNTER_wave.webp", "x": 572, "bottom": 830, "w": 1100, "h": 545}, "phone": {"img": "PBCOUNTER_wave_phone.webp", "x": 20, "bottom": 1480, "w": 900, "h": 1200}}} }
+  });
+})();
+</script>
+</body></html>

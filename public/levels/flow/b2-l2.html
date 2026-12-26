@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 2 - B2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/B2/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/B2/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/b2-l2/';
+  var INTRO = "Bonjour. Aujourd'hui, l'argumentation. Défendre une idée, ce n'est pas seulement l'affirmer, c'est la soutenir avec des arguments et des exemples. Vous allez construire un raisonnement en trois temps : la thèse, l'argument, l'exemple. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "b2-l2", level: "B2", lessonNo: 2, cardTitle: "Argumenter", title: "Argumenter",
+    goal: "Argumenter",
+    progress: { level: "b2", lesson: 2 }, back: '/levels/B2/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Pensez-vous que le télétravail soit une bonne solution ?",
+  "en": "",
+  "refQ": "Pensez-vous que le télétravail soit une bonne solution ?",
+  "refA": "Je soutiens que c'est une solution efficace, à condition qu'elle soit bien organisée.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    9
+   ],
+   [
+    "q",
+    9
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    13
+   ],
+   [
+    "a",
+    13
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Pourquoi ?",
+  "en": "",
+  "refQ": "Pourquoi ?",
+  "refA": "D'une part, les salariés gagnent du temps. D'autre part, ils sont souvent plus concentrés.",
+  "teach": [
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "as",
+    14
+   ],
+   [
+    "a",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Avez-vous un exemple ?",
+  "en": "",
+  "refQ": "Avez-vous un exemple ?",
+  "refA": "C'est le cas de plusieurs entreprises qui ont constaté une hausse de productivité.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    13
+   ],
+   [
+    "a",
+    13
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Quelle est donc votre conclusion ?",
+  "en": "",
+  "refQ": "Quelle est donc votre conclusion ?",
+  "refA": "Par conséquent, le télétravail est utile, mais il doit rester un choix.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    12
+   ],
+   [
+    "a",
+    12
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "b2-s2", scene: {"lesson": 2, "prebaked": true, "bg": "town-street.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, in your own words", "Answer the older gentleman, in your own words", "Answer the woman with the baguettes, in your own words", "Answer the older gentleman, in your own words"], "briefText": "First, answer the woman with the baguettes, in your own words. Then, answer the older gentleman, in your own words. Next, answer the woman with the baguettes, in your own words. And last, answer the older gentleman, in your own words.", "chips": ["Je soutiens", "D'une part", "C'est le", "Par conséquent"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Je soutiens que c'est une solution efficace, à condition qu'elle soit bien organisée.", "narr": "p1", "clip": "../k1_q", "fr": "Pensez-vous que le télétravail soit une bonne solution ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Your turn: answer", "task": 0}, {"id": "k2", "who": "teacher", "expected": "D'une part, les salariés gagnent du temps. D'autre part, ils sont souvent plus concentrés.", "narr": "p2", "clip": "../k2_q", "fr": "Pourquoi ?", "capt": "The older gentleman is speaking to you!", "prompt": "Your turn: answer", "task": 1}, {"id": "k3", "who": "friend", "expected": "C'est le cas de plusieurs entreprises qui ont constaté une hausse de productivité.", "narr": "p3", "clip": "../k3_q", "fr": "Avez-vous un exemple ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Your turn: answer", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Par conséquent, le télétravail est utile, mais il doit rester un choix.", "narr": "p4", "clip": "../k4_q", "fr": "Quelle est donc votre conclusion ?", "capt": "The older gentleman is speaking to you!", "prompt": "Your turn: answer", "task": 3}], "bgPhone": "town-street-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 10 - B1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/B1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/B1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/b1-l9/';
+  var INTRO = "Bonjour ! Aujourd'hui, les médias : journaux, télévision, réseaux sociaux. Vous allez parler de l'actualité et de la façon dont vous vous informez. Vous apprendrez aussi à parler des avantages et des risques. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "b1-l9", level: "B1", lessonNo: 10, cardTitle: "Parler des médias", title: "Parler des médias",
+    goal: "Parler des m\u00e9dias",
+    progress: { level: "b1", lesson: 9 }, back: '/levels/B1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Comment vous informez-vous au quotidien ?",
+  "en": "How do you get informed daily?",
+  "refQ": "Comment vous informez-vous au quotidien ?",
+  "refA": "Je m'informe surtout sur mon téléphone, avec des applications.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Vous faites confiance aux réseaux sociaux ?",
+  "en": "Do you trust social networks?",
+  "refQ": "Vous faites confiance aux réseaux sociaux ?",
+  "refA": "Pas toujours, car il y a beaucoup de fausses informations.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Alors comment vérifier ?",
+  "en": "So how do you check?",
+  "refQ": "Alors comment vérifier ?",
+  "refA": "Je compare plusieurs sources et je regarde si elles sont fiables.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "C'est une bonne habitude.",
+  "en": "That's a good habit.",
+  "refQ": "C'est une bonne habitude.",
+  "refA": "Oui, il faut toujours vérifier avant de partager.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "b1-s9", scene: {"lesson": 9, "prebaked": true, "bg": "bakery.webp", "extras": [], "walkers": [], "friend": {"id": "PBBAKERCOUNTER", "adult": 1}, "teacher": {"id": "PBBAKERCOUNTER", "adult": 1}, "tasks": ["Answer the baker, say: I get informed mostly on my phone, with apps", "Answer the baker, say: Not always, because there is a lot of fake news", "Answer the baker, say: I compare several sources and see if they're reliable", "Answer the baker, say: Yes, you must always check before sharing"], "briefText": "First, answer the baker, say: I get informed mostly on my phone, with apps. Then, answer the baker, say: Not always, because there is a lot of fake news. Next, answer the baker, say: I compare several sources and see if they're reliable. And last, answer the baker, say: Yes, you must always check before sharing.", "chips": ["I get", "Not always", "I compare", "Yes you"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Je m'informe surtout sur mon téléphone, avec des applications.", "narr": "p1", "clip": "../k1_q", "fr": "Comment vous informez-vous au quotidien ?", "capt": "The baker is speaking to you!", "prompt": "Answer: I get informed mostly on my phone, with apps.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Pas toujours, car il y a beaucoup de fausses informations.", "narr": "p2", "clip": "../k2_q", "fr": "Vous faites confiance aux réseaux sociaux ?", "capt": "The baker is speaking to you!", "prompt": "Answer: Not always, because there is a lot of fake news.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Je compare plusieurs sources et je regarde si elles sont fiables.", "narr": "p3", "clip": "../k3_q", "fr": "Alors comment vérifier ?", "capt": "The baker is speaking to you!", "prompt": "Answer: I compare several sources and see if they're reliable.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Oui, il faut toujours vérifier avant de partager.", "narr": "p4", "clip": "../k4_q", "fr": "C'est une bonne habitude.", "capt": "The baker is speaking to you!", "prompt": "Answer: Yes, you must always check before sharing.", "task": 3}], "bgPhone": "bakery-phone.webp", "counter": {"wide": {"img": "PBBAKERCOUNTER_wave.webp", "x": 336, "bottom": 860, "w": 1000, "h": 593}, "phone": {"img": "PBBAKERCOUNTER_wave.webp", "x": 20, "bottom": 1360, "w": 900, "h": 534}}} }
+  });
+})();
+</script>
+</body></html>

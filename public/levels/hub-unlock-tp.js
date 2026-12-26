@@ -35,7 +35,7 @@ var isAdmin = false;
 try{ isAdmin = sessionStorage.getItem("saybon_admin_unlocked") === "true"; }catch(e){}
 
 if(isAdmin){
-  applyUnlocks(25);
+  applyUnlocks(100);
 } else {
   // 1) Show the last known state immediately (no waiting for Firebase or the server).
   try{

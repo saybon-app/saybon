@@ -157,13 +157,20 @@
     }
     function feedback(s) { if (!s || s.err) return Promise.resolve(); if (s.score >= PASS) return praise(); return coach(s.score); }
     function wc(t) { return String(t || '').split(/\s+/).filter(Boolean).length; }
-    function turnMs(ref) { return Math.min(5200, 2500 + 450 * wc(ref)); }
+    function turnMs(ref) { return Math.min(11000, 2500 + 450 * wc(ref)); }
 
     /* ---- one phrase: three parts ---- */
     async function pair(P) { var t0 = Date.now(); await play(P.id + '_q', 1); if (skip) return 0; await wait(300); await play(P.id + '_a', 1); return (Date.now() - t0) / 1000; }
+    /* longer sentences are taught in small steps: each half twice, the whole sentence slowly, then at normal speed. The learner repeats after every step (not scored). */
+    async function teach(P) {
+      if (!P.teach || !P.teach.length) return;
+      say('Listen, then repeat each part!');
+      for (var i = 0; i < P.teach.length && !dead && !skip; i++) { var t = P.teach[i]; await play(P.id + '_' + t[0], 1); if (skip) return; await wait(250); await record(Math.round(t[1] * 800 + 1700)); if (skip) return; }
+    }
     async function part1(P, first) {
       steps(1); say('Listen, then say both with me!');
       if (first) await play('rep_intro'); if (skip) return;
+      await teach(P); if (skip) return; steps(1); say('Now both together: listen, then say both with me!');
       var best = null, max = 3;
       for (var i = 0; i < max && !dead && !skip; i++) {
         if (i === 3) await play('extra'); else if (i > 0) await play('again'); if (skip) return;
@@ -250,7 +257,7 @@
           catch (e) { resolve(null); }
         }
         if (window.SBScenarioFlow) return runIt();
-        var q = document.createElement('script'); q.src = '/levels/flow/flow-scenario.js?v=2'; q.onload = runIt; q.onerror = function () { resolve(null); }; document.head.appendChild(q);
+        var q = document.createElement('script'); q.src = '/levels/flow/flow-scenario.js?v=5'; q.onload = runIt; q.onerror = function () { resolve(null); }; document.head.appendChild(q);
       });
     }
     function saveProgress() {

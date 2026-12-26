@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 11 - C2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/C2/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/C2/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/c2-l10/';
+  var INTRO = "Bonjour. Analyser un texte, c'est lire entre les lignes : comprendre ce qu'il dit, mais aussi comment et pourquoi il le dit. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "c2-l10", level: "C2", lessonNo: 11, cardTitle: "Analyser un texte", title: "Analyser un texte",
+    goal: "Analyser un texte",
+    progress: { level: "c2", lesson: 10 }, back: '/levels/C2/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Par où commencez-vous l'analyse d'un texte ?",
+  "en": "",
+  "refQ": "Par où commencez-vous l'analyse d'un texte ?",
+  "refA": "Je cerne d'abord son sujet et sa thèse, puis j'examine la manière dont l'auteur les construit.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    16
+   ],
+   [
+    "a",
+    16
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Que révèle le choix du vocabulaire ?",
+  "en": "",
+  "refQ": "Que révèle le choix du vocabulaire ?",
+  "refA": "Il trahit le point de vue de l'auteur, son attitude envers le sujet et l'effet qu'il cherche à produire.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac2",
+    11
+   ],
+   [
+    "ac2",
+    11
+   ],
+   [
+    "as",
+    19
+   ],
+   [
+    "a",
+    19
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Comment relever les non-dits d'un texte ?",
+  "en": "",
+  "refQ": "Comment relever les non-dits d'un texte ?",
+  "refA": "En me demandant ce que l'auteur passe sous silence et pourquoi il a jugé préférable de ne pas le dire.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    10
+   ],
+   [
+    "ac1",
+    10
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "as",
+    20
+   ],
+   [
+    "a",
+    20
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Comment présenter une synthèse claire ?",
+  "en": "",
+  "refQ": "Comment présenter une synthèse claire ?",
+  "refA": "En hiérarchisant les idées, en les reformulant avec mes propres mots et en m'abstenant de tout jugement personnel.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    14
+   ],
+   [
+    "ac2",
+    14
+   ],
+   [
+    "as",
+    18
+   ],
+   [
+    "a",
+    18
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "c2-s10", scene: {"lesson": 10, "prebaked": true, "bg": "cafe-de-la-place.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, in your own words", "Answer your friend, the woman with the red scarf, in your own words", "Answer your friend, the young man in the yellow hoodie, in your own words", "Answer your friend, the woman with the red scarf, in your own words"], "briefText": "First, answer your friend, the young man in the yellow hoodie, in your own words. Then, answer your friend, the woman with the red scarf, in your own words. Next, answer your friend, the young man in the yellow hoodie, in your own words. And last, answer your friend, the woman with the red scarf, in your own words.", "chips": ["Je cerne", "Il trahit", "En me", "En hiérarchisant"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Je cerne d'abord son sujet et sa thèse, puis j'examine la manière dont l'auteur les construit.", "narr": "p1", "clip": "../k1_q", "fr": "Par où commencez-vous l'analyse d'un texte ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Your turn: answer", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Il trahit le point de vue de l'auteur, son attitude envers le sujet et l'effet qu'il cherche à produire.", "narr": "p2", "clip": "../k2_q", "fr": "Que révèle le choix du vocabulaire ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Your turn: answer", "task": 1}, {"id": "k3", "who": "friend", "expected": "En me demandant ce que l'auteur passe sous silence et pourquoi il a jugé préférable de ne pas le dire.", "narr": "p3", "clip": "../k3_q", "fr": "Comment relever les non-dits d'un texte ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Your turn: answer", "task": 2}, {"id": "k4", "who": "teacher", "expected": "En hiérarchisant les idées, en les reformulant avec mes propres mots et en m'abstenant de tout jugement personnel.", "narr": "p4", "clip": "../k4_q", "fr": "Comment présenter une synthèse claire ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Your turn: answer", "task": 3}]} }
+  });
+})();
+</script>
+</body></html>

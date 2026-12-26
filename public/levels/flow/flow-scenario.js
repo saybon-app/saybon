@@ -243,7 +243,7 @@
     injectCSS();
     var LAND = true, FY = .96, FH = .68, vw = 0, vh = 0, Ww = 0, Hw = 0, camTop = 0, dead = false, stream = null, results = [], timers = [];
     var root = el('div', 'sbs'), cam = el('div', 'sbs-cam'), world = el('div', 'sbs-world'), bg = el('img', 'sbs-bg'), vig = el('div', 'sbs-vig'), front = el('div', 'sbs-front');
-    bg.src = BG + S.bg + V; bg.alt = ''; world.appendChild(bg); cam.appendChild(world);
+    bg.src = BG + S.bg + V; bg.alt = ''; world.appendChild(bg); cam.appendChild(world); if (S.counter) { counterEl = el('img', 'sbs-counter'); counterEl.alt = ''; counterEl.style.cssText = 'position:absolute;pointer-events:none;transition:opacity .7s ease'; world.appendChild(counterEl); setCounter(false); }
     var top = el('div', 'sbs-top'), cap = el('div', 'sbs-cap'), chips = el('div', 'sbs-chips'); top.appendChild(chips); top.appendChild(cap); chips.style.opacity = 0; chips.style.transition = 'opacity .6s';
     S.chips.forEach(function (t, i) { chips.appendChild(el('div', 'sbs-chip', '<b>' + (i + 1) + '</b>' + t)); });
     var say = el('div', 'sbs-say'), sc = el('div', 'sbs-sc');
@@ -261,7 +261,7 @@
     cam.classList.add('focus');   /* while the teacher explains, the scene waits quietly behind her */
 
     function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
-    function sprite(idp, pose) { return CAST + idp + '_' + (/^PB/.test(idp) ? 'wave' : pose) + '.webp' + V; }
+    function sprite(idp, pose) { return CAST + idp + '_' + (/^PB/.test(idp) ? 'wave' + (idp === 'PBCOUNTER' && window.innerWidth / window.innerHeight < .9 ? '_phone' : '') : pose) + '.webp' + V; }
     function preload() {
       var list = [], seen = {};
       function add(i, p) { var k = i + '_' + p; if (!seen[k]) { seen[k] = 1; var im = new Image(); im.src = sprite(i, p); list.push(im); } }
@@ -273,9 +273,12 @@
     preload();
 
     /* ----- the world: a picture wider than the screen that slowly pans, with people living in it ----- */
+    /* a counter person who is part of the picture while nobody is speaking, and fades away while the pop-up overlay shows them */
+    var counterEl = null;
+    function setCounter(PH) { var c = S.counter && S.counter[PH ? 'phone' : 'wide']; if (!c) return; var W0 = PH ? 941 : 1672, H0 = PH ? 1672 : 941; counterEl.src = CAST + c.img + V; counterEl.style.left = (c.x / W0 * 100) + '%'; counterEl.style.top = ((c.bottom - c.h) / H0 * 100) + '%'; counterEl.style.width = (c.w / W0 * 100) + '%'; }
     function layout() {
       vw = window.innerWidth; vh = window.innerHeight;
-      var asp = 1672 / 941; Ww = Math.max(vw * 1.3, vh * asp); Hw = Ww / asp;
+      var PH = !!(S.bgPhone && vw / vh < .9), asp = PH ? 941 / 1672 : 1672 / 941; if (S.bgPhone && bg._ph !== PH) { bg._ph = PH; bg.src = BG + (PH ? S.bgPhone : S.bg) + V; if (counterEl) setCounter(PH); } Ww = Math.max(vw * 1.3, vh * asp); Hw = Ww / asp;
       camTop = -(Hw - vh) * 0.8; root.classList.toggle('land', vw / vh > 1.25); LAND = vw / vh > 1.25; FY = LAND ? .96 : .80; FH = LAND ? .68 : .52;
       world.style.width = Ww + 'px'; world.style.height = Hw + 'px'; world.style.top = camTop + 'px';
       var range = Math.max(0, Ww - vw), lo = range * (range > vw ? .2 : .1), hi = range * (range > vw ? .8 : .9);
@@ -351,7 +354,7 @@
     function promote(p, adult) {
       var r = p.getBoundingClientRect(), a = mkActor(p._id, adult, p._b._pose); a.set(r.left + r.width / 2, r.bottom, r.height); a.flip(p.classList.contains('flip')); if (p.classList.contains('walk')) a.e.classList.add('walk'); p.remove(); return a;
     }
-    function focus(on) { cam.classList.toggle('focus', !!on); muffle(!!on); return wait(on ? 1000 : 900); }
+    function focus(on) { if (counterEl) counterEl.style.opacity = on ? 0 : 1; cam.classList.toggle('focus', !!on); muffle(!!on); return wait(on ? 1000 : 900); }
 
     function bubble(a, text, on) {
       if (!on) { say.classList.remove('on'); return; }
@@ -375,7 +378,8 @@
     function micOn(on) { mic.classList.toggle('on', !!on); prompt.classList.toggle('on', !!on); }
     function chipState(i, st) { var c = chips.children[i]; if (c) c.className = 'sbs-chip' + (st ? ' ' + st : ''); if (st === 'done' && c) c.firstChild.textContent = '\u2713'; }
 
-    function record() {
+    function record(ms) {
+      var RM = ms || REC_MS;
       return new Promise(function (resolve) {
         var chunks = [], rec, fin = false, t0 = Date.now();
         try { rec = new MediaRecorder(stream); } catch (e) { resolve(null); return; }
@@ -383,8 +387,8 @@
         rec.onstop = function () { clearTimeout(timer); clearInterval(tick); mic.classList.remove('rec'); bar.classList.remove('on'); mic.onclick = null; resolve(chunks.length ? new Blob(chunks, { type: rec.mimeType || 'audio/webm' }) : null); };
         function stop() { if (fin) return; fin = true; try { rec.stop(); } catch (e) { } }
         mic.classList.add('rec'); bar.classList.add('on'); var fill = bar.firstChild; fill.style.width = '0%';
-        var tick = setInterval(function () { fill.style.width = Math.min(100, (Date.now() - t0) / REC_MS * 100) + '%'; }, 60);
-        var timer = setTimeout(stop, REC_MS); mic.onclick = stop; rec.start();
+        var tick = setInterval(function () { fill.style.width = Math.min(100, (Date.now() - t0) / RM * 100) + '%'; }, 60);
+        var timer = setTimeout(stop, RM); mic.onclick = stop; rec.start();
       });
     }
 
@@ -435,7 +439,7 @@
       for (;;) {
         tries++;
         micOn(true); prompt.textContent = b.prompt; await wait(350);
-        var blob = await record(); micOn(false);
+        var blob = await record(Math.min(11000, 2600 + 420 * String(b.expected || '').split(/\s+/).length)); micOn(false);
         if (dead) return null;
         if (!blob) { unscored = true; break; }
         prompt.classList.add('on'); prompt.textContent = 'Listening...';

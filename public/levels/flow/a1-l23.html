@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 26 - A1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a1-l23/';
+  var INTRO = "Bonjour ! Today you give reasons. So far you said what you like. Now you say why, with parce que, because. A reason makes your speech much richer and more natural, and it is easy to add. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a1-l23", level: "A1", lessonNo: 26, cardTitle: "Expressing tastes", title: "Expressing tastes",
+    goal: "Expressing tastes",
+    progress: { level: "a1", lesson: 23 }, back: '/levels/A1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Vous aimez votre ville ?",
+  "en": "Do you like your city?",
+  "refQ": "Vous aimez votre ville ?",
+  "refA": "Oui, j'aime ma ville parce qu'elle est animée.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Et vous aimez le français ?",
+  "en": "And do you like French?",
+  "refQ": "Et vous aimez le français ?",
+  "refA": "J'adore le français parce que c'est une belle langue.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Pourquoi vous apprenez le français ?",
+  "en": "Why are you learning French?",
+  "refQ": "Pourquoi vous apprenez le français ?",
+  "refA": "Parce que je veux voyager en France.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Vous aimez le froid ?",
+  "en": "Do you like the cold?",
+  "refQ": "Vous aimez le froid ?",
+  "refA": "Non, je n'aime pas le froid parce que j'ai toujours froid !",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    11
+   ],
+   [
+    "ac2",
+    11
+   ],
+   [
+    "as",
+    12
+   ],
+   [
+    "a",
+    12
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a1-s23", scene: {"lesson": 23, "prebaked": true, "bg": "market.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, say: Yes, I like my city because it's lively", "Answer the older gentleman, say: I love French because it's a beautiful language", "Answer the woman with the baguettes, say: Because I want to travel to France", "Answer the older gentleman, say: No, I don't like the cold because I'm always cold"], "briefText": "First, answer the woman with the baguettes, say: Yes, I like my city because it's lively. Then, answer the older gentleman, say: I love French because it's a beautiful language. Next, answer the woman with the baguettes, say: Because I want to travel to France. And last, answer the older gentleman, say: No, I don't like the cold because I'm always cold.", "chips": ["Yes I", "I love", "Because I", "No I"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Oui, j'aime ma ville parce qu'elle est animée.", "narr": "p1", "clip": "../k1_q", "fr": "Vous aimez votre ville ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Yes, I like my city because it's lively.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "J'adore le français parce que c'est une belle langue.", "narr": "p2", "clip": "../k2_q", "fr": "Et vous aimez le français ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: I love French because it's a beautiful language.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Parce que je veux voyager en France.", "narr": "p3", "clip": "../k3_q", "fr": "Pourquoi vous apprenez le français ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Because I want to travel to France.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Non, je n'aime pas le froid parce que j'ai toujours froid !", "narr": "p4", "clip": "../k4_q", "fr": "Vous aimez le froid ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: No, I don't like the cold because I'm always cold!", "task": 3}], "bgPhone": "market-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

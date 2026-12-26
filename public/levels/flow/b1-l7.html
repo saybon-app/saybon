@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 8 - B1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/B1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/B1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/b1-l7/';
+  var INTRO = "Bonjour ! Aujourd'hui, vous donnez votre opinion et vous la défendez simplement. À A2, vous disiez je pense que. Maintenant, vous ajoutez des arguments : d'abord, de plus, enfin. Une opinion avec trois arguments est beaucoup plus convaincante. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "b1-l7", level: "B1", lessonNo: 8, cardTitle: "Donner son opinion", title: "Donner son opinion",
+    goal: "Donner son opinion",
+    progress: { level: "b1", lesson: 7 }, back: '/levels/B1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Pensez-vous qu'il faut apprendre plusieurs langues ?",
+  "en": "Do you think we should learn several languages?",
+  "refQ": "Pensez-vous qu'il faut apprendre plusieurs langues ?",
+  "refA": "Selon moi, oui, c'est très important.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Pourquoi ?",
+  "en": "Why?",
+  "refQ": "Pourquoi ?",
+  "refA": "D'abord, cela aide à voyager et à rencontrer des gens.",
+  "teach": [
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Et ensuite ?",
+  "en": "And next?",
+  "refQ": "Et ensuite ?",
+  "refA": "De plus, cela ouvre des portes professionnelles.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Autre chose ?",
+  "en": "Anything else?",
+  "refQ": "Autre chose ?",
+  "refA": "Enfin, cela rend le cerveau plus actif. En somme, je suis pour.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    12
+   ],
+   [
+    "a",
+    12
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "b1-s7", scene: {"lesson": 7, "prebaked": true, "bg": "living-room.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, say: In my view, yes, it's very important", "Answer the older gentleman, say: Firstly, it helps to travel and meet people", "Answer the woman with the baguettes, say: Moreover, it opens professional doors", "Answer the older gentleman, say: Finally, it makes the brain more active. In short, I'm in favour"], "briefText": "First, answer the woman with the baguettes, say: In my view, yes, it's very important. Then, answer the older gentleman, say: Firstly, it helps to travel and meet people. Next, answer the woman with the baguettes, say: Moreover, it opens professional doors. And last, answer the older gentleman, say: Finally, it makes the brain more active. In short, I'm in favour.", "chips": ["In my", "Firstly it", "Moreover it", "Finally it"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Selon moi, oui, c'est très important.", "narr": "p1", "clip": "../k1_q", "fr": "Pensez-vous qu'il faut apprendre plusieurs langues ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: In my view, yes, it's very important.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "D'abord, cela aide à voyager et à rencontrer des gens.", "narr": "p2", "clip": "../k2_q", "fr": "Pourquoi ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: Firstly, it helps to travel and meet people.", "task": 1}, {"id": "k3", "who": "friend", "expected": "De plus, cela ouvre des portes professionnelles.", "narr": "p3", "clip": "../k3_q", "fr": "Et ensuite ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Moreover, it opens professional doors.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Enfin, cela rend le cerveau plus actif. En somme, je suis pour.", "narr": "p4", "clip": "../k4_q", "fr": "Autre chose ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: Finally, it makes the brain more active. In short, I'm in favour.", "task": 3}], "bgPhone": "living-room-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

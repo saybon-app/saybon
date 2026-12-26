@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 13 - Tout Public</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/mature.css?v=2" />
+<style>body.wr-mature{background:radial-gradient(1200px 700px at 15% 0%,#12382c,#08140f 70%) fixed !important;min-height:100vh}</style>
+</head>
+<body class="wr-mature">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A0/tout-public/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"><p class="ls-loading">Loading lesson...</p></div>
+<script type="module">
+import { auth } from "/js/firebase-core.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+var N = 13, uid = null, got = false, of = window.fetch;
+onAuthStateChanged(auth, function (u) { uid = u ? u.uid : null; got = true; });
+window.fetch = function (u, o) { if (typeof u === 'string' && u.indexOf('/levels/reading-data.json') === 0) u = '/levels/a0-reading-data.json' + u.slice('/levels/reading-data.json'.length); else if (typeof u === 'string' && u.indexOf('/levels/writing-data.json') === 0) u = '/levels/a0-writing-data.json' + u.slice('/levels/writing-data.json'.length); return of.call(this, u, o); };
+var root = document.getElementById('lsRoot'), ok = false;
+try { var M = await import('/levels/writing-engine.js?v=1'); ok = await M.runWriting({ root: root, key: 'a0-' + N, lang: 'en' }); } catch (e) { console.error(e); }
+for (var i = 0; i < 20 && !got; i++) await new Promise(function (r) { setTimeout(r, 150); });
+if (ok && uid) { try { await of('https://saybonapp-server.onrender.com/api/levelProgressComplete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: uid, level: 'a0-tout-public', lesson: N }) }); } catch (e) {} }
+location.href = '/levels/A0/tout-public/';
+</script>
+<script src="/js/saybon-tips.js?v=1" defer></script>
+<script src="/js/support-orb.js?v=1" defer></script>
+</body>
+</html>

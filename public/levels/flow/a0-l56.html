@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 56 - Tout Public</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A0/tout-public/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a0-l56/';
+  var INTRO = "Congratulations, friend! This is your final lesson of level A0, and it is a real conversation. We will put together everything you have learned: greetings, your name, where you are from, where you live, and what you like. I say a question and its answer together, like a pair. You listen to both, then say both. Then you will have a full conversation at the café. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a0-l56", level: 'A0', lessonNo: 56, cardTitle: "La grande conversation", title: "The full conversation",
+    goal: "Have a full conversation in French",
+    progress: { level: 'a0-tout-public', lesson: 56 }, back: '/levels/A0/tout-public/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour ! Comment allez-vous ?",
+  "en": "Hello! How are you?",
+  "refQ": "Bonjour ! Comment allez-vous ?",
+  "refA": "Très bien, merci. Et vous ?",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Comment vous appelez-vous ?",
+  "en": "What is your name?",
+  "refQ": "Comment vous appelez-vous ?",
+  "refA": "Je m'appelle Sam. Enchanté !",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "as",
+    5
+   ],
+   [
+    "a",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "D'où venez-vous ?",
+  "en": "Where are you from?",
+  "refQ": "D'où venez-vous ?",
+  "refA": "Je viens du Ghana. J'habite à Accra.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Qu'aimez-vous faire ?",
+  "en": "What do you like to do?",
+  "refQ": "Qu'aimez-vous faire ?",
+  "refA": "J'aime lire et chanter.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a0-s56", scene: {"lesson": 56, "prebaked": true, "bg": "cafe-de-la-place.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, say: Very well, thank you. And you", "Ask the older gentleman: What is your name", "Answer the woman with the baguettes, say: I come from Ghana. I live in Accra", "Ask the older gentleman: What do you like to do"], "briefText": "First, answer the woman with the baguettes, say: Very well, thank you. And you. Then, ask the older gentleman: What is your name. Next, answer the woman with the baguettes, say: I come from Ghana. I live in Accra. And last, ask the older gentleman: What do you like to do.", "chips": ["Very well", "What is", "I come", "What do"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Très bien, merci. Et vous ?", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour ! Comment allez-vous ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Very well, thank you. And you?", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Comment vous appelez-vous ?", "narr": "p2", "reply": "../k2_a", "replyFr": "Je m'appelle Sam. Enchanté !", "capt": "Your turn to ask!", "prompt": "Ask: What is your name?", "task": 1}, {"id": "k3", "who": "friend", "expected": "Je viens du Ghana. J'habite à Accra.", "narr": "p3", "clip": "../k3_q", "fr": "D'où venez-vous ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: I come from Ghana. I live in Accra.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Qu'aimez-vous faire ?", "narr": "p4", "reply": "../k4_a", "replyFr": "J'aime lire et chanter.", "capt": "Your turn to ask!", "prompt": "Ask: What do you like to do?", "task": 3}]} }
+  });
+})();
+</script>
+</body></html>

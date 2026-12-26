@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 18 - C1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/C1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/C1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/c1-l16/';
+  var INTRO = "Bonjour. Aujourd'hui, répondre aux questions difficiles. Quelqu'un vous pose une question piège, ou agressive, ou à laquelle vous n'avez pas la réponse. L'objectif est de rester calme, de gagner du temps intelligemment, et de répondre avec honnêteté. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "c1-l16", level: "C1", lessonNo: 18, cardTitle: "Répondre aux questions difficiles", title: "Répondre aux questions difficiles",
+    goal: "R\u00e9pondre aux questions difficiles",
+    progress: { level: "c1", lesson: 16 }, back: '/levels/C1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Vos chiffres sont faux, comment pouvez-vous l'expliquer ?",
+  "en": "",
+  "refQ": "Vos chiffres sont faux, comment pouvez-vous l'expliquer ?",
+  "refA": "Voilà une question pertinente. Permettez-moi de reformuler : vous vous interrogez sur la fiabilité de nos sources ?",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    8
+   ],
+   [
+    "q",
+    8
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "as",
+    18
+   ],
+   [
+    "a",
+    18
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Exactement.",
+  "en": "",
+  "refQ": "Exactement.",
+  "refA": "Je comprends votre inquiétude. Nos données proviennent de trois organismes indépendants, et je peux vous en communiquer le détail.",
+  "teach": [
+   [
+    "ac1",
+    11
+   ],
+   [
+    "ac1",
+    11
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    19
+   ],
+   [
+    "a",
+    19
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Et si l'un d'eux s'est trompé ?",
+  "en": "",
+  "refQ": "Et si l'un d'eux s'est trompé ?",
+  "refA": "Je n'ai pas toutes les réponses aujourd'hui, mais ce qui me semble essentiel, c'est que nous vérifierons et corrigerons au besoin.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    13
+   ],
+   [
+    "ac1",
+    13
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    21
+   ],
+   [
+    "a",
+    21
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Merci pour votre franchise.",
+  "en": "",
+  "refQ": "Merci pour votre franchise.",
+  "refA": "Je vous en prie, c'est ainsi que nous progressons.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "c1-s16", scene: {"lesson": 16, "prebaked": true, "bg": "living-room.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, in your own words", "Answer the older gentleman, in your own words", "Answer the woman with the baguettes, in your own words", "Answer the older gentleman, in your own words"], "briefText": "First, answer the woman with the baguettes, in your own words. Then, answer the older gentleman, in your own words. Next, answer the woman with the baguettes, in your own words. And last, answer the older gentleman, in your own words.", "chips": ["Voilà une", "Je comprends", "Je n'ai", "Je vous"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Voilà une question pertinente. Permettez-moi de reformuler : vous vous interrogez sur la fiabilité de nos sources ?", "narr": "p1", "clip": "../k1_q", "fr": "Vos chiffres sont faux, comment pouvez-vous l'expliquer ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Your turn: answer", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Je comprends votre inquiétude. Nos données proviennent de trois organismes indépendants, et je peux vous en communiquer le détail.", "narr": "p2", "clip": "../k2_q", "fr": "Exactement.", "capt": "The older gentleman is speaking to you!", "prompt": "Your turn: answer", "task": 1}, {"id": "k3", "who": "friend", "expected": "Je n'ai pas toutes les réponses aujourd'hui, mais ce qui me semble essentiel, c'est que nous vérifierons et corrigerons au besoin.", "narr": "p3", "clip": "../k3_q", "fr": "Et si l'un d'eux s'est trompé ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Your turn: answer", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Je vous en prie, c'est ainsi que nous progressons.", "narr": "p4", "clip": "../k4_q", "fr": "Merci pour votre franchise.", "capt": "The older gentleman is speaking to you!", "prompt": "Your turn: answer", "task": 3}], "bgPhone": "living-room-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

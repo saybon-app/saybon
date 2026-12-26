@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 29 - C1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/C1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/C1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/c1-l25/';
+  var INTRO = "Félicitations, nous arrivons à la dernière leçon. Aujourd'hui, une conférence de huit minutes, suivie de questions et de réponses. Vous mobilisez tout : l'introduction, l'argumentation, le registre, les nuances, la réponse aux objections et la conclusion. Prenez votre temps, regardez votre public, parlez avec conviction. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "c1-l25", level: "C1", lessonNo: 29, cardTitle: "Bilan : conférence", title: "Bilan : conférence",
+    goal: "Bilan : conf\u00e9rence",
+    progress: { level: "c1", lesson: 25 }, back: '/levels/C1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bienvenue pour votre conférence finale. Quel est votre sujet ?",
+  "en": "",
+  "refQ": "Bienvenue pour votre conférence finale. Quel est votre sujet ?",
+  "refA": "Mon sujet est le pouvoir des langues dans un monde interconnecté.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qs",
+    10
+   ],
+   [
+    "q",
+    10
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Commencez quand vous voulez.",
+  "en": "",
+  "refQ": "Commencez quand vous voulez.",
+  "refA": "Imaginez un monde où chaque conversation serait possible sans traducteur : voilà ce que les langues nous offrent. La question qui se pose est : comment le rendre réel ?",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    18
+   ],
+   [
+    "ac1",
+    18
+   ],
+   [
+    "ac2",
+    12
+   ],
+   [
+    "ac2",
+    12
+   ],
+   [
+    "as",
+    30
+   ],
+   [
+    "a",
+    30
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Vous avez parlé de trois parties. Où en êtes-vous ?",
+  "en": "",
+  "refQ": "Vous avez parlé de trois parties. Où en êtes-vous ?",
+  "refA": "Nous avons vu pourquoi les langues rapprochent. Passons à ce qu'il faut pour les apprendre, puis aux obstacles qu'il faut dépasser.",
+  "teach": [
+   [
+    "qc1",
+    6
+   ],
+   [
+    "qc1",
+    6
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    10
+   ],
+   [
+    "q",
+    10
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac2",
+    14
+   ],
+   [
+    "ac2",
+    14
+   ],
+   [
+    "as",
+    21
+   ],
+   [
+    "a",
+    21
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Quelle est votre conclusion ?",
+  "en": "",
+  "refQ": "Quelle est votre conclusion ?",
+  "refA": "Ce qu'il faut retenir, c'est qu'apprendre une langue est un acte de curiosité, de courage et d'ouverture. Je vous remercie, et je suis à votre disposition pour vos questions.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    13
+   ],
+   [
+    "ac1",
+    13
+   ],
+   [
+    "ac2",
+    16
+   ],
+   [
+    "ac2",
+    16
+   ],
+   [
+    "as",
+    29
+   ],
+   [
+    "a",
+    29
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "c1-s25", scene: {"lesson": 25, "prebaked": true, "bg": "house-cutaway.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, in your own words", "Answer your friend, the woman with the red scarf, in your own words", "Answer your friend, the young man in the yellow hoodie, in your own words", "Answer your friend, the woman with the red scarf, in your own words"], "briefText": "First, answer your friend, the young man in the yellow hoodie, in your own words. Then, answer your friend, the woman with the red scarf, in your own words. Next, answer your friend, the young man in the yellow hoodie, in your own words. And last, answer your friend, the woman with the red scarf, in your own words.", "chips": ["Mon sujet", "Imaginez un", "Nous avons", "Ce qu'il"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Mon sujet est le pouvoir des langues dans un monde interconnecté.", "narr": "p1", "clip": "../k1_q", "fr": "Bienvenue pour votre conférence finale. Quel est votre sujet ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Your turn: answer", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Imaginez un monde où chaque conversation serait possible sans traducteur : voilà ce que les langues nous offrent. La question qui se pose est : comment le rendre réel ?", "narr": "p2", "clip": "../k2_q", "fr": "Commencez quand vous voulez.", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Your turn: answer", "task": 1}, {"id": "k3", "who": "friend", "expected": "Nous avons vu pourquoi les langues rapprochent. Passons à ce qu'il faut pour les apprendre, puis aux obstacles qu'il faut dépasser.", "narr": "p3", "clip": "../k3_q", "fr": "Vous avez parlé de trois parties. Où en êtes-vous ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Your turn: answer", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Ce qu'il faut retenir, c'est qu'apprendre une langue est un acte de curiosité, de courage et d'ouverture. Je vous remercie, et je suis à votre disposition pour vos questions.", "narr": "p4", "clip": "../k4_q", "fr": "Quelle est votre conclusion ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Your turn: answer", "task": 3}], "bgPhone": "house-cutaway-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

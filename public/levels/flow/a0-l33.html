@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 33 - Tout Public</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A0/tout-public/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a0-l33/';
+  var INTRO = "Welcome back, friend! Today we stay with the topic: your friends. This time you are talking with someone you do not know well, or someone older, so we use the polite way of speaking, with vous. We will learn four pairs of question and answer. I say a question and its answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a0-l33", level: 'A0', lessonNo: 33, cardTitle: "Tes amis", title: "Your friends (polite)",
+    goal: "Your friends (politely)",
+    progress: { level: 'a0-tout-public', lesson: 33 }, back: '/levels/A0/tout-public/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Vous avez des amis ici ?",
+  "en": "Do you have friends here?",
+  "refQ": "Vous avez des amis ici ?",
+  "refA": "Oui, j'ai de bons amis.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    5
+   ],
+   [
+    "a",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Comment est votre amie ?",
+  "en": "What is your friend like?",
+  "refQ": "Comment est votre amie ?",
+  "refA": "Elle est très gentille.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Vous voyez vos amis souvent ?",
+  "en": "Do you see your friends often?",
+  "refQ": "Vous voyez vos amis souvent ?",
+  "refA": "Oui, souvent.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "C'est votre ami ?",
+  "en": "Is he your friend?",
+  "refQ": "C'est votre ami ?",
+  "refA": "Oui, c'est un ami.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a0-s33", scene: {"lesson": 33, "prebaked": true, "bg": "park.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, say: Yes, I have good friends", "Ask the older gentleman: What is your friend like", "Answer the woman with the baguettes, say: Yes, often", "Ask the older gentleman: Is he your friend"], "briefText": "First, answer the woman with the baguettes, say: Yes, I have good friends. Then, ask the older gentleman: What is your friend like. Next, answer the woman with the baguettes, say: Yes, often. And last, ask the older gentleman: Is he your friend.", "chips": ["Yes I", "What is", "Yes often", "Is he"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Oui, j'ai de bons amis.", "narr": "p1", "clip": "../k1_q", "fr": "Vous avez des amis ici ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Yes, I have good friends.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Comment est votre amie ?", "narr": "p2", "reply": "../k2_a", "replyFr": "Elle est très gentille.", "capt": "Your turn to ask!", "prompt": "Ask: What is your friend like?", "task": 1}, {"id": "k3", "who": "friend", "expected": "Oui, souvent.", "narr": "p3", "clip": "../k3_q", "fr": "Vous voyez vos amis souvent ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Yes, often.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "C'est votre ami ?", "narr": "p4", "reply": "../k4_a", "replyFr": "Oui, c'est un ami.", "capt": "Your turn to ask!", "prompt": "Ask: Is he your friend?", "task": 3}], "bgPhone": "park-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 8 - C1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/C1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/C1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/c1-l7/';
+  var INTRO = "Bonjour. Aujourd'hui, le conditionnel passé : regrets, reproches, hypothèses sur le passé. Si j'avais su, j'aurais agi autrement. Il sert aussi à rapporter une information non confirmée. Il demande de la précision, mais il donne beaucoup d'expressivité. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "c1-l7", level: "C1", lessonNo: 8, cardTitle: "Le conditionnel passé", title: "Le conditionnel passé",
+    goal: "Le conditionnel pass\u00e9",
+    progress: { level: "c1", lesson: 7 }, back: '/levels/C1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Avez-vous des regrets professionnels ?",
+  "en": "",
+  "refQ": "Avez-vous des regrets professionnels ?",
+  "refA": "Oui, j'aurais dû accepter ce poste à l'étranger quand on me l'a proposé.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    12
+   ],
+   [
+    "ac2",
+    12
+   ],
+   [
+    "as",
+    13
+   ],
+   [
+    "a",
+    13
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Qu'est-ce que vous auriez fait différemment ?",
+  "en": "",
+  "refQ": "Qu'est-ce que vous auriez fait différemment ?",
+  "refA": "Si j'avais osé, j'aurais saisi cette chance et je serais parti plus tôt.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "as",
+    13
+   ],
+   [
+    "a",
+    13
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Et un reproche à un collègue qui a oublié de vous prévenir ?",
+  "en": "",
+  "refQ": "Et un reproche à un collègue qui a oublié de vous prévenir ?",
+  "refA": "Tu aurais pu m'avertir plus tôt, j'aurais organisé mon emploi du temps.",
+  "teach": [
+   [
+    "qc1",
+    7
+   ],
+   [
+    "qc1",
+    7
+   ],
+   [
+    "qc2",
+    6
+   ],
+   [
+    "qc2",
+    6
+   ],
+   [
+    "qs",
+    13
+   ],
+   [
+    "q",
+    13
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    12
+   ],
+   [
+    "a",
+    12
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Que dit la presse sur ce dossier ?",
+  "en": "",
+  "refQ": "Que dit la presse sur ce dossier ?",
+  "refA": "Selon certaines sources, le directeur aurait démissionné, mais ce n'est pas confirmé.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    8
+   ],
+   [
+    "q",
+    8
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    12
+   ],
+   [
+    "a",
+    12
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "c1-s7", scene: {"lesson": 7, "prebaked": true, "bg": "living-room.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, in your own words", "Answer the older gentleman, in your own words", "Answer the woman with the baguettes, in your own words", "Answer the older gentleman, in your own words"], "briefText": "First, answer the woman with the baguettes, in your own words. Then, answer the older gentleman, in your own words. Next, answer the woman with the baguettes, in your own words. And last, answer the older gentleman, in your own words.", "chips": ["Oui j'aurais", "Si j'avais", "Tu aurais", "Selon certaines"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Oui, j'aurais dû accepter ce poste à l'étranger quand on me l'a proposé.", "narr": "p1", "clip": "../k1_q", "fr": "Avez-vous des regrets professionnels ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Your turn: answer", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Si j'avais osé, j'aurais saisi cette chance et je serais parti plus tôt.", "narr": "p2", "clip": "../k2_q", "fr": "Qu'est-ce que vous auriez fait différemment ?", "capt": "The older gentleman is speaking to you!", "prompt": "Your turn: answer", "task": 1}, {"id": "k3", "who": "friend", "expected": "Tu aurais pu m'avertir plus tôt, j'aurais organisé mon emploi du temps.", "narr": "p3", "clip": "../k3_q", "fr": "Et un reproche à un collègue qui a oublié de vous prévenir ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Your turn: answer", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Selon certaines sources, le directeur aurait démissionné, mais ce n'est pas confirmé.", "narr": "p4", "clip": "../k4_q", "fr": "Que dit la presse sur ce dossier ?", "capt": "The older gentleman is speaking to you!", "prompt": "Your turn: answer", "task": 3}], "bgPhone": "living-room-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

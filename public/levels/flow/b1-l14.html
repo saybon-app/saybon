@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 16 - B1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/B1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/B1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/b1-l14/';
+  var INTRO = "Bonjour ! Aujourd'hui, les relations : l'amitié, la famille, le couple, les collègues. Vous décrivez les relations, vous les analysez un peu et vous donnez des conseils. C'est un thème profond qui demande de la nuance. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "b1-l14", level: "B1", lessonNo: 16, cardTitle: "Les relations", title: "Les relations",
+    goal: "Les relations",
+    progress: { level: "b1", lesson: 14 }, back: '/levels/B1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "J'ai un problème avec mon meilleur ami.",
+  "en": "I have a problem with my best friend.",
+  "refQ": "J'ai un problème avec mon meilleur ami.",
+  "refA": "Qu'est-ce qui s'est passé ?",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "as",
+    5
+   ],
+   [
+    "a",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Nous nous sommes disputés à cause d'un malentendu.",
+  "en": "We argued because of a misunderstanding.",
+  "refQ": "Nous nous sommes disputés à cause d'un malentendu.",
+  "refA": "À ta place, je lui parlerais calmement.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    8
+   ],
+   [
+    "q",
+    8
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Et s'il ne veut pas m'écouter ?",
+  "en": "And if he doesn't want to listen to me?",
+  "refQ": "Et s'il ne veut pas m'écouter ?",
+  "refA": "Tu devrais lui laisser un peu de temps, puis lui écrire.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Tu as raison. L'amitié est importante.",
+  "en": "You're right. Friendship is important.",
+  "refQ": "Tu as raison. L'amitié est importante.",
+  "refA": "Oui, et je suis sûr que vous allez vous réconcilier.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "b1-s14", scene: {"lesson": 14, "prebaked": true, "bg": "market.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, say: What happened", "Answer the older gentleman, say: In your place, I'd talk to him calmly", "Answer the woman with the baguettes, say: You should give him some time, then write to him", "Answer the older gentleman, say: Yes, and I'm sure you'll make up"], "briefText": "First, answer the woman with the baguettes, say: What happened. Then, answer the older gentleman, say: In your place, I'd talk to him calmly. Next, answer the woman with the baguettes, say: You should give him some time, then write to him. And last, answer the older gentleman, say: Yes, and I'm sure you'll make up.", "chips": ["What happened", "In your", "You should", "Yes and"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Qu'est-ce qui s'est passé ?", "narr": "p1", "clip": "../k1_q", "fr": "J'ai un problème avec mon meilleur ami.", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: What happened?", "task": 0}, {"id": "k2", "who": "teacher", "expected": "À ta place, je lui parlerais calmement.", "narr": "p2", "clip": "../k2_q", "fr": "Nous nous sommes disputés à cause d'un malentendu.", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: In your place, I'd talk to him calmly.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Tu devrais lui laisser un peu de temps, puis lui écrire.", "narr": "p3", "clip": "../k3_q", "fr": "Et s'il ne veut pas m'écouter ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: You should give him some time, then write to him.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Oui, et je suis sûr que vous allez vous réconcilier.", "narr": "p4", "clip": "../k4_q", "fr": "Tu as raison. L'amitié est importante.", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: Yes, and I'm sure you'll make up.", "task": 3}], "bgPhone": "market-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

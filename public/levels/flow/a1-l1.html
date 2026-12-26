@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 1 - A1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a1-l1/';
+  var INTRO = "Bienvenue ! Welcome to level A1. Today we start with the most useful thing in any language: introducing yourself. You already know a few words. Now we put them together into a proper introduction, with your name, where you are from, your age and what you do. Listen first, then speak. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a1-l1", level: "A1", lessonNo: 1, cardTitle: "Introducing yourself", title: "Introducing yourself",
+    goal: "Introducing yourself",
+    progress: { level: "a1", lesson: 1 }, back: '/levels/A1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour ! Comment vous appelez-vous ?",
+  "en": "Hello! What is your name?",
+  "refQ": "Bonjour ! Comment vous appelez-vous ?",
+  "refA": "Je m'appelle Alex.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    1
+   ],
+   [
+    "ac2",
+    1
+   ],
+   [
+    "as",
+    3
+   ],
+   [
+    "a",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Enchantée, Alex. D'où venez-vous ?",
+  "en": "Pleased to meet you, Alex. Where are you from?",
+  "refQ": "Enchantée, Alex. D'où venez-vous ?",
+  "refA": "Je viens du Ghana, mais j'habite à Accra.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Vous avez quel âge ?",
+  "en": "How old are you?",
+  "refQ": "Vous avez quel âge ?",
+  "refA": "J'ai vingt-cinq ans.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    1
+   ],
+   [
+    "ac2",
+    1
+   ],
+   [
+    "as",
+    3
+   ],
+   [
+    "a",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Et qu'est-ce que vous faites dans la vie ?",
+  "en": "And what do you do for a living?",
+  "refQ": "Et qu'est-ce que vous faites dans la vie ?",
+  "refA": "Je suis professeur. Et vous ?",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    9
+   ],
+   [
+    "q",
+    9
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a1-s1", scene: {"lesson": 1, "prebaked": true, "bg": "cafe-de-la-place.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, say: My name is Alex", "Answer your friend, the woman with the red scarf, say: I come from Ghana, but I live in Accra", "Answer your friend, the young man in the yellow hoodie, say: I am twenty-five", "Answer your friend, the woman with the red scarf, say: I am a teacher. And you"], "briefText": "First, answer your friend, the young man in the yellow hoodie, say: My name is Alex. Then, answer your friend, the woman with the red scarf, say: I come from Ghana, but I live in Accra. Next, answer your friend, the young man in the yellow hoodie, say: I am twenty-five. And last, answer your friend, the woman with the red scarf, say: I am a teacher. And you.", "chips": ["My name", "I come", "I am", "I am"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Je m'appelle Alex.", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour ! Comment vous appelez-vous ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: My name is Alex.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Je viens du Ghana, mais j'habite à Accra.", "narr": "p2", "clip": "../k2_q", "fr": "Enchantée, Alex. D'où venez-vous ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: I come from Ghana, but I live in Accra.", "task": 1}, {"id": "k3", "who": "friend", "expected": "J'ai vingt-cinq ans.", "narr": "p3", "clip": "../k3_q", "fr": "Vous avez quel âge ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: I am twenty-five.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Je suis professeur. Et vous ?", "narr": "p4", "clip": "../k4_q", "fr": "Et qu'est-ce que vous faites dans la vie ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: I am a teacher. And you?", "task": 3}]} }
+  });
+})();
+</script>
+</body></html>

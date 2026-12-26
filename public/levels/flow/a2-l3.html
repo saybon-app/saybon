@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 3 - A2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A2/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A2/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a2-l3/';
+  var INTRO = "Hello! Today two past tenses meet. Le passé composé is for actions, what happened. L'imparfait is for scenery, what was going on. Ensemble, they make a story. Listen to how they play together. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a2-l3", level: "A2", lessonNo: 3, cardTitle: "Which past?", title: "Which past?",
+    goal: "Which past?",
+    progress: { level: "a2", lesson: 3 }, back: '/levels/A2/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Racontez-moi une journée spéciale de votre vie.",
+  "en": "Tell me about a special day in your life.",
+  "refQ": "Racontez-moi une journée spéciale de votre vie.",
+  "refA": "C'était un samedi et il faisait beau.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Qu'est-ce que vous faisiez ?",
+  "en": "What were you doing?",
+  "refQ": "Qu'est-ce que vous faisiez ?",
+  "refA": "Je marchais dans la rue quand j'ai vu un vieil ami.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Et qu'est-ce qui s'est passé ?",
+  "en": "And what happened?",
+  "refQ": "Et qu'est-ce qui s'est passé ?",
+  "refA": "Nous avons parlé longtemps, puis nous avons mangé ensemble.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "C'était sympa ?",
+  "en": "Was it nice?",
+  "refQ": "C'était sympa ?",
+  "refA": "Oui, j'étais très content de le revoir.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a2-s3", scene: {"lesson": 3, "prebaked": true, "bg": "park.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, say: It was a Saturday and the weather was nice", "Answer your friend, the woman with the red scarf, say: I was walking in the street when I saw an old friend", "Answer your friend, the young man in the yellow hoodie, say: We talked for a long time, then we ate together", "Answer your friend, the woman with the red scarf, say: Yes, I was very happy to see him again"], "briefText": "First, answer your friend, the young man in the yellow hoodie, say: It was a Saturday and the weather was nice. Then, answer your friend, the woman with the red scarf, say: I was walking in the street when I saw an old friend. Next, answer your friend, the young man in the yellow hoodie, say: We talked for a long time, then we ate together. And last, answer your friend, the woman with the red scarf, say: Yes, I was very happy to see him again.", "chips": ["It was", "I was", "We talked", "Yes I"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "C'était un samedi et il faisait beau.", "narr": "p1", "clip": "../k1_q", "fr": "Racontez-moi une journée spéciale de votre vie.", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: It was a Saturday and the weather was nice.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Je marchais dans la rue quand j'ai vu un vieil ami.", "narr": "p2", "clip": "../k2_q", "fr": "Qu'est-ce que vous faisiez ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: I was walking in the street when I saw an old friend.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Nous avons parlé longtemps, puis nous avons mangé ensemble.", "narr": "p3", "clip": "../k3_q", "fr": "Et qu'est-ce qui s'est passé ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: We talked for a long time, then we ate together.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Oui, j'étais très content de le revoir.", "narr": "p4", "clip": "../k4_q", "fr": "C'était sympa ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: Yes, I was very happy to see him again.", "task": 3}], "bgPhone": "park-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

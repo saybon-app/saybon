@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 10 - Tout Public</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A0/tout-public/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a0-l10/';
+  var INTRO = "Hello again, friend! Today's topic is: where are you from. You are talking with a friend, so we use the friendly way of speaking, with tu. We will learn four pairs of question and answer. I say a question and its answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a0-l10", level: 'A0', lessonNo: 10, cardTitle: "Tu viens d'où ?", title: "Where are you from",
+    goal: "Where are you from (with a friend)",
+    progress: { level: 'a0-tout-public', lesson: 10 }, back: '/levels/A0/tout-public/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Tu viens d'où ?",
+  "en": "Where are you from?",
+  "refQ": "Tu viens d'où ?",
+  "refA": "Je viens du Ghana.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Tu es français ?",
+  "en": "Are you French?",
+  "refQ": "Tu es français ?",
+  "refA": "Non, je suis ghanéen.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Tu parles français ?",
+  "en": "Do you speak French?",
+  "refQ": "Tu parles français ?",
+  "refA": "Un peu.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Tu parles anglais ?",
+  "en": "Do you speak English?",
+  "refQ": "Tu parles anglais ?",
+  "refA": "Oui, je parle anglais.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a0-s10", scene: {"lesson": 10, "prebaked": true, "bg": "cafe-de-la-place.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, say: I come from Ghana", "Ask your friend, the woman with the red scarf: Are you French", "Answer your friend, the young man in the yellow hoodie, say: A little", "Ask your friend, the woman with the red scarf: Do you speak English"], "briefText": "First, answer your friend, the young man in the yellow hoodie, say: I come from Ghana. Then, ask your friend, the woman with the red scarf: Are you French. Next, answer your friend, the young man in the yellow hoodie, say: A little. And last, ask your friend, the woman with the red scarf: Do you speak English.", "chips": ["I come", "Are you", "A little", "Do you"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Je viens du Ghana.", "narr": "p1", "clip": "../k1_q", "fr": "Tu viens d'où ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: I come from Ghana.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Tu es français ?", "narr": "p2", "reply": "../k2_a", "replyFr": "Non, je suis ghanéen.", "capt": "Your turn to ask!", "prompt": "Ask: Are you French?", "task": 1}, {"id": "k3", "who": "friend", "expected": "Un peu.", "narr": "p3", "clip": "../k3_q", "fr": "Tu parles français ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: A little.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Tu parles anglais ?", "narr": "p4", "reply": "../k4_a", "replyFr": "Oui, je parle anglais.", "capt": "Your turn to ask!", "prompt": "Ask: Do you speak English?", "task": 3}]} }
+  });
+})();
+</script>
+</body></html>

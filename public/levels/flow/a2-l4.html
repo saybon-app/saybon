@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 4 - A2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A2/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A2/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a2-l4/';
+  var INTRO = "Bonjour ! Today you stop repeating nouns. Instead of saying 'je mange le gâteau', you say 'je le mange'. These are direct object pronouns: le, la, l', les. They go before the verb. It sounds more natural and speeds your speech. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a2-l4", level: "A2", lessonNo: 4, cardTitle: "Direct object pronouns", title: "Direct object pronouns",
+    goal: "Direct object pronouns",
+    progress: { level: "a2", lesson: 4 }, back: '/levels/A2/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Vous prenez le bus pour aller au travail ?",
+  "en": "Do you take the bus to go to work?",
+  "refQ": "Vous prenez le bus pour aller au travail ?",
+  "refA": "Oui, je le prends tous les jours.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    9
+   ],
+   [
+    "q",
+    9
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Et vous regardez les infos ?",
+  "en": "And do you watch the news?",
+  "refQ": "Et vous regardez les infos ?",
+  "refA": "Non, je ne les regarde pas souvent.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Vous connaissez ma collègue Marie ?",
+  "en": "Do you know my colleague Marie?",
+  "refQ": "Vous connaissez ma collègue Marie ?",
+  "refA": "Oui, je la connais. Je l'ai vue hier.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Vous avez acheté ce livre ?",
+  "en": "Did you buy this book?",
+  "refQ": "Vous avez acheté ce livre ?",
+  "refA": "Oui, je l'ai acheté la semaine dernière.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a2-s4", scene: {"lesson": 4, "prebaked": true, "bg": "market.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, say: Yes, I take it every day", "Answer the older gentleman, say: No, I don't watch it often", "Answer the woman with the baguettes, say: Yes, I know her. I saw her yesterday", "Answer the older gentleman, say: Yes, I bought it last week"], "briefText": "First, answer the woman with the baguettes, say: Yes, I take it every day. Then, answer the older gentleman, say: No, I don't watch it often. Next, answer the woman with the baguettes, say: Yes, I know her. I saw her yesterday. And last, answer the older gentleman, say: Yes, I bought it last week.", "chips": ["Yes I", "No I", "Yes I", "Yes I"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Oui, je le prends tous les jours.", "narr": "p1", "clip": "../k1_q", "fr": "Vous prenez le bus pour aller au travail ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Yes, I take it every day.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Non, je ne les regarde pas souvent.", "narr": "p2", "clip": "../k2_q", "fr": "Et vous regardez les infos ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: No, I don't watch it often.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Oui, je la connais. Je l'ai vue hier.", "narr": "p3", "clip": "../k3_q", "fr": "Vous connaissez ma collègue Marie ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Yes, I know her. I saw her yesterday.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Oui, je l'ai acheté la semaine dernière.", "narr": "p4", "clip": "../k4_q", "fr": "Vous avez acheté ce livre ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: Yes, I bought it last week.", "task": 3}], "bgPhone": "market-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

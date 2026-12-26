@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 2 - A1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a1-l2/';
+  var INTRO = "Hello again! Last time you introduced yourself. Today you describe people: how they look and what they are like. In French, adjectives agree with the noun, so we will listen for the small changes between masculine and feminine. Je vous écoute. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a1-l2", level: "A1", lessonNo: 2, cardTitle: "Describing people", title: "Describing people",
+    goal: "Describing people",
+    progress: { level: "a1", lesson: 2 }, back: '/levels/A1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour ! Je m'appelle Camille. Vous avez une photo de votre famille ?",
+  "en": "Hello! I'm Camille. Do you have a photo of your family?",
+  "refQ": "Bonjour ! Je m'appelle Camille. Vous avez une photo de votre famille ?",
+  "refA": "Oui, voici mon frère. Il est grand et sympa.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    8
+   ],
+   [
+    "qc2",
+    8
+   ],
+   [
+    "qs",
+    13
+   ],
+   [
+    "q",
+    13
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Il a les cheveux noirs, comme vous ?",
+  "en": "Does he have black hair, like you?",
+  "refQ": "Il a les cheveux noirs, comme vous ?",
+  "refA": "Oui, il a les cheveux noirs et les yeux marron.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    8
+   ],
+   [
+    "q",
+    8
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Et la femme à côté de lui ?",
+  "en": "And the woman next to him?",
+  "refQ": "Et la femme à côté de lui ?",
+  "refA": "C'est ma sœur. Elle est petite et très drôle.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    8
+   ],
+   [
+    "q",
+    8
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Elle a quel âge ?",
+  "en": "How old is she?",
+  "refQ": "Elle a quel âge ?",
+  "refA": "Elle a vingt-deux ans.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a1-s2", scene: {"lesson": 2, "prebaked": true, "bg": "town-street.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, say: Yes, here is my brother. He is tall and nice", "Answer the older gentleman, say: Yes, he has black hair and brown eyes", "Answer the woman with the baguettes, say: That's my sister. She is short and very funny", "Answer the older gentleman, say: She is twenty-two"], "briefText": "First, answer the woman with the baguettes, say: Yes, here is my brother. He is tall and nice. Then, answer the older gentleman, say: Yes, he has black hair and brown eyes. Next, answer the woman with the baguettes, say: That's my sister. She is short and very funny. And last, answer the older gentleman, say: She is twenty-two.", "chips": ["Yes here", "Yes he", "That's my", "She is"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Oui, voici mon frère. Il est grand et sympa.", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour ! Je m'appelle Camille. Vous avez une photo de votre famille ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Yes, here is my brother. He is tall and nice.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Oui, il a les cheveux noirs et les yeux marron.", "narr": "p2", "clip": "../k2_q", "fr": "Il a les cheveux noirs, comme vous ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: Yes, he has black hair and brown eyes.", "task": 1}, {"id": "k3", "who": "friend", "expected": "C'est ma sœur. Elle est petite et très drôle.", "narr": "p3", "clip": "../k3_q", "fr": "Et la femme à côté de lui ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: That's my sister. She is short and very funny.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Elle a vingt-deux ans.", "narr": "p4", "clip": "../k4_q", "fr": "Elle a quel âge ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: She is twenty-two.", "task": 3}], "bgPhone": "town-street-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

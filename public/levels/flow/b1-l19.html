@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 22 - B1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/B1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/B1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/b1-l19/';
+  var INTRO = "Bonjour ! Aujourd'hui, la culture : traditions, fêtes, musique, cuisine. Vous allez décrire les traditions de votre pays et comprendre celles des autres. Parler de culture, c'est un excellent moyen de créer du lien. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "b1-l19", level: "B1", lessonNo: 22, cardTitle: "Parler de la culture", title: "Parler de la culture",
+    goal: "Parler de la culture",
+    progress: { level: "b1", lesson: 19 }, back: '/levels/B1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Quelle est une tradition importante dans votre pays ?",
+  "en": "What is an important tradition in your country?",
+  "refQ": "Quelle est une tradition importante dans votre pays ?",
+  "refA": "Chez nous, on célèbre la fête de l'igname chaque année.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    9
+   ],
+   [
+    "q",
+    9
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Qu'est-ce qu'on fait ?",
+  "en": "What do you do?",
+  "refQ": "Qu'est-ce qu'on fait ?",
+  "refA": "On porte des vêtements traditionnels, on chante et on partage un grand repas.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    13
+   ],
+   [
+    "a",
+    13
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "C'est une coutume ancienne ?",
+  "en": "Is it an old custom?",
+  "refQ": "C'est une coutume ancienne ?",
+  "refA": "Oui, cela se fait depuis des siècles.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Quelle différence avec la France ?",
+  "en": "What difference with France?",
+  "refQ": "Quelle différence avec la France ?",
+  "refA": "En France, par contre, les repas de fête sont plus calmes et plus courts.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "as",
+    14
+   ],
+   [
+    "a",
+    14
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "b1-s19", scene: {"lesson": 19, "prebaked": true, "bg": "bakery.webp", "extras": [], "walkers": [], "friend": {"id": "PBBAKERCOUNTER", "adult": 1}, "teacher": {"id": "PBBAKERCOUNTER", "adult": 1}, "tasks": ["Answer the baker, say: In our country, we celebrate the yam festival every year", "Answer the baker, say: We wear traditional clothes, sing and share a big meal", "Answer the baker, say: Yes, it has been done for centuries", "Answer the baker, say: In France, on the other hand, festive meals are calmer and shorter"], "briefText": "First, answer the baker, say: In our country, we celebrate the yam festival every year. Then, answer the baker, say: We wear traditional clothes, sing and share a big meal. Next, answer the baker, say: Yes, it has been done for centuries. And last, answer the baker, say: In France, on the other hand, festive meals are calmer and shorter.", "chips": ["In our", "We wear", "Yes it", "In France"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Chez nous, on célèbre la fête de l'igname chaque année.", "narr": "p1", "clip": "../k1_q", "fr": "Quelle est une tradition importante dans votre pays ?", "capt": "The baker is speaking to you!", "prompt": "Answer: In our country, we celebrate the yam festival every year.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "On porte des vêtements traditionnels, on chante et on partage un grand repas.", "narr": "p2", "clip": "../k2_q", "fr": "Qu'est-ce qu'on fait ?", "capt": "The baker is speaking to you!", "prompt": "Answer: We wear traditional clothes, sing and share a big meal.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Oui, cela se fait depuis des siècles.", "narr": "p3", "clip": "../k3_q", "fr": "C'est une coutume ancienne ?", "capt": "The baker is speaking to you!", "prompt": "Answer: Yes, it has been done for centuries.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "En France, par contre, les repas de fête sont plus calmes et plus courts.", "narr": "p4", "clip": "../k4_q", "fr": "Quelle différence avec la France ?", "capt": "The baker is speaking to you!", "prompt": "Answer: In France, on the other hand, festive meals are calmer and shorter.", "task": 3}], "bgPhone": "bakery-phone.webp", "counter": {"wide": {"img": "PBBAKERCOUNTER_wave.webp", "x": 336, "bottom": 860, "w": 1000, "h": 593}, "phone": {"img": "PBBAKERCOUNTER_wave.webp", "x": 20, "bottom": 1360, "w": 900, "h": 534}}} }
+  });
+})();
+</script>
+</body></html>

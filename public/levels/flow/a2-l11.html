@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 12 - A2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A2/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A2/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a2-l11/';
+  var INTRO = "Hello ! Today you book and order by phone. You'll reserve a table, change a booking, and order food for delivery. On the phone, clarity matters: you may repeat, spell or confirm. Prêt ? Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a2-l11", level: "A2", lessonNo: 12, cardTitle: "Booking and ordering", title: "Booking and ordering",
+    goal: "Booking and ordering",
+    progress: { level: "a2", lesson: 11 }, back: '/levels/A2/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Restaurant Le Palmier, bonsoir.",
+  "en": "Restaurant Le Palmier, good evening.",
+  "refQ": "Restaurant Le Palmier, bonsoir.",
+  "refA": "Bonsoir, je voudrais réserver une table pour quatre personnes.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Pour quel jour ?",
+  "en": "For which day?",
+  "refQ": "Pour quel jour ?",
+  "refA": "Vendredi, à vingt heures, si possible.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "D'accord. C'est à quel nom ?",
+  "en": "All right. What name is it under?",
+  "refQ": "D'accord. C'est à quel nom ?",
+  "refA": "Mensah, M, E, N, S, A, H.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "C'est noté. Vous voulez une table en terrasse ?",
+  "en": "Noted. Would you like a terrace table?",
+  "refQ": "C'est noté. Vous voulez une table en terrasse ?",
+  "refA": "Oui, volontiers. Merci, à vendredi !",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    7
+   ],
+   [
+    "qc2",
+    7
+   ],
+   [
+    "qs",
+    9
+   ],
+   [
+    "q",
+    9
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a2-s11", scene: {"lesson": 11, "prebaked": true, "bg": "town-street.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, say: Good evening, I would like to book a table for four people", "Answer the older gentleman, say: Friday at eight, if possible", "Answer the woman with the baguettes, say: Mensah, M, E, N, S, A, H", "Answer the older gentleman, say: Yes, gladly. Thank you, see you Friday"], "briefText": "First, answer the woman with the baguettes, say: Good evening, I would like to book a table for four people. Then, answer the older gentleman, say: Friday at eight, if possible. Next, answer the woman with the baguettes, say: Mensah, M, E, N, S, A, H. And last, answer the older gentleman, say: Yes, gladly. Thank you, see you Friday.", "chips": ["Good evening", "Friday at", "Mensah M", "Yes gladly"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Bonsoir, je voudrais réserver une table pour quatre personnes.", "narr": "p1", "clip": "../k1_q", "fr": "Restaurant Le Palmier, bonsoir.", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Good evening, I would like to book a table for four people.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Vendredi, à vingt heures, si possible.", "narr": "p2", "clip": "../k2_q", "fr": "Pour quel jour ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: Friday at eight, if possible.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Mensah, M, E, N, S, A, H.", "narr": "p3", "clip": "../k3_q", "fr": "D'accord. C'est à quel nom ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Mensah, M, E, N, S, A, H.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Oui, volontiers. Merci, à vendredi !", "narr": "p4", "clip": "../k4_q", "fr": "C'est noté. Vous voulez une table en terrasse ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: Yes, gladly. Thank you, see you Friday!", "task": 3}], "bgPhone": "town-street-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

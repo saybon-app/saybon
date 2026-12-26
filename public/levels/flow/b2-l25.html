@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 29 - B2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/B2/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/B2/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/b2-l25/';
+  var INTRO = "Bravo. Dernière leçon du niveau B2. Aujourd'hui, un vrai débat de cinq minutes. Vous défendez une position sur un sujet de société, vous répondez à des objections, vous nuancez, vous concluez. Tout ce que vous avez appris sert ici. Respirez, écoutez, argumentez. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "b2-l25", level: "B2", lessonNo: 29, cardTitle: "Bilan : débat", title: "Bilan : débat",
+    goal: "Bilan : d\u00e9bat",
+    progress: { level: "b2", lesson: 25 }, back: '/levels/B2/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Le sujet du débat : doit-on rendre l'enseignement des langues obligatoire dès l'école primaire ?",
+  "en": "",
+  "refQ": "Le sujet du débat : doit-on rendre l'enseignement des langues obligatoire dès l'école primaire ?",
+  "refA": "Ma thèse est que oui, car plus on commence tôt, plus on apprend facilement.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    10
+   ],
+   [
+    "qc2",
+    10
+   ],
+   [
+    "qs",
+    15
+   ],
+   [
+    "q",
+    15
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "as",
+    14
+   ],
+   [
+    "a",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Mais cela peut surcharger les enfants.",
+  "en": "",
+  "refQ": "Mais cela peut surcharger les enfants.",
+  "refA": "Vous avez en partie raison, c'est pourquoi les cours doivent rester ludiques et courts.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "as",
+    14
+   ],
+   [
+    "a",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Et le coût de la formation des enseignants ?",
+  "en": "",
+  "refQ": "Et le coût de la formation des enseignants ?",
+  "refA": "Certes, c'est un investissement, mais il profite à toute la société à long terme.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    9
+   ],
+   [
+    "q",
+    9
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "as",
+    14
+   ],
+   [
+    "a",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Quelle est votre conclusion ?",
+  "en": "",
+  "refQ": "Quelle est votre conclusion ?",
+  "refA": "Pour synthétiser, apprendre une langue tôt ouvre des portes, développe l'esprit et rapproche les cultures.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    15
+   ],
+   [
+    "a",
+    15
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "b2-s25", scene: {"lesson": 25, "prebaked": true, "bg": "house-cutaway.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, in your own words", "Answer your friend, the woman with the red scarf, in your own words", "Answer your friend, the young man in the yellow hoodie, in your own words", "Answer your friend, the woman with the red scarf, in your own words"], "briefText": "First, answer your friend, the young man in the yellow hoodie, in your own words. Then, answer your friend, the woman with the red scarf, in your own words. Next, answer your friend, the young man in the yellow hoodie, in your own words. And last, answer your friend, the woman with the red scarf, in your own words.", "chips": ["Ma thèse", "Vous avez", "Certes c'est", "Pour synthétiser"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Ma thèse est que oui, car plus on commence tôt, plus on apprend facilement.", "narr": "p1", "clip": "../k1_q", "fr": "Le sujet du débat : doit-on rendre l'enseignement des langues obligatoire dès l'école primaire ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Your turn: answer", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Vous avez en partie raison, c'est pourquoi les cours doivent rester ludiques et courts.", "narr": "p2", "clip": "../k2_q", "fr": "Mais cela peut surcharger les enfants.", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Your turn: answer", "task": 1}, {"id": "k3", "who": "friend", "expected": "Certes, c'est un investissement, mais il profite à toute la société à long terme.", "narr": "p3", "clip": "../k3_q", "fr": "Et le coût de la formation des enseignants ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Your turn: answer", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Pour synthétiser, apprendre une langue tôt ouvre des portes, développe l'esprit et rapproche les cultures.", "narr": "p4", "clip": "../k4_q", "fr": "Quelle est votre conclusion ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Your turn: answer", "task": 3}], "bgPhone": "house-cutaway-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

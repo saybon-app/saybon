@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 2 - Tout Public</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A0/tout-public/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a0-l2/';
+  var INTRO = "Hello again, friend! Today's topic is: how are you. You are talking with a friend, so we use the friendly way of speaking, with tu. We will learn four pairs of question and answer. I say a question and its answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a0-l2", level: 'A0', lessonNo: 2, cardTitle: "Comment ça va ?", title: "How are you",
+    goal: "How are you (with a friend)",
+    progress: { level: 'a0-tout-public', lesson: 2 }, back: '/levels/A0/tout-public/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Ça va ?",
+  "en": "How are you?",
+  "refQ": "Ça va ?",
+  "refA": "Ça va bien, merci.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    1
+   ],
+   [
+    "ac2",
+    1
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Comment ça va ?",
+  "en": "How are you doing?",
+  "refQ": "Comment ça va ?",
+  "refA": "Très bien. Et toi ?",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    5
+   ],
+   [
+    "a",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Et toi, ça va ?",
+  "en": "And you, are you okay?",
+  "refQ": "Et toi, ça va ?",
+  "refA": "Pas mal, merci.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    1
+   ],
+   [
+    "ac2",
+    1
+   ],
+   [
+    "as",
+    3
+   ],
+   [
+    "a",
+    3
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Tu vas bien ?",
+  "en": "Are you well?",
+  "refQ": "Tu vas bien ?",
+  "refA": "Oui, je vais bien.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a0-s2", scene: {"lesson": 2, "prebaked": true, "bg": "cafe-de-la-place.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, say: I'm fine, thanks", "Ask your friend, the woman with the red scarf: How are you doing", "Answer your friend, the young man in the yellow hoodie, say: Not bad, thanks", "Ask your friend, the woman with the red scarf: Are you well"], "briefText": "First, answer your friend, the young man in the yellow hoodie, say: I'm fine, thanks. Then, ask your friend, the woman with the red scarf: How are you doing. Next, answer your friend, the young man in the yellow hoodie, say: Not bad, thanks. And last, ask your friend, the woman with the red scarf: Are you well.", "chips": ["I'm fine", "How are", "Not bad", "Are you"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Ça va bien, merci.", "narr": "p1", "clip": "../k1_q", "fr": "Ça va ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: I'm fine, thanks.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Comment ça va ?", "narr": "p2", "reply": "../k2_a", "replyFr": "Très bien. Et toi ?", "capt": "Your turn to ask!", "prompt": "Ask: How are you doing?", "task": 1}, {"id": "k3", "who": "friend", "expected": "Pas mal, merci.", "narr": "p3", "clip": "../k3_q", "fr": "Et toi, ça va ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: Not bad, thanks.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Tu vas bien ?", "narr": "p4", "reply": "../k4_a", "replyFr": "Oui, je vais bien.", "capt": "Your turn to ask!", "prompt": "Ask: Are you well?", "task": 3}]} }
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 1 - C2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/C2/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/C2/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/c2-l1/';
+  var INTRO = "Bonjour. Au niveau C2, tout se joue dans la nuance : ce que l'on dit, ce que l'on suggère et ce que l'on laisse deviner. Aujourd'hui, nous travaillons le sous-entendu. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "c2-l1", level: "C2", lessonNo: 1, cardTitle: "Nuances et sous-entendus", title: "Nuances et sous-entendus",
+    goal: "Nuances et sous-entendus",
+    progress: { level: "c2", lesson: 1 }, back: '/levels/C2/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Que voulez-vous dire quand vous affirmez que c'est « un choix audacieux » ?",
+  "en": "",
+  "refQ": "Que voulez-vous dire quand vous affirmez que c'est « un choix audacieux » ?",
+  "refA": "Je laisse entendre, avec tact, que ce choix comporte des risques que son auteur a peut-être sous-estimés.",
+  "teach": [
+   [
+    "qc1",
+    7
+   ],
+   [
+    "qc1",
+    7
+   ],
+   [
+    "qc2",
+    7
+   ],
+   [
+    "qc2",
+    7
+   ],
+   [
+    "qs",
+    14
+   ],
+   [
+    "q",
+    14
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    12
+   ],
+   [
+    "ac2",
+    12
+   ],
+   [
+    "as",
+    17
+   ],
+   [
+    "a",
+    17
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Comment critiquer sans froisser votre interlocuteur ?",
+  "en": "",
+  "refQ": "Comment critiquer sans froisser votre interlocuteur ?",
+  "refA": "J'opte pour la litote : plutôt que de dénoncer, je dis que le résultat n'est pas tout à fait à la hauteur.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac2",
+    13
+   ],
+   [
+    "ac2",
+    13
+   ],
+   [
+    "as",
+    22
+   ],
+   [
+    "a",
+    22
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Qu'est-ce qui distingue une suggestion d'une injonction déguisée ?",
+  "en": "",
+  "refQ": "Qu'est-ce qui distingue une suggestion d'une injonction déguisée ?",
+  "refA": "La suggestion laisse une réelle marge de manœuvre, alors que l'injonction déguisée n'offre qu'une apparence de liberté.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    9
+   ],
+   [
+    "q",
+    9
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "as",
+    17
+   ],
+   [
+    "a",
+    17
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Pourquoi les sous-entendus sont-ils si difficiles pour un étranger ?",
+  "en": "",
+  "refQ": "Pourquoi les sous-entendus sont-ils si difficiles pour un étranger ?",
+  "refA": "Parce qu'ils reposent sur un savoir partagé, des références culturelles que les mots seuls ne révèlent pas.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qs",
+    10
+   ],
+   [
+    "q",
+    10
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "as",
+    17
+   ],
+   [
+    "a",
+    17
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "c2-s1", scene: {"lesson": 1, "prebaked": true, "bg": "cafe-de-la-place.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, in your own words", "Answer your friend, the woman with the red scarf, in your own words", "Answer your friend, the young man in the yellow hoodie, in your own words", "Answer your friend, the woman with the red scarf, in your own words"], "briefText": "First, answer your friend, the young man in the yellow hoodie, in your own words. Then, answer your friend, the woman with the red scarf, in your own words. Next, answer your friend, the young man in the yellow hoodie, in your own words. And last, answer your friend, the woman with the red scarf, in your own words.", "chips": ["Je laisse", "J'opte pour", "La suggestion", "Parce qu'ils"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Je laisse entendre, avec tact, que ce choix comporte des risques que son auteur a peut-être sous-estimés.", "narr": "p1", "clip": "../k1_q", "fr": "Que voulez-vous dire quand vous affirmez que c'est « un choix audacieux » ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Your turn: answer", "task": 0}, {"id": "k2", "who": "teacher", "expected": "J'opte pour la litote : plutôt que de dénoncer, je dis que le résultat n'est pas tout à fait à la hauteur.", "narr": "p2", "clip": "../k2_q", "fr": "Comment critiquer sans froisser votre interlocuteur ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Your turn: answer", "task": 1}, {"id": "k3", "who": "friend", "expected": "La suggestion laisse une réelle marge de manœuvre, alors que l'injonction déguisée n'offre qu'une apparence de liberté.", "narr": "p3", "clip": "../k3_q", "fr": "Qu'est-ce qui distingue une suggestion d'une injonction déguisée ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Your turn: answer", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Parce qu'ils reposent sur un savoir partagé, des références culturelles que les mots seuls ne révèlent pas.", "narr": "p4", "clip": "../k4_q", "fr": "Pourquoi les sous-entendus sont-ils si difficiles pour un étranger ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Your turn: answer", "task": 3}]} }
+  });
+})();
+</script>
+</body></html>

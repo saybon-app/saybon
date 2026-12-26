@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 26 - B1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/B1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/B1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/b1-l23/';
+  var INTRO = "Bonjour ! Aujourd'hui, vous répondez à des objections. Quelqu'un n'est pas d'accord avec vous, et vous devez répondre avec calme et respect, sans perdre votre idée. C'est une compétence importante au travail et dans la vie. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "b1-l23", level: "B1", lessonNo: 26, cardTitle: "Répondre à des objections", title: "Répondre à des objections",
+    goal: "R\u00e9pondre \u00e0 des objections",
+    progress: { level: "b1", lesson: 23 }, back: '/levels/B1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Votre projet est trop cher, je ne suis pas convaincu.",
+  "en": "Your project is too expensive, I'm not convinced.",
+  "refQ": "Votre projet est trop cher, je ne suis pas convaincu.",
+  "refA": "Je comprends votre point de vue, c'est une remarque importante.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qs",
+    10
+   ],
+   [
+    "q",
+    10
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Alors pourquoi investir ?",
+  "en": "So why invest?",
+  "refQ": "Alors pourquoi investir ?",
+  "refA": "Toutefois, ce que je veux dire, c'est que le projet rapportera plus à long terme.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "ac2",
+    9
+   ],
+   [
+    "as",
+    15
+   ],
+   [
+    "a",
+    15
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Et les risques ?",
+  "en": "And the risks?",
+  "refQ": "Et les risques ?",
+  "refA": "Ils existent, mais nous pouvons les réduire en commençant petit.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Cela me semble plus raisonnable.",
+  "en": "That seems more reasonable.",
+  "refQ": "Cela me semble plus raisonnable.",
+  "refA": "Et si on essayait avec un test de trois mois ?",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "b1-s23", scene: {"lesson": 23, "prebaked": true, "bg": "market.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, say: I understand your point of view, it's an important remark", "Answer the older gentleman, say: However, what I mean is that the project will bring more in the long term", "Answer the woman with the baguettes, say: They exist, but we can reduce them by starting small", "Answer the older gentleman, say: What if we tried with a three-month test"], "briefText": "First, answer the woman with the baguettes, say: I understand your point of view, it's an important remark. Then, answer the older gentleman, say: However, what I mean is that the project will bring more in the long term. Next, answer the woman with the baguettes, say: They exist, but we can reduce them by starting small. And last, answer the older gentleman, say: What if we tried with a three-month test.", "chips": ["I understand", "However what", "They exist", "What if"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Je comprends votre point de vue, c'est une remarque importante.", "narr": "p1", "clip": "../k1_q", "fr": "Votre projet est trop cher, je ne suis pas convaincu.", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: I understand your point of view, it's an important remark.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Toutefois, ce que je veux dire, c'est que le projet rapportera plus à long terme.", "narr": "p2", "clip": "../k2_q", "fr": "Alors pourquoi investir ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: However, what I mean is that the project will bring more in the long term.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Ils existent, mais nous pouvons les réduire en commençant petit.", "narr": "p3", "clip": "../k3_q", "fr": "Et les risques ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: They exist, but we can reduce them by starting small.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Et si on essayait avec un test de trois mois ?", "narr": "p4", "clip": "../k4_q", "fr": "Cela me semble plus raisonnable.", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: What if we tried with a three-month test?", "task": 3}], "bgPhone": "market-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

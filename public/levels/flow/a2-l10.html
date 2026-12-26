@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 11 - A2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A2/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A2/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a2-l10/';
+  var INTRO = "Bonjour ! Today you talk about health: symptoms, medicines, and advice. At A1 you could say where it hurts. Now you explain more, understand questions, and follow the doctor's advice. C'est une situation très utile. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a2-l10", level: "A2", lessonNo: 11, cardTitle: "Health", title: "Health",
+    goal: "Health",
+    progress: { level: "a2", lesson: 10 }, back: '/levels/A2/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour, qu'est-ce qui vous arrive ?",
+  "en": "Hello, what's the matter?",
+  "refQ": "Bonjour, qu'est-ce qui vous arrive ?",
+  "refA": "Je tousse beaucoup et j'ai mal à la gorge.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Depuis combien de temps ?",
+  "en": "For how long?",
+  "refQ": "Depuis combien de temps ?",
+  "refA": "Depuis trois jours. J'ai aussi de la fièvre.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Prenez ce médicament deux fois par jour.",
+  "en": "Take this medicine twice a day.",
+  "refQ": "Prenez ce médicament deux fois par jour.",
+  "refA": "Je dois le prendre avant ou après les repas ?",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Après les repas. Et reposez-vous.",
+  "en": "After meals. And rest.",
+  "refQ": "Après les repas. Et reposez-vous.",
+  "refA": "D'accord, merci beaucoup, docteur.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a2-s10", scene: {"lesson": 10, "prebaked": true, "bg": "cafe-de-la-place.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, say: I cough a lot and I have a sore throat", "Answer your friend, the woman with the red scarf, say: For three days. I also have a fever", "Answer your friend, the young man in the yellow hoodie, say: Should I take it before or after meals", "Answer your friend, the woman with the red scarf, say: All right, thank you very much, doctor"], "briefText": "First, answer your friend, the young man in the yellow hoodie, say: I cough a lot and I have a sore throat. Then, answer your friend, the woman with the red scarf, say: For three days. I also have a fever. Next, answer your friend, the young man in the yellow hoodie, say: Should I take it before or after meals. And last, answer your friend, the woman with the red scarf, say: All right, thank you very much, doctor.", "chips": ["I cough", "For three", "Should I", "All right"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Je tousse beaucoup et j'ai mal à la gorge.", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour, qu'est-ce qui vous arrive ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: I cough a lot and I have a sore throat.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Depuis trois jours. J'ai aussi de la fièvre.", "narr": "p2", "clip": "../k2_q", "fr": "Depuis combien de temps ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: For three days. I also have a fever.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Je dois le prendre avant ou après les repas ?", "narr": "p3", "clip": "../k3_q", "fr": "Prenez ce médicament deux fois par jour.", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: Should I take it before or after meals?", "task": 2}, {"id": "k4", "who": "teacher", "expected": "D'accord, merci beaucoup, docteur.", "narr": "p4", "clip": "../k4_q", "fr": "Après les repas. Et reposez-vous.", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: All right, thank you very much, doctor.", "task": 3}]} }
+  });
+})();
+</script>
+</body></html>

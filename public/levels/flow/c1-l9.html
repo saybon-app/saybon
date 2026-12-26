@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 10 - C1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/C1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/C1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/c1-l9/';
+  var INTRO = "Bonjour. Aujourd'hui, les débats de société complexes : immigration, travail, intelligence artificielle. Sur ces sujets sensibles, vous devez faire preuve de nuance, de documentation et de respect. Aucun avis tranché sans arguments. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "c1-l9", level: "C1", lessonNo: 10, cardTitle: "Débats de société complexes", title: "Débats de société complexes",
+    goal: "D\u00e9bats de soci\u00e9t\u00e9 complexes",
+    progress: { level: "c1", lesson: 9 }, back: '/levels/C1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "L'intelligence artificielle menace-t-elle l'emploi ?",
+  "en": "",
+  "refQ": "L'intelligence artificielle menace-t-elle l'emploi ?",
+  "refA": "La question est loin d'être simple. Il convient de distinguer les tâches automatisables de celles qui demandent du jugement humain.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    14
+   ],
+   [
+    "ac2",
+    14
+   ],
+   [
+    "as",
+    20
+   ],
+   [
+    "a",
+    20
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Quels métiers sont concernés ?",
+  "en": "",
+  "refQ": "Quels métiers sont concernés ?",
+  "refA": "Selon plusieurs études, ce sont surtout les tâches répétitives, mais de nouveaux métiers apparaissent aussi.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    15
+   ],
+   [
+    "a",
+    15
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Faut-il donc la limiter ?",
+  "en": "",
+  "refQ": "Faut-il donc la limiter ?",
+  "refA": "Il vaut mieux l'encadrer que l'interdire, à condition de former les travailleurs.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    12
+   ],
+   [
+    "a",
+    12
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Votre position ?",
+  "en": "",
+  "refQ": "Votre position ?",
+  "refA": "Au-delà des clivages, la priorité est d'accompagner la transition plutôt que de la subir.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    11
+   ],
+   [
+    "ac2",
+    11
+   ],
+   [
+    "as",
+    14
+   ],
+   [
+    "a",
+    14
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "c1-s9", scene: {"lesson": 9, "prebaked": true, "bg": "bakery.webp", "extras": [], "walkers": [], "friend": {"id": "PBBAKERCOUNTER", "adult": 1}, "teacher": {"id": "PBBAKERCOUNTER", "adult": 1}, "tasks": ["Answer the baker, in your own words", "Answer the baker, in your own words", "Answer the baker, in your own words", "Answer the baker, in your own words"], "briefText": "First, answer the baker, in your own words. Then, answer the baker, in your own words. Next, answer the baker, in your own words. And last, answer the baker, in your own words.", "chips": ["La question", "Selon plusieurs", "Il vaut", "Au-delà des"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "La question est loin d'être simple. Il convient de distinguer les tâches automatisables de celles qui demandent du jugement humain.", "narr": "p1", "clip": "../k1_q", "fr": "L'intelligence artificielle menace-t-elle l'emploi ?", "capt": "The baker is speaking to you!", "prompt": "Your turn: answer", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Selon plusieurs études, ce sont surtout les tâches répétitives, mais de nouveaux métiers apparaissent aussi.", "narr": "p2", "clip": "../k2_q", "fr": "Quels métiers sont concernés ?", "capt": "The baker is speaking to you!", "prompt": "Your turn: answer", "task": 1}, {"id": "k3", "who": "friend", "expected": "Il vaut mieux l'encadrer que l'interdire, à condition de former les travailleurs.", "narr": "p3", "clip": "../k3_q", "fr": "Faut-il donc la limiter ?", "capt": "The baker is speaking to you!", "prompt": "Your turn: answer", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Au-delà des clivages, la priorité est d'accompagner la transition plutôt que de la subir.", "narr": "p4", "clip": "../k4_q", "fr": "Votre position ?", "capt": "The baker is speaking to you!", "prompt": "Your turn: answer", "task": 3}], "bgPhone": "bakery-phone.webp", "counter": {"wide": {"img": "PBBAKERCOUNTER_wave.webp", "x": 336, "bottom": 860, "w": 1000, "h": 593}, "phone": {"img": "PBBAKERCOUNTER_wave.webp", "x": 20, "bottom": 1360, "w": 900, "h": 534}}} }
+  });
+})();
+</script>
+</body></html>

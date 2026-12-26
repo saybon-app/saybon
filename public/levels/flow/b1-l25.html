@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 29 - B1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/B1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/B1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/b1-l25/';
+  var INTRO = "Bravo ! Dernière leçon du niveau B1. Aujourd'hui, vous faites un exposé de trois minutes sur un sujet de votre choix. Vous utilisez tout : plan clair, arguments, exemples, connecteurs, opinion et conclusion. Respirez, structurez, et lancez-vous. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "b1-l25", level: "B1", lessonNo: 29, cardTitle: "Bilan : mon exposé", title: "Bilan : mon exposé",
+    goal: "Bilan : mon expos\u00e9",
+    progress: { level: "b1", lesson: 25 }, back: '/levels/B1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bienvenue pour votre exposé final. Quel est votre sujet ?",
+  "en": "Welcome to your final talk. What's your subject?",
+  "refQ": "Bienvenue pour votre exposé final. Quel est votre sujet ?",
+  "refA": "Mon sujet est l'importance d'apprendre les langues.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qs",
+    10
+   ],
+   [
+    "q",
+    10
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Très bien, vous pouvez commencer.",
+  "en": "Very well, you may begin.",
+  "refQ": "Très bien, vous pouvez commencer.",
+  "refA": "Tout d'abord, les langues ouvrent des portes professionnelles.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Continuez.",
+  "en": "Continue.",
+  "refQ": "Continuez.",
+  "refA": "De plus, elles permettent de mieux comprendre les cultures. En revanche, elles demandent du temps.",
+  "teach": [
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    15
+   ],
+   [
+    "a",
+    15
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Et pour conclure ?",
+  "en": "And to conclude?",
+  "refQ": "Et pour conclure ?",
+  "refA": "Pour conclure, apprendre une langue est un voyage qui en vaut la peine. Merci !",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    13
+   ],
+   [
+    "ac2",
+    13
+   ],
+   [
+    "as",
+    15
+   ],
+   [
+    "a",
+    15
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "b1-s25", scene: {"lesson": 25, "prebaked": true, "bg": "house-cutaway.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, say: My subject is the importance of learning languages", "Answer your friend, the woman with the red scarf, say: First of all, languages open professional doors", "Answer your friend, the young man in the yellow hoodie, say: Moreover, they help understand cultures better. On the other hand, they take time", "Answer your friend, the woman with the red scarf, say: To conclude, learning a language is a journey that is worth it. Thank you"], "briefText": "First, answer your friend, the young man in the yellow hoodie, say: My subject is the importance of learning languages. Then, answer your friend, the woman with the red scarf, say: First of all, languages open professional doors. Next, answer your friend, the young man in the yellow hoodie, say: Moreover, they help understand cultures better. On the other hand, they take time. And last, answer your friend, the woman with the red scarf, say: To conclude, learning a language is a journey that is worth it. Thank you.", "chips": ["My subject", "First of", "Moreover they", "To conclude"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Mon sujet est l'importance d'apprendre les langues.", "narr": "p1", "clip": "../k1_q", "fr": "Bienvenue pour votre exposé final. Quel est votre sujet ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: My subject is the importance of learning languages.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Tout d'abord, les langues ouvrent des portes professionnelles.", "narr": "p2", "clip": "../k2_q", "fr": "Très bien, vous pouvez commencer.", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: First of all, languages open professional doors.", "task": 1}, {"id": "k3", "who": "friend", "expected": "De plus, elles permettent de mieux comprendre les cultures. En revanche, elles demandent du temps.", "narr": "p3", "clip": "../k3_q", "fr": "Continuez.", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: Moreover, they help understand cultures better. On the other hand, they take time.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Pour conclure, apprendre une langue est un voyage qui en vaut la peine. Merci !", "narr": "p4", "clip": "../k4_q", "fr": "Et pour conclure ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: To conclude, learning a language is a journey that is worth it. Thank you!", "task": 3}], "bgPhone": "house-cutaway-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

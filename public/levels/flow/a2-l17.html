@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 19 - A2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A2/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A2/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a2-l17/';
+  var INTRO = "Hello ! Today you talk about your studies: what you studied, why, and what you plan to do. It mixes past and future, so you practise passé composé, imparfait and futur. An occasion to show how far you've come. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a2-l17", level: "A2", lessonNo: 19, cardTitle: "Studies", title: "Studies",
+    goal: "Studies",
+    progress: { level: "a2", lesson: 17 }, back: '/levels/A2/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Qu'est-ce que vous avez étudié ?",
+  "en": "What did you study?",
+  "refQ": "Qu'est-ce que vous avez étudié ?",
+  "refA": "J'ai étudié le français à l'université.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Pourquoi avez-vous choisi cette matière ?",
+  "en": "Why did you choose that subject?",
+  "refQ": "Pourquoi avez-vous choisi cette matière ?",
+  "refA": "Parce que j'adorais les langues quand j'étais petit.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Vous avez obtenu votre diplôme quand ?",
+  "en": "When did you get your degree?",
+  "refQ": "Vous avez obtenu votre diplôme quand ?",
+  "refA": "J'ai obtenu mon diplôme en 2020.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Et maintenant, qu'est-ce que vous voulez faire ?",
+  "en": "And now, what do you want to do?",
+  "refQ": "Et maintenant, qu'est-ce que vous voulez faire ?",
+  "refA": "Je voudrais faire un master, puis un doctorat.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    6
+   ],
+   [
+    "qc2",
+    6
+   ],
+   [
+    "qs",
+    8
+   ],
+   [
+    "q",
+    8
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a2-s17", scene: {"lesson": 17, "prebaked": true, "bg": "cafe-interior.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, say: I studied French at university", "Answer your friend, the woman with the red scarf, say: Because I loved languages when I was little", "Answer your friend, the young man in the yellow hoodie, say: I got my degree in 2020", "Answer your friend, the woman with the red scarf, say: I'd like to do a master's, then a doctorate"], "briefText": "First, answer your friend, the young man in the yellow hoodie, say: I studied French at university. Then, answer your friend, the woman with the red scarf, say: Because I loved languages when I was little. Next, answer your friend, the young man in the yellow hoodie, say: I got my degree in 2020. And last, answer your friend, the woman with the red scarf, say: I'd like to do a master's, then a doctorate.", "chips": ["I studied", "Because I", "I got", "I'd like"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "J'ai étudié le français à l'université.", "narr": "p1", "clip": "../k1_q", "fr": "Qu'est-ce que vous avez étudié ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: I studied French at university.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Parce que j'adorais les langues quand j'étais petit.", "narr": "p2", "clip": "../k2_q", "fr": "Pourquoi avez-vous choisi cette matière ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: Because I loved languages when I was little.", "task": 1}, {"id": "k3", "who": "friend", "expected": "J'ai obtenu mon diplôme en 2020.", "narr": "p3", "clip": "../k3_q", "fr": "Vous avez obtenu votre diplôme quand ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: I got my degree in 2020.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Je voudrais faire un master, puis un doctorat.", "narr": "p4", "clip": "../k4_q", "fr": "Et maintenant, qu'est-ce que vous voulez faire ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: I'd like to do a master's, then a doctorate.", "task": 3}], "bgPhone": "cafe-interior-phone.webp", "counter": {"wide": {"img": "PBCOUNTER_wave.webp", "x": 572, "bottom": 830, "w": 1100, "h": 545}, "phone": {"img": "PBCOUNTER_wave_phone.webp", "x": 20, "bottom": 1480, "w": 900, "h": 1200}}} }
+  });
+})();
+</script>
+</body></html>

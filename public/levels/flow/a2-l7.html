@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 8 - A2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A2/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A2/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a2-l7/';
+  var INTRO = "Hello ! Aujourd'hui, nous parlons du futur simple. We already know the near future. The futur simple is used for predictions, promises and more formal plans. It's formed with the infinitive plus -ai, -as, -a, -ons, -ez, -ont. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a2-l7", level: "A2", lessonNo: 8, cardTitle: "Future", title: "Future",
+    goal: "Future",
+    progress: { level: "a2", lesson: 7 }, back: '/levels/A2/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Qu'est-ce que vous ferez l'année prochaine ?",
+  "en": "What will you do next year?",
+  "refQ": "Qu'est-ce que vous ferez l'année prochaine ?",
+  "refA": "L'année prochaine, j'irai en France.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    5
+   ],
+   [
+    "a",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Qu'est-ce que vous ferez là-bas ?",
+  "en": "What will you do there?",
+  "refQ": "Qu'est-ce que vous ferez là-bas ?",
+  "refA": "Je visiterai Paris et j'étudierai le français.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Il fera froid ?",
+  "en": "Will it be cold?",
+  "refQ": "Il fera froid ?",
+  "refA": "Oui, il fera froid, mais je serai content.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Vous parlerez bien français alors ?",
+  "en": "You'll speak French well then?",
+  "refQ": "Vous parlerez bien français alors ?",
+  "refA": "Je l'espère ! Je parlerai tous les jours.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a2-s7", scene: {"lesson": 7, "prebaked": true, "bg": "living-room.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, say: Next year, I will go to France", "Answer the older gentleman, say: I will visit Paris and study French", "Answer the woman with the baguettes, say: Yes, it will be cold, but I'll be happy", "Answer the older gentleman, say: I hope so! I'll speak every day"], "briefText": "First, answer the woman with the baguettes, say: Next year, I will go to France. Then, answer the older gentleman, say: I will visit Paris and study French. Next, answer the woman with the baguettes, say: Yes, it will be cold, but I'll be happy. And last, answer the older gentleman, say: I hope so! I'll speak every day.", "chips": ["Next year", "I will", "Yes it", "I hope"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "L'année prochaine, j'irai en France.", "narr": "p1", "clip": "../k1_q", "fr": "Qu'est-ce que vous ferez l'année prochaine ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Next year, I will go to France.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Je visiterai Paris et j'étudierai le français.", "narr": "p2", "clip": "../k2_q", "fr": "Qu'est-ce que vous ferez là-bas ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: I will visit Paris and study French.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Oui, il fera froid, mais je serai content.", "narr": "p3", "clip": "../k3_q", "fr": "Il fera froid ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Yes, it will be cold, but I'll be happy.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Je l'espère ! Je parlerai tous les jours.", "narr": "p4", "clip": "../k4_q", "fr": "Vous parlerez bien français alors ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: I hope so! I'll speak every day.", "task": 3}], "bgPhone": "living-room-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

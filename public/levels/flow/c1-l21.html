@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 24 - C1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/C1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/C1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/c1-l21/';
+  var INTRO = "Bonjour. Aujourd'hui, le discours d'hommage. Rendre hommage à quelqu'un demande de l'émotion, de la sincérité, et de la mesure. Il faut évoquer une personne, ses qualités, un souvenir, ce qu'elle laisse. Vous parlez avec le cœur, mais en gardant une forme élégante. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "c1-l21", level: "C1", lessonNo: 24, cardTitle: "Le discours d'hommage", title: "Le discours d'hommage",
+    goal: "Le discours d'hommage",
+    progress: { level: "c1", lesson: 21 }, back: '/levels/C1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Vous rendez hommage à un enseignant qui vous a marqué. Comment ouvrez-vous ?",
+  "en": "",
+  "refQ": "Vous rendez hommage à un enseignant qui vous a marqué. Comment ouvrez-vous ?",
+  "refA": "Nous sommes réunis aujourd'hui pour rendre hommage à un homme qui a consacré sa vie à transmettre.",
+  "teach": [
+   [
+    "qc1",
+    10
+   ],
+   [
+    "qc1",
+    10
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    13
+   ],
+   [
+    "q",
+    13
+   ],
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    17
+   ],
+   [
+    "a",
+    17
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Évoquez un souvenir.",
+  "en": "",
+  "refQ": "Évoquez un souvenir.",
+  "refA": "Je me souviens du jour où il m'a dit que mes erreurs étaient la preuve que j'essayais.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac1",
+    9
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    17
+   ],
+   [
+    "a",
+    17
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Quelle qualité retenez-vous ?",
+  "en": "",
+  "refQ": "Quelle qualité retenez-vous ?",
+  "refA": "Il avait cette patience rare et cet art de faire croire à chacun qu'il était capable.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    16
+   ],
+   [
+    "a",
+    16
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Comment terminez-vous ?",
+  "en": "",
+  "refQ": "Comment terminez-vous ?",
+  "refA": "Il nous laisse en héritage le goût d'apprendre. Merci pour tout, nous ne vous oublierons pas.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    16
+   ],
+   [
+    "a",
+    16
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "c1-s21", scene: {"lesson": 21, "prebaked": true, "bg": "town-street.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, in your own words", "Answer the older gentleman, in your own words", "Answer the woman with the baguettes, in your own words", "Answer the older gentleman, in your own words"], "briefText": "First, answer the woman with the baguettes, in your own words. Then, answer the older gentleman, in your own words. Next, answer the woman with the baguettes, in your own words. And last, answer the older gentleman, in your own words.", "chips": ["Nous sommes", "Je me", "Il avait", "Il nous"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Nous sommes réunis aujourd'hui pour rendre hommage à un homme qui a consacré sa vie à transmettre.", "narr": "p1", "clip": "../k1_q", "fr": "Vous rendez hommage à un enseignant qui vous a marqué. Comment ouvrez-vous ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Your turn: answer", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Je me souviens du jour où il m'a dit que mes erreurs étaient la preuve que j'essayais.", "narr": "p2", "clip": "../k2_q", "fr": "Évoquez un souvenir.", "capt": "The older gentleman is speaking to you!", "prompt": "Your turn: answer", "task": 1}, {"id": "k3", "who": "friend", "expected": "Il avait cette patience rare et cet art de faire croire à chacun qu'il était capable.", "narr": "p3", "clip": "../k3_q", "fr": "Quelle qualité retenez-vous ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Your turn: answer", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Il nous laisse en héritage le goût d'apprendre. Merci pour tout, nous ne vous oublierons pas.", "narr": "p4", "clip": "../k4_q", "fr": "Comment terminez-vous ?", "capt": "The older gentleman is speaking to you!", "prompt": "Your turn: answer", "task": 3}], "bgPhone": "town-street-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

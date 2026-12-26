@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 9 - A1</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A1/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/A1/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/a1-l8/';
+  var INTRO = "Hello! Today you shop at the market. You buy fruit and vegetables, ask about prices and quantities, and respond to the seller. The key words are un kilo, une livre, une bouteille and combien ça coûte. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "a1-l8", level: "A1", lessonNo: 9, cardTitle: "At the market", title: "At the market",
+    goal: "At the market",
+    progress: { level: "a1", lesson: 8 }, back: '/levels/A1/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour ! Qu'est-ce que je vous sers ?",
+  "en": "Hello! What can I get you?",
+  "refQ": "Bonjour ! Qu'est-ce que je vous sers ?",
+  "refA": "Bonjour ! Je voudrais un kilo de tomates, s'il vous plaît.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    8
+   ],
+   [
+    "q",
+    8
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Voilà. Et avec ça ?",
+  "en": "Here you go. And with that?",
+  "refQ": "Voilà. Et avec ça ?",
+  "refA": "Deux mangues et une bouteille d'eau.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Très bien. Autre chose ?",
+  "en": "Very well. Anything else?",
+  "refQ": "Très bien. Autre chose ?",
+  "refA": "Non, c'est tout. C'est combien ?",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Ça fait douze euros cinquante.",
+  "en": "That's twelve euros fifty.",
+  "refQ": "Ça fait douze euros cinquante.",
+  "refA": "Voilà. Merci, bonne journée !",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    5
+   ],
+   [
+    "a",
+    5
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "a1-s8", scene: {"lesson": 8, "prebaked": true, "bg": "cafe-interior.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, say: Hello! I would like a kilo of tomatoes, please", "Answer your friend, the woman with the red scarf, say: Two mangoes and a bottle of water", "Answer your friend, the young man in the yellow hoodie, say: No, that's all. How much is it", "Answer your friend, the woman with the red scarf, say: Here you go. Thank you, have a good day"], "briefText": "First, answer your friend, the young man in the yellow hoodie, say: Hello! I would like a kilo of tomatoes, please. Then, answer your friend, the woman with the red scarf, say: Two mangoes and a bottle of water. Next, answer your friend, the young man in the yellow hoodie, say: No, that's all. How much is it. And last, answer your friend, the woman with the red scarf, say: Here you go. Thank you, have a good day.", "chips": ["Hello I", "Two mangoes", "No that's", "Here you"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Bonjour ! Je voudrais un kilo de tomates, s'il vous plaît.", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour ! Qu'est-ce que je vous sers ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: Hello! I would like a kilo of tomatoes, please.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Deux mangues et une bouteille d'eau.", "narr": "p2", "clip": "../k2_q", "fr": "Voilà. Et avec ça ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: Two mangoes and a bottle of water.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Non, c'est tout. C'est combien ?", "narr": "p3", "clip": "../k3_q", "fr": "Très bien. Autre chose ?", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: No, that's all. How much is it?", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Voilà. Merci, bonne journée !", "narr": "p4", "clip": "../k4_q", "fr": "Ça fait douze euros cinquante.", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Answer: Here you go. Thank you, have a good day!", "task": 3}], "bgPhone": "cafe-interior-phone.webp", "counter": {"wide": {"img": "PBCOUNTER_wave.webp", "x": 572, "bottom": 830, "w": 1100, "h": 545}, "phone": {"img": "PBCOUNTER_wave_phone.webp", "x": 20, "bottom": 1480, "w": 900, "h": 1200}}} }
+  });
+})();
+</script>
+</body></html>

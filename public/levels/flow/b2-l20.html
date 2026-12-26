@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 23 - B2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/B2/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/levels/B2/'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/b2-l20/';
+  var INTRO = "Bonjour. Aujourd'hui, reformuler et clarifier. En conversation, on ne trouve pas toujours le bon mot, ou l'autre ne comprend pas. Savoir dire la même chose autrement est une des compétences les plus utiles d'un locuteur avancé. Prêt ? Commençons !";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "b2-l20", level: "B2", lessonNo: 23, cardTitle: "Reformuler et clarifier", title: "Reformuler et clarifier",
+    goal: "Reformuler et clarifier",
+    progress: { level: "b2", lesson: 20 }, back: '/levels/B2/',
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Votre projet est très ambitieux, mais je ne suis pas sûr de comprendre.",
+  "en": "",
+  "refQ": "Votre projet est très ambitieux, mais je ne suis pas sûr de comprendre.",
+  "refA": "Autrement dit, nous voulons créer une plateforme pour apprendre les langues en parlant.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    8
+   ],
+   [
+    "qc2",
+    8
+   ],
+   [
+    "qs",
+    13
+   ],
+   [
+    "q",
+    13
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    11
+   ],
+   [
+    "ac2",
+    11
+   ],
+   [
+    "as",
+    13
+   ],
+   [
+    "a",
+    13
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Pourriez-vous préciser ce que vous entendez par « en parlant » ?",
+  "en": "",
+  "refQ": "Pourriez-vous préciser ce que vous entendez par « en parlant » ?",
+  "refA": "Plus précisément, l'élève dialogue avec un tuteur virtuel, qui corrige immédiatement.",
+  "teach": [
+   [
+    "qc1",
+    6
+   ],
+   [
+    "qc1",
+    6
+   ],
+   [
+    "qc2",
+    6
+   ],
+   [
+    "qc2",
+    6
+   ],
+   [
+    "qs",
+    12
+   ],
+   [
+    "q",
+    12
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac1",
+    8
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Ah, je vois.",
+  "en": "",
+  "refQ": "Ah, je vois.",
+  "refA": "Pour le dire simplement, c'est comme avoir un professeur de poche. Est-ce plus clair ?",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    11
+   ],
+   [
+    "ac2",
+    11
+   ],
+   [
+    "as",
+    15
+   ],
+   [
+    "a",
+    15
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Tout à fait, merci.",
+  "en": "",
+  "refQ": "Tout à fait, merci.",
+  "refA": "Je suis ravi de pouvoir préciser si vous avez d'autres questions.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "b2-s20", scene: {"lesson": 20, "prebaked": true, "bg": "cafe-de-la-place.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your friend, the young man in the yellow hoodie, in your own words", "Answer your friend, the woman with the red scarf, in your own words", "Answer your friend, the young man in the yellow hoodie, in your own words", "Answer your friend, the woman with the red scarf, in your own words"], "briefText": "First, answer your friend, the young man in the yellow hoodie, in your own words. Then, answer your friend, the woman with the red scarf, in your own words. Next, answer your friend, the young man in the yellow hoodie, in your own words. And last, answer your friend, the woman with the red scarf, in your own words.", "chips": ["Autrement dit", "Plus précisément", "Pour le", "Je suis"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Autrement dit, nous voulons créer une plateforme pour apprendre les langues en parlant.", "narr": "p1", "clip": "../k1_q", "fr": "Votre projet est très ambitieux, mais je ne suis pas sûr de comprendre.", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Your turn: answer", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Plus précisément, l'élève dialogue avec un tuteur virtuel, qui corrige immédiatement.", "narr": "p2", "clip": "../k2_q", "fr": "Pourriez-vous préciser ce que vous entendez par « en parlant » ?", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Your turn: answer", "task": 1}, {"id": "k3", "who": "friend", "expected": "Pour le dire simplement, c'est comme avoir un professeur de poche. Est-ce plus clair ?", "narr": "p3", "clip": "../k3_q", "fr": "Ah, je vois.", "capt": "Your friend, the young man in the yellow hoodie is speaking to you!", "prompt": "Your turn: answer", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Je suis ravi de pouvoir préciser si vous avez d'autres questions.", "narr": "p4", "clip": "../k4_q", "fr": "Tout à fait, merci.", "capt": "Your friend, the woman with the red scarf is speaking to you!", "prompt": "Your turn: answer", "task": 3}]} }
+  });
+})();
+</script>
+</body></html>
