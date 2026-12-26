@@ -5,7 +5,7 @@
    A lesson only supplies data: SBFlow.run({ id, title, level, lessonNo, intro, goal, phrases:[{id,fr,en,refQ,refA}], scenario:{turns:[...]}, progress, back }) */
 (function () {
   if (window.SBFlow) return;
-  var V = '?v=3', PASS = 55, LOW = 35, TRIES = 3, OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4', 'ok_5', 'ok_6'];
+  var V = '?v=4', PASS = 60, LOW = 45, TRIES = 3, OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4', 'ok_5', 'ok_6'];
   var I = {
     mic: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="10.5" y="2.5" width="11" height="17" rx="5.5" fill="currentColor" stroke="none"/><path d="M11.6 7.2h8.8M11 10.4h10M11 13.6h10M11.6 16.6h8.8" stroke="rgba(40,14,0,.55)" stroke-width="1.15"/><path d="M6.6 14v1.2a9.4 9.4 0 0 0 18.8 0V14"/><path d="M16 24.6v3.4M11.2 28.4h9.6"/></svg>',
     redo: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 16a10 10 0 1 1-3.4-7.5"/><path d="M26 6v6h-6"/></svg>',
@@ -29,7 +29,18 @@
       '.fl-pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:330px;margin-top:4px}.fl-pg div{padding:8px 10px;border-radius:12px;background:rgba(32,12,2,.42);border:1px solid rgba(255,230,190,.2);text-align:center;opacity:0;transform:translateY(8px);transition:all .6s}' +
       '.fl-pg div.on{opacity:1;transform:none;border-color:rgba(246,200,95,.7)}.fl-pg b{display:block;font:600 .8rem/1.2 Poppins,system-ui,sans-serif;color:#fff;letter-spacing:.04em}.fl-pg small{display:block;font:400 .6rem/1.2 Poppins,system-ui,sans-serif;color:rgba(255,255,255,.65);margin-top:2px}' +
       '.fl-bn{min-height:30px;margin-top:8px;font:500 .72rem/1.3 Poppins,system-ui,sans-serif;letter-spacing:.06em;color:#f8dc9c;text-align:center;opacity:0;transition:opacity .6s}.fl-bn.on{opacity:1}' +
-      '.pc-sub{font:300 .62rem/1.3 Poppins,system-ui,sans-serif;letter-spacing:.1em;color:rgba(255,255,255,.7);margin-top:4px}';
+      '.pc-sub{font:300 .62rem/1.3 Poppins,system-ui,sans-serif;letter-spacing:.1em;color:rgba(255,255,255,.7);margin-top:4px}' +
+      '.fl-stage{position:relative;width:min(440px,94%);height:100%;min-height:120px}.fl-mini{position:relative;overflow:visible;width:44px;height:44px;padding:0;display:block;margin:0 auto 4px}.fl-mini svg{width:34px!important;height:34px!important}.fl-mini::before,.fl-mini::after{width:64px!important;height:64px!important;margin:-32px 0 0 -32px!important}' +
+      '.fl-sg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;opacity:0;transform:translateY(12px);transition:opacity .75s ease,transform .75s ease;pointer-events:none}.fl-sg.on{opacity:1;transform:none}.fl-sg.out{opacity:0;transform:translateY(-12px)}' +
+      '.fl-k{font:500 .6rem/1 Poppins,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f0c36a}' +
+      '.fl-big{font:italic 600 clamp(1.15rem,4.6vw,1.5rem)/1.25 "Playfair Display",Georgia,serif;color:#fff;max-width:300px;text-shadow:0 2px 14px rgba(0,0,0,.35)}.fl-sub{font:300 .78rem/1.4 Poppins,system-ui,sans-serif;color:rgba(255,255,255,.75);letter-spacing:.04em}' +
+      '.fl-pg div.on{animation:flpop .6s ease}@keyframes flpop{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:none}}' +
+      '.fl-pr{display:flex;flex-direction:column;align-items:center;gap:6px}.fl-bub{padding:9px 24px;border-radius:999px;background:rgba(32,12,2,.45);border:1px solid rgba(255,230,190,.3);font:600 1.05rem/1.2 Poppins,system-ui,sans-serif;color:#fff;letter-spacing:.04em;opacity:0;transform:translateY(8px);transition:all .6s}.fl-bub.on{opacity:1;transform:none;border-color:rgba(246,200,95,.75)}.fl-pl{font:300 1.2rem/1 Poppins,sans-serif;color:#f0c36a;opacity:0;transition:opacity .6s}.fl-pl.on{opacity:1}' +
+      '.fl-wd{display:flex;flex-direction:column;gap:7px}.fl-wd span{font:600 1.15rem/1.1 Poppins,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#fff;opacity:0;transform:translateY(8px);transition:all .6s}.fl-wd span.on{opacity:1;transform:none}' +
+      '.fl-wv{display:flex;gap:5px;align-items:center;height:30px}.fl-wv i{display:block;width:4px;height:8px;border-radius:2px;background:#f0c36a;animation:flwv 1.1s ease-in-out infinite}.fl-wv i:nth-child(2){animation-delay:.15s}.fl-wv i:nth-child(3){animation-delay:.3s}.fl-wv i:nth-child(4){animation-delay:.45s}.fl-wv i:nth-child(5){animation-delay:.6s}@keyframes flwv{0%,100%{height:8px;opacity:.6}50%{height:28px;opacity:1}}' +
+      '.fl-sc{display:flex;flex-direction:column;align-items:center;gap:10px}.fl-ring{position:relative;width:118px;height:118px}.fl-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.fl-ring circle{fill:none;stroke-linecap:round}.fl-ring .a{stroke:rgba(255,255,255,.16);stroke-width:3}.fl-ring .b{stroke:#f0c36a;stroke-width:4;stroke-dasharray:289;stroke-dashoffset:289;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 4px rgba(240,195,106,.55))}' +
+      '.fl-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:300 2.5rem/1 Nunito,system-ui,sans-serif;color:#fff}.fl-ring b small{font-size:1rem;opacity:.65;margin:6px 0 0 2px}' +
+      '.fl-msg{font:italic 600 1.3rem/1.2 "Playfair Display",Georgia,serif;color:#f8dc9c;text-align:center}.fl-act{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px}';
     document.head.appendChild(s);
   }
   function $(s, r) { return (r || document).querySelector(s); }
@@ -102,7 +113,7 @@
     function ready() { return new Promise(function (resolve) { var t0 = Date.now(); (function w() { if (window.SBPScore || Date.now() - t0 > 3000) resolve(); else setTimeout(w, 120); })(); }); }
     function score(blob, ref) {
       if (!blob) return Promise.resolve({ quiet: true });
-      return ready().then(function () { return window.SBPScore ? window.SBPScore.score(blob, ref) : { err: true }; }).then(function (r) { return (r && typeof r.score === 'number') ? { score: Math.round(r.score) } : (r && r.quiet ? { quiet: true } : { err: true }); }).catch(function () { return { err: true }; });
+      return ready().then(function () { return window.SBPScore ? window.SBPScore.score(blob, ref) : { err: true }; }).then(function (r) { return (r && typeof r.score === 'number') ? { score: Math.round(100 * Math.pow(Math.max(0, Math.min(100, r.score)) / 100, .62)) } : (r && r.quiet ? { quiet: true } : { err: true }); }).catch(function () { return { err: true }; });
     }
     function warm(on) {
       if (on) {
@@ -147,55 +158,61 @@
     async function part1(P, first) {
       steps(1); say('Listen, then say both with me!');
       if (first) await play('rep_intro'); if (skip) return;
-      for (var i = 0; i < 3; i++) {
-        if (i === 1) await play('again'); else if (i === 2) await play('last'); if (skip) return;
+      var best = null, max = 3;
+      for (var i = 0; i < max && !dead && !skip; i++) {
+        if (i === 3) await play('extra'); else if (i > 0) await play('again'); if (skip) return;
         var d = await pair(P); if (skip) return;
         var rec = await record(Math.round(d * 1250 + 900)); if (skip) return;
         if (!rec.blob) { if (!rec.heard) { await play('louder'); } continue; }
         await warm(true); var s = await score(rec.blob, P.refRep || (P.refQ + ' ' + P.refA)); await warm(false); if (skip) return;
         if (s.quiet) { await play('louder'); continue; }
+        if (typeof s.score === 'number' && (best === null || s.score > best)) best = s.score;
         await feedback(s); if (skip) return;
+        if (i === 2 && best !== null && best < PASS) max = 4;   /* one extra go for someone who has not got it yet */
       }
     }
     async function part2(P, first) {
-      steps(2); say('Your turn: say it back!'); var best = null, real = false, k = 0, sil = 0, mode = 'intro';
-      while (k < TRIES && !dead && !skip) {
-        if (mode === 'intro' && first) await play('p2_intro'); else if (mode === 'retry') { await play('listen_again'); await play(P.id + '_q', 1); await play(P.id + '_a', 1); await play('try_again'); } if (skip) break;
+      steps(2); say('Your turn: say it back!'); var best = null, real = false, k = 0, sil = 0, mode = 'intro', max = TRIES, struggled = false;
+      while (k < max && !dead && !skip) {
+        if (mode === 'intro' && first) await play('p2_intro'); else if (mode === 'retry') { await play(k >= TRIES ? 'extra' : 'listen_again'); await play(P.id + '_q', 1); await play(P.id + '_a', 1); await play('try_again'); } if (skip) break;
         await play(P.id + '_q', 1); if (skip) break;
         var rec = await record(turnMs(P.refA)); if (skip) break; await warm(true); var s = await score(rec.blob, P.refA); await warm(false); if (skip) break;
         if (s.quiet || (s.err && !rec.heard)) { sil++; await play(sil % 2 ? 'sorry' : 'louder'); mode = 'silent'; continue; }
         if (s.err) break;
         real = true; if (best === null || s.score > best) best = s.score;
         if (s.score >= PASS) { await praise(); break; }
-        await coach(s.score); if (k === TRIES - 1) { await play('move_on'); } k++; mode = 'retry';
+        await coach(s.score); k++; mode = 'retry';
+        if (k === TRIES) max = TRIES + 1;
+        if (k >= max) struggled = true;
       }
-      return { best: best, real: real };
+      return { best: best, real: real, struggled: struggled };
     }
     async function part3(P, first) {
-      steps(3); say('Now you start!'); var best = null, real = false, k = 0, sil = 0;
-      while (k < TRIES && !dead && !skip) {
+      steps(3); say('Now you start!'); var best = null, real = false, k = 0, sil = 0, max = TRIES, struggled = false;
+      while (k < max && !dead && !skip) {
         await play(first && k === 0 ? 'p3_intro' : 'p3_again'); if (skip) break;
         await countdown(); if (skip) break;
         var rec = await record(turnMs(P.refQ)); if (skip) break; await warm(true); var s = await score(rec.blob, P.refQ); await warm(false); if (skip) break;
         if (s.quiet || (s.err && !rec.heard)) { sil++; await play(sil % 2 ? 'sorry' : 'louder'); continue; }
         if (!s.err) { real = true; if (best === null || s.score > best) best = s.score; }
-        if (s.err || s.score >= PASS || k === TRIES - 1) { await play(P.id + '_a', 1); if (!skip) { if (s.err) { } else if (s.score >= PASS) await praise(); else { await coach(s.score); await play('move_on'); } } break; }
-        await coach(s.score); k++;
+        if (s.err || s.score >= PASS) { await play(P.id + '_a', 1); if (!skip && !s.err) await praise(); break; }
+        k++; if (k === TRIES) max = TRIES + 1;
+        if (k >= max) { await play(P.id + '_a', 1); struggled = true; break; }
+        await coach(s.score);
       }
-      return { best: best, real: real };
+      return { best: best, real: real, struggled: struggled };
     }
     /* the score card, in the approved look: seen for every phrase before moving on */
     function card(P, a, b, isLast) {
       return new Promise(function (resolve) {
         var vals = [a, b].filter(function (x) { return x && typeof x.best === 'number'; }).map(function (x) { return x.best; });
         var pc = vals.length ? Math.round(vals.reduce(function (x, y) { return x + y; }, 0) / vals.length) : null;
-        results[P.id] = pc; var n = pc === null ? 0 : (pc >= 85 ? 3 : (pc >= 68 ? 2 : (pc >= 42 ? 1 : 0))), hh = '';
-        var msg = pc === null ? 'Not scored<small>Nothing to score yet \u2014 try it again</small>' : pc >= 85 ? 'Excellent !<small>You sounded just like me!</small>' : pc >= 68 ? 'Tr\u00e8s bien !<small>Very good \u2014 well done!</small>' : pc >= 42 ? 'Bien !<small>Good try \u2014 keep going</small>' : 'Encore une fois !<small>Listen again and copy the sound</small>';
-        for (var q2 = 0; q2 < 3; q2++) hh += '<span' + (q2 < n ? '' : ' class="off"') + ' style="animation-delay:' + (q2 * .18) + 's">\u2605</span>';
-        function f(x) { return x && typeof x.best === 'number' ? x.best + '%' : '\u2013'; }
+        results[P.id] = pc;
+        var msg = pc === null ? 'Not scored yet' : pc >= 85 ? 'Excellent !' : pc >= 68 ? 'Tr\u00e8s bien !' : pc >= 55 ? 'Bien !' : pc >= 40 ? 'Presque !' : 'Encore une fois';
         steps(0); say(P.fr + ' \u00b7 ' + P.en); if (kp) { kp.classList.add('scored'); var mm = $('.pc-mid', kp); if (mm) mm.style.display = 'none'; } setSpk(false);
-        resEl.innerHTML = '<div class="pc-fb" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;width:100%"><div class="pc-stars" style="display:flex;justify-content:center;gap:12px;font-size:2.1rem;line-height:1;margin:0">' + hh + '</div>' + (pc !== null ? '<div style="font-family:Nunito,system-ui,sans-serif;font-size:3rem;font-weight:300;line-height:1.05;margin:6px 0 2px;letter-spacing:.02em">' + pc + '<span style="font-size:1.4rem;opacity:.7">%</span></div>' : '') + '<div class="pc-msg" style="text-align:center;margin:0">' + msg + '</div><div class="pc-sub">Answer ' + f(a) + ' \u00b7 Start ' + f(b) + '</div></div><div class="pc-acts" style="display:flex;justify-content:center;align-items:center;gap:14px;margin-top:10px"><button type="button" class="pc-rb pc-redo" aria-label="Try again">' + I.redo + '</button><button type="button" class="pc-go pc-next">' + 'Next' + ' ' + I.next + '</button></div>';
-        var s0 = sc(); if (s0 && s0.cheer) s0.cheer();
+        resEl.innerHTML = '<div class="fl-sc"><div class="fl-ring"><svg viewBox="0 0 100 100"><circle class="a" cx="50" cy="50" r="46"/><circle class="b" cx="50" cy="50" r="46"/></svg><b>' + (pc === null ? '\u2013' : pc + '<small>%</small>') + '</b></div><div class="fl-msg">' + msg + '</div></div><div class="fl-act"><button type="button" class="pc-rb pc-redo" aria-label="Try again">' + I.redo + '</button><button type="button" class="pc-go pc-next">Next ' + I.next + '</button></div>';
+        var rg = $('.fl-ring .b', resEl); if (rg) setTimeout(function () { rg.style.strokeDashoffset = String(289 * (1 - (pc || 0) / 100)); }, 60);
+        var s0 = sc(); if (s0 && s0.cheer && pc !== null && pc >= 55) s0.cheer();
         function done(v) { skipHook = null; resolve(v); }
         $('.pc-redo', resEl).onclick = function () { done('again'); }; $('.pc-next', resEl).onclick = function () { done('next'); }; skipHook = function () { done('next'); };
       });
@@ -209,6 +226,7 @@
         await part1(P, first && !again); skip = false;
         var a = await part2(P, first && !again); skip = false;
         var b = await part3(P, first && !again); skip = false; recLive = false;
+        if (((a && a.struggled) || (b && b.struggled)) && !dead) { await play('move_on2'); skip = false; }
         var r = await card(P, a, b, idx === L.phrases.length - 1); skip = false;
         if (r === 'next') { saveState(idx + 1); return; } again = true;
       }
@@ -222,11 +240,11 @@
       return new Promise(function (resolve) {
         saveState(L.phrases.length);
         function runIt() {
-          try { window.SBScenario.scenes[L.scenario.id] = L.scenario.scene; window.SBScenario.run(L.scenario.id, function (r) { resolve(r); }, { auto: true }); }
+          try { window.SBScenarioFlow.scenes[L.scenario.id] = L.scenario.scene; window.SBScenarioFlow.run(L.scenario.id, function (r) { resolve(r); }, { auto: true }); }
           catch (e) { resolve(null); }
         }
-        if (window.SBScenario) return runIt();
-        var q = document.createElement('script'); q.src = '/levels/scene-petits/scenario.js?v=ad1'; q.onload = runIt; q.onerror = function () { resolve(null); }; document.head.appendChild(q);
+        if (window.SBScenarioFlow) return runIt();
+        var q = document.createElement('script'); q.src = '/levels/flow/flow-scenario.js?v=1'; q.onload = runIt; q.onerror = function () { resolve(null); }; document.head.appendChild(q);
       });
     }
     function saveProgress() {
@@ -252,17 +270,42 @@
     }
     /* intro, with the SayBon theme under the teacher's voice. What appears on screen follows what is being said. */
     async function intro() {
-      var p = swap('<div class="pc-top"><div class="pc-hn">Welcome</div><div class="pc-hi">Listen first, then we begin</div></div><div class="pc-mid"><div class="pc-s1 pc-dl"><button type="button" class="pc-teach pc-spk" aria-label="Teacher" style="width:76px;height:76px">' + I.mic + '</button><div class="fl-pg">' + L.phrases.map(function (x) { return '<div><b>' + x.fr + '</b><small>' + x.en + '</small></div>'; }).join('') + '</div><div class="fl-bn"></div></div></div><div class="pc-bot"><div class="pc-st"></div></div>');
+      var p = swap('<div class="pc-top"><div class="pc-hn">Listen first</div><div class="pc-hi">then we begin</div></div><div class="pc-mid"><div class="fl-stage"></div></div><div class="pc-bot"><button type="button" class="pc-teach pc-spk fl-mini" aria-label="Teacher">' + I.mic + '</button><div class="pc-st"></div></div>');
       spk = $('.pc-spk', p); kp = p; hiEl = null; hpEl = null; stEl = $('.pc-st', p); cv = null; g = null;
-      var a = new Audio(url('intro', 1)); cur = a; setSpk(true); var tm = [], cells = [].slice.call(p.querySelectorAll('.fl-pg div')), bn = $('.fl-bn', p), T = L.introText || '';
+      var a = new Audio(url('intro', 1)); cur = a; setSpk(true); var tm = [], stage = $('.fl-stage', p), T = L.introText || '', last = null;
+      function html(st) {
+        var h = (st.kicker ? '<div class="fl-k">' + st.kicker + '</div>' : '');
+        if (st.phrases) h += '<div class="fl-pg">' + L.phrases.map(function (x) { return '<div><b>' + x.fr + '</b><small>' + x.en + '</small></div>'; }).join('') + '</div>';
+        if (st.pair) { var P0 = L.phrases[0]; h += '<div class="fl-pr"><span class="fl-bub">' + (P0.refQ || P0.fr) + ' ?</span><span class="fl-pl">+</span><span class="fl-bub">' + (P0.refA || P0.fr) + ' !</span></div>'; }
+        if (st.words) h += '<div class="fl-wd">' + st.words.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>';
+        if (st.wave) h += '<div class="fl-wv"><i></i><i></i><i></i><i></i><i></i></div>';
+        if (st.big) h += '<div class="fl-big">' + st.big + '</div>';
+        if (st.sub) h += '<div class="fl-sub">' + st.sub + '</div>';
+        return h;
+      }
+      function show(st) {
+        if (last) { var o = last; o.classList.remove('on'); o.classList.add('out'); setTimeout(function () { if (o.parentNode) o.remove(); }, 850); }
+        var d = document.createElement('div'); d.className = 'fl-sg'; d.innerHTML = html(st); stage.appendChild(d); last = d;
+        tm.push(setTimeout(function () { d.classList.add('on'); }, 380));
+        /* things inside a screen arrive one by one, as they are named */
+        var step = 0;
+        if (st.pair) { var bs = d.querySelectorAll('.fl-bub'), pl = d.querySelector('.fl-pl'); tm.push(setTimeout(function () { bs[0].classList.add('on'); }, 900)); tm.push(setTimeout(function () { pl.classList.add('on'); }, 1900)); tm.push(setTimeout(function () { bs[1].classList.add('on'); }, 2400)); }
+        if (st.words) d.querySelectorAll('.fl-wd span').forEach(function (w, i) { tm.push(setTimeout(function () { w.classList.add('on'); }, 1000 + i * 1100)); });
+        return d;
+      }
       await new Promise(function (resolve) {
         var done = false; function fin() { if (done) return; done = true; tm.forEach(clearTimeout); setSpk(false); resolve(); } waiters.push(fin);
         a.addEventListener('ended', fin); a.addEventListener('error', fin);
         a.addEventListener('loadedmetadata', function () {
           var v0 = 2.8, v1 = Math.max(v0 + 6, a.duration - 9.0), n = Math.max(1, T.length);
-          function at(word) { var k = T.indexOf(word); return k < 0 ? null : (v0 + (k / n) * (v1 - v0)) * 1000 - 250; }
-          cells.forEach(function (c, i) { var t = at(L.phrases[i].fr); if (t === null) t = (v0 + 4 + i) * 1000; tm.push(setTimeout(function () { c.classList.add('on'); }, Math.max(0, t))); });
-          (L.introCues || []).forEach(function (cu) { var t = at(cu.at); if (t === null) return; tm.push(setTimeout(function () { bn.textContent = cu.text; bn.classList.add('on'); }, Math.max(0, t))); });
+          function at(word) { var k = word ? T.indexOf(word) : -1; return k < 0 ? null : (v0 + (k / n) * (v1 - v0)) * 1000 - 300; }
+          (L.introStages || []).forEach(function (st, i) {
+            var t = st.at === '' ? 300 : at(st.at); if (t === null) t = (v0 + i * 5) * 1000;
+            tm.push(setTimeout(function () {
+              var d = show(st);
+              if (st.phrases) { var named = []; L.phrases.forEach(function (x, j) { var tt = at(x.fr); named.push(tt === null ? (j * 900) : Math.max(0, tt - t)); }); d.querySelectorAll('.fl-pg div').forEach(function (c, j) { tm.push(setTimeout(function () { c.classList.add('on'); }, Math.max(500, named[j]))); }); }
+            }, Math.max(0, t)));
+          });
         });
         var pp = a.play(); if (pp && pp.catch) pp.catch(fin);
       });
