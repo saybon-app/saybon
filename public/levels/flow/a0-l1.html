@@ -23,7 +23,7 @@
   </button>
   <div id="lsRoot" class="ls-stage"></div>
 <script src="/levels/scene-paris/scene-paris.js?v=27"></script>
-<script src="/levels/flow/flow.js?v=4"></script>
+<script src="/levels/flow/flow.js?v=5"></script>
 <script>
 (function () {
   window.__sbAB = '/assets/audio/flow/a0-l1/';
@@ -40,14 +40,10 @@
       { id: 'abientot', fr: 'À bientôt', en: 'See you soon',         refQ: 'À bientôt', refA: 'À bientôt' }
     ],
     introText: INTRO,
-    introStages: [
-      { at: '', kicker: 'Welcome', big: 'Welcome to SayBon' },
-      { at: 'Today', kicker: 'Today you will learn', phrases: true },
-      { at: "I'll say a question", kicker: 'How it works', pair: true, sub: 'Listen to both, then say both' },
-      { at: 'Now, one thing', kicker: 'French is sing-song', words: ['Melody', 'Rhythm', 'Accent'] },
-      { at: "That's why", kicker: 'So', wave: true, big: 'Sound as close to me as you can' },
-      { at: 'When you pronounce', kicker: 'Why it matters', big: 'The right accent makes fast French easier to understand' },
-      { at: "So don't worry", kicker: 'And', big: 'Just trust the process', sub: 'It may feel funny at first' }
+    introNotes: [
+      { at: 'Now, one thing', until: "That's why", kicker: 'Things to note', text: 'Melody \u00b7 Rhythm \u00b7 Accent' },
+      { at: "That's why", until: 'When you pronounce', kicker: 'Pay attention', text: 'Sound as close to me as you can' },
+      { at: "So don't worry", kicker: 'Remember', text: 'Just trust the process' }
     ],
     scenario: { id: 'a0-s1', scene: {
       lesson: 1, bg: 'paris-square.webp', extras: [], walkers: [],

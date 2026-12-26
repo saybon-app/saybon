@@ -5,7 +5,7 @@
    A lesson only supplies data: SBFlow.run({ id, title, level, lessonNo, intro, goal, phrases:[{id,fr,en,refQ,refA}], scenario:{turns:[...]}, progress, back }) */
 (function () {
   if (window.SBFlow) return;
-  var V = '?v=4', PASS = 60, LOW = 45, TRIES = 3, OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4', 'ok_5', 'ok_6'];
+  var V = '?v=5', PASS = 60, LOW = 45, TRIES = 3, OKS = ['ok_1', 'ok_2', 'ok_3', 'ok_4', 'ok_5', 'ok_6'];
   var I = {
     mic: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="10.5" y="2.5" width="11" height="17" rx="5.5" fill="currentColor" stroke="none"/><path d="M11.6 7.2h8.8M11 10.4h10M11 13.6h10M11.6 16.6h8.8" stroke="rgba(40,14,0,.55)" stroke-width="1.15"/><path d="M6.6 14v1.2a9.4 9.4 0 0 0 18.8 0V14"/><path d="M16 24.6v3.4M11.2 28.4h9.6"/></svg>',
     redo: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 16a10 10 0 1 1-3.4-7.5"/><path d="M26 6v6h-6"/></svg>',
@@ -30,6 +30,7 @@
       '.fl-pg div.on{opacity:1;transform:none;border-color:rgba(246,200,95,.7)}.fl-pg b{display:block;font:600 .8rem/1.2 Poppins,system-ui,sans-serif;color:#fff;letter-spacing:.04em}.fl-pg small{display:block;font:400 .6rem/1.2 Poppins,system-ui,sans-serif;color:rgba(255,255,255,.65);margin-top:2px}' +
       '.fl-bn{min-height:30px;margin-top:8px;font:500 .72rem/1.3 Poppins,system-ui,sans-serif;letter-spacing:.06em;color:#f8dc9c;text-align:center;opacity:0;transition:opacity .6s}.fl-bn.on{opacity:1}' +
       '.pc-sub{font:300 .62rem/1.3 Poppins,system-ui,sans-serif;letter-spacing:.1em;color:rgba(255,255,255,.7);margin-top:4px}' +
+      '.fl-nt{position:relative;width:100%;min-height:74px;margin-top:6px;display:flex;justify-content:center}.fl-note{position:absolute;top:0;left:50%;transform:translate(-50%,8px);width:max-content;max-width:92%;padding:10px 20px;border-radius:16px;background:rgba(32,12,2,.5);border:1px solid rgba(246,200,95,.55);text-align:center;opacity:0;transition:opacity .6s ease,transform .6s ease}.fl-note.on{opacity:1;transform:translate(-50%,0)}.fl-note span{display:block;font:500 .56rem/1 Poppins,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f0c36a;margin-bottom:6px}.fl-note b{display:block;font:italic 600 1.1rem/1.25 "Playfair Display",Georgia,serif;color:#fff}' +
       '.fl-stage{position:relative;width:min(440px,94%);height:100%;min-height:120px}.fl-mini{position:relative;overflow:visible;width:44px;height:44px;padding:0;display:block;margin:0 auto 4px}.fl-mini svg{width:34px!important;height:34px!important}.fl-mini::before,.fl-mini::after{width:64px!important;height:64px!important;margin:-32px 0 0 -32px!important}' +
       '.fl-sg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;opacity:0;transform:translateY(12px);transition:opacity .75s ease,transform .75s ease;pointer-events:none}.fl-sg.on{opacity:1;transform:none}.fl-sg.out{opacity:0;transform:translateY(-12px)}' +
       '.fl-k{font:500 .6rem/1 Poppins,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#f0c36a}' +
@@ -270,41 +271,21 @@
     }
     /* intro, with the SayBon theme under the teacher's voice. What appears on screen follows what is being said. */
     async function intro() {
-      var p = swap('<div class="pc-top"><div class="pc-hn">Listen first</div><div class="pc-hi">then we begin</div></div><div class="pc-mid"><div class="fl-stage"></div></div><div class="pc-bot"><button type="button" class="pc-teach pc-spk fl-mini" aria-label="Teacher">' + I.mic + '</button><div class="pc-st"></div></div>');
+      var p = swap('<div class="pc-top"><div class="pc-hn">Welcome</div><div class="pc-hi">Listen first, then we begin</div></div><div class="pc-mid"><div class="pc-s1 pc-dl"><button type="button" class="pc-teach pc-spk" aria-label="Teacher" style="width:76px;height:76px">' + I.mic + '</button><div class="fl-nt"></div></div></div><div class="pc-bot"><div class="pc-st"></div></div>');
       spk = $('.pc-spk', p); kp = p; hiEl = null; hpEl = null; stEl = $('.pc-st', p); cv = null; g = null;
-      var a = new Audio(url('intro', 1)); cur = a; setSpk(true); var tm = [], stage = $('.fl-stage', p), T = L.introText || '', last = null;
-      function html(st) {
-        var h = (st.kicker ? '<div class="fl-k">' + st.kicker + '</div>' : '');
-        if (st.phrases) h += '<div class="fl-pg">' + L.phrases.map(function (x) { return '<div><b>' + x.fr + '</b><small>' + x.en + '</small></div>'; }).join('') + '</div>';
-        if (st.pair) { var P0 = L.phrases[0]; h += '<div class="fl-pr"><span class="fl-bub">' + (P0.refQ || P0.fr) + ' ?</span><span class="fl-pl">+</span><span class="fl-bub">' + (P0.refA || P0.fr) + ' !</span></div>'; }
-        if (st.words) h += '<div class="fl-wd">' + st.words.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>';
-        if (st.wave) h += '<div class="fl-wv"><i></i><i></i><i></i><i></i><i></i></div>';
-        if (st.big) h += '<div class="fl-big">' + st.big + '</div>';
-        if (st.sub) h += '<div class="fl-sub">' + st.sub + '</div>';
-        return h;
-      }
-      function show(st) {
-        if (last) { var o = last; o.classList.remove('on'); o.classList.add('out'); setTimeout(function () { if (o.parentNode) o.remove(); }, 850); }
-        var d = document.createElement('div'); d.className = 'fl-sg'; d.innerHTML = html(st); stage.appendChild(d); last = d;
-        tm.push(setTimeout(function () { d.classList.add('on'); }, 380));
-        /* things inside a screen arrive one by one, as they are named */
-        var step = 0;
-        if (st.pair) { var bs = d.querySelectorAll('.fl-bub'), pl = d.querySelector('.fl-pl'); tm.push(setTimeout(function () { bs[0].classList.add('on'); }, 900)); tm.push(setTimeout(function () { pl.classList.add('on'); }, 1900)); tm.push(setTimeout(function () { bs[1].classList.add('on'); }, 2400)); }
-        if (st.words) d.querySelectorAll('.fl-wd span').forEach(function (w, i) { tm.push(setTimeout(function () { w.classList.add('on'); }, 1000 + i * 1100)); });
-        return d;
-      }
+      var a = new Audio(url('intro', 1)); cur = a; setSpk(true); var tm = [], box = $('.fl-nt', p), T = L.introText || '', last = null;
+      function hide() { if (last) { var o = last; last = null; o.classList.remove('on'); setTimeout(function () { if (o.parentNode) o.remove(); }, 700); } }
+      function show(n) { hide(); var d = document.createElement('div'); d.className = 'fl-note'; d.innerHTML = '<span>' + n.kicker + '</span><b>' + n.text + '</b>'; box.appendChild(d); last = d; void d.offsetWidth; d.classList.add('on'); }
       await new Promise(function (resolve) {
-        var done = false; function fin() { if (done) return; done = true; tm.forEach(clearTimeout); setSpk(false); resolve(); } waiters.push(fin);
+        var done = false; function fin() { if (done) return; done = true; tm.forEach(clearTimeout); hide(); setSpk(false); resolve(); } waiters.push(fin);
         a.addEventListener('ended', fin); a.addEventListener('error', fin);
         a.addEventListener('loadedmetadata', function () {
           var v0 = 2.8, v1 = Math.max(v0 + 6, a.duration - 9.0), n = Math.max(1, T.length);
-          function at(word) { var k = word ? T.indexOf(word) : -1; return k < 0 ? null : (v0 + (k / n) * (v1 - v0)) * 1000 - 300; }
-          (L.introStages || []).forEach(function (st, i) {
-            var t = st.at === '' ? 300 : at(st.at); if (t === null) t = (v0 + i * 5) * 1000;
-            tm.push(setTimeout(function () {
-              var d = show(st);
-              if (st.phrases) { var named = []; L.phrases.forEach(function (x, j) { var tt = at(x.fr); named.push(tt === null ? (j * 900) : Math.max(0, tt - t)); }); d.querySelectorAll('.fl-pg div').forEach(function (c, j) { tm.push(setTimeout(function () { c.classList.add('on'); }, Math.max(500, named[j]))); }); }
-            }, Math.max(0, t)));
+          function at(word) { var k = word ? T.indexOf(word) : -1; return k < 0 ? null : (v0 + (k / n) * (v1 - v0)) * 1000 - 250; }
+          (L.introNotes || []).forEach(function (nt) {
+            var t = at(nt.at); if (t === null) return;
+            tm.push(setTimeout(function () { show(nt); }, Math.max(0, t)));
+            var u = at(nt.until); if (u !== null) tm.push(setTimeout(hide, Math.max(0, u)));
           });
         });
         var pp = a.play(); if (pp && pp.catch) pp.catch(fin);
