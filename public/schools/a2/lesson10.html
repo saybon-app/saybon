@@ -1,41 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Lesson 10 - A2 - French for Schools</title>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Manrope:wght@400;600;700&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href="/css/global.css" />
-  <link rel="stylesheet" href="/levels/A0/les-petits/theme.css?v=1" />
-  <link rel="stylesheet" href="/levels/A0/les-petits/lesson.css?v=2"
-  /><link rel="stylesheet" href="/schools/sch-lesson.css?v=1" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 10 - A2 - French for Schools</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
 </head>
-<body>
-
-  <button class="lp-corner-icon lp-corner-back" onclick="window.location.href='/schools/home.html'" aria-label="Back">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="15 18 9 12 15 6"></polyline>
-    </svg>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/schools/home.html'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
   </button>
-  <button class="lp-corner-icon lp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-      <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-      <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-      <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-    </svg>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
   </button>
-
-  <div id="lsRoot" class="ls-stage"><p class="ls-loading">Loading lesson...</p></div>
-
-<script src="/levels/adult/ready.js"></script>
-<script>window.__SCH_LEVEL="a2";window.__LS_LESSON=10;</script>
-<script src="/schools/school-ad.js?v=1"></script>
-<script type="module" src="/schools/oral-ad.js?v=1"></script>
-<script src="/js/saybon-tips.js?v=1" defer></script>
-</body>
-</html>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/sch-a2-l10/';
+  var INTRO = "Hello again, class! Today's topic is: talk about studies. You are talking with a classmate, so we use the friendly way of speaking, with tu. We will learn four pairs of question and answer. I say a question and its answer together. You listen to both, then say both. Ready? Let's begin!";
+  function start() {
+    try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+    SBFlow.run({
+      id: "sch-a2-l10", level: "A2", lessonNo: 10, cardTitle: "Talk about studies", title: "Talk about studies",
+      goal: "Talk about studies",
+      progress: { level: "a2", lesson: 10 }, back: '/schools/home.html',
+      phrases: [
+ {
+  "id": "k1",
+  "fr": "Qu'est-ce que tu étudies cette année ?",
+  "en": "What are you studying this year?",
+  "refQ": "Qu'est-ce que tu étudies cette année ?",
+  "refA": "J'étudie les sciences, l'histoire et le français.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Quelle matière est la plus difficile ?",
+  "en": "Which subject is the hardest?",
+  "refQ": "Quelle matière est la plus difficile ?",
+  "refA": "Les maths, parce qu'il y a beaucoup de calculs.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Tu travailles combien d'heures par jour ?",
+  "en": "How many hours a day do you work?",
+  "refQ": "Tu travailles combien d'heures par jour ?",
+  "refA": "Je travaille deux heures après l'école.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Tu veux continuer tes études ?",
+  "en": "Do you want to continue studying?",
+  "refQ": "Tu veux continuer tes études ?",
+  "refA": "Oui, je voudrais aller à l'université.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ }
+],
+      introText: INTRO,
+      scenario: { id: "sch-a2-s10", scene: {"lesson": 10, "prebaked": true, "bg": "bakery.webp", "extras": [], "walkers": [], "friend": {"id": "PB2", "adult": 1}, "teacher": {"id": "PB3", "adult": 1}, "tasks": ["Answer your classmate, the young man in the yellow hoodie, say: I'm studying science, history and French", "Answer your classmate, the woman with the red scarf, say: Maths, because there are lots of calculations", "Answer your classmate, the young man in the yellow hoodie, say: I work two hours after school", "Answer your classmate, the woman with the red scarf, say: Yes, I'd like to go to university"], "briefText": "First, answer your classmate, the young man in the yellow hoodie, say: I'm studying science, history and French. Then, answer your classmate, the woman with the red scarf, say: Maths, because there are lots of calculations. Next, answer your classmate, the young man in the yellow hoodie, say: I work two hours after school. And last, answer your classmate, the woman with the red scarf, say: Yes, I'd like to go to university.", "chips": ["I'm studying", "Maths because", "I work", "Yes I'd"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "J'étudie les sciences, l'histoire et le français.", "narr": "p1", "clip": "../k1_q", "fr": "Qu'est-ce que tu étudies cette année ?", "capt": "Your classmate, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: I'm studying science, history and French.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Les maths, parce qu'il y a beaucoup de calculs.", "narr": "p2", "clip": "../k2_q", "fr": "Quelle matière est la plus difficile ?", "capt": "Your classmate, the woman with the red scarf is speaking to you!", "prompt": "Answer: Maths, because there are lots of calculations.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Je travaille deux heures après l'école.", "narr": "p3", "clip": "../k3_q", "fr": "Tu travailles combien d'heures par jour ?", "capt": "Your classmate, the young man in the yellow hoodie is speaking to you!", "prompt": "Answer: I work two hours after school.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Oui, je voudrais aller à l'université.", "narr": "p4", "clip": "../k4_q", "fr": "Tu veux continuer tes études ?", "capt": "Your classmate, the woman with the red scarf is speaking to you!", "prompt": "Answer: Yes, I'd like to go to university.", "task": 3}], "bgPhone": "bakery-phone.webp", "counter": {"wide": {"img": "PBBAKERCOUNTER_wave.webp", "x": 336, "bottom": 860, "w": 1000, "h": 593}, "phone": {"img": "PBBAKERCOUNTER_wave.webp", "x": 20, "bottom": 1360, "w": 900, "h": 534}}} }
+    });
+  }
+  /* inside a school: the school's sign-in and score saving come first (same bridge every Schools lesson uses) */
+  import('/schools/bridge.js').then(start, start);
+})();
+</script>
+</body></html>

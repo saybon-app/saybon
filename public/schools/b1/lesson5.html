@@ -1,41 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Lesson 5 - B1 - French for Schools</title>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Manrope:wght@400;600;700&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href="/css/global.css" />
-  <link rel="stylesheet" href="/levels/A0/les-petits/theme.css?v=1" />
-  <link rel="stylesheet" href="/levels/A0/les-petits/lesson.css?v=2"
-  /><link rel="stylesheet" href="/schools/sch-lesson.css?v=1" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 5 - B1 - French for Schools</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
 </head>
-<body>
-
-  <button class="lp-corner-icon lp-corner-back" onclick="window.location.href='/schools/home.html'" aria-label="Back">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="15 18 9 12 15 6"></polyline>
-    </svg>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/schools/home.html'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
   </button>
-  <button class="lp-corner-icon lp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-      <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-      <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-      <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-    </svg>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
   </button>
-
-  <div id="lsRoot" class="ls-stage"><p class="ls-loading">Loading lesson...</p></div>
-
-<script src="/levels/adult/ready.js"></script>
-<script>window.__SCH_LEVEL="b1";window.__LS_LESSON=5;</script>
-<script src="/schools/school-ad.js?v=1"></script>
-<script type="module" src="/schools/oral-ad.js?v=1"></script>
-<script src="/js/saybon-tips.js?v=1" defer></script>
-</body>
-</html>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/sch-b1-l5/';
+  var INTRO = "Welcome back, class! Today we stay with the topic: tell a story in the past. This time you are talking with your teacher or a visitor, so we use the polite way of speaking, with vous. We will learn four pairs of question and answer. I say a question and its answer together. You listen to both, then say both. Ready? Let's begin!";
+  function start() {
+    try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+    SBFlow.run({
+      id: "sch-b1-l5", level: "B1", lessonNo: 5, cardTitle: "Tell a story in the past (polite)", title: "Tell a story in the past (polite)",
+      goal: "Tell a story in the past (polite)",
+      progress: { level: "b1", lesson: 5 }, back: '/schools/home.html',
+      phrases: [
+ {
+  "id": "k1",
+  "fr": "Racontez-moi votre journée d'hier.",
+  "en": "Tell me about yesterday!",
+  "refQ": "Racontez-moi votre journée d'hier.",
+  "refA": "Hier, je me suis levé tôt parce que j'avais un examen.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "ac2",
+    10
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Et alors, comment cela s'est-il passé ?",
+  "en": "So how did it go?",
+  "refQ": "Et alors, comment cela s'est-il passé ?",
+  "refA": "Au début, j'étais stressé, mais ensuite tout s'est bien déroulé.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Qu'avez-vous fait après ?",
+  "en": "What did you do after?",
+  "refQ": "Qu'avez-vous fait après ?",
+  "refA": "Après, je suis allé fêter cela avec mes amis.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Quelle belle journée !",
+  "en": "What a lovely day!",
+  "refQ": "Quelle belle journée !",
+  "refA": "Oui, finalement, c'était une journée inoubliable.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ }
+],
+      introText: INTRO,
+      scenario: { id: "sch-b1-s5", scene: {"lesson": 5, "prebaked": true, "bg": "house-cutaway.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, say: Yesterday I got up early because I had an exam", "Answer the older gentleman, say: At first I was stressed, but then everything went well", "Answer the woman with the baguettes, say: Afterwards I went to celebrate with my friends", "Answer the older gentleman, say: Yes, in the end it was an unforgettable day"], "briefText": "First, answer the woman with the baguettes, say: Yesterday I got up early because I had an exam. Then, answer the older gentleman, say: At first I was stressed, but then everything went well. Next, answer the woman with the baguettes, say: Afterwards I went to celebrate with my friends. And last, answer the older gentleman, say: Yes, in the end it was an unforgettable day.", "chips": ["Yesterday I", "At first", "Afterwards I", "Yes in"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Hier, je me suis levé tôt parce que j'avais un examen.", "narr": "p1", "clip": "../k1_q", "fr": "Racontez-moi votre journée d'hier.", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Yesterday I got up early because I had an exam.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Au début, j'étais stressé, mais ensuite tout s'est bien déroulé.", "narr": "p2", "clip": "../k2_q", "fr": "Et alors, comment cela s'est-il passé ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: At first I was stressed, but then everything went well.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Après, je suis allé fêter cela avec mes amis.", "narr": "p3", "clip": "../k3_q", "fr": "Qu'avez-vous fait après ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Afterwards I went to celebrate with my friends.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Oui, finalement, c'était une journée inoubliable.", "narr": "p4", "clip": "../k4_q", "fr": "Quelle belle journée !", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: Yes, in the end it was an unforgettable day.", "task": 3}], "bgPhone": "house-cutaway-phone.webp"} }
+    });
+  }
+  /* inside a school: the school's sign-in and score saving come first (same bridge every Schools lesson uses) */
+  import('/schools/bridge.js').then(start, start);
+})();
+</script>
+</body></html>

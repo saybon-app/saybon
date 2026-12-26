@@ -1,41 +1,275 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Lesson 17 - B2 - French for Schools</title>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Manrope:wght@400;600;700&display=optional" rel="stylesheet">
-  <link rel="stylesheet" href="/css/global.css" />
-  <link rel="stylesheet" href="/levels/A0/les-petits/theme.css?v=1" />
-  <link rel="stylesheet" href="/levels/A0/les-petits/lesson.css?v=2"
-  /><link rel="stylesheet" href="/schools/sch-lesson.css?v=1" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lesson 17 - B2 - French for Schools</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
 </head>
-<body>
-
-  <button class="lp-corner-icon lp-corner-back" onclick="window.location.href='/schools/home.html'" aria-label="Back">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="15 18 9 12 15 6"></polyline>
-    </svg>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href='/schools/home.html'" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
   </button>
-  <button class="lp-corner-icon lp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-      <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-      <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-      <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-    </svg>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
   </button>
-
-  <div id="lsRoot" class="ls-stage"><p class="ls-loading">Loading lesson...</p></div>
-
-<script src="/levels/adult/ready.js"></script>
-<script>window.__SCH_LEVEL="b2";window.__LS_LESSON=17;</script>
-<script src="/schools/school-ad.js?v=1"></script>
-<script type="module" src="/schools/oral-ad.js?v=1"></script>
-<script src="/js/saybon-tips.js?v=1" defer></script>
-</body>
-</html>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  window.__sbAB = '/assets/audio/flow/sch-b2-l17/';
+  var INTRO = "Welcome back, class! Today we stay with the topic: present a project. This time you are talking with your teacher or a visitor, so we use the polite way of speaking, with vous. We will learn four pairs of question and answer. I say a question and its answer together. You listen to both, then say both. Ready? Let's begin!";
+  function start() {
+    try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+    SBFlow.run({
+      id: "sch-b2-l17", level: "B2", lessonNo: 17, cardTitle: "Present a project (polite)", title: "Present a project (polite)",
+      goal: "Present a project (polite)",
+      progress: { level: "b2", lesson: 17 }, back: '/schools/home.html',
+      phrases: [
+ {
+  "id": "k1",
+  "fr": "Pouvez-vous présenter votre projet en quelques mots ?",
+  "en": "Can you present your project in a few words?",
+  "refQ": "Pouvez-vous présenter votre projet en quelques mots ?",
+  "refA": "Nous souhaitons créer une bibliothèque mobile pour l'école.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    8
+   ],
+   [
+    "q",
+    8
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Quel en est l'intérêt ?",
+  "en": "What's the point of it?",
+  "refQ": "Quel en est l'intérêt ?",
+  "refA": "Elle permettrait à tous les élèves d'accéder aux livres.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Comment le financerez-vous ?",
+  "en": "How will you fund it?",
+  "refQ": "Comment le financerez-vous ?",
+  "refA": "Grâce à des dons et à une vente de gâteaux.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Quel calendrier prévoyez-vous ?",
+  "en": "What timetable do you plan?",
+  "refQ": "Quel calendrier prévoyez-vous ?",
+  "refA": "Nous voulons l'inaugurer au début du trimestre prochain.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ }
+],
+      introText: INTRO,
+      scenario: { id: "sch-b2-s17", scene: {"lesson": 17, "prebaked": true, "bg": "house-cutaway.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the woman with the baguettes, say: We want to create a mobile library for the school", "Answer the older gentleman, say: It would let all pupils access books", "Answer the woman with the baguettes, say: Through donations and a cake sale", "Answer the older gentleman, say: We want to launch it at the start of next term"], "briefText": "First, answer the woman with the baguettes, say: We want to create a mobile library for the school. Then, answer the older gentleman, say: It would let all pupils access books. Next, answer the woman with the baguettes, say: Through donations and a cake sale. And last, answer the older gentleman, say: We want to launch it at the start of next term.", "chips": ["We want", "It would", "Through donations", "We want"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Nous souhaitons créer une bibliothèque mobile pour l'école.", "narr": "p1", "clip": "../k1_q", "fr": "Pouvez-vous présenter votre projet en quelques mots ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: We want to create a mobile library for the school.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Elle permettrait à tous les élèves d'accéder aux livres.", "narr": "p2", "clip": "../k2_q", "fr": "Quel en est l'intérêt ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: It would let all pupils access books.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Grâce à des dons et à une vente de gâteaux.", "narr": "p3", "clip": "../k3_q", "fr": "Comment le financerez-vous ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer: Through donations and a cake sale.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Nous voulons l'inaugurer au début du trimestre prochain.", "narr": "p4", "clip": "../k4_q", "fr": "Quel calendrier prévoyez-vous ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: We want to launch it at the start of next term.", "task": 3}], "bgPhone": "house-cutaway-phone.webp"} }
+    });
+  }
+  /* inside a school: the school's sign-in and score saving come first (same bridge every Schools lesson uses) */
+  import('/schools/bridge.js').then(start, start);
+})();
+</script>
+</body></html>
