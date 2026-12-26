@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{var q=new URLSearchParams(location.search),s=JSON.parse(localStorage.getItem("sbpro_sel")||"null");if(!(q.get("f")&&q.get("lv"))&&!(s&&s.f&&s.lv)){document.documentElement.style.visibility="hidden";location.replace("/professional/")}}catch(e){}})()</script>
+
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Your lessons - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<style>
+body{opacity:0;animation:pageEnter .8s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes pageEnter{from{opacity:0;transform:translateY(18px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+.hb-chips{display:flex;gap:8px;justify-content:center;margin:-18px 0 22px;flex-wrap:wrap}
+.hb-chips button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:7px 16px;font:700 .78rem Manrope,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+.hb-chips button.on{background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.7)}
+.hb-chips button.lk{opacity:.5;cursor:default}
+.hb-chips svg{width:12px;height:12px}
+.hb-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.hb-links a{color:rgba(255,255,255,.78);font:700 .74rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px}
+</style>
+<script src="/levels/bg-slideshow.js?v=1"></script>
+<style>.hb-chips{align-items:center}.hb-chips button.ic{position:relative;width:34px;height:34px;padding:0;justify-content:center}.hb-chips button.ic svg{width:17px;height:17px}
+.hb-chips button.ic::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:190px;padding:8px 11px;border-radius:10px;background:rgba(10,20,18,.94);border:1px solid rgba(255,255,255,.3);color:#fff;font:600 12px/1.35 Manrope,sans-serif;text-align:center;white-space:normal;opacity:0;pointer-events:none;transition:opacity .15s;z-index:20}
+.hb-chips button.ic.tip::after,.hb-chips button.ic:hover::after,.hb-chips button.ic:focus-visible::after{opacity:1}
+.hb-chips button.ic[data-side="l"]::after{left:0;transform:none}.hb-chips button.ic[data-side="r"]::after{left:auto;right:0;transform:none}</style>
+</head>
+<body>
+<button class="tp-corner-icon tp-corner-back" id="bk" aria-label="Back">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+<button class="tp-corner-icon tp-corner-dash" id="ds" aria-label="Dashboard">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+</button>
+<div class="tp-stage">
+ <header class="page-header"><p class="tp-eyebrow" id="eb">French for Professionals</p><h1 id="h1">Your lessons</h1></header>
+ <div class="hb-chips" id="chips"></div>
+ <main class="lesson-grid" id="grid"></main>
+</div>
+<script src="pro-data.js?v=3"></script>
+<script type="module">
+import { auth } from "/js/firebase-core.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+var API="https://saybonapp-server.onrender.com";
+var LEVELS=[
+ {k:"A0",name:"A0 - Starter",key:"a0-tout-public",base:"/levels/A0/tout-public/",theme:"/levels/A0/tout-public/"},
+ {k:"A1",name:"A1 - Beginner",key:"a1",base:"/levels/A1/",theme:"/levels/A1/"},
+ {k:"A2",name:"A2 - Elementary",key:"a2",base:"/levels/A2/",theme:"/levels/A2/"},
+ {k:"B1",name:"B1 - Intermediate",key:"b1",base:"/levels/B1/",theme:"/levels/B1/"},
+ {k:"B2",name:"B2 - Upper intermediate",key:"b2",base:"/levels/B2/",theme:"/levels/B2/"},
+ {k:"C1",name:"C1 - Advanced",key:"c1",base:"/levels/C1/",theme:"/levels/C1/"},
+ {k:"C2",name:"C2 - Mastery",key:"c2",base:"/levels/C2/",theme:"/levels/C2/"}
+];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var q=new URLSearchParams(location.search),saved=null;
+try{saved=JSON.parse(localStorage.getItem("sbpro_sel")||"null")}catch(e){}
+var S={f:q.get("f")||(saved&&saved.f)||"",o:q.get("o")||(saved&&saved.other)||"",lv:q.get("lv")||(saved&&saved.lv)||"",tg:q.get("tg")||(saved&&saved.tg)||"",pc:q.get("pc")||(saved&&saved.pc)||"steady"};
+function idx(k){return LEVELS.findIndex(function(l){return l.k===k})}
+if(!S.f||idx(S.lv)<0){location.replace("/professional/")}
+if(idx(S.tg)<idx(S.lv))S.tg=S.lv;
+var ps=LEVELS.slice(idx(S.lv),idx(S.tg)+1),cur=0,user=null,prog={};
+var ACC={limit:10,packs:0,next:{pack:1,from:11,to:25,price:10}};   /* closed until the server says otherwise */
+function isAdm(){return /[?&]preview=1/.test(location.search)||sessionStorage.getItem("saybon_admin_unlocked")==="true"||(user&&String(user.email||"").toLowerCase()==="saybon.fr@gmail.com")}
+function offset(i){return 0}   /* every level shows its own 100 slots; a paid set opens the same slots on every level */
+async function loadAccess(){try{var t=await user.getIdToken();var r=await fetch(API+"/api/pro/access",{headers:{Authorization:"Bearer "+t}});if(r.ok){ACC=await r.json();draw()}}catch(e){}}
+var SELL={A0:1,A1:1};   /* levels with sets on sale; the others show the lessons that exist, all open, and the rest as coming soon */
+var payBox=null;
+function orgAsk(){
+ if(!payBox){payBox=document.createElement("div");payBox.style.cssText="position:fixed;inset:0;z-index:99;background:rgba(0,10,8,.6);display:flex;align-items:center;justify-content:center;padding:18px";document.body.appendChild(payBox)}
+ payBox.innerHTML='<div style="width:min(380px,100%);background:rgba(12,40,32,.96);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:26px 22px 20px;color:#fff;text-align:center;font-family:Montserrat,system-ui,sans-serif"><div style="font:700 20px/1.25 Montserrat,system-ui,sans-serif;margin:4px 0 8px">These lessons open when your organisation unlocks them</div><div style="font:400 13px/1.5 Montserrat,system-ui,sans-serif;opacity:.8">Please ask your administrator to unlock the next set. It opens for you as soon as it is paid.</div><button id="payNo" style="display:block;width:100%;margin-top:18px;padding:12px;border:1px solid rgba(255,255,255,.35);border-radius:99px;cursor:pointer;font:600 14px Montserrat,system-ui,sans-serif;color:#fff;background:transparent">OK</button></div>';
+ payBox.style.display="flex";$("payNo").onclick=function(){payBox.style.display="none"};
+}
+function askPay(){
+ if(ACC.company){orgAsk();return}
+ var n=ACC.next;if(!n)return;
+ if(!payBox){payBox=document.createElement("div");payBox.style.cssText="position:fixed;inset:0;z-index:99;background:rgba(0,10,8,.6);display:flex;align-items:center;justify-content:center;padding:18px";document.body.appendChild(payBox)}
+ payBox.innerHTML='<div style="width:min(380px,100%);background:rgba(12,40,32,.96);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:26px 22px 20px;color:#fff;text-align:center;font-family:Montserrat,system-ui,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.5)">'
+  +'<div style="font:600 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7bf5b8">Unlock</div>'
+  +'<div style="font:700 22px/1.2 Montserrat,system-ui,sans-serif;margin:10px 0 4px">Lessons '+n.from+' to '+n.to+'</div>'
+  +'<div style="font:700 34px/1.1 Montserrat,system-ui,sans-serif;margin:8px 0 2px">$'+n.price+'</div>'
+  +'<div style="font:400 12px/1.4 Montserrat,system-ui,sans-serif;opacity:.75">Paid securely in cedis at today\'s rate</div>'
+  +'<button id="payGo" style="display:block;width:100%;margin-top:18px;padding:13px;border:0;border-radius:99px;cursor:pointer;font:700 15px Montserrat,system-ui,sans-serif;color:#0b3d2c;background:linear-gradient(180deg,#f4fcf7,#cfeedd)">Pay securely</button>'
+  +'<button id="payNo" style="display:block;width:100%;margin-top:8px;padding:11px;border:1px solid rgba(255,255,255,.35);border-radius:99px;cursor:pointer;font:600 14px Montserrat,system-ui,sans-serif;color:#fff;background:transparent">Not now</button>'
+  +'<div id="payEr" style="font:500 12px/1.4 Montserrat,system-ui,sans-serif;color:#ffb3b0;margin-top:8px;min-height:14px"></div></div>';
+ payBox.style.display="flex";
+ $("payNo").onclick=function(){payBox.style.display="none"};
+ $("payGo").onclick=async function(){var b=this;b.disabled=true;b.textContent="One moment...";
+  try{if(!user){location.href="/auth/";return}var t=await user.getIdToken();var r=await fetch(API+"/api/pro/pay/init",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:"{}"});var d=await r.json();if(!r.ok||!d.url)throw new Error(d.error||"Could not start the payment.");location.href=d.url}
+  catch(e){$("payEr").textContent=e.message;b.disabled=false;b.textContent="Pay securely"}};
+}
+var pr=window.proOf&&window.proOf(S.f),fd=window.proGroup&&window.proGroup(S.f);
+var NAME=S.f==="__other"?S.o:(pr?pr.name:(fd?fd.name:""));
+if(NAME)$("eb").textContent="French for Professionals · "+NAME;
+function PN(){try{var p=window.proOf&&window.proOf(S.f);return p?p.name:""}catch(e){return ""}}
+var G={"medical-professionals":"medical","legal-professionals":"legal","military-peacekeeping":"military","police-security":"police","immigration-customs-border":"border","banker":"banking","accountant":"banking","insurance-agent":"banking","freight-forwarder":"logistics","driver":"logistics","procurement":"logistics","hotel-receptionist":"hospitality","chef":"hospitality","tour-guide":"hospitality","flight-attendant":"hospitality","education-research":"education"};
+var LOCK='<svg class="tp-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+/* the lesson order for every level: r = regular lessons joined into one lesson, p = the field lesson */
+var P5=[{p:2},{p:1},{p:3},{p:4},{p:5}]; /* the five field lessons: interview, welcome, details, process, problem */
+var SEQ={
+ A0:[{r:[1,2]},{r:[3,4]},{r:[5]},{r:[6]},{r:[7,8]}].concat(P5),
+ A1:[{r:[1]},{r:[2]},{r:[5]},{r:[6]}].concat(P5),
+ A2:[{r:[1]},{r:[2]},{r:[3]},{r:[4]},{r:[5]},{r:[6]},{r:[7]},{r:[8]}].concat(P5),
+ B1:[{r:[1]}].concat(P5),
+ B2:[{r:[1]}].concat(P5),
+ C1:[{r:[1]}].concat(P5),
+ C2:[]
+};
+var TOTAL=100,SETS=[[1,25],[26,50],[51,75],[76,100]];
+function seq(l){return SEQ[l.k]||[{p:1}]}
+function RET(){return encodeURIComponent("/professional/hub.html"+location.search)}
+function scenDone(l,n){try{var d=JSON.parse(localStorage.getItem("sbpro_scen_done")||"{}");return !!d[(G[S.f]||"business")+"-"+l.k.toLowerCase()+(n>1?"-"+n:"")+"-"+S.pc]}catch(e){return false}}
+function isDone(l,e){
+ if(e.p)return scenDone(l,e.p);
+ var c=prog[l.key]||[];return e.r.every(function(n){return c.indexOf(n)>=0});
+}
+function levelDone(i){var l=ps[i];return seq(l).every(function(e){return isDone(l,e)})}
+function unlocked(i){
+ if(/[?&]preview=1/.test(location.search))return 99;
+ if(sessionStorage.getItem("saybon_admin_unlocked")==="true")return 99;
+ if(user&&String(user.email||"").toLowerCase()==="saybon.fr@gmail.com")return 99;
+ if(i>0&&!levelDone(i-1))return 0;
+ var l=ps[i],s=seq(l),k=0;while(k<s.length&&isDone(l,s[k]))k++;return Math.min(s.length,k+1);
+}
+function url(l,e){
+ if(e.p)return "scenario/lesson.html?g="+(G[S.f]||"business")+"&lv="+l.k.toLowerCase()+"&pc="+encodeURIComponent(S.pc)+(e.p>1?"&n="+e.p:"")+"&pn="+encodeURIComponent(PN())+"&seq=1&hub=1&ret="+RET();
+ return l.base+"pro/lesson"+e.r[0]+".html?c="+e.r.join(",")+"&g="+(G[S.f]||"business")+"&lv="+l.k.toLowerCase()+"&ret="+RET();
+}
+function themeFor(l){var id="th",href=l.theme+"theme.css?v=1",old=$(id);if(old&&old.getAttribute("href")===href)return;var k=document.createElement("link");k.id=id;k.rel="stylesheet";k.href=href;document.head.appendChild(k);if(old)k.onload=function(){old.remove()}}
+var RN={A0:{1:"Greetings",2:"My name",3:"How are you",4:"Enchanté and vous",5:"Please and thank you",6:"Reading practice",7:"Where you live",8:"Countries"}};
+var PNM={1:"Welcome",2:"Interview",3:"Taking details",4:"Explaining a process",5:"Handling a problem"};
+function nm(l,e){if(e.p)return PNM[e.p]+" ("+(PN()||"your field")+")";var a=(RN[l.k]||{}),x=e.r.map(function(n){return a[n]}).filter(Boolean);return "Core "+(e.r.length>1?"lessons "+e.r.join(" + "):"lesson "+e.r[0])+(x.length?" - "+x.join(" / "):"")}
+function draw(){
+ var l=ps[cur],m=unlocked(cur);themeFor(l);
+ $("h1").textContent=l.name;
+ var CHG='<button class="ic" id="icc" data-side="l" data-tip="Change your field, level or pace" aria-label="Change your field, level or pace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button>',HOM='<button class="ic" id="ich" data-side="r" data-tip="Back to the French for Professionals home page" aria-label="French for Professionals home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>';$("chips").innerHTML=CHG+(ps.length>1?ps.map(function(x,i){var lk=unlocked(i)===0;return'<button data-i="'+i+'" class="'+(i===cur?"on ":"")+(lk?"lk":"")+'">'+(lk?LOCK:"")+x.k+'</button>'}).join(""):"")+HOM;
+ $("chips").querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(unlocked(i)===0)return;cur=i;draw()}});
+function icGo(id,url){var b=$(id);b.onclick=function(){if(window.matchMedia("(hover:none)").matches&&!b.classList.contains("tip")){document.querySelectorAll(".ic.tip").forEach(function(x){x.classList.remove("tip")});b.classList.add("tip");setTimeout(function(){b.classList.remove("tip")},3500);return}location.href=url}}
+if(ACC.company&&$("icc"))$("icc").style.display="none";else icGo("icc","/professional/?change=1&go=me");icGo("ich","/professional/?home=1");
+ var h="",s=seq(l);
+ var off=offset(cur),lim=(isAdm()||!SELL[l.k])?9999:ACC.limit;
+ var real=s.length,payHtml=function(n){return '<button class="lesson locked" data-pay="1">'+LOCK+'<span class="tp-num">'+n+'</span></button>'};
+ SETS.forEach(function(g,gi){
+  var open=lim>=g[1],part=lim>g[0]-1&&lim<g[1];
+  h+='<div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:'+(gi?'18px':'4px')+' 2px 2px;color:#fff;font:700 .78rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase"><span>Lessons '+g[0]+' - '+g[1]+'</span><span style="opacity:.7;letter-spacing:.06em">'+((g[0]>real&&!SELL[l.k])?'Coming soon':(open?'Unlocked':(part?'Partly free':'Locked')))+'</span></div>';
+  for(var n=g[0];n<=g[1];n++){
+   if(n>real){h+=n>lim?payHtml(n):'<button class="lesson locked" title="Coming soon">'+LOCK+'<span class="tp-num">'+n+'</span></button>';continue}
+   h+=n<=m?(n<=lim?'<button class="lesson unlocked" data-n="'+n+'"><span class="tp-num">'+n+'</span></button>':payHtml(n)):'<button class="lesson locked">'+LOCK+'<span class="tp-num">'+n+'</span></button>';
+  }
+ });
+ $("grid").innerHTML=h;
+ $("grid").querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){location.href=url(l,seq(l)[+b.dataset.n-1])}});
+ $("grid").querySelectorAll("[data-pay]").forEach(function(b){b.onclick=askPay});
+}
+var qs="f="+encodeURIComponent(S.f)+"&o="+encodeURIComponent(S.f==="__other"?S.o:"")+"&lv="+S.lv+"&tg="+S.tg+"&pc="+encodeURIComponent(S.pc);
+$("bk").onclick=function(){location.href="/dashboard/"};
+$("ds").onclick=function(){location.href="/dashboard/"};
+
+themeFor(ps[cur]);
+onAuthStateChanged(auth,async function(u){
+ user=u;if(u&&saved&&saved.uid&&saved.uid!==u.uid){try{localStorage.removeItem("sbpro_sel")}catch(e){}location.replace("/professional/");return}
+ if(!u){draw();return}
+ var accP=loadAccess();
+ var CK="sbpro_prog_"+u.uid;try{var c=JSON.parse(localStorage.getItem(CK)||"null");if(c)prog=c}catch(e){}
+ draw();
+ var before=JSON.stringify(prog);
+ await Promise.all(ps.map(async function(l){try{var ac=new AbortController(),t=setTimeout(function(){ac.abort()},12000);var r=await fetch(API+"/api/levelProgress?uid="+u.uid+"&level="+l.key,{signal:ac.signal});clearTimeout(t);var d=await r.json();prog[l.key]=(d.completedLessons||[]).map(Number)}catch(e){if(!prog[l.key])prog[l.key]=[]}}));
+ try{localStorage.setItem(CK,JSON.stringify(prog))}catch(e){}
+ if(JSON.stringify(prog)!==before)draw();
+ try{await accP}catch(e){}
+ if(ACC.company&&!ACC.admin){try{var l0=ps[0],tot=seq(l0).filter(function(e){return isDone(l0,e)}).length,tk=await u.getIdToken();fetch(API+"/api/company/ping",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tk},body:JSON.stringify({done:tot})})}catch(e){}}
+});
+</script>
+<script src="/js/saybon-tips.js?v=1" defer></script>
+<a href="/professional/path.html" id="sbProPath" style="position:fixed;right:16px;bottom:16px;z-index:60;padding:11px 18px;border-radius:999px;border:1px solid rgba(244,217,138,.7);background:rgba(10,30,22,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f4d98a;font:700 14px Nunito,Montserrat,sans-serif;text-decoration:none">Dialogue lessons</a>
+</body>
+</html>

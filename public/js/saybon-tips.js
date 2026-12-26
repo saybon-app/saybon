@@ -1,3 +1,4 @@
+/*SBOW*/(function(){try{if(/[?&]audiocheck=/.test(location.search)||localStorage.getItem("sb_audiocheck")==="1"){var s=document.createElement("script");s.src="/js/audio-overlap-watch.js?v=1";document.head.appendChild(s)}}catch(e){}})();
 /* SayBon: tiny hover notes for every icon (and every title) on the platform. */
 (function () {
   if (window.__sbTips) return; window.__sbTips = 1;
