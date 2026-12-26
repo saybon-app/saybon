@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Military and Peacekeeping - A2 lesson 1 - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href=window.__sbBack" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), HUB = q.get('hub') === '1', RET = q.get('ret') || '';
+  window.__sbBack = (HUB && RET.indexOf('/professional/hub.html') === 0) ? RET : '/professional/scenario/?g=military';
+  window.__sbAB = '/assets/audio/flow/pro-military-a2-1/';
+  var INTRO = "Welcome! Today you are the professional. Today's mission: Morning briefing: the patrol of the day. A client speaks first, and you answer. I say the client's line and your answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "pro-military-a2-1", level: "A2", lessonNo: 1, cardTitle: "Morning briefing: the patrol of the day", title: "Military and Peacekeeping \u00b7 Morning briefing: the patrol of the day", goal: "Morning briefing: the patrol of the day",
+    progress: HUB ? { level: "a2", lesson: 1 } : null, back: window.__sbBack,
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour. Quelle est la mission d'aujourd'hui ?",
+  "en": "Hello. What is today's mission?",
+  "refQ": "Bonjour. Quelle est la mission d'aujourd'hui ?",
+  "refA": "Aujourd'hui, nous faisons une patrouille au nord.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    6
+   ],
+   [
+    "qc2",
+    6
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "À quelle heure partons-nous ?",
+  "en": "What time do we leave?",
+  "refQ": "À quelle heure partons-nous ?",
+  "refA": "Nous partons à six heures, devant le portail.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Qu'est-ce qu'on prend ?",
+  "en": "What are we taking?",
+  "refQ": "Qu'est-ce qu'on prend ?",
+  "refA": "Prenez de l'eau, une radio et une carte.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Il pleut beaucoup.",
+  "en": "It's raining a lot.",
+  "refQ": "Il pleut beaucoup.",
+  "refA": "Prenez aussi une veste.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "pro-military-a2-1-s", scene: {"lesson": 1, "prebaked": true, "bg": "town-street.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the client: Today we are doing a patrol to the north", "Answer the client: We leave at six, in front of the gate", "Answer the client: Take water, a radio and a map", "Answer the client: Also take a jacket"], "briefText": "First, answer the client, say: Today we are doing a patrol to the north. Then, answer the client, say: We leave at six, in front of the gate. Next, answer the client, say: Take water, a radio and a map. And last, answer the client, say: Also take a jacket.", "chips": ["Today we", "We leave", "Take water", "Also take"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Aujourd'hui, nous faisons une patrouille au nord.", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour. Quelle est la mission d'aujourd'hui ?", "capt": "A client, the woman with the baguettes is speaking to you!", "prompt": "Answer: Today we are doing a patrol to the north.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Nous partons à six heures, devant le portail.", "narr": "p2", "clip": "../k2_q", "fr": "À quelle heure partons-nous ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: We leave at six, in front of the gate.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Prenez de l'eau, une radio et une carte.", "narr": "p3", "clip": "../k3_q", "fr": "Qu'est-ce qu'on prend ?", "capt": "The woman with the red scarf is speaking to you!", "prompt": "Answer: Take water, a radio and a map.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Prenez aussi une veste.", "narr": "p4", "clip": "../k4_q", "fr": "Il pleut beaucoup.", "capt": "The young man in the yellow hoodie is speaking to you!", "prompt": "Answer: Also take a jacket.", "task": 3}], "bgPhone": "town-street-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

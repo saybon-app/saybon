@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Police and Security - A0 lesson 4 - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href=window.__sbBack" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), HUB = q.get('hub') === '1', RET = q.get('ret') || '';
+  window.__sbBack = (HUB && RET.indexOf('/professional/hub.html') === 0) ? RET : '/professional/scenario/?g=police';
+  window.__sbAB = '/assets/audio/flow/pro-police-a0-4/';
+  var INTRO = "Welcome! Today you are the professional. Today's mission: Say the first two steps, one after the other. A client speaks first, and you answer. I say the client's line and your answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "pro-police-a0-4", level: "A0", lessonNo: 4, cardTitle: "Say the first two steps, one after the other", title: "Police and Security \u00b7 Say the first two steps, one after the other", goal: "Say the first two steps, one after the other",
+    progress: HUB ? { level: "a0-tout-public", lesson: 4 } : null, back: window.__sbBack,
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour. Qu'est-ce que je fais ?",
+  "en": "Hello. What do I do?",
+  "refQ": "Bonjour. Qu'est-ce que je fais ?",
+  "refA": "D'abord, décrivez ce qui s'est passé.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Voilà. Et après ?",
+  "en": "Here you are. And then?",
+  "refQ": "Voilà. Et après ?",
+  "refA": "Ensuite, donnez vos coordonnées.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Je ne comprends pas.",
+  "en": "I don't understand.",
+  "refQ": "Je ne comprends pas.",
+  "refA": "Pas de problème. Regardez : décrivez ce qui s'est passé.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "pro-police-a0-4-s", scene: {"lesson": 4, "prebaked": true, "bg": "town-street.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the client: First, describe what happened", "Answer the client: Next, give your contact details", "Answer the client: No problem. Look: describe what happened"], "briefText": "First, answer the client, say: First, describe what happened. Then, answer the client, say: Next, give your contact details. And last, answer the client, say: No problem. Look: describe what happened.", "chips": ["First describe", "Next give", "No problem"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "D'abord, décrivez ce qui s'est passé.", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour. Qu'est-ce que je fais ?", "capt": "A client, the woman with the baguettes is speaking to you!", "prompt": "Answer: First, describe what happened.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Ensuite, donnez vos coordonnées.", "narr": "p2", "clip": "../k2_q", "fr": "Voilà. Et après ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: Next, give your contact details.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Pas de problème. Regardez : décrivez ce qui s'est passé.", "narr": "p3", "clip": "../k3_q", "fr": "Je ne comprends pas.", "capt": "The woman with the red scarf is speaking to you!", "prompt": "Answer: No problem. Look: describe what happened.", "task": 2}], "bgPhone": "town-street-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

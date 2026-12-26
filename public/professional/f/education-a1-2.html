@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Education and research - A1 lesson 2 - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href=window.__sbBack" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), HUB = q.get('hub') === '1', RET = q.get('ret') || '';
+  window.__sbBack = (HUB && RET.indexOf('/professional/hub.html') === 0) ? RET : '/professional/scenario/?g=education';
+  window.__sbAB = '/assets/audio/flow/pro-education-a1-2/';
+  var INTRO = "Welcome! Today you are the professional. Today's mission: Introduce yourself at a job interview. A client speaks first, and you answer. I say the client's line and your answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "pro-education-a1-2", level: "A1", lessonNo: 2, cardTitle: "Introduce yourself at a job interview", title: "Education and research \u00b7 Introduce yourself at a job interview", goal: "Introduce yourself at a job interview",
+    progress: HUB ? { level: "a1", lesson: 2 } : null, back: window.__sbBack,
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour. Parlez-moi de vous.",
+  "en": "Hello. Tell me about yourself.",
+  "refQ": "Bonjour. Parlez-moi de vous.",
+  "refA": "J'ai vingt-cinq ans et j'habite en ville.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Qu'est-ce que vous faites en ce moment ?",
+  "en": "What are you doing at the moment?",
+  "refQ": "Qu'est-ce que vous faites en ce moment ?",
+  "refA": "J'étudie le français et je cherche du travail.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    8
+   ],
+   [
+    "q",
+    8
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Pourquoi voulez-vous travailler à l'école ?",
+  "en": "Why do you want to work at the school?",
+  "refQ": "Pourquoi voulez-vous travailler à l'école ?",
+  "refA": "J'aime travailler avec les élèves.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "as",
+    5
+   ],
+   [
+    "a",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Vous commencez quand ?",
+  "en": "When do you start?",
+  "refQ": "Vous commencez quand ?",
+  "refA": "Je peux commencer lundi.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "as",
+    4
+   ],
+   [
+    "a",
+    4
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "pro-education-a1-2-s", scene: {"lesson": 2, "prebaked": true, "bg": "park.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the client: I'm twenty-five and I live in town", "Answer the client: I study French and I'm looking for work", "Answer the client: I like working with students", "Answer the client: I can start on Monday"], "briefText": "First, answer the client, say: I'm twenty-five and I live in town. Then, answer the client, say: I study French and I'm looking for work. Next, answer the client, say: I like working with students. And last, answer the client, say: I can start on Monday.", "chips": ["I m", "I study", "I like", "I can"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "J'ai vingt-cinq ans et j'habite en ville.", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour. Parlez-moi de vous.", "capt": "A client, the woman with the baguettes is speaking to you!", "prompt": "Answer: I'm twenty-five and I live in town.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "J'étudie le français et je cherche du travail.", "narr": "p2", "clip": "../k2_q", "fr": "Qu'est-ce que vous faites en ce moment ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: I study French and I'm looking for work.", "task": 1}, {"id": "k3", "who": "friend", "expected": "J'aime travailler avec les élèves.", "narr": "p3", "clip": "../k3_q", "fr": "Pourquoi voulez-vous travailler à l'école ?", "capt": "The woman with the red scarf is speaking to you!", "prompt": "Answer: I like working with students.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Je peux commencer lundi.", "narr": "p4", "clip": "../k4_q", "fr": "Vous commencez quand ?", "capt": "The young man in the yellow hoodie is speaking to you!", "prompt": "Answer: I can start on Monday.", "task": 3}], "bgPhone": "park-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Police and Security - A0 lesson 3 - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href=window.__sbBack" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), HUB = q.get('hub') === '1', RET = q.get('ret') || '';
+  window.__sbBack = (HUB && RET.indexOf('/professional/hub.html') === 0) ? RET : '/professional/scenario/?g=police';
+  window.__sbAB = '/assets/audio/flow/pro-medical-a0-3/';
+  var INTRO = "Welcome! Today you are the professional. Today's mission: Ask for a phone number and a reference number. A client speaks first, and you answer. I say the client's line and your answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "pro-police-a0-3", level: "A0", lessonNo: 3, cardTitle: "Ask for a phone number and a reference number", title: "Police and Security \u00b7 Ask for a phone number and a reference number", goal: "Ask for a phone number and a reference number",
+    progress: HUB ? { level: "a0-tout-public", lesson: 3 } : null, back: window.__sbBack,
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour.",
+  "en": "Hello.",
+  "refQ": "Bonjour.",
+  "refA": "Bonjour. Votre numéro de téléphone, s'il vous plaît ?",
+  "teach": [
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "C'est le un, deux, trois, quatre, cinq.",
+  "en": "It's number one, two, three, four, five.",
+  "refQ": "C'est le un, deux, trois, quatre, cinq.",
+  "refA": "Merci. Votre numéro de dossier, s'il vous plaît ?",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Je n'ai pas de numéro.",
+  "en": "I don't have a number.",
+  "refQ": "Je n'ai pas de numéro.",
+  "refA": "Pas de problème. Un instant, s'il vous plaît.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "pro-police-a0-3-s", scene: {"lesson": 3, "prebaked": true, "bg": "town-street.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the client: Hello. Your phone number, please", "Answer the client: Thank you. Your file number, please", "Answer the client: No problem. One moment, please"], "briefText": "First, answer the client, say: Hello. Your phone number, please. Then, answer the client, say: Thank you. Your file number, please. And last, answer the client, say: No problem. One moment, please.", "chips": ["Hello Your", "Thank you", "No problem"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Bonjour. Votre numéro de téléphone, s'il vous plaît ?", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour.", "capt": "A client, the woman with the baguettes is speaking to you!", "prompt": "Answer: Hello. Your phone number, please?", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Merci. Votre numéro de dossier, s'il vous plaît ?", "narr": "p2", "clip": "../k2_q", "fr": "C'est le un, deux, trois, quatre, cinq.", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: Thank you. Your file number, please?", "task": 1}, {"id": "k3", "who": "friend", "expected": "Pas de problème. Un instant, s'il vous plaît.", "narr": "p3", "clip": "../k3_q", "fr": "Je n'ai pas de numéro.", "capt": "The woman with the red scarf is speaking to you!", "prompt": "Answer: No problem. One moment, please.", "task": 2}], "bgPhone": "town-street-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

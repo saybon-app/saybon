@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Education and research - A1 lesson 1 - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href=window.__sbBack" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), HUB = q.get('hub') === '1', RET = q.get('ret') || '';
+  window.__sbBack = (HUB && RET.indexOf('/professional/hub.html') === 0) ? RET : '/professional/scenario/?g=education';
+  window.__sbAB = '/assets/audio/flow/pro-education-a1-1/';
+  var INTRO = "Welcome! Today you are the professional. Today's mission: Take a student's name, class and group. A client speaks first, and you answer. I say the client's line and your answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "pro-education-a1-1", level: "A1", lessonNo: 1, cardTitle: "Take a student's name, class and group", title: "Education and research \u00b7 Take a student's name, class and group", goal: "Take a student's name, class and group",
+    progress: HUB ? { level: "a1", lesson: 1 } : null, back: window.__sbBack,
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour, c'est mon premier jour.",
+  "en": "Hello, it's my first day.",
+  "refQ": "Bonjour, c'est mon premier jour.",
+  "refA": "Bienvenue. Quelle est votre classe ?",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Je suis dans la classe B.",
+  "en": "I'm in class B.",
+  "refQ": "Je suis dans la classe B.",
+  "refA": "Et quel est votre groupe ?",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Je suis dans le groupe deux.",
+  "en": "I'm in group two.",
+  "refQ": "Je suis dans le groupe deux.",
+  "refA": "Très bien. Voici votre salle.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    5
+   ],
+   [
+    "a",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Je ne trouve pas ma salle.",
+  "en": "I can't find my classroom.",
+  "refQ": "Je ne trouve pas ma salle.",
+  "refA": "Pas de problème. Suivez-moi, s'il vous plaît.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "pro-education-a1-1-s", scene: {"lesson": 1, "prebaked": true, "bg": "park.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the client: Welcome. What is your class", "Answer the client: And which group are you in", "Answer the client: Very good. Here is your room", "Answer the client: No problem. Follow me, please"], "briefText": "First, answer the client, say: Welcome. What is your class. Then, answer the client, say: And which group are you in. Next, answer the client, say: Very good. Here is your room. And last, answer the client, say: No problem. Follow me, please.", "chips": ["Welcome What", "And which", "Very good", "No problem"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Bienvenue. Quelle est votre classe ?", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour, c'est mon premier jour.", "capt": "A client, the woman with the baguettes is speaking to you!", "prompt": "Answer: Welcome. What is your class?", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Et quel est votre groupe ?", "narr": "p2", "clip": "../k2_q", "fr": "Je suis dans la classe B.", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: And which group are you in?", "task": 1}, {"id": "k3", "who": "friend", "expected": "Très bien. Voici votre salle.", "narr": "p3", "clip": "../k3_q", "fr": "Je suis dans le groupe deux.", "capt": "The woman with the red scarf is speaking to you!", "prompt": "Answer: Very good. Here is your room.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Pas de problème. Suivez-moi, s'il vous plaît.", "narr": "p4", "clip": "../k4_q", "fr": "Je ne trouve pas ma salle.", "capt": "The young man in the yellow hoodie is speaking to you!", "prompt": "Answer: No problem. Follow me, please.", "task": 3}], "bgPhone": "park-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

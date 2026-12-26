@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Immigration, Customs and Border - C1 lesson 1 - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href=window.__sbBack" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), HUB = q.get('hub') === '1', RET = q.get('ret') || '';
+  window.__sbBack = (HUB && RET.indexOf('/professional/hub.html') === 0) ? RET : '/professional/scenario/?g=border';
+  window.__sbAB = '/assets/audio/flow/pro-border-c1-1/';
+  var INTRO = "Welcome! Today you are the professional. Today's mission: Report an incident. A client speaks first, and you answer. I say the client's line and your answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "pro-border-c1-1", level: "C1", lessonNo: 1, cardTitle: "Report an incident", title: "Immigration, Customs and Border \u00b7 Report an incident", goal: "Report an incident",
+    progress: HUB ? { level: "c1", lesson: 1 } : null, back: window.__sbBack,
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour, pouvez-vous me raconter ce qui s'est passé ?",
+  "en": "",
+  "refQ": "Bonjour, pouvez-vous me raconter ce qui s'est passé ?",
+  "refA": "Vers quatorze heures, un véhicule a tenté de passer sans contrôle.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    8
+   ],
+   [
+    "qc2",
+    8
+   ],
+   [
+    "qs",
+    9
+   ],
+   [
+    "q",
+    9
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Qu'avez-vous fait à ce moment-là ?",
+  "en": "",
+  "refQ": "Qu'avez-vous fait à ce moment-là ?",
+  "refA": "Nous avons bloqué la voie et demandé aux occupants de descendre.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Y a-t-il eu des blessés ?",
+  "en": "",
+  "refQ": "Y a-t-il eu des blessés ?",
+  "refA": "Non, personne n'a été blessé, mais le véhicule a été endommagé.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Et la suite ?",
+  "en": "",
+  "refQ": "Et la suite ?",
+  "refA": "Les documents ont été saisis et le rapport complet sera prêt ce soir.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    13
+   ],
+   [
+    "a",
+    13
+   ]
+  ]
+ },
+ {
+  "id": "k5",
+  "fr": "Il manque une pièce au dossier.",
+  "en": "",
+  "refQ": "Il manque une pièce au dossier.",
+  "refA": "Je la complète tout de suite.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "pro-border-c1-1-s", scene: {"lesson": 1, "prebaked": true, "bg": "town-street.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Report an incident"], "briefText": "Your mission: Report an incident. Answer each client the way a professional would.", "chips": ["Vers quatorze", "Nous avons", "Non personne", "Les documents", "Je la"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Vers quatorze heures, un véhicule a tenté de passer sans contrôle.", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour, pouvez-vous me raconter ce qui s'est passé ?", "capt": "A client, the woman with the baguettes is speaking to you!", "prompt": "Answer the client", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Nous avons bloqué la voie et demandé aux occupants de descendre.", "narr": "p2", "clip": "../k2_q", "fr": "Qu'avez-vous fait à ce moment-là ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer the client", "task": 1}, {"id": "k3", "who": "friend", "expected": "Non, personne n'a été blessé, mais le véhicule a été endommagé.", "narr": "p3", "clip": "../k3_q", "fr": "Y a-t-il eu des blessés ?", "capt": "The woman with the red scarf is speaking to you!", "prompt": "Answer the client", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Les documents ont été saisis et le rapport complet sera prêt ce soir.", "narr": "p4", "clip": "../k4_q", "fr": "Et la suite ?", "capt": "The young man in the yellow hoodie is speaking to you!", "prompt": "Answer the client", "task": 3}, {"id": "k5", "who": "friend", "expected": "Je la complète tout de suite.", "narr": "p5", "clip": "../k5_q", "fr": "Il manque une pièce au dossier.", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer the client", "task": 4}], "bgPhone": "town-street-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

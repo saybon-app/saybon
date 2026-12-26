@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Education and research - C2 lesson 1 - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href=window.__sbBack" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), HUB = q.get('hub') === '1', RET = q.get('ret') || '';
+  window.__sbBack = (HUB && RET.indexOf('/professional/hub.html') === 0) ? RET : '/professional/scenario/?g=education';
+  window.__sbAB = '/assets/audio/flow/pro-education-c2-1/';
+  var INTRO = "Welcome! Today you are the professional. Today's mission: Lead a formal committee. A client speaks first, and you answer. I say the client's line and your answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "pro-education-c2-1", level: "C2", lessonNo: 1, cardTitle: "Lead a formal committee", title: "Education and research \u00b7 Lead a formal committee", goal: "Lead a formal committee",
+    progress: HUB ? { level: "c2", lesson: 1 } : null, back: window.__sbBack,
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Pouvons-nous ouvrir la séance ?",
+  "en": "",
+  "refQ": "Pouvons-nous ouvrir la séance ?",
+  "refA": "Bonjour à toutes et à tous. Je déclare la séance ouverte.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Quel est le premier point ?",
+  "en": "",
+  "refQ": "Quel est le premier point ?",
+  "refA": "Le premier point concerne la révision du règlement des examens.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Qui souhaite prendre la parole ?",
+  "en": "",
+  "refQ": "Qui souhaite prendre la parole ?",
+  "refA": "Je vous invite à lever la main, et chacun s'exprimera à tour de rôle.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac1",
+    7
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "as",
+    14
+   ],
+   [
+    "a",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Comment trancherons-nous ?",
+  "en": "",
+  "refQ": "Comment trancherons-nous ?",
+  "refA": "Nous procéderons à un vote, puis le compte rendu sera diffusé.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    11
+   ],
+   [
+    "a",
+    11
+   ]
+  ]
+ },
+ {
+  "id": "k5",
+  "fr": "Je propose de reporter ce point.",
+  "en": "",
+  "refQ": "Je propose de reporter ce point.",
+  "refA": "Nous mettrons cette proposition au vote.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "pro-education-c2-1-s", scene: {"lesson": 1, "prebaked": true, "bg": "park.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Lead a formal committee"], "briefText": "Your mission: Lead a formal committee. Answer each client the way a professional would.", "chips": ["Bonjour à", "Le premier", "Je vous", "Nous procéderons", "Nous mettrons"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Bonjour à toutes et à tous. Je déclare la séance ouverte.", "narr": "p1", "clip": "../k1_q", "fr": "Pouvons-nous ouvrir la séance ?", "capt": "A client, the woman with the baguettes is speaking to you!", "prompt": "Answer the client", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Le premier point concerne la révision du règlement des examens.", "narr": "p2", "clip": "../k2_q", "fr": "Quel est le premier point ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer the client", "task": 1}, {"id": "k3", "who": "friend", "expected": "Je vous invite à lever la main, et chacun s'exprimera à tour de rôle.", "narr": "p3", "clip": "../k3_q", "fr": "Qui souhaite prendre la parole ?", "capt": "The woman with the red scarf is speaking to you!", "prompt": "Answer the client", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Nous procéderons à un vote, puis le compte rendu sera diffusé.", "narr": "p4", "clip": "../k4_q", "fr": "Comment trancherons-nous ?", "capt": "The young man in the yellow hoodie is speaking to you!", "prompt": "Answer the client", "task": 3}, {"id": "k5", "who": "friend", "expected": "Nous mettrons cette proposition au vote.", "narr": "p5", "clip": "../k5_q", "fr": "Je propose de reporter ce point.", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer the client", "task": 4}], "bgPhone": "park-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Business, consulting and office - B2 lesson 4 - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href=window.__sbBack" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), HUB = q.get('hub') === '1', RET = q.get('ret') || '';
+  window.__sbBack = (HUB && RET.indexOf('/professional/hub.html') === 0) ? RET : '/professional/scenario/?g=business';
+  window.__sbAB = '/assets/audio/flow/pro-business-b2-4/';
+  var INTRO = "Welcome! Today you are the professional. Today's mission: Explain steps, conditions and what happens if something is missing. A client speaks first, and you answer. I say the client's line and your answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "pro-business-b2-4", level: "B2", lessonNo: 4, cardTitle: "Explain steps, conditions and what happens if something is missing", title: "Business, consulting and office \u00b7 Explain steps, conditions and what happens if something is missing", goal: "Explain steps, conditions and what happens if something is missing",
+    progress: HUB ? { level: "b2", lesson: 4 } : null, back: window.__sbBack,
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Je ne comprends pas bien la procédure.",
+  "en": "",
+  "refQ": "Je ne comprends pas bien la procédure.",
+  "refA": "Je vous l'explique simplement : il y a trois étapes, et la dernière est la plus importante.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    10
+   ],
+   [
+    "ac1",
+    10
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "as",
+    17
+   ],
+   [
+    "a",
+    17
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Quelle est la première étape ?",
+  "en": "",
+  "refQ": "Quelle est la première étape ?",
+  "refA": "La première étape est simple : envoyez votre demande.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Et si je ne peux pas le faire aujourd'hui ?",
+  "en": "",
+  "refQ": "Et si je ne peux pas le faire aujourd'hui ?",
+  "refA": "Dans ce cas, vous pouvez revenir demain, sans rien perdre.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qc2",
+    5
+   ],
+   [
+    "qs",
+    10
+   ],
+   [
+    "q",
+    10
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "ac2",
+    7
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Quelle est la dernière étape ?",
+  "en": "",
+  "refQ": "Quelle est la dernière étape ?",
+  "refA": "La dernière : confirmez la date, sinon la procédure n'est pas valable.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac1",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    12
+   ],
+   [
+    "a",
+    12
+   ]
+  ]
+ },
+ {
+  "id": "k5",
+  "fr": "Et si je commets une erreur en route ?",
+  "en": "",
+  "refQ": "Et si je commets une erreur en route ?",
+  "refA": "Prévenez-moi tout de suite, nous la corrigerons ensemble.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qc2",
+    4
+   ],
+   [
+    "qs",
+    9
+   ],
+   [
+    "q",
+    9
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "pro-business-b2-4-s", scene: {"lesson": 4, "prebaked": true, "bg": "cafe-de-la-place.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Explain steps, conditions and what happens if something is missing"], "briefText": "Your mission: Explain steps, conditions and what happens if something is missing. Answer each client the way a professional would.", "chips": ["Je vous", "La première", "Dans ce", "La dernière", "Prévenez-moi tout"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Je vous l'explique simplement : il y a trois étapes, et la dernière est la plus importante.", "narr": "p1", "clip": "../k1_q", "fr": "Je ne comprends pas bien la procédure.", "capt": "A client, the woman with the baguettes is speaking to you!", "prompt": "Answer the client", "task": 0}, {"id": "k2", "who": "teacher", "expected": "La première étape est simple : envoyez votre demande.", "narr": "p2", "clip": "../k2_q", "fr": "Quelle est la première étape ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer the client", "task": 1}, {"id": "k3", "who": "friend", "expected": "Dans ce cas, vous pouvez revenir demain, sans rien perdre.", "narr": "p3", "clip": "../k3_q", "fr": "Et si je ne peux pas le faire aujourd'hui ?", "capt": "The woman with the red scarf is speaking to you!", "prompt": "Answer the client", "task": 2}, {"id": "k4", "who": "teacher", "expected": "La dernière : confirmez la date, sinon la procédure n'est pas valable.", "narr": "p4", "clip": "../k4_q", "fr": "Quelle est la dernière étape ?", "capt": "The young man in the yellow hoodie is speaking to you!", "prompt": "Answer the client", "task": 3}, {"id": "k5", "who": "friend", "expected": "Prévenez-moi tout de suite, nous la corrigerons ensemble.", "narr": "p5", "clip": "../k5_q", "fr": "Et si je commets une erreur en route ?", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer the client", "task": 4}]} }
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Police and Security - A1 lesson 1 - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href=window.__sbBack" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), HUB = q.get('hub') === '1', RET = q.get('ret') || '';
+  window.__sbBack = (HUB && RET.indexOf('/professional/hub.html') === 0) ? RET : '/professional/scenario/?g=police';
+  window.__sbAB = '/assets/audio/flow/pro-police-a1-1/';
+  var INTRO = "Welcome! Today you are the professional. Today's mission: Take a name and an identity card. A client speaks first, and you answer. I say the client's line and your answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "pro-police-a1-1", level: "A1", lessonNo: 1, cardTitle: "Take a name and an identity card", title: "Police and Security \u00b7 Take a name and an identity card", goal: "Take a name and an identity card",
+    progress: HUB ? { level: "a1", lesson: 1 } : null, back: window.__sbBack,
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour, j'ai un problème.",
+  "en": "Hello, I have a problem.",
+  "refQ": "Bonjour, j'ai un problème.",
+  "refA": "Je vous écoute. Votre pièce d'identité, s'il vous plaît.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "ac2",
+    6
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Voilà ma carte d'identité.",
+  "en": "Here is my ID card.",
+  "refQ": "Voilà ma carte d'identité.",
+  "refA": "Merci. Quelle est votre adresse ?",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "J'habite rue de la Gare, numéro douze.",
+  "en": "I live on Station Street, number twelve.",
+  "refQ": "J'habite rue de la Gare, numéro douze.",
+  "refA": "Merci. Asseyez-vous ici, s'il vous plaît.",
+  "teach": [
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc1",
+    5
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Je n'ai pas ma carte sur moi.",
+  "en": "I don't have my card on me.",
+  "refQ": "Je n'ai pas ma carte sur moi.",
+  "refA": "Ce n'est pas grave. Quelle est votre adresse ?",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "pro-police-a1-1-s", scene: {"lesson": 1, "prebaked": true, "bg": "town-street.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the client: I'm listening. Your ID, please", "Answer the client: Thank you. What is your address", "Answer the client: Thank you. Sit here, please", "Answer the client: It's not serious. What is your address"], "briefText": "First, answer the client, say: I'm listening. Your ID, please. Then, answer the client, say: Thank you. What is your address. Next, answer the client, say: Thank you. Sit here, please. And last, answer the client, say: It's not serious. What is your address.", "chips": ["I m", "Thank you", "Thank you", "It s"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Je vous écoute. Votre pièce d'identité, s'il vous plaît.", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour, j'ai un problème.", "capt": "A client, the woman with the baguettes is speaking to you!", "prompt": "Answer: I'm listening. Your ID, please.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Merci. Quelle est votre adresse ?", "narr": "p2", "clip": "../k2_q", "fr": "Voilà ma carte d'identité.", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: Thank you. What is your address?", "task": 1}, {"id": "k3", "who": "friend", "expected": "Merci. Asseyez-vous ici, s'il vous plaît.", "narr": "p3", "clip": "../k3_q", "fr": "J'habite rue de la Gare, numéro douze.", "capt": "The woman with the red scarf is speaking to you!", "prompt": "Answer: Thank you. Sit here, please.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Ce n'est pas grave. Quelle est votre adresse ?", "narr": "p4", "clip": "../k4_q", "fr": "Je n'ai pas ma carte sur moi.", "capt": "The young man in the yellow hoodie is speaking to you!", "prompt": "Answer: It's not serious. What is your address?", "task": 3}], "bgPhone": "town-street-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

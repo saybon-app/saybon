@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Logistics and supply - B1 lesson 1 - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href=window.__sbBack" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), HUB = q.get('hub') === '1', RET = q.get('ret') || '';
+  window.__sbBack = (HUB && RET.indexOf('/professional/hub.html') === 0) ? RET : '/professional/scenario/?g=logistics';
+  window.__sbAB = '/assets/audio/flow/pro-logistics-b1-1/';
+  var INTRO = "Welcome! Today you are the professional. Today's mission: Explain a delay. A client speaks first, and you answer. I say the client's line and your answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "pro-logistics-b1-1", level: "B1", lessonNo: 1, cardTitle: "Explain a delay", title: "Logistics and supply \u00b7 Explain a delay", goal: "Explain a delay",
+    progress: HUB ? { level: "b1", lesson: 1 } : null, back: window.__sbBack,
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour, pourquoi ma livraison est en retard ?",
+  "en": "",
+  "refQ": "Bonjour, pourquoi ma livraison est en retard ?",
+  "refA": "Il y a eu un problème avec le camion.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    7
+   ],
+   [
+    "qc2",
+    7
+   ],
+   [
+    "qs",
+    8
+   ],
+   [
+    "q",
+    8
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Quand va-t-elle arriver ?",
+  "en": "",
+  "refQ": "Quand va-t-elle arriver ?",
+  "refA": "Elle devrait arriver jeudi, avant midi.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "ac2",
+    2
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Personne ne m'a appelé.",
+  "en": "",
+  "refQ": "Personne ne m'a appelé.",
+  "refA": "Nous allons vous envoyer un message dès que possible.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Je peux avoir une réduction ?",
+  "en": "",
+  "refQ": "Je peux avoir une réduction ?",
+  "refA": "Je vais en parler et je vous réponds demain.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k5",
+  "fr": "C'est inacceptable !",
+  "en": "",
+  "refQ": "C'est inacceptable !",
+  "refA": "Je comprends votre colère. Je m'en occupe.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qc2",
+    1
+   ],
+   [
+    "qs",
+    3
+   ],
+   [
+    "q",
+    3
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "pro-logistics-b1-1-s", scene: {"lesson": 1, "prebaked": true, "bg": "market.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Explain a delay"], "briefText": "Your mission: Explain a delay. Answer each client the way a professional would.", "chips": ["Il y", "Elle devrait", "Nous allons", "Je vais", "Je comprends"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Il y a eu un problème avec le camion.", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour, pourquoi ma livraison est en retard ?", "capt": "A client, the woman with the baguettes is speaking to you!", "prompt": "Answer the client", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Elle devrait arriver jeudi, avant midi.", "narr": "p2", "clip": "../k2_q", "fr": "Quand va-t-elle arriver ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer the client", "task": 1}, {"id": "k3", "who": "friend", "expected": "Nous allons vous envoyer un message dès que possible.", "narr": "p3", "clip": "../k3_q", "fr": "Personne ne m'a appelé.", "capt": "The woman with the red scarf is speaking to you!", "prompt": "Answer the client", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Je vais en parler et je vous réponds demain.", "narr": "p4", "clip": "../k4_q", "fr": "Je peux avoir une réduction ?", "capt": "The young man in the yellow hoodie is speaking to you!", "prompt": "Answer the client", "task": 3}, {"id": "k5", "who": "friend", "expected": "Je comprends votre colère. Je m'en occupe.", "narr": "p5", "clip": "../k5_q", "fr": "C'est inacceptable !", "capt": "The woman with the baguettes is speaking to you!", "prompt": "Answer the client", "task": 4}], "bgPhone": "market-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

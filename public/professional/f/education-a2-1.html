@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Education and research - A2 lesson 1 - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href=window.__sbBack" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), HUB = q.get('hub') === '1', RET = q.get('ret') || '';
+  window.__sbBack = (HUB && RET.indexOf('/professional/hub.html') === 0) ? RET : '/professional/scenario/?g=education';
+  window.__sbAB = '/assets/audio/flow/pro-education-a2-1/';
+  var INTRO = "Welcome! Today you are the professional. Today's mission: Timetable and schedule. A client speaks first, and you answer. I say the client's line and your answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "pro-education-a2-1", level: "A2", lessonNo: 1, cardTitle: "Timetable and schedule", title: "Education and research \u00b7 Timetable and schedule", goal: "Timetable and schedule",
+    progress: HUB ? { level: "a2", lesson: 1 } : null, back: window.__sbBack,
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Bonjour, quel est mon emploi du temps ?",
+  "en": "Hello, what is my timetable?",
+  "refQ": "Bonjour, quel est mon emploi du temps ?",
+  "refA": "Le lundi, vous avez cours de huit heures à midi.",
+  "teach": [
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc1",
+    1
+   ],
+   [
+    "qc2",
+    7
+   ],
+   [
+    "qc2",
+    7
+   ],
+   [
+    "qs",
+    8
+   ],
+   [
+    "q",
+    8
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Et le mardi ?",
+  "en": "And on Tuesday?",
+  "refQ": "Et le mardi ?",
+  "refA": "Le mardi, vous commencez à neuf heures.",
+  "teach": [
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc1",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    4
+   ],
+   [
+    "q",
+    4
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac1",
+    2
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    7
+   ],
+   [
+    "a",
+    7
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Il y a cours le vendredi ?",
+  "en": "Is there class on Friday?",
+  "refQ": "Il y a cours le vendredi ?",
+  "refA": "Oui, mais seulement le matin.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    5
+   ],
+   [
+    "a",
+    5
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Je ne suis pas libre le lundi.",
+  "en": "I'm not free on Monday.",
+  "refQ": "Je ne suis pas libre le lundi.",
+  "refA": "Pas de problème. Parlons du jeudi.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac1",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "ac2",
+    3
+   ],
+   [
+    "as",
+    6
+   ],
+   [
+    "a",
+    6
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "pro-education-a2-1-s", scene: {"lesson": 1, "prebaked": true, "bg": "park.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the client: On Monday, you have class from eight to noon", "Answer the client: On Tuesday, you start at nine", "Answer the client: Yes, but only in the morning", "Answer the client: No problem. Let's talk about Thursday"], "briefText": "First, answer the client, say: On Monday, you have class from eight to noon. Then, answer the client, say: On Tuesday, you start at nine. Next, answer the client, say: Yes, but only in the morning. And last, answer the client, say: No problem. Let's talk about Thursday.", "chips": ["On Monday", "On Tuesday", "Yes but", "No problem"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Le lundi, vous avez cours de huit heures à midi.", "narr": "p1", "clip": "../k1_q", "fr": "Bonjour, quel est mon emploi du temps ?", "capt": "A client, the woman with the baguettes is speaking to you!", "prompt": "Answer: On Monday, you have class from eight to noon.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Le mardi, vous commencez à neuf heures.", "narr": "p2", "clip": "../k2_q", "fr": "Et le mardi ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: On Tuesday, you start at nine.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Oui, mais seulement le matin.", "narr": "p3", "clip": "../k3_q", "fr": "Il y a cours le vendredi ?", "capt": "The woman with the red scarf is speaking to you!", "prompt": "Answer: Yes, but only in the morning.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Pas de problème. Parlons du jeudi.", "narr": "p4", "clip": "../k4_q", "fr": "Je ne suis pas libre le lundi.", "capt": "The young man in the yellow hoodie is speaking to you!", "prompt": "Answer: No problem. Let's talk about Thursday.", "task": 3}], "bgPhone": "park-phone.webp"} }
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/js/auth-gate.js"></script>
+<script type="module" src="/js/auth-guard.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://saybonapp-server.onrender.com" crossorigin>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Legal professionals - A2 lesson 2 - French for Professionals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&family=Nunito:wght@400;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;500;600&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="/css/global.css" />
+<link rel="stylesheet" href="/levels/A0/tout-public/theme.css?v=1" />
+<link rel="stylesheet" href="/levels/lesson-tp.css?v=2" />
+<link rel="stylesheet" href="/levels/scene-paris/scene-paris.css?v=26" />
+</head>
+<body class="ps-on">
+  <button class="tp-corner-icon tp-corner-back" onclick="window.location.href=window.__sbBack" aria-label="Back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <button class="tp-corner-icon tp-corner-dash" onclick="window.location.href='/dashboard/'" aria-label="Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+  </button>
+  <div id="lsRoot" class="ls-stage"></div>
+<script src="/levels/scene-paris/scene-paris.js?v=27"></script>
+<script src="/levels/flow/flow.js?v=14"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), HUB = q.get('hub') === '1', RET = q.get('ret') || '';
+  window.__sbBack = (HUB && RET.indexOf('/professional/hub.html') === 0) ? RET : '/professional/scenario/?g=legal';
+  window.__sbAB = '/assets/audio/flow/pro-banking-a2-2/';
+  var INTRO = "Welcome! Today you are the professional. Today's mission: Talk about your experience at a job interview. A client speaks first, and you answer. I say the client's line and your answer together. You listen to both, then say both. Ready? Let's begin!";
+  try { window.__psScene = ParisScene.mount({ mic: false, overlay: true, theme: 0, start: Math.floor(Math.random() * 3) }); } catch (e) { console.error('scene', e); }
+  SBFlow.run({
+    id: "pro-legal-a2-2", level: "A2", lessonNo: 2, cardTitle: "Talk about your experience at a job interview", title: "Legal professionals \u00b7 Talk about your experience at a job interview", goal: "Talk about your experience at a job interview",
+    progress: HUB ? { level: "a2", lesson: 2 } : null, back: window.__sbBack,
+    phrases: [
+ {
+  "id": "k1",
+  "fr": "Avez-vous déjà travaillé avec les clients ?",
+  "en": "Have you ever worked with customers?",
+  "refQ": "Avez-vous déjà travaillé avec les clients ?",
+  "refA": "Oui, j'ai travaillé avec les clients pendant trois ans.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "fr": "Qu'est-ce que vous avez fait avant ?",
+  "en": "What did you do before?",
+  "refQ": "Qu'est-ce que vous avez fait avant ?",
+  "refA": "Avant, j'ai beaucoup appris et j'ai aidé mon équipe.",
+  "teach": [
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc1",
+    4
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    7
+   ],
+   [
+    "q",
+    7
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac1",
+    1
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "ac2",
+    8
+   ],
+   [
+    "as",
+    9
+   ],
+   [
+    "a",
+    9
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "fr": "Pourquoi voulez-vous ce travail ?",
+  "en": "Why do you want this job?",
+  "refQ": "Pourquoi voulez-vous ce travail ?",
+  "refA": "Parce que j'aime aider les autres et apprendre chaque jour.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qc2",
+    2
+   ],
+   [
+    "qs",
+    5
+   ],
+   [
+    "q",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac1",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "ac2",
+    5
+   ],
+   [
+    "as",
+    10
+   ],
+   [
+    "a",
+    10
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "fr": "Quels sont vos points forts ?",
+  "en": "What are your strengths?",
+  "refQ": "Quels sont vos points forts ?",
+  "refA": "Je suis calme et j'arrive toujours à l'heure.",
+  "teach": [
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc1",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qc2",
+    3
+   ],
+   [
+    "qs",
+    6
+   ],
+   [
+    "q",
+    6
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac1",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "ac2",
+    4
+   ],
+   [
+    "as",
+    8
+   ],
+   [
+    "a",
+    8
+   ]
+  ]
+ }
+],
+    introText: INTRO,
+    scenario: { id: "pro-legal-a2-2-s", scene: {"lesson": 2, "prebaked": true, "bg": "house-cutaway.webp", "extras": [], "walkers": [], "friend": {"id": "PB1", "adult": 1}, "teacher": {"id": "PB4", "adult": 1}, "tasks": ["Answer the client: Yes, I worked with customers for three years", "Answer the client: Before, I learned a lot and I helped my team", "Answer the client: Because I like helping others and learning every day", "Answer the client: I'm calm and I always arrive on time"], "briefText": "First, answer the client, say: Yes, I worked with customers for three years. Then, answer the client, say: Before, I learned a lot and I helped my team. Next, answer the client, say: Because I like helping others and learning every day. And last, answer the client, say: I'm calm and I always arrive on time.", "chips": ["Yes I", "Before I", "Because I", "I m"], "welcome": "welcome", "brief": ["setup", "tasks2", "brief3"], "endGood": "end_good", "endOk": "end_ok", "retry": "retry", "louder": "louder", "beats": [{"id": "k1", "who": "friend", "expected": "Oui, j'ai travaillé avec les clients pendant trois ans.", "narr": "p1", "clip": "../k1_q", "fr": "Avez-vous déjà travaillé avec les clients ?", "capt": "A client, the woman with the baguettes is speaking to you!", "prompt": "Answer: Yes, I worked with customers for three years.", "task": 0}, {"id": "k2", "who": "teacher", "expected": "Avant, j'ai beaucoup appris et j'ai aidé mon équipe.", "narr": "p2", "clip": "../k2_q", "fr": "Qu'est-ce que vous avez fait avant ?", "capt": "The older gentleman is speaking to you!", "prompt": "Answer: Before, I learned a lot and I helped my team.", "task": 1}, {"id": "k3", "who": "friend", "expected": "Parce que j'aime aider les autres et apprendre chaque jour.", "narr": "p3", "clip": "../k3_q", "fr": "Pourquoi voulez-vous ce travail ?", "capt": "The woman with the red scarf is speaking to you!", "prompt": "Answer: Because I like helping others and learning every day.", "task": 2}, {"id": "k4", "who": "teacher", "expected": "Je suis calme et j'arrive toujours à l'heure.", "narr": "p4", "clip": "../k4_q", "fr": "Quels sont vos points forts ?", "capt": "The young man in the yellow hoodie is speaking to you!", "prompt": "Answer: I'm calm and I always arrive on time.", "task": 3}], "bgPhone": "house-cutaway-phone.webp"} }
+  });
+})();
+</script>
+</body></html>
